@@ -732,3 +732,7 @@ footer a:hover{color:#fff}
 /* fond : les lignes d'un terrain de basket, très discrètes, fixes derrière la page */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/img/terrain.svg") center/min(1400px,94vw) auto no-repeat;opacity:.14;filter:blur(1.5px)}
 @media (orientation:portrait){body::before{background-image:url("/img/terrain-v.svg");background-size:auto min(1400px,88vh)}}
+
+/* paiement : compteur Fondateur et retour « paiement annulé » */
+.guide .tarifs .fondateur-compteur{font-weight:800;color:var(--gold2);margin:10px auto 0}
+.guide .tarifs .paiement-annule{display:inline-block;margin:18px auto 0;padding:10px 16px;border-radius:12px;background:rgba(245,180,0,.1);border:1px solid rgba(245,180,0,.4);font-size:.92rem}
