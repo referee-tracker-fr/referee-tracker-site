@@ -732,3 +732,10 @@ footer a:hover{color:#fff}
 /* fond : les lignes d'un terrain de basket, très discrètes, fixes derrière la page */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/img/terrain.svg") center/min(1400px,94vw) auto no-repeat;opacity:.22}
 @media (orientation:portrait){body::before{background-image:url("/img/terrain-v.svg");background-size:auto min(1400px,88vh)}}
+
+/* ---- pages CGV et résiliation ---- */
+mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border-radius:6px;font-weight:700}
+.guide article .legal-projet{max-width:720px;margin:0 auto 30px;padding:12px 16px;border-radius:14px;border:1px dashed rgba(245,180,0,.5);background:rgba(245,180,0,.06);color:#E6EAF3;font-size:.9rem;text-align:center}
+.legal-liste{margin:10px 0 0;padding-left:20px}
+.guide article .legal-liste li{margin:0 0 8px}
+.guide article.legal a:not(.btn){color:var(--gold2)}
