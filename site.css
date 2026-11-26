@@ -767,3 +767,6 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .guide .tarifs .faq-t details p{margin:0 0 16px;color:#C9D3E6}
 .faq-t a{color:var(--gold2)}
 @media (max-width:560px){.cmp{padding:18px 12px}.cmp-tab thead th{font-size:.74rem;padding:10px 1px;top:64px;letter-spacing:-.01em}.cmp-tab thead th:first-child{width:40%}.cmp-tab tbody th{font-size:.82rem}.cmp-oui{width:22px;height:22px}}
+
+/* téléphone : repères de la page Guides sur une ligne */
+.gx-chiffres b{white-space:nowrap}
