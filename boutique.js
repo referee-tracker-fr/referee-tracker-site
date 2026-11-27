@@ -48,7 +48,7 @@
     relais: "Pickup point", main: "Hand delivery", mainD: "Free: given to you at a referee gathering, we arrange it by email.", relaisD: "Delivered to a pickup point near you.",
     prixOuverture: "price shown when pre-orders open", gratuit: "free",
     recap: ["Pre-order: made for you in 2 to 3 weeks after the drop closes, then shipped.", "Prices in euros, all charges included (VAT not applicable).", "14 days to withdraw after you receive your order; return postage is paid by you."],
-    cgv: "I accept the <a href=\"../terms-of-sale.html#boutique\" target=\"_blank\" rel=\"noopener\">terms of sale</a>.",
+    cgv: "I accept the <a href=\"../terms-of-sale.html#shop\" target=\"_blank\" rel=\"noopener\">terms of sale</a>.",
     payer: "Pay", ouverture: "Opening the secure payment page…", bientotPay: "Pay · soon available",
     merci: "Thank you! Your pre-order is recorded. You'll get a confirmation by email.", annule: "Payment cancelled: nothing has been charged.",
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
@@ -175,6 +175,8 @@
     var liv = (dlg.querySelector('input[name="bq-liv"]:checked') || {}).value;
     var port = liv === "relais" ? V.port : 0;
     $("bq-port-relais").textContent = V.port == null ? T.prixOuverture : eur(V.port);
+    var relais = dlg.querySelector('input[name="bq-liv"][value="relais"]');   // pas de prix de port fixé : point relais indisponible
+    relais.disabled = V.port == null; if (relais.disabled && relais.checked) { relais.checked = false; liv = undefined; port = 0; }
     $("bq-st").textContent = eur(totalArticles());
     $("bq-lv").textContent = !liv ? "—" : port == null ? T.prixOuverture : port === 0 ? T.gratuit : eur(port);
     $("bq-tt").textContent = liv && port != null ? eur(totalArticles() + port) : eur(totalArticles()) + (liv ? "" : " + " + T.livraison.toLowerCase());
@@ -190,9 +192,10 @@
         livraison: dlg.querySelector('input[name="bq-liv"]:checked').value, accepte_cgv: $("bq-cgv").checked, retour: EN ? "boutique_en" : "boutique" }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.ok && j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
+        if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
         throw new Error(T.E[j.error] || T.erreur);
       }); }, function () { throw new Error(T.reseau); })
-      .catch(function (e) { m.textContent = e.message; b.disabled = false; });
+      .catch(function (e) { m.textContent = e.message; b.disabled = !V.actif; });
   });
 
   /* ---------- Démarrage ---------- */
