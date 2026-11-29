@@ -105,7 +105,8 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (d && d.actif === true) V = { actif: true, drop: Number(d.drop_ouvert) || 0 };
-      if (d && d.livraison && Number.isInteger(d.livraison.seuil)) GRILLE = d.livraison;
+      if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
+        : { seuil: GRILLE.seuil, main_propre: [0, 0] };   // vente ouverte sans grille : seule la remise en main propre est possible
     }).catch(function () {});
   function enVente(a) { return V.actif && a.drop > 0 && a.drop <= V.drop; }
   function badge(a) { return a.drop === 0 ? T.bientot : a.drop === 1 ? T.drop1 : T.drop2; }
@@ -217,7 +218,9 @@
       var k = l.querySelector("input").value, g = GRILLE[k];
       l.hidden = !g; if (g) l.querySelector(".bq-lp").textContent = g[haut] === 0 ? (k === "main_propre" ? T.gratuit : T.offert) : eur(g[haut]);
     });
-    $("bq-seuil").textContent = st >= GRILLE.seuil ? T.seuilOk : T.seuilReste.replace("{p}", eur(GRILLE.seuil - st));
+    $("bq-seuil").textContent = !GRILLE.relais ? "" : st >= GRILLE.seuil ? T.seuilOk : T.seuilReste.replace("{p}", eur(GRILLE.seuil - st));
+    var coche = dlg.querySelector('input[name="bq-liv"]:checked');
+    if (coche && coche.closest("label").hidden) coche.checked = false;
     var liv = (dlg.querySelector('input[name="bq-liv"]:checked') || {}).value;
     var port = liv && GRILLE[liv] ? GRILLE[liv][haut] : 0;
     $("bq-st").textContent = eur(st);
