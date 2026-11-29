@@ -145,12 +145,14 @@
       if (d) dos.src = d.src; dos.hidden = !d;
     }
     lien.append(im, dos);
-    if (a.drop !== 1) lien.append(el("span", "bq-etiq", badge(a)));
     lien.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
-    var tx = el("div", "bq-txt"), ligne = el("div", "bq-ligne1");
+    // Texte façon grande boutique : statut, nom, catégorie, nombre de coloris, prix.
+    var tx = el("div", "bq-txt");
+    tx.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)));
     var n = el("button", "bq-nom", nom(a)); n.type = "button"; n.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
+    tx.append(n, el("span", "bq-cat", T.cats[a.cat]));
+    tx.append(el("span", "bq-cat", a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0])));
     var px = el("span", "bq-prix", eur(a.prix)); if (a.avant) px.append(" ", el("s", null, eur(a.avant)));
-    ligne.append(n, px); tx.append(ligne);
     if (a.couleurs.length > 1) {
       var pa = el("div", "bq-pastilles"); pa.setAttribute("role", "group"); pa.setAttribute("aria-label", EN ? "Colours" : "Coloris");
       a.couleurs.forEach(function (k) {
@@ -160,7 +162,8 @@
         pa.append(b);
       });
       tx.append(pa);
-    } else tx.append(el("span", "bq-un", coul(a.couleurs[0])));
+    }
+    tx.append(px);
     poser(); c.append(lien, tx);
     return c;
   }
@@ -203,14 +206,15 @@
     }
     gal.append(im, mini, note);
     var c = el("div", "bq-fiche-c");
-    c.append(el("span", "bq-badge" + (a.drop === 1 ? " or" : ""), badge(a)), el("h2", null, nom(a)));
+    c.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)), el("h2", null, nom(a)), el("p", "bq-fiche-cat", T.cats[a.cat]));
     var px = el("p", "bq-fiche-prix", eur(a.prix)); if (a.avant) px.append(" ", el("s", null, eur(a.avant))); c.append(px);
     c.append(el("p", null, (EN ? a.en : a.fr)[1]));
     var fsC = el("fieldset", "bq-couleurs"), lg = el("legend", null, (EN ? "Colour" : "Coloris") + " : "), nomC = el("b");
     lg.append(nomC); fsC.append(lg);
     a.couleurs.forEach(function (k) {
       var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-c"; r.value = k; r.checked = k === choixC;
-      var sw = el("span"); sw.style.background = COUL[k][0]; sw.title = coul(k); sw.setAttribute("aria-hidden", "true");
+      var sw = el("span"); sw.title = coul(k); sw.setAttribute("aria-hidden", "true");
+      var vi = el("img"); vi.src = image(a, k); vi.alt = ""; vi.width = 64; vi.height = 64; sw.append(vi);   // vignette du produit dans ce coloris
       var sr = el("span", "sr", coul(k));
       r.addEventListener("change", function () { choixC = k; montrerCouleur(); });
       l.append(r, sw, sr); fsC.append(l);
