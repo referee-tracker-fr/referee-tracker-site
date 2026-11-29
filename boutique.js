@@ -35,10 +35,7 @@
     { id: "sac-a-dos", cat: "acc", prix: 3500, drop: 2, tailles: null, couleurs: ["noir"], photos: ["noir"], fr: ["Sac à dos Courtside", "RT sur la poche avant."], en: ["Courtside backpack", "RT on the front pocket."] },
     { id: "chaussettes-court", cat: "acc", prix: 1200, drop: 0, tailles: null, couleurs: ["ivoire"], photos: ["ivoire"], fr: ["Chaussettes Court", "Bandes or, RT tricoté."], en: ["Court socks", "Gold stripes, knitted RT."] },
     { id: "bonnet-cuff", cat: "acc", prix: 1600, drop: 2, tailles: null, couleurs: ["navy", "noir"], photos: ["navy", "noir"], fr: ["Bonnet Cuff", "À revers, patch RT."], en: ["Cuff beanie", "Cuffed, RT patch."] },
-    { id: "gourde-rt", cat: "acc", prix: 2200, drop: 2, tailles: null, couleurs: ["noir"], photos: ["noir"], fr: ["Gourde RT", "Logo Referee Tracker. Inox, 500 ml."], en: ["RT bottle", "Referee Tracker logo. Stainless steel, 500 ml."] },
-    { id: "sifflet-rt", cat: "acc", prix: 1800, drop: 1, tailles: null, couleurs: ["noir"], photos: ["noir"], fr: ["Sifflet RT", "Fox 40 Classic d'origine, personnalisé RT."], en: ["RT whistle", "Genuine Fox 40 Classic, RT custom print."] },
-    { id: "boite-sifflets", cat: "acc", prix: 1500, drop: 0, tailles: null, couleurs: ["navy"], photos: ["navy"], fr: ["Boîte à sifflets", "Étui rigide pour 2 sifflets."], en: ["Whistle case", "Hard case for 2 whistles."] },
-    { id: "pack-arbitre", cat: "acc", prix: 3600, avant: 4000, drop: 1, tailles: TEXTILE, couleurs: ["navy", "blanc"], photos: ["navy", "blanc"], img: "tee-session", vues2: "sifflet-rt", fr: ["Pack Arbitre", "Le Tee Session et le Sifflet RT ensemble. La taille et le coloris choisis sont ceux du tee."], en: ["Referee pack", "The Session Tee and the RT whistle together. The size and colour you pick are the tee's."] }
+    { id: "gourde-rt", cat: "acc", prix: 2200, drop: 2, tailles: null, couleurs: ["noir"], photos: ["noir"], fr: ["Gourde RT", "Logo Referee Tracker. Inox, 500 ml."], en: ["RT bottle", "Referee Tracker logo. Stainless steel, 500 ml."] }
   ];
   var COUL = { navy: ["#0A1F44", "Marine", "Navy"], noir: ["#111111", "Noir", "Black"], blanc: ["#FFFFFF", "Blanc", "White"], ivoire: ["#F1E9DA", "Ivoire", "Ivory"],
     gris: ["#A4A7AB", "Gris chiné", "Heather grey"], graphite: ["#45484D", "Graphite", "Graphite"] };
@@ -50,10 +47,10 @@
   // 4 vues par article (planches multi-angles). Légendes par défaut, sauf objets particuliers.
   var VUES = EN ? { d: ["Front", "Back", "Three-quarter", "Worn"], "sac-matchday": ["Front", "Back", "Three-quarter", "Print detail"], "serviette-courtside": ["Folded", "Unfolded", "Three-quarter", "Band detail"],
       "sac-a-dos": ["Front", "Back", "Three-quarter", "Worn"], "chaussettes-court": ["Pair, front", "Back and heels", "Leg detail", "Worn"], "gourde-rt": ["Front", "Back", "Three-quarter", "Cap open"],
-      "sifflet-rt": ["Three-quarter", "Other side", "Top", "Print detail"], "boite-sifflets": ["Closed", "Open", "Clasp", "Three-quarter"] }
+      }
     : { d: ["Face", "Dos", "Trois-quarts", "Porté"], "sac-matchday": ["Face", "Dos", "Trois-quarts", "Détail du marquage"], "serviette-courtside": ["Pliée", "Déployée", "Trois-quarts", "Détail de la bande"],
       "sac-a-dos": ["Face", "Dos", "Trois-quarts", "Porté de dos"], "chaussettes-court": ["Paire de face", "Arrière et talons", "Détail de la tige", "Portées"], "gourde-rt": ["Face", "Dos", "Trois-quarts", "Bouchon ouvert"],
-      "sifflet-rt": ["Trois-quarts", "Profil opposé", "Dessus", "Détail du marquage"], "boite-sifflets": ["Fermée", "Ouverte", "Fermeture", "Trois-quarts"] };
+      };
   // Coloris dont on montre les images : celui choisi s'il a ses photos, sinon le premier jeu disponible.
   function montre(a, c) { return a.photos.indexOf(c) >= 0 ? c : a.photos[0]; }
   function fichier(id, c, angle) { return IMG + id + "_" + c + "_" + angle + ".jpg"; }
@@ -62,7 +59,6 @@
     var sans = MANQUE[base + "_" + m] || [];
     var l = (VUES[base] || VUES.d).map(function (t, i) { return { src: fichier(base, m, ANGLES[i]), t: t, a: ANGLES[i] }; })
       .filter(function (v) { return sans.indexOf(v.a) < 0; });
-    if (a.vues2) l = l.slice(0, 3).concat({ src: fichier(a.vues2, PAR_ID[a.vues2].photos[0], "face"), t: nom(PAR_ID[a.vues2]) });
     return l;
   }
   function image(a, c) { return fichier(a.img || a.id, montre(a, c || a.couleurs[0]), "face"); }
@@ -173,7 +169,7 @@
     A.filter(function (a) { return filtre === "tout" || a.cat === filtre; }).forEach(function (a) { grille.append(carte(a)); });
   }
   var zoneDrop = $("bq-drop");
-  if (zoneDrop) A.filter(function (a) { return a.drop === 1 && a.id !== "pack-arbitre"; }).forEach(function (a, i) { zoneDrop.append(carte(a, i === 0)); });
+  if (zoneDrop) A.filter(function (a) { return a.drop === 1; }).forEach(function (a, i) { zoneDrop.append(carte(a, i === 0)); });
   document.querySelectorAll("[data-bq-voir]").forEach(function (b) { b.addEventListener("click", function () { ouvrirFiche(b.dataset.bqVoir); }); });
   document.querySelectorAll("[data-bq-cat]").forEach(function (b) {
     b.addEventListener("click", function () {
