@@ -952,3 +952,12 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
   .bq-hero-cta .btn{flex:1;justify-content:center}.bq-couleurs label>span[aria-hidden]{width:60px;height:60px}}
 .bq-dlg .bq-statut.ok{color:#A35200}.bq-dlg .bq-statut{color:var(--gris)}
 .bq-infos{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--tuile);font-size:.86rem;color:var(--encre)}.bq-infos li{padding:2px 0}
+.bq-hero{position:relative}
+.bq-ia{position:absolute;z-index:2;right:12px;top:12px;padding:4px 9px;border-radius:999px;background:rgba(17,17,17,.6);color:#fff;font-size:.72rem;font-weight:600;pointer-events:none}
+.bq-cadre{position:relative}
+.bq-guide{margin:12px 0 0;border:1px solid var(--trait);border-radius:10px;padding:0 14px}
+.bq-guide summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:.92rem}
+.bq-guide table{width:100%;border-collapse:collapse;font-size:.86rem;margin:0 0 10px}
+.bq-guide th,.bq-guide td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--trait)}
+.bq-guide tr>th:first-child{text-align:left}
+.bq-guide p{margin:0 0 10px;font-size:.84rem;color:var(--gris)}
