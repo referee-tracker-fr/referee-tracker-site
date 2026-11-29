@@ -90,8 +90,7 @@
     taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added to cart", unique: "One size", indispo: "Not available yet",
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."],
-      domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."],
-      express: ["Express pickup point", "Chrono Relais, next day before 1 pm after shipping."] },
+      domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
     offert: "offered", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
     prixOuverture: "price shown when the shop opens", gratuit: "free",
     recap: ["Made to order: shipped within 3 weeks.", "Prices in euros, all charges included (VAT not applicable).", "14 days to withdraw after you receive your order; return postage is paid by you."],
@@ -107,8 +106,7 @@
     taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté au panier", unique: "Taille unique", indispo: "Pas encore disponible",
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."],
-      domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."],
-      express: ["Point relais express", "Chrono Relais, livré le lendemain avant 13 h après l'expédition."] },
+      domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
     prixOuverture: "prix affiché à l'ouverture de la boutique", gratuit: "gratuit",
     recap: ["Fabriqué à la commande : expédié sous 3 semaines.", "Prix en euros, toutes charges comprises (TVA non applicable).", "14 jours pour te rétracter après réception ; les frais de retour sont à ta charge."],
@@ -129,7 +127,7 @@
   // Vente : la base décide (fermée, ou en cas d'erreur : catalogue seul).
   // Frais de livraison en centimes : [panier sous le seuil, panier au-dessus]. Affichage seulement : le serveur applique la même grille.
   // La base peut envoyer sa propre grille (livraison) ; sinon on garde celle-ci.
-  var GRILLE = { seuil: 5900, relais: [449, 0], domicile: [699, 299], express: [1200, 1200] };
+  var GRILLE = { seuil: 5900, relais: [449, 0], domicile: [699, 299] };
   var V = { actif: false, drop: 0 };
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -318,7 +316,7 @@
       var k = l.querySelector("input").value, g = GRILLE[k];
       l.hidden = !g; if (g) l.querySelector(".bq-lp").textContent = g[haut] === 0 ? T.offert : eur(g[haut]);
     });
-    var ex = $("bq-exp"); ex.hidden = !V.expedition; if (V.expedition) ex.textContent = (EN ? "Shipped by " : "Expédition au plus tard le ") + date(V.expedition) + (EN ? ", then 1 to 5 days of transport." : ", puis 1 à 5 jours de transport.");
+    var ex = $("bq-exp"); ex.hidden = !V.expedition; if (V.expedition) ex.textContent = (EN ? "Shipped by " : "Expédition au plus tard le ") + date(V.expedition) + (EN ? ", then 3 to 5 days of transport." : ", puis 3 à 5 jours de transport.");
     $("bq-barre").style.width = Math.min(100, Math.round(st / GRILLE.seuil * 100)) + "%";
     $("bq-jauge").classList.toggle("ok", st >= GRILLE.seuil);
     $("bq-seuil").textContent = !GRILLE.relais ? "" : st >= GRILLE.seuil ? T.seuilOk : T.seuilReste.replace("{p}", eur(GRILLE.seuil - st));
