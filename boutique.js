@@ -36,10 +36,10 @@
     { id: "bonnet-cuff", cat: "acc", prix: 1600, drop: 2, tailles: null, couleurs: ["navy", "noir"], fr: ["Bonnet Cuff", "À revers, patch RT."], en: ["Cuff beanie", "Cuffed, RT patch."] },
     { id: "gourde-rt", cat: "acc", prix: 2200, drop: 2, tailles: null, couleurs: ["noir"], fr: ["Gourde RT", "Logo Referee Tracker. Inox, 500 ml."], en: ["RT bottle", "Referee Tracker logo. Stainless steel, 500 ml."] },
     // Équipement arbitre : produits de marque revendus (sifflets, cordons). Prix à fixer : prix null = pas encore en vente.
-    { id: "fox40-classic", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir", "bleu", "rose"], fr: ["Fox 40 Classic", "Sifflet sans bille Fox 40 Classic, avec anneau."], en: ["Fox 40 Classic", "Fox 40 Classic pealess whistle, with ring."] },
-    { id: "sonik-blast", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir", "bleu", "rose"], fr: ["Fox 40 Sonik Blast CMG", "Sifflet sans bille Fox 40 Sonik Blast, avec embout souple CMG."], en: ["Fox 40 Sonik Blast CMG", "Fox 40 Sonik Blast pealess whistle, with soft CMG mouth grip."] },
-    { id: "dolfin-b", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir", "grisclair"], fr: ["Molten Dolfin B", "Sifflet Molten Dolfin B, conçu pour le basket."], en: ["Molten Dolfin B", "Molten Dolfin B whistle, designed for basketball."] },
-    { id: "blazza", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir"], fr: ["Molten Blazza", "Sifflet Molten Blazza."], en: ["Molten Blazza", "Molten Blazza whistle."] },
+    { id: "fox40-classic", cat: "equip", prix: 1900, drop: 1, tailles: null, couleurs: ["noir", "bleu", "rose"], fr: ["Fox 40 Classic édition RT", "Sifflet sans bille Fox 40 Classic d'origine, avec le logo RT ajouté sur le flanc, loin de l'embout. Le marquage Fox 40 reste visible. Livré sans cordon."], en: ["Fox 40 Classic RT edition", "Genuine Fox 40 Classic pealess whistle, with the RT logo added on the side, away from the mouthpiece. The Fox 40 marking stays visible. Supplied without lanyard."] },
+    { id: "sonik-blast", cat: "equip", prix: 1900, drop: 1, tailles: null, couleurs: ["noir"], fr: ["Fox 40 Sonik Blast CMG", "Sifflet sans bille Fox 40 Sonik Blast, avec embout souple CMG."], en: ["Fox 40 Sonik Blast CMG", "Fox 40 Sonik Blast pealess whistle, with soft CMG mouth grip."] },
+    { id: "dolfin-b", cat: "equip", prix: 1400, prixC: { grisclair: 1900 }, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], fr: ["Molten Dolfin B", "Sifflet Molten Dolfin B, conçu pour le basket."], en: ["Molten Dolfin B", "Molten Dolfin B whistle, designed for basketball."] },
+    { id: "blazza", cat: "equip", prix: 6500, drop: 1, tailles: null, couleurs: ["noir"], fr: ["Molten Blazza", "Sifflet Molten Blazza."], en: ["Molten Blazza", "Molten Blazza whistle."] },
     { id: "cordon-breakaway", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir"], fr: ["Cordon Fox 40 Breakaway P.T. System", "Cordon tour de cou à attache de sécurité, avec adaptateur P.T. System pour le sifflet."], en: ["Fox 40 Breakaway P.T. System lanyard", "Neck lanyard with safety breakaway, with P.T. System whistle adapter."] },
     { id: "mini-cordon", cat: "equip", prix: null, drop: 0, tailles: null, couleurs: ["noir"], fr: ["Mini cordon Smitty", "Mini cordon de 9 pouces : s'attache au col et retient le sifflet."], en: ["Smitty mini lanyard", "9-inch mini lanyard: clips to the collar and holds the whistle."] }
   ];
@@ -82,11 +82,11 @@
     gris: ["#A4A7AB", "Gris chiné", "Heather grey"], graphite: ["#45484D", "Graphite", "Graphite"] };
   function coul(k) { return COUL[k][EN ? 2 : 1]; }
   // Galerie : pour chaque article et chaque coloris, les vues livrées (fichier img/boutique/{article}_{coloris}_{vue}.jpg, intitulé).
-  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"ivoire":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"jogger-travel":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-everyday":{"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"debardeur-session":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"short-session":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"haut-warmup":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"pantalon-warmup":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"sac-matchday":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["detail-du-marquage","Détail du marquage"]]},"casquette-rt":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"serviette-courtside":{"noir":[["pliee-de-face","Pliée de face"],["deployee","Déployée"],["trois-quarts","Trois-quarts"],["detail-de-la-bande","Détail de la bande"]]},"sac-a-dos":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte-de-dos","Porté de dos"]]},"chaussettes-court":{"noir":[["paire-de-face","Paire de face"],["arriere-et-talons","Arrière et talons"],["detail-de-la-tige","Détail de la tige"],["portees-aux-chevilles","Portées aux chevilles"]]},"bonnet-cuff":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"gourde-rt":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["bouchon-ouvert","Bouchon ouvert"]]},"fox40-classic":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["profil","Profil"],["emballage","Emballage"]],"grisclair":[["trois-quarts","Trois-quarts"],["profil","Profil"],["emballage","Emballage"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"cordon-breakaway":{"noir":[["ensemble","Ensemble"],["monte","Monté sur un sifflet"]]},"mini-cordon":{"noir":[["ensemble","Ensemble"],["porte","Porté"],["col","Attache au col"],["sifflet","Attache au sifflet"]]}};
+  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"ivoire":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"jogger-travel":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"gris":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-everyday":{"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"blanc":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"debardeur-session":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"short-session":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"haut-warmup":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"pantalon-warmup":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"sac-matchday":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["detail-du-marquage","Détail du marquage"]]},"casquette-rt":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"serviette-courtside":{"noir":[["pliee-de-face","Pliée de face"],["deployee","Déployée"],["trois-quarts","Trois-quarts"],["detail-de-la-bande","Détail de la bande"]]},"sac-a-dos":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte-de-dos","Porté de dos"]]},"chaussettes-court":{"noir":[["paire-de-face","Paire de face"],["arriere-et-talons","Arrière et talons"],["detail-de-la-tige","Détail de la tige"],["portees-aux-chevilles","Portées aux chevilles"]]},"bonnet-cuff":{"navy":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]],"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["porte","Porté"]]},"gourde-rt":{"noir":[["face","Face"],["dos","Dos"],["trois-quarts","Trois-quarts"],["bouchon-ouvert","Bouchon ouvert"]]},"fox40-classic":{"noir":[["rt-trois-quarts","Trois-quarts, logo RT"],["rt-profil","Profil, logo RT"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["profil","Profil"],["emballage","Emballage"]],"grisclair":[["trois-quarts","Trois-quarts"],["profil","Profil"],["emballage","Emballage"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"cordon-breakaway":{"noir":[["ensemble","Ensemble"],["monte","Monté sur un sifflet"]]},"mini-cordon":{"noir":[["ensemble","Ensemble"],["porte","Porté"],["col","Attache au col"],["sifflet","Attache au sifflet"]]}};
   var VUE_EN = { "Face": "Front", "Dos": "Back", "Trois-quarts": "Three-quarter", "Porté": "Worn", "Porté de dos": "Worn, back", "Détail du marquage": "Print detail",
     "Pliée de face": "Folded", "Déployée": "Unfolded", "Détail de la bande": "Band detail", "Paire de face": "Pair, front", "Arrière et talons": "Back and heels",
     "Détail de la tige": "Leg detail", "Portées aux chevilles": "Worn", "Bouchon ouvert": "Cap open", "Profil": "Side", "Dessus": "Top", "Emballage": "Packaging", "Avec son cordon": "With its lanyard",
-    "Ensemble": "Full view", "Monté sur un sifflet": "Fitted on a whistle", "Attache au col": "Collar clip", "Attache au sifflet": "Whistle clip" };
+    "Ensemble": "Full view", "Monté sur un sifflet": "Fitted on a whistle", "Attache au col": "Collar clip", "Attache au sifflet": "Whistle clip", "Trois-quarts, logo RT": "Three-quarter, RT logo", "Profil, logo RT": "Side, RT logo" };
   function vues(a, c) {
     var g = GAL[a.id], k = g[c] ? c : a.couleurs[0];
     return g[k].map(function (v) { return { src: IMG + a.id + "_" + k + "_" + v[0] + ".jpg", t: EN ? (VUE_EN[v[1]] || v[1]) : v[1], a: v[0] }; });
@@ -128,6 +128,20 @@
     voir: "Voir", aria: "Ouvrir le panier"
   };
 
+  // Don solidaire (montant fixe, période précise, sans nom d'association) : affiché seulement pendant la période, heure de Paris.
+  var DONS = [
+    { id: "fox40-classic", couleur: "rose", debut: "2027-10-01", fin: "2027-10-31",
+      fr: "1 € par sifflet rose vendu est reversé à la recherche contre le cancer du sein. Opération du 1er au 31 octobre 2027. Montant et preuve du don publiés le 5 novembre.",
+      en: "€1 per pink whistle sold goes to breast cancer research. Campaign from 1 to 31 October 2027. Amount and proof of the donation published on 5 November." },
+    { id: "fox40-classic", couleur: "bleu", debut: "2027-11-01", fin: "2027-11-30",
+      fr: "1 € par sifflet bleu vendu est reversé à la lutte contre les cancers masculins. Opération du 1er au 30 novembre 2027. Montant et preuve du don publiés le 5 décembre.",
+      en: "€1 per blue whistle sold goes to the fight against men's cancers. Campaign from 1 to 30 November 2027. Amount and proof of the donation published on 5 December." } ];
+  function don(a, c) {
+    var j = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });   // AAAA-MM-JJ à Paris
+    return DONS.filter(function (d) { return d.id === a.id && d.couleur === c && j >= d.debut && j <= d.fin; })[0];
+  }
+  // Prix d'un article dans un coloris (certains coloris coûtent plus cher, ex. Dolfin B gris).
+  function prixDe(a, c) { return a.prixC && a.prixC[c] != null ? a.prixC[c] : a.prix; }
   function eur(c) { if (c == null) return EN ? "Price coming soon" : "Prix à venir"; var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function nom(a) { return (EN ? a.en : a.fr)[0]; }
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
@@ -180,13 +194,13 @@
     var n = el("button", "bq-nom", nom(a)); n.type = "button"; n.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
     tx.append(n, el("span", "bq-cat", type(a)));
     tx.append(el("span", "bq-cat", a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0])));
-    var px = el("span", "bq-prix", eur(a.prix)); if (a.avant) px.append(" ", el("s", null, eur(a.avant)));
+    var px = el("span", "bq-prix", eur(prixDe(a, choix))); if (a.avant) px.append(" ", el("s", null, eur(a.avant)));
     if (a.couleurs.length > 1) {
       var pa = el("div", "bq-pastilles"); pa.setAttribute("role", "group"); pa.setAttribute("aria-label", EN ? "Colours" : "Coloris");
       a.couleurs.forEach(function (k) {
         var b = el("button"); b.type = "button"; b.style.background = COUL[k][0]; b.title = coul(k);
         b.setAttribute("aria-label", coul(k)); b.setAttribute("aria-pressed", String(k === choix));
-        b.addEventListener("click", function () { choix = k; poser(); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
+        b.addEventListener("click", function () { choix = k; poser(); px.firstChild.nodeValue = eur(prixDe(a, k)); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
         pa.append(b);
       });
       tx.append(pa);
@@ -222,25 +236,29 @@
     // Images du coloris choisi (face, dos, trois-quarts, porté) ; sinon on le dit clairement.
     function montrerCouleur() {
       var V4 = vues(a, choixC), m = montre(a, choixC);
-      im.src = V4[0].src; im.alt = nom(a) + ", " + coul(choixC) + " : " + V4[0].t; mini.textContent = "";
+      function vue(v) { im.src = v.src; im.alt = nom(a) + ", " + coul(choixC) + " : " + v.t; if (badgeIA) badgeIA.hidden = a.cat === "equip" && v.src.indexOf("_rt-") < 0; }
+      vue(V4[0]); mini.textContent = "";
       V4.forEach(function (v, i) {
         var b = el("button", "bq-vue"); b.type = "button"; b.setAttribute("aria-label", v.t); b.setAttribute("aria-pressed", String(i === 0));
         var t = el("img"); t.src = v.src; t.alt = ""; t.width = 72; t.height = 72; t.loading = "lazy"; b.append(t);
-        b.addEventListener("click", function () { im.src = v.src; im.alt = nom(a) + ", " + coul(choixC) + " : " + v.t; mini.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
+        b.addEventListener("click", function () { vue(v); mini.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
         mini.append(b);
       });
-      note.textContent = m === choixC ? "" : (EN ? "Image shown in " + coul(m) + ": the " + coul(choixC) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(choixC).toLowerCase() + " arrive bientôt.");
-      note.hidden = m === choixC;
+      var sansLogo = a.id === "fox40-classic" && choixC !== "noir";   // seules les maquettes noires montrent le logo RT
+      note.textContent = sansLogo ? (EN ? "Photo of the plain whistle: the RT logo is added on the side, as on the black one." : "Photo du sifflet sans logo : le logo RT est ajouté sur le flanc, comme sur le noir.") : m === choixC ? "" : (EN ? "Image shown in " + coul(m) + ": the " + coul(choixC) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(choixC).toLowerCase() + " arrive bientôt.");
+      note.hidden = m === choixC && !sansLogo;
       if (nomC) nomC.textContent = coul(choixC);
       lienPartage(a.id, choixC);
+      if (px) px.firstChild.nodeValue = eur(prixDe(a, choixC));   // prix du coloris choisi
+      var d = don(a, choixC); if (ligneDon) { ligneDon.hidden = !d; ligneDon.textContent = d ? (EN ? d.en : d.fr) : ""; }
+      if (b && !b.disabled) b.textContent = T.ajouter + " (" + eur(prixDe(a, choixC)) + ")";
     }
-    var cadre = el("div", "bq-cadre"); cadre.append(im);
-    if (a.cat !== "equip") cadre.append(el("span", "bq-ia", EN ? "AI-generated image" : "Image générée par IA"));
+    var cadre = el("div", "bq-cadre"), badgeIA = el("span", "bq-ia", EN ? "AI-generated image" : "Image générée par IA"); cadre.append(im, badgeIA);
     gal.classList.toggle("blanc", a.cat === "equip");
     gal.append(cadre, mini, note);
     var c = el("div", "bq-fiche-c");
     c.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)), el("h2", null, nom(a)), el("p", "bq-fiche-cat", type(a)));
-    var px = el("p", "bq-fiche-prix", eur(a.prix)); if (a.avant) px.append(" ", el("s", null, eur(a.avant))); c.append(px);
+    var px = el("p", "bq-fiche-prix", eur(prixDe(a, choixC))); if (a.avant) px.append(" ", el("s", null, eur(a.avant))); c.append(px);
     c.append(el("p", null, (EN ? a.en : a.fr)[1]));
     // Informations obligatoires avant l'achat : composition (textiles), délai, garanties légales.
     var infos = el("ul", "bq-infos");
@@ -248,7 +266,8 @@
     if (a.cat === "equip") infos.append(el("li", null, EN ? "Shipped within 3 weeks." : "Expédié sous 3 semaines."));
     else infos.append(el("li", null, V.expedition && a.drop > 0 && a.drop <= V.drop ? (EN ? "Made to order: shipped by " : "Fabriqué à la commande : expédié au plus tard le ") + date(V.expedition) : (EN ? "Made to order: shipped within 3 weeks." : "Fabriqué à la commande : expédié sous 3 semaines.")));
     infos.append(el("li", null, EN ? "14 days to withdraw after delivery. 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception. Garantie légale de conformité de 2 ans."));
-    c.append(infos);
+    var ligneDon = el("p", "bq-don"); ligneDon.hidden = true;
+    c.append(infos, ligneDon);
     var fsC = el("fieldset", "bq-couleurs"), lg = el("legend", null, (EN ? "Colour" : "Coloris") + " : "), nomC = el("b");
     lg.append(nomC); fsC.append(lg);
     a.couleurs.forEach(function (k) {
@@ -271,14 +290,14 @@
     } else c.append(el("p", "bq-aide", T.unique));
     var q = el("label", "bq-qte"); q.append(T.qte + " ");
     var sel = el("select"); for (var i = 1; i <= 5; i++) { var o = el("option", null, String(i)); o.value = i; sel.append(o); } q.append(sel); c.append(q);
-    var b = el("button", "btn btn-gold bq-plein", T.ajouter + " (" + eur(a.prix) + ")"); b.type = "button";
+    var b = el("button", "btn btn-gold bq-plein", T.ajouter + " (" + eur(prixDe(a, choixC)) + ")"); b.type = "button";
     if (a.drop === 0 || (V.actif && !enVente(a))) { b.disabled = true; b.textContent = a.drop === 0 ? T.indispo : T.drop2; }   // vente ouverte : seulement le drop en cours
     b.addEventListener("click", function () {
       var t = choixT ? (choixT.querySelector("input:checked") || {}).value : "";
       ajouter(a.id, t || "", choixC, Number(sel.value));
       b.textContent = T.ajoute; setTimeout(function () { fiche.close(); ouvrirPanier(); }, 400);
     });
-    c.append(b, el("p", "bq-aide", a.cat === "equip" ? (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur.") : (EN ? "Images and models are generated by artificial intelligence; they are not contractual." : "Visuels et mannequins générés par intelligence artificielle, non contractuels.")));
+    c.append(b, el("p", "bq-aide", a.cat === "equip" ? (a.id === "fox40-classic" ? (EN ? "Black RT edition: AI-generated images. Other photos: manufacturer or retailer." : "Édition RT noire : images générées par IA. Autres photos : fabricant ou distributeur.") : (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur.")) : (EN ? "Images and models are generated by artificial intelligence; they are not contractual." : "Visuels et mannequins générés par intelligence artificielle, non contractuels.")));
     z.append(gal, c);
     montrerCouleur();
     fiche.showModal();
@@ -295,7 +314,7 @@
   var dlg = $("bq-panier"), bouton = $("bq-ouvrir");
   function ouvrirPanier() { majPanier(); dlg.showModal(); }
   bouton.addEventListener("click", ouvrirPanier);
-  function totalArticles() { return P.reduce(function (s, l) { return s + PAR_ID[l.id].prix * l.qte; }, 0); }
+  function totalArticles() { return P.reduce(function (s, l) { return s + prixDe(PAR_ID[l.id], l.couleur) * l.qte; }, 0); }
   function majPanier() {
     var n = P.reduce(function (s, l) { return s + l.qte; }, 0);
     $("bq-n").textContent = n; bouton.hidden = n === 0;
@@ -318,7 +337,7 @@
       var x = el("button", "bq-retirer", T.retirer); x.type = "button"; x.setAttribute("aria-label", T.retirer + " " + nom(a));
       x.addEventListener("click", function () { P.splice(i, 1); garder(); });
       var bas = el("div", "bq-ligne-b"); bas.append(q, x); tx.append(bas);
-      li.append(im, tx, el("strong", "bq-ligne-p", eur(a.prix * l.qte))); ul.append(li);
+      li.append(im, tx, el("strong", "bq-ligne-p", eur(prixDe(a, l.couleur) * l.qte))); ul.append(li);
     });
     var st = totalArticles(), haut = st >= GRILLE.seuil ? 1 : 0;
     var zone = $("bq-liv-opts");
