@@ -961,3 +961,11 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-guide th,.bq-guide td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--trait)}
 .bq-guide tr>th:first-child{text-align:left}
 .bq-guide p{margin:0 0 10px;font-size:.84rem;color:var(--gris)}
+.bq-statique{list-style:none;margin:0;padding:0;display:contents}.bq-statique li{display:flex;flex-direction:column;gap:2px;color:var(--texte)}.bq-statique img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:var(--tuile);border-radius:14px}.bq-statique span{color:var(--texte2)}
+.g2-auteur{display:flex;gap:14px;align-items:flex-start;max-width:760px;margin:40px auto 0;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.g2-auteur img{flex:none;margin-top:2px}.guide article .g2-auteur p{margin:0;font-size:.92rem;color:var(--muted)}.g2-auteur b{color:var(--text)}
+/* Finitions : chiffres alignés et à chasse fixe, gris légèrement bleutés dans les panneaux blancs, titres serrés */
+.tab td,.bq-prix,.bq-totaux dd,.bq-lp,.bq-ligne-p,.pc-prix,.pn-total b,.cp-total,.bq-fiche-prix{font-variant-numeric:tabular-nums}
+.g2-tab .tab th:not(:first-child),.g2-tab .tab td:not(:first-child){text-align:right}
+.bq{--gris:#687083;--trait:#E2E5EB}
+.bq-fiche-c h2,.bq-sec-t h2,.bq-t-tete h2{line-height:1.15}
+.bq-qte{flex-direction:column;align-items:flex-start;gap:6px}

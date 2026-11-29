@@ -87,7 +87,7 @@
   var T = EN ? {
     cats: { tout: "All", ext: "Off court", sport: "Training", acc: "Bags & accessories" },
     drop1: "Made to order", drop2: "Coming soon", bientot: "Coming soon", ferme: "The shop opens soon",
-    taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added to cart", unique: "One size", indispo: "Not available yet",
+    taille: "Size", qte: "Quantity", ajouter: "Add to my cart", ajoute: "Added to cart", unique: "One size", indispo: "Not available yet",
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."],
       domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
@@ -103,7 +103,7 @@
   } : {
     cats: { tout: "Tout", ext: "Extérieur", sport: "Sport", acc: "Sacs & accessoires" },
     drop1: "Fabriqué à la commande", drop2: "Bientôt", bientot: "Bientôt", ferme: "Ouverture de la boutique bientôt",
-    taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté au panier", unique: "Taille unique", indispo: "Pas encore disponible",
+    taille: "Taille", qte: "Quantité", ajouter: "Ajouter à mon panier", ajoute: "Ajouté au panier", unique: "Taille unique", indispo: "Pas encore disponible",
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."],
       domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
@@ -256,7 +256,7 @@
     } else c.append(el("p", "bq-aide", T.unique));
     var q = el("label", "bq-qte"); q.append(T.qte + " ");
     var sel = el("select"); for (var i = 1; i <= 5; i++) { var o = el("option", null, String(i)); o.value = i; sel.append(o); } q.append(sel); c.append(q);
-    var b = el("button", "btn btn-gold bq-plein", T.ajouter); b.type = "button";
+    var b = el("button", "btn btn-gold bq-plein", T.ajouter + " (" + eur(a.prix) + ")"); b.type = "button";
     if (a.drop === 0 || (V.actif && !enVente(a))) { b.disabled = true; b.textContent = a.drop === 0 ? T.indispo : T.drop2; }   // vente ouverte : seulement le drop en cours
     b.addEventListener("click", function () {
       var t = choixT ? (choixT.querySelector("input:checked") || {}).value : "";

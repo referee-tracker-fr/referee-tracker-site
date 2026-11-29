@@ -334,7 +334,8 @@
       adresse: { adresse: val("adresse"), code_postal: val("code_postal"), ville: val("ville"), lat: ADR.choisie ? ADR.choisie.lat : null, lon: ADR.choisie ? ADR.choisie.lon : null, verifiee: !!ADR.choisie },
       vehicule: { modele: val("vehicule_modele"), conso: val("vehicule_conso") ? Number(val("vehicule_conso")) : null, cv: val("vehicule_cv") ? Number(val("vehicule_cv")) : null },
       consentements: { cgu: $("#consent_cgu").checked, donnees: $("#consent_donnees").checked, age15: $("#consent_age").checked },
-      communications: (() => { const refus = !!($("#comm_refus") && $("#comm_refus").checked); return { offres: !refus, whatsapp: !refus }; })(),   // b78d : droit d'opposition proposé à la collecte (art. L34-5 CPCE, services analogues)
+      // Accord explicite (cases décochées par défaut, séparées des conditions d'utilisation) : rien n'est envoyé sans case cochée.
+      communications: { offres: !!($("#comm_mail") && $("#comm_mail").checked), whatsapp: !!($("#comm_whatsapp") && $("#comm_whatsapp").checked), consentement: true },
       fichiers: fichiers.map((f) => ({ nom: f.name, taille: f.size })),
       origine: location.hostname,
       site_web: ($("#site_web") || {}).value || "",   // champ piège : vide chez un humain

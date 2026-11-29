@@ -95,7 +95,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         </div>
 
         <div class="actions">
-          <button type="button" class="btn btn-gold" data-next>Continue</button>
+          <button type="button" class="btn btn-gold" data-next>Next: my appointments</button>
         </div>
       </section>
 
@@ -227,7 +227,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-prev>Back</button>
-          <button type="button" class="btn btn-gold" data-next>Continue</button>
+          <button type="button" class="btn btn-gold" data-next>Next: my history and trips</button>
         </div>
       </section>
 
@@ -316,7 +316,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-prev>Back</button>
-          <button type="button" class="btn btn-gold" data-next>Continue</button>
+          <button type="button" class="btn btn-gold" data-next>Next: last step</button>
         </div>
       </section>
 
@@ -343,11 +343,15 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         </label>
         <p class="err" id="err-consent_donnees"></p>
         <fieldset class="check-opt">
-          <legend>News and offers</legend>
-          <p class="hint" style="margin:2px 0 8px;font-size:13px;color:var(--muted)">You will receive Referee Tracker news and offers (at most 2 a month), by e-mail and by WhatsApp if you gave your number. You can opt out here, and at any time in Mon profil or via the link in each message.</p>
+          <legend>News and offers (optional)</legend>
+          <p class="hint" style="margin:2px 0 8px;font-size:13px;color:var(--muted)">At most 2 messages a month. You can withdraw your consent at any time in My profile or with the link in each message.</p>
           <label class="check">
-            <input type="checkbox" id="comm_refus" name="comm_refus">
-            <span>I do not want to receive them.</span>
+            <input type="checkbox" id="comm_mail" name="comm_mail">
+            <span>I agree to receive Referee Tracker news and offers by email.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="comm_whatsapp" name="comm_whatsapp">
+            <span>I agree to receive them by WhatsApp too, at the number I gave.</span>
           </label>
         </fieldset>
 
@@ -397,6 +401,6 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b155"></script>
+<script src="script.js?v=b176"></script>
 </body>
 </html>
