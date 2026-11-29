@@ -370,7 +370,21 @@
   dessinerGrille(); majPanier();
   var lien = new URLSearchParams(location.search);
   vente.then(function () { if (PAR_ID[lien.get("article")]) ouvrirFiche(lien.get("article"), lien.get("color")); });
+  // Fiches produit pour Google (prix, disponibilité) : ajoutées seulement quand la vente est ouverte et que l'article a un vrai prix.
+  function fichesGoogle() {
+    var liste = A.filter(function (a) { return enVente(a) && a.prix != null; }).map(function (a) {
+      return { "@type": "Product", name: nom(a), category: type(a), description: (EN ? a.en : a.fr)[1], image: location.origin + image(a),
+        brand: { "@type": "Brand", name: "Referee Tracker" },
+        offers: { "@type": "Offer", price: (a.prix / 100).toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/" + (a.cat === "equip" ? "InStock" : "MadeToOrder"),
+          url: location.origin + location.pathname + "?article=" + a.id } };
+    });
+    if (!liste.length) return;
+    var sc = document.createElement("script"); sc.type = "application/ld+json";
+    sc.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: liste.map(function (p, i) { return { "@type": "ListItem", position: i + 1, item: p }; }) });
+    document.head.appendChild(sc);
+  }
   vente.then(function () {
+    if (V.actif) fichesGoogle();
     $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
     majPanier();
   });
