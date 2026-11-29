@@ -872,3 +872,13 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-totaux .bq-tt{font-size:1.1rem;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.bq-tt dd{color:var(--gold2)}
 .bq-msg{min-height:1.2em;font-size:.9rem;color:var(--gold2);margin:10px 0 0}
 @media (max-width:700px){.bq-fiche{grid-template-columns:1fr}.bq-fiche-img{aspect-ratio:4/3}.bq-grille{grid-template-columns:repeat(2,1fr);gap:10px}.bq-txt{padding:10px}.bq-txt b{font-size:.9rem}}
+.bq-liv label[hidden]{display:none}
+.bq-seuil{font-size:.86rem;color:var(--gold2);margin:2px 0 0}
+.bq-galerie{display:flex;flex-direction:column;background:#ece9e4}
+.bq-vues{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}
+.bq-vue{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:1}
+.bq-vue img{display:block;width:100%;height:100%;object-fit:cover}
+.bq-vue[aria-pressed="true"]{border-color:var(--gold)}
+.bq-img{background:#ece9e4}
+.bq-galerie .bq-fiche-img{height:auto}
+@media (max-width:700px){.bq-img .bq-badge{font-size:9.5px;padding:4px 7px;left:6px;top:6px}}
