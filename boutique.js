@@ -1,4 +1,4 @@
-// Boutique Third Team : catalogue, fiche article, panier (dans ce navigateur) et précommande.
+// Boutique Third Team : catalogue, fiche article, panier (dans ce navigateur) et commande.
 // Les prix affichés ici servent à l'affichage : le serveur recalcule tout avant le paiement Stripe.
 // La vente est fermée tant que la base ne l'ouvre pas (rt_boutique_public.actif).
 (function () {
@@ -86,37 +86,37 @@
 
   var T = EN ? {
     cats: { tout: "All", ext: "Off court", sport: "Training", acc: "Bags & accessories" },
-    drop1: "Pre-order", drop2: "Coming soon", bientot: "Coming soon", ferme: "Pre-orders open soon",
+    drop1: "Made to order", drop2: "Coming soon", bientot: "Coming soon", ferme: "The shop opens soon",
     taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added to cart", unique: "One size", indispo: "Not available yet",
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."],
       domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."],
       express: ["Express pickup point", "Chrono Relais, next day before 1 pm after shipping."] },
     offert: "offered", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
-    prixOuverture: "price shown when pre-orders open", gratuit: "free",
-    recap: ["Pre-order: made for you in 2 to 3 weeks after pre-orders close, then shipped.", "Prices in euros, all charges included (VAT not applicable).", "14 days to withdraw after you receive your order; return postage is paid by you."],
+    prixOuverture: "price shown when the shop opens", gratuit: "free",
+    recap: ["Made to order: shipped within 3 weeks.", "Prices in euros, all charges included (VAT not applicable).", "14 days to withdraw after you receive your order; return postage is paid by you."],
     cgv: "I accept the <a href=\"../terms-of-sale.html#shop\" target=\"_blank\" rel=\"noopener\">terms of sale</a>.",
     payer: "Pay", ouverture: "Opening the secure payment page…", bientotPay: "Pay · soon available",
-    merci: "Thank you! Your pre-order is recorded. You'll get a confirmation by email.", annule: "Payment cancelled: nothing has been charged.",
+    merci: "Thank you! Your order is recorded. You'll get a confirmation by email.", annule: "Payment cancelled: nothing has been charged.",
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
-    E: { BOUTIQUE_FERMEE: "Pre-orders are not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+    E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     voir: "See", aria: "Open the cart"
   } : {
     cats: { tout: "Tout", ext: "Extérieur", sport: "Sport", acc: "Sacs & accessoires" },
-    drop1: "Précommande", drop2: "Bientôt", bientot: "Bientôt", ferme: "Précommandes bientôt ouvertes",
+    drop1: "Fabriqué à la commande", drop2: "Bientôt", bientot: "Bientôt", ferme: "Ouverture de la boutique bientôt",
     taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté au panier", unique: "Taille unique", indispo: "Pas encore disponible",
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."],
       domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."],
       express: ["Point relais express", "Chrono Relais, livré le lendemain avant 13 h après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
-    prixOuverture: "prix affiché à l'ouverture des précommandes", gratuit: "gratuit",
-    recap: ["Précommande : fabriquée pour toi en 2 à 3 semaines après la fin des précommandes, puis expédiée.", "Prix en euros, toutes charges comprises (TVA non applicable).", "14 jours pour te rétracter après réception ; les frais de retour sont à ta charge."],
+    prixOuverture: "prix affiché à l'ouverture de la boutique", gratuit: "gratuit",
+    recap: ["Fabriqué à la commande : expédié sous 3 semaines.", "Prix en euros, toutes charges comprises (TVA non applicable).", "14 jours pour te rétracter après réception ; les frais de retour sont à ta charge."],
     cgv: "J'accepte les <a href=\"../cgv.html#boutique\" target=\"_blank\" rel=\"noopener\">conditions générales de vente</a>.",
     payer: "Payer", ouverture: "Ouverture de la page de paiement sécurisée…", bientotPay: "Payer · bientôt disponible",
-    merci: "Merci ! Ta précommande est enregistrée. Tu vas recevoir une confirmation par e-mail.", annule: "Paiement annulé : rien n'a été prélevé.",
+    merci: "Merci ! Ta commande est enregistrée. Tu vas recevoir une confirmation par e-mail.", annule: "Paiement annulé : rien n'a été prélevé.",
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
-    E: { BOUTIQUE_FERMEE: "Les précommandes ne sont pas encore ouvertes.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+    E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     voir: "Voir", aria: "Ouvrir le panier"
   };
 
@@ -233,7 +233,7 @@
     // Informations obligatoires avant l'achat : composition (textiles), délai, garanties légales.
     var infos = el("ul", "bq-infos");
     if (a.cat !== "acc" || TEXTILES.indexOf(a.id) >= 0) infos.append(el("li", null, (EN ? "Composition: " : "Composition : ") + (a.compo ? (EN ? a.compo[1] : a.compo[0]) : (EN ? "[to be completed]" : "[à compléter]"))));
-    infos.append(el("li", null, V.expedition && a.drop > 0 && a.drop <= V.drop ? (EN ? "Pre-order: shipped by " : "Précommande : expédiée au plus tard le ") + date(V.expedition) : (EN ? "Pre-order: made to order, shipping date given before payment." : "Précommande : fabriquée à la commande, date d'expédition indiquée avant le paiement.")));
+    infos.append(el("li", null, V.expedition && a.drop > 0 && a.drop <= V.drop ? (EN ? "Made to order: shipped by " : "Fabriqué à la commande : expédié au plus tard le ") + date(V.expedition) : (EN ? "Made to order: shipped within 3 weeks." : "Fabriqué à la commande : expédié sous 3 semaines.")));
     infos.append(el("li", null, EN ? "14 days to withdraw after delivery. 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception. Garantie légale de conformité de 2 ans."));
     c.append(infos);
     var fsC = el("fieldset", "bq-couleurs"), lg = el("legend", null, (EN ? "Colour" : "Coloris") + " : "), nomC = el("b");
@@ -278,7 +278,7 @@
   document.querySelectorAll("[data-bq-fermer]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
   [fiche, $("bq-panier")].forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
 
-  /* ---------- Panier et précommande ---------- */
+  /* ---------- Panier et commande ---------- */
   var dlg = $("bq-panier"), bouton = $("bq-ouvrir");
   function ouvrirPanier() { majPanier(); dlg.showModal(); }
   bouton.addEventListener("click", ouvrirPanier);
