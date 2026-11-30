@@ -823,15 +823,20 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq{background:var(--canvas);color:var(--encre)}
 .bq .btn{padding:14px 26px;font-weight:700}
 .bq :focus-visible{outline:2px solid var(--marque);outline-offset:3px}
-/* haut de page : image pleine largeur, titre posé dessus en bas à gauche, l'italique du logo comme voix de la marque */
-.bq-hero{margin:0;padding:72px 0 0;position:relative;background:#060D1F}   /* bande sombre derrière le header fixe */
-.bq-hero img{display:block;width:100%;height:clamp(380px,54vw,640px);object-fit:cover;object-position:50% 16%}
-.bq-hero::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(4,9,22,.74))}
-.bq-hero-t{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:left;padding:0 20px 36px;margin:0}
+/* haut de page : vitrine produit — gros titre italique à gauche, vraies photos produit posées à droite sur fond marine */
+.bq-hero{margin:0;padding:128px 0 60px;position:relative;background:radial-gradient(100% 130% at 88% -10%,#17386E 0%,#0A1F44 45%,#060D1F 100%)}
+.bq-hero-g{display:grid;grid-template-columns:1.08fr 1fr;gap:28px;align-items:center}
+.bq-hero-t{text-align:left;padding:0;margin:0}
 .bq-hero-drop{display:inline-block;margin:0 0 12px;padding:6px 13px;border-radius:4px;background:var(--gold);color:#111;font-size:.86rem;font-weight:800}
-.bq-hero h1{margin:0;font:italic 900 clamp(2.8rem,8vw,6rem)/.9 var(--font);letter-spacing:-.035em;text-transform:uppercase;color:#fff}
-.bq-hero-t>p:not(.bq-hero-drop){max-width:430px;margin:12px 0 22px;font-size:1.04rem;color:#E7ECF5}
+.bq-hero h1{margin:0;font:italic 900 clamp(2.8rem,6.5vw,5.4rem)/.9 var(--font);letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+.bq-hero-t>p:not(.bq-hero-drop){max-width:430px;margin:14px 0 24px;font-size:1.04rem;color:#D9E1F0}
 .bq-hero-cta{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+.bq-hero-p{position:relative;height:clamp(300px,34vw,440px)}
+.bq-hero-p img{position:absolute;background:#fff;border-radius:16px;padding:10px;object-fit:contain;box-shadow:0 30px 70px rgba(2,6,18,.55)}
+.bq-hero-p img:nth-child(1){left:0;top:4%;width:56%;height:82%;transform:rotate(-4deg)}
+.bq-hero-p img:nth-child(2){right:1%;top:0;width:42%;height:44%;transform:rotate(3deg)}
+.bq-hero-p img:nth-child(3){right:14%;bottom:0;width:30%;height:52%;transform:rotate(6deg)}
+@media (max-width:900px){.bq-hero{padding:104px 0 44px}.bq-hero-g{grid-template-columns:1fr;gap:30px}.bq-hero-p{height:300px;max-width:440px}}
 /* réassurance : une ligne fine sous le héros, pas de cartes */
 .bq-garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 24px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--trait)}
 .bq-garanties li{display:flex;align-items:center;gap:12px;padding:4px 0}
@@ -851,15 +856,16 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-cats button[aria-pressed="true"]{color:var(--encre);box-shadow:inset 0 -2px 0 var(--encre)}
 .bq-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 14px}
 .bq-carte{display:flex;flex-direction:column;min-width:0}
-.bq-img{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;background:var(--tuile);aspect-ratio:1;cursor:pointer;overflow:hidden}
-.bq-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.bq-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--trait);border-radius:10px;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.bq-img img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:opacity .3s}
 .bq-img .dos{opacity:0}
-@media (hover:hover){.bq-img:hover .dos:not([hidden]){opacity:1}.bq-img:hover img:first-child{opacity:0}}
+@media (hover:hover){.bq-img:hover .dos:not([hidden]){opacity:1}.bq-img:hover:has(.dos:not([hidden])) img:first-child{opacity:0}}
 .bq-txt{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0}
 .bq-statut{font-size:.85rem;font-weight:600;color:var(--gris)}.bq-statut.ok{color:#9A6B00}
 .bq-nom{padding:0;border:0;background:none;color:var(--encre);font:700 1rem var(--font);text-align:left;cursor:pointer}
 .bq-nom:hover{text-decoration:underline;text-underline-offset:3px}
 .bq-cat{font-size:.9rem;color:var(--gris)}
+.bq-desc{margin:4px 0 2px;font-size:.88rem;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bq-prix{margin-top:8px;font-weight:700;color:var(--encre)}.bq-prix s{color:var(--gris);font-weight:400;margin-left:6px}
 .bq-pastilles{display:flex;gap:8px;margin-top:8px}
 .bq-pastilles button{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid rgba(10,31,68,.3);cursor:pointer}
@@ -877,9 +883,9 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-fermer{position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:999px;border:0;background:var(--tuile2);color:var(--encre);font-size:24px;line-height:1;cursor:pointer}
 .bq-fiche{display:grid;grid-template-columns:1.25fr 1fr}
 .bq-galerie{display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff}
-.bq-fiche-img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--tuile);border-radius:12px}
+.bq-fiche-img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:4%;box-sizing:border-box}
 .bq-vues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.bq-vue{padding:0;border:1px solid transparent;border-radius:10px;overflow:hidden;background:var(--tuile);cursor:pointer;aspect-ratio:1}
+.bq-vue{padding:0;border:1px solid var(--trait);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;aspect-ratio:1}
 .bq-vue img{display:block;width:100%;height:100%;object-fit:contain}
 .bq-vue[aria-pressed="true"]{border-color:var(--encre)}
 .bq-note-c{margin:0;padding:8px 12px;border-radius:8px;font-size:.84rem;color:var(--encre);background:var(--tuile)}.bq-note-c[hidden]{display:none}
@@ -891,7 +897,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-couleurs,.bq-tailles{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .bq-couleurs legend,.bq-tailles legend{font-weight:600;margin-bottom:10px;font-size:.98rem}.bq-couleurs legend b{font-weight:400;color:var(--gris)}
 .bq-couleurs label,.bq-tailles label{position:relative}.bq-couleurs input,.bq-tailles input{position:absolute;opacity:0}
-.bq-couleurs label>span[aria-hidden]{display:block;width:70px;height:70px;border-radius:8px;overflow:hidden;background:var(--tuile);border:1px solid transparent;cursor:pointer}
+.bq-couleurs label>span[aria-hidden]{display:block;width:70px;height:70px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--trait);cursor:pointer}
 .bq-couleurs label>span img{width:100%;height:100%;object-fit:contain}
 .bq-couleurs input:checked+span{border-color:var(--encre)}
 .bq-tailles{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -951,8 +957,6 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-seuil{margin:0}
 @media (max-width:900px){.bq-garanties{grid-template-columns:1fr 1fr;gap:8px 16px}.bq-grille,.bq-drop{grid-template-columns:1fr 1fr;gap:30px 10px}
   .bq-fiche{grid-template-columns:1fr}.bq-fiche-c{padding:8px 18px 28px}}
-@media (max-width:700px){.bq-hero img{height:clamp(300px,70vw,420px)}.bq-hero::after{display:none}
-  .bq-hero-t{position:static;background:#060D1F;padding:24px 20px 30px}}
 @media (max-width:560px){.bq-nom{font-size:.95rem}.bq-cat{font-size:.88rem}
   .bq-hero-cta .btn{flex:1;justify-content:center}.bq-couleurs label>span[aria-hidden]{width:60px;height:60px}}
 .bq-dlg .bq-statut.ok{color:#A35200}.bq-dlg .bq-statut{color:var(--gris)}
@@ -960,7 +964,6 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-hero{position:relative}
 .bq-ia{position:absolute;z-index:2;right:12px;top:12px;padding:4px 9px;border-radius:999px;background:rgba(17,17,17,.6);color:#fff;font-size:.72rem;font-weight:600;pointer-events:none}
 .bq-cadre{position:relative}
-.bq-hero .bq-ia{top:84px}   /* sous le header fixe */
 .bq-guide{margin:12px 0 0;border:1px solid var(--trait);border-radius:10px;padding:0 14px}
 .bq-guide summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:.92rem}
 .bq-guide table{width:100%;border-collapse:collapse;font-size:.86rem;margin:0 0 10px}
