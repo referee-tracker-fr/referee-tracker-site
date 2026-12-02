@@ -820,7 +820,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq{--canvas:#FBFBFA;--tuile:#F4F4F1;--tuile2:#E9E9E5;--encre:#10254E;--gris:#66707F;--trait:#E4E6E3;--marque:#0A1F44;
   --texte:#10254E;--texte2:#66707F;--ligne:#E4E6E3}
 .guide:has(.bq){padding:0}
-.bq{background:var(--canvas);color:var(--encre)}
+.bq{background:radial-gradient(55% 34% at 88% 2%,rgba(23,56,110,.10),transparent 60%),radial-gradient(45% 30% at 6% 26%,rgba(245,180,0,.08),transparent 60%),var(--canvas);color:var(--encre)}
 .bq .btn{padding:14px 26px;font-weight:700}
 .bq :focus-visible{outline:2px solid var(--marque);outline-offset:3px}
 /* haut de page : vitrine produit — gros titre italique à gauche, vraies photos produit posées à droite sur fond marine */
@@ -837,9 +837,9 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-hero-p img:nth-child(2){right:1%;top:0;width:42%;height:44%;transform:rotate(3deg)}
 .bq-hero-p img:nth-child(3){right:14%;bottom:0;width:30%;height:52%;transform:rotate(6deg)}
 @media (max-width:900px){.bq-hero{padding:104px 0 44px}.bq-hero-g{grid-template-columns:1fr;gap:30px}.bq-hero-p{height:300px;max-width:440px}}
-/* réassurance : une ligne fine sous le héros, pas de cartes */
-.bq-garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 24px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--trait)}
-.bq-garanties li{display:flex;align-items:center;gap:12px;padding:4px 0}
+/* réassurance : pastilles en verre léger sous le héros */
+.bq-garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px auto 0;padding:0 20px;position:relative;z-index:3}
+.bq-garanties li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
 .bq-garanties svg{flex:none;width:22px;height:22px;color:var(--encre)}
 .bq-garanties span{display:flex;flex-direction:column;font-size:.82rem;color:var(--gris);line-height:1.35}.bq-garanties b{color:var(--encre);font-size:.9rem}
 .bq-info,.bq-etat{max-width:620px;margin:32px auto 0;padding:12px 16px;border-radius:10px;text-align:center;font-size:.92rem;background:#FFF6DC;border:1px solid #F0D98A;color:var(--encre)}
@@ -849,14 +849,14 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .bq-sec-t h2{margin:0;font:italic 800 clamp(1.5rem,2.8vw,2.1rem)/1.15 var(--font);letter-spacing:-.015em;text-transform:uppercase;color:var(--encre)}.bq-sec-t p{margin:0;color:var(--gris)}
 .bq-drop{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 14px}
-/* catégories : onglets texte collants sous le header */
-.bq-cats{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 22px;position:sticky;top:72px;z-index:30;padding:12px 0;background:rgba(251,251,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.bq-cats button{font:600 15px var(--font);color:var(--gris);background:none;border:0;border-radius:0;padding:4px 0;cursor:pointer;box-shadow:inset 0 -2px 0 transparent}
-.bq-cats button:hover{color:var(--encre)}
-.bq-cats button[aria-pressed="true"]{color:var(--encre);box-shadow:inset 0 -2px 0 var(--encre)}
+/* rayons : barre d'ancres collante en verre dépoli (liquid glass) */
+.bq-cats{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 10px;position:sticky;top:78px;z-index:30;padding:8px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 36px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);width:fit-content;max-width:100%}
+.bq-cats a{font:600 14px/1 var(--font);color:var(--encre);text-decoration:none;padding:10px 16px;border-radius:999px;transition:background .2s}
+.bq-cats a:hover{background:rgba(10,31,68,.08)}
 .bq-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 14px}
 .bq-carte{display:flex;flex-direction:column;min-width:0}
-.bq-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--trait);border-radius:10px;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.bq-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--trait);border-radius:14px;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.bq-carte:hover .bq-img{transform:translateY(-4px);box-shadow:0 18px 44px rgba(10,31,68,.14)}}
 .bq-img img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:opacity .3s}
 .bq-img .dos{opacity:0}
 @media (hover:hover){.bq-img:hover .dos:not([hidden]){opacity:1}.bq-img:hover:has(.dos:not([hidden])) img:first-child{opacity:0}}
@@ -871,13 +871,21 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-pastilles button{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid rgba(10,31,68,.3);cursor:pointer}
 .bq-pastilles button[aria-pressed="true"]{outline:1.5px solid var(--encre);outline-offset:2px}
 .bq-note{max-width:720px;margin:56px auto 0;padding-bottom:64px;text-align:center;font-size:.86rem;color:var(--gris)}
-/* bande signature : la gourde gravée mise en scène façon grande boutique */
-.bq-feature{display:grid;grid-template-columns:minmax(220px,1fr) 1.4fr;gap:34px;align-items:center;margin:72px 0 0;padding:30px;border-radius:20px;background:radial-gradient(120% 160% at 15% -20%,#17386E 0%,#0A1F44 50%,#060D1F 100%);color:#fff}
-.bq-feature-i img{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:14px;box-shadow:0 26px 60px rgba(2,6,18,.5)}
-.bq-feature-t h2{margin:0 0 10px;font:italic 800 clamp(1.5rem,2.6vw,2rem)/1.1 var(--font);letter-spacing:-.015em;text-transform:uppercase;color:#fff}
-.bq-feature-t>p{margin:0 0 6px;max-width:460px;color:#D9E1F0;line-height:1.6}
-.bq-feature-p{font-weight:800;font-size:1.2rem;color:var(--gold2);margin:10px 0 16px!important}
-@media (max-width:700px){.bq-feature{grid-template-columns:1fr;text-align:center;padding:24px 18px}.bq-feature-t>p{margin-left:auto;margin-right:auto}}
+/* bande signature : compacte, en verre clair */
+.bq-feature{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin:56px auto 0;max-width:760px;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.bq-feature-i img{display:block;width:100%;border-radius:12px}
+.bq-feature-t h2{margin:0 0 6px;font:italic 800 1.25rem/1.1 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:var(--encre)}
+.bq-feature-t>p{margin:0 0 4px;color:var(--gris);line-height:1.55;font-size:.95rem}
+.bq-feature-p{font-weight:800;font-size:1.05rem;color:var(--encre);margin:6px 0 10px!important}
+.bq-feature .btn{padding:11px 20px;font-size:14px}
+@media (max-width:600px){.bq-feature{grid-template-columns:110px 1fr;gap:16px;padding:16px}}
+/* bande portée : les nouvelles vues portées, à l'unité */
+.bq-bande{margin:56px 0 0;text-align:center}
+.bq-bande-t h2{margin:0 0 6px;font:italic 800 clamp(1.4rem,2.6vw,1.9rem)/1.15 var(--font);letter-spacing:-.015em;text-transform:uppercase;color:var(--encre)}
+.bq-bande-t p{margin:0 0 18px;color:var(--gris)}
+.bq-bande-i{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bq-bande-i img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:16px;background:#fff;border:1px solid var(--trait)}
+@media (max-width:700px){.bq-bande-i{grid-template-columns:repeat(2,1fr)}}
 .bq-ouvrir{position:fixed;right:16px;bottom:16px;z-index:50;padding:14px 22px}.bq-ouvrir[hidden]{display:none}
 .bq-ouvrir span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:#111;color:var(--gold2);font-size:13px}
 /* panneaux blancs (fiche et panier) : boutons noirs, texte foncé */
@@ -886,7 +894,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-dlg :focus-visible{outline-color:var(--marque)}
 /* fiche produit */
 .bq-dlg{width:min(1060px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:18px;background:#fff;color:var(--encre)}
-.bq-dlg::backdrop{background:rgba(6,13,31,.5)}
+.bq-dlg::backdrop{background:rgba(6,13,31,.38);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .bq-fermer{position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:999px;border:0;background:var(--tuile2);color:var(--encre);font-size:24px;line-height:1;cursor:pointer}
 .bq-fiche{display:grid;grid-template-columns:1.25fr 1fr}
 .bq-galerie{display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff}
@@ -909,6 +917,8 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-couleurs input:checked+span{border-color:var(--encre)}
 .bq-tailles{display:grid;grid-template-columns:repeat(3,1fr)}
 .bq-tailles legend{grid-column:1/-1}
+.bq-designs{grid-template-columns:1fr 1fr}
+.bq-designs span{height:auto;min-height:48px;padding:10px 8px;font-size:.92rem;line-height:1.3;text-align:center}
 .bq-tailles span{display:grid;place-items:center;height:48px;border:1px solid var(--trait);border-radius:8px;font-weight:500;cursor:pointer;background:#fff}
 .bq-tailles span:hover{border-color:var(--encre)}
 .bq-tailles input:checked+span{border-color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}
