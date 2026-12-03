@@ -260,6 +260,7 @@
   function chiffre(n) { return String(Math.round(n * 100) / 100).replace(".", EN ? "." : ","); }
   function lectureTaille(m, i) {
     return m.cols.map(function (c, j) { var L = LECTURE[c[2]], v = m.l[i] && m.l[i][j]; if (v == null) return "";
+      if (!L) return chiffre(v) + " cm (" + (EN ? c[1] || c[0] : c[0]).toLowerCase() + ")";   // mesure libre ajoutée dans l'admin
       return EN ? chiffre(v * L[0]) + " cm " + L[2] : chiffre(v * L[0]) + " cm " + L[1]; }).filter(Boolean).join(", ");
   }
   var TEXTILES = ["sac-matchday", "casquette-rt", "serviette-courtside", "sac-a-dos", "chaussettes-court"];
@@ -315,17 +316,61 @@
     "serviette-courtside": { A: ["« THREE TEAMS ONE GAME » en bas de la serviette.", "“THREE TEAMS ONE GAME” at the bottom of the towel."], B: ["Graphisme Third Team aux lignes de terrain, en bas de la serviette.", "Third Team court-line graphic at the bottom of the towel."] },
     "chaussettes-court": { A: ["RT sur la face extérieure de chaque chaussette.", "RT on the outer side of each sock."], B: ["RT et « THIRD TEAM » sur la face extérieure.", "RT and “THIRD TEAM” on the outer side."] } };
 
-  function vues(a, c, d) {
-    var vg = VGAL[a.id];
-    if (vg) {   // produit à designs : galerie par coloris et par design
-      var k2 = vg[c] ? c : a.couleurs[0], cles = Object.keys(vg[k2]), dd = vg[k2][d] ? d : cles[0];
-      return vg[k2][dd].map(function (v) { return { src: VSRC + v[0], t: EN ? (VUE_EN[v[1]] || v[1]) : v[1], a: v[1] }; });
-    }
-    var g = GAL[a.id], k = g[c] ? c : a.couleurs[0];
-    return g[k].map(function (v) { return { src: IMG + (v[2] || a.id + "_" + k + "_" + v[0]) + ".jpg", t: EN ? (VUE_EN[v[1]] || v[1]) : v[1], a: v[0] }; });
+  /* ---------- Catalogue : fiches (même format que la table boutique_produits, gérée dans REFEREE ADMIN) ----------
+     Les données écrites plus haut sont le catalogue de départ : elles deviennent des fiches (FICHES_LOCALES), qui servent
+     d'import initial de la base et de secours si la base ne répond pas. Dès que la base renvoie ses fiches, ce sont elles
+     qui s'affichent (le serveur facture d'après les mêmes). appliquer() remplit toutes les tables utilisées par la page. */
+  var IMAGES = {};   // IMAGES[id][coloris][design ou "_"] = [[adresse, libellé fr, libellé en]]
+  function imagesLocales(a) {
+    var out = {};
+    a.couleurs.forEach(function (k) {
+      if (VGAL[a.id]) { if (VGAL[a.id][k]) { out[k] = {}; Object.keys(VGAL[a.id][k]).forEach(function (d) { out[k][d] = VGAL[a.id][k][d].map(function (v) { return [VSRC + v[0], v[1], VUE_EN[v[1]] || v[1]]; }); }); } }
+      else if (GAL[a.id] && GAL[a.id][k]) out[k] = { _: GAL[a.id][k].map(function (v) { return [IMG + (v[2] || a.id + "_" + k + "_" + v[0]) + ".jpg", v[1], VUE_EN[v[1]] || v[1]]; }) };
+    });
+    return out;
   }
-  function image(a, c, d) { return vues(a, c || a.couleurs[0], d)[0].src; }
-  function montre(a, c) { return (VGAL[a.id] || GAL[a.id])[c] ? c : a.couleurs[0]; }
+  function fichesLocales() {
+    return A.map(function (a, i) {
+      var f = { id: a.id, ordre: (i + 1) * 10, cat: a.cat, drop: a.drop, visible: true, prix: a.prix, nom: [a.fr[0], a.en[0]], type: TYPE[a.id], accroche: [a.fr[1], a.en[1]],
+        points: a.pts || [[], []], compo: a.compo || ["", ""], soin: a.soin || ["", ""], coupe: a.coupe || null, tailles: a.tailles || null,
+        couleurs: a.couleurs.map(function (k) { return { k: k, fr: COUL[k][1], en: COUL[k][2], hex: COUL[k][0] }; }), surDemande: a.surDemande || [],
+        designs: VDESIGNS[a.id] ? Object.keys(VDESIGNS[a.id]).map(function (k) { return { k: k, nom: VDESIGNS[a.id][k], desc: (VDESC[a.id] || {})[k] || ["", ""] }; }) : [],
+        femme: COUPES[a.id] ? { tailles: COUPES[a.id].F.tailles, compo: COUPES[a.id].F.compo || null, mesures: MESF[a.id] || null } : null,
+        mesures: MES[a.id] || null, images: imagesLocales(a), fabrique: a.cat !== "equip",
+        equip: a.cat === "equip" ? { marques: a.marques || [], delai: a.delai || ["", ""], note: a.note || null, car: a.car || [] } : null };
+      return JSON.parse(JSON.stringify(f));
+    });
+  }
+  function vider(o) { Object.keys(o).forEach(function (k) { delete o[k]; }); }
+  function appliquer(fiches) {
+    A.length = 0; [PAR_ID, TYPE, COUPES, MES, MESF, VDESIGNS, VDESC, IMAGES].forEach(vider);
+    fiches.forEach(function (f) {
+      if (!f || !f.id || !Array.isArray(f.couleurs) || !f.couleurs.length) return;
+      f.couleurs.forEach(function (c) { COUL[c.k] = [c.hex || "#888888", c.fr, c.en || c.fr]; });
+      var acc = f.accroche || ["", ""], nomF = f.nom || [f.id, f.id];
+      var a = { id: f.id, cat: f.cat, prix: f.prix, drop: f.drop, tailles: f.tailles && f.tailles.length ? f.tailles : null, couleurs: f.couleurs.map(function (c) { return c.k; }),
+        compo: f.compo && f.compo[0] ? f.compo : null, fr: [nomF[0], acc[0] || ""], en: [nomF[1] || nomF[0], acc[1] || acc[0] || ""],
+        pts: f.points || [[], []], soin: f.soin && f.soin[0] ? f.soin : null, coupe: f.coupe || null, surDemande: f.surDemande || [] };
+      if (f.equip) { a.marques = f.equip.marques || []; a.car = f.equip.car || []; a.delai = f.equip.delai || ["", ""]; if (f.equip.note) a.note = f.equip.note; }
+      A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = f.type || [a.fr[0], a.en[0]];
+      if (f.femme && f.femme.tailles && f.femme.tailles.length) { COUPES[a.id] = { F: { tailles: f.femme.tailles, compo: f.femme.compo || null } }; if (f.femme.mesures) MESF[a.id] = f.femme.mesures; }
+      if (f.mesures) MES[a.id] = f.mesures;
+      if (f.designs && f.designs.length) { VDESIGNS[a.id] = {}; VDESC[a.id] = {}; f.designs.forEach(function (d) { VDESIGNS[a.id][d.k] = d.nom; VDESC[a.id][d.k] = d.desc || ["", ""]; }); }
+      IMAGES[a.id] = f.images || {};
+    });
+  }
+  var FICHES_LOCALES = fichesLocales();
+  appliquer(JSON.parse(JSON.stringify(FICHES_LOCALES)));
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__bqFichesLocales = FICHES_LOCALES;   // outil local : import du catalogue de départ
+  var SANS_PHOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#E8ECF3"/><text x="300" y="310" font-family="sans-serif" font-size="30" fill="#7F8BA6" text-anchor="middle">' + (EN ? "Photo coming soon" : "Photo à venir") + "</text></svg>");
+  function vues(a, c, d) {
+    var I = IMAGES[a.id] || {}, k = I[c] ? c : a.couleurs.filter(function (x) { return I[x]; })[0];
+    if (!k) return [{ src: SANS_PHOTO, t: "", a: "" }];
+    var g = I[k], dd = d && g[d] ? d : g._ ? "_" : Object.keys(g)[0];
+    return (g[dd] || []).map(function (v) { return { src: v[0], t: EN ? (v[2] || VUE_EN[v[1]] || v[1]) : v[1], a: v[1] }; });
+  }
+  function image(a, c, d) { var v = vues(a, c || a.couleurs[0], d); return (v[0] || { src: SANS_PHOTO }).src; }
+  function montre(a, c) { var I = IMAGES[a.id] || {}; return I[c] ? c : a.couleurs.filter(function (x) { return I[x]; })[0] || a.couleurs[0]; }
   function premierDesign(a) { return VDESIGNS[a.id] ? Object.keys(VDESIGNS[a.id])[0] : null; }
   // Vignette d'un design : la vue qui le montre le mieux (le dos, sinon le détail du marquage).
   function vueDesign(a, c, d) { var v = vues(a, c, d); return (v.filter(function (x) { return /^(Dos|Détail du transfert|Détail du logo)/.test(x.a); })[0] || v[0]).src; }
@@ -788,8 +833,14 @@
     if (retour === "merci") { P = []; garder(); }
     if (retour) { var info = $("bq-info"); info.textContent = retour === "merci" ? T.merci : T.annule; info.hidden = false; }
   }
-  dessinerGrille(); majPanier();
-  vente.then(function () {
+  // Catalogue de la base (géré dans l'admin) : il remplace le catalogue de départ dès qu'il arrive.
+  var catalogue = fetch(SB + "/rest/v1/rpc/rt_boutique_catalogue", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (l) { if (Array.isArray(l) && l.length) { appliquer(l); P = P.filter(ligneValide); garder(); if (dessine) dessinerGrille(); } })   // arrivé en retard : on redessine
+    .catch(function () {});
+  var dessine = false;
+  Promise.race([Promise.all([vente, catalogue]), new Promise(function (ok) { setTimeout(ok, 3500); })]).then(function () {
+    dessine = true; dessinerGrille(); majPanier();
     if (V.actif) fichesGoogle();
     $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
     majPanier();
