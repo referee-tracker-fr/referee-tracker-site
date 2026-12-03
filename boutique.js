@@ -1,6 +1,9 @@
-// Boutique Third Team : catalogue, fiche article, panier (dans ce navigateur) et commande.
+// Boutique Third Team : catalogue, fiche article, panier (dans ce navigateur), commande et suivi de commande.
 // Les prix affichés ici servent à l'affichage : le serveur recalcule tout avant le paiement Stripe.
 // La vente est fermée tant que la base ne l'ouvre pas (rt_boutique_public.actif).
+// b197 (03/12/2026) : direction artistique du site (fond marine, or réservé à l'action), fiches réécrites d'après les fiches
+// fournisseur vérifiées (ETUDES-2026-12-02/verification-fournisseurs.md), coupe homme / femme, pointures des chaussettes,
+// guide des tailles ouvert et relié à la taille choisie, code promo vérifié avant de payer, page de suivi de commande.
 (function () {
   "use strict";
   var page = document.querySelector(".bq");
@@ -10,33 +13,140 @@
   var CLE = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb"; // clé publique (publishable) : pas un secret
   var IMG = "/img/boutique/";
   var STOCK = "rt_boutique_panier";
-  var TEXTILE = ["XS", "S", "M", "L", "XL", "XXL"];
 
-  // cat : ext = Extérieur, sport = Sport, acc = Sacs & accessoires. drop : 1 = janvier 2027, 2 = plus tard, 0 = sur devis (pas encore en vente).
-  // couleurs : coloris en vente, le premier est celui par défaut (ses images sont dans GAL, plus bas).
-  // Tailles par produit (fiches fournisseur du catalogue v07 du 30/11/2026).
-  var T_XS3 = ["XS", "S", "M", "L", "XL", "XXL", "3XL"], T_S3 = ["S", "M", "L", "XL", "XXL", "3XL"], T_SX = ["S", "M", "L", "XL", "XXL"];
+  // cat : ext = Hors terrain, sport = Entraînement, acc = Sacs & accessoires, equip = sifflets. drop : 1 = première vague, 2 = plus tard, 0 = pas encore en vente.
+  // couleurs : coloris en vente, le premier est celui par défaut. Tailles par produit : fiches fournisseur (catalogue v07, vérifiées le 03/12).
+  // Textes : fr / en = [nom, accroche] ; pts = points clés [fr[], en[]] ; soin = entretien [fr, en] ; coupe = coupe des pièces sans choix homme / femme.
+  // Le marquage dépend du design choisi : il est décrit avec chaque design (VDESC), jamais dans l'accroche.
+  var T_XS3 = ["XS", "S", "M", "L", "XL", "XXL", "3XL"], T_XS2 = ["XS", "S", "M", "L", "XL", "XXL"], T_S3 = ["S", "M", "L", "XL", "XXL", "3XL"], T_SX = ["S", "M", "L", "XL", "XXL"];
+  var SOIN_TEXTILE = ["Lavage à 30 °C sur l'envers. Séchage à l'air libre, sans sèche-linge. Ne pas repasser sur le marquage.", "Wash at 30 °C inside out. Air dry, no tumble dryer. Do not iron over the print."];
+  var SOIN_SPORT = ["Lavage à 30 °C sur l'envers. Séchage à l'air libre. Pas de sèche-linge, de javel, de nettoyage à sec ni de repassage.", "Wash at 30 °C inside out. Air dry. No tumble dryer, bleach, dry cleaning or ironing."];
   var A = [
-    { id: "hoodie-arch", coupe: ["Coupe droite homme — du XS au 3XL", "Men's straight fit — XS to 3XL"], cat: "ext", prix: 4500, drop: 1, tailles: T_XS3, couleurs: ["navy", "noir", "gris"], compo: ["80 % coton peigné / 20 % polyester — molleton 280 g/m²", "80% combed cotton / 20% polyester — 280 g/m² fleece"], fr: ["Hoodie Arch", "Une signature RT discrète devant, l'arche Third Team dans le dos. Molleton gratté, capuche doublée."], en: ["Hoodie Arch", "A discreet RT up front, the Third Team arch on the back. Brushed fleece, lined hood."] },
-    { id: "crewneck-varsity", coupe: ["Coupe droite unisexe", "Unisex straight fit"], cat: "ext", prix: 3500, drop: 2, tailles: T_XS3, couleurs: ["navy", "noir", "gris"], compo: ["85 % coton biologique / 15 % polyester recyclé — 280 g/m²", "85% organic cotton / 15% recycled polyester — 280 g/m²"], fr: ["Crewneck Varsity", "Signature RT devant, composition BEYOND THE CALL dans le dos. Le sweat de l'après-match."], en: ["Crewneck Varsity", "RT up front, BEYOND THE CALL type piece on the back. The after-game crewneck."] },
-    { id: "tee-whistle", coupe: ["Coupe oversize unisexe, épaules tombantes", "Unisex oversize fit, dropped shoulders"], cat: "ext", prix: 3200, drop: 1, tailles: TEXTILE, couleurs: ["noir", "ivoire"], compo: ["100 % coton biologique — 220 g/m²", "100% organic cotton — 220 g/m²"], fr: ["Tee Whistle oversize", "Le sifflet devient un motif graphique au dos, RT au cœur. Coupe oversize à épaules tombantes."], en: ["Tee Whistle oversize", "The whistle becomes a graphic on the back, RT on the chest. Oversize drop-shoulder fit."] },
-    { id: "jogger-travel", coupe: ["Coupe unisexe", "Unisex fit"], cat: "ext", prix: 3900, drop: 2, tailles: T_S3, couleurs: ["navy", "noir", "gris"], compo: ["Noir et navy : 85 % coton biologique en conversion / 15 % polyester recyclé — 280 g/m² ; gris chiné : 82 % coton bio / 13 % polyester recyclé / 5 % viscose", "Black and navy: 85% in-conversion organic cotton / 15% recycled polyester — 280 g/m²; heather grey: 82% organic cotton / 13% recycled polyester / 5% viscose"], fr: ["Jogger Travel", "La pièce de trajet, assortie aux sweats. Monogramme RT sur la cuisse gauche, bord-côte 2×2."], en: ["Jogger Travel", "The travel piece, matching the sweats. RT monogram on the left thigh, 2×2 rib cuffs."] },
-    { id: "tee-everyday", coupe: ["Coupe droite tubulaire", "Straight tubular fit"], cat: "ext", prix: 2500, drop: 2, tailles: T_XS3, couleurs: ["navy", "noir", "blanc"], compo: ["100 % coton peigné biologique en conversion — 185 g/m²", "100% in-conversion organic combed cotton — 185 g/m²"], fr: ["Tee Everyday", "Une signature quotidienne, simple et facile à associer. Coupe droite tubulaire."], en: ["Tee Everyday", "An everyday signature, simple and easy to pair. Straight tubular fit."] },
-    { id: "tee-long-sleeve", coupe: ["Modèle homme, col rond", "Men's model, crew neck"], cat: "sport", prix: 2800, drop: 2, tailles: T_SX, couleurs: ["navy", "blanc"], compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"], fr: ["Tee Long Sleeve", "RT au cœur devant, et 3 designs de dos au choix : Read the Game, Signature RT ou Third Team. Séchage rapide."], en: ["Tee Long Sleeve", "RT on the chest, and 3 back designs to choose from: Read the Game, Signature RT or Third Team. Quick-dry."] },
-    { id: "polo-arrival", coupe: ["Coupe droite homme", "Men's straight fit"], cat: "ext", prix: 3200, drop: 2, tailles: T_S3, couleurs: ["navy", "blanc"], compo: ["100 % coton piqué — 180 g/m²", "100% piqué cotton — 180 g/m²"], fr: ["Polo Arrival", "Le logo complet de la marque pour arriver à la salle. Maille piquée, trois boutons ton sur ton."], en: ["Polo Arrival", "The full brand logo for arriving at the venue. Piqué knit, three tonal buttons."] },
-    { id: "tee-session", coupe: ["Modèle homme, manches raglan", "Men's model, raglan sleeves"], cat: "sport", prix: 2200, drop: 1, tailles: T_XS3, couleurs: ["navy", "blanc"], compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"], fr: ["Tee Session", "STAY SHARP dans le dos, logo complet au cœur. Manches raglan, séchage rapide."], en: ["Tee Session", "STAY SHARP on the back, full logo on the chest. Raglan sleeves, quick-dry."] },
-    { id: "debardeur-session", coupe: ["Modèle homme, col V", "Men's model, V-neck"], cat: "sport", prix: 1800, drop: 2, tailles: T_SX, couleurs: ["navy", "noir"], compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"], fr: ["Débardeur Game Ready", "Un emblème RT compact au cœur, rien d'autre. Col V, biais blancs contrastés."], en: ["Game Ready tank", "A compact RT emblem on the chest, nothing else. V-neck, contrast white binding."] },
-    { id: "short-session", coupe: ["Coupe short de basket", "Basketball short fit"], cat: "sport", prix: 2000, drop: 2, tailles: T_SX, couleurs: ["navy", "noir"], compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"], fr: ["Short Training", "Un marquage compact sur la cuisse pour accompagner la séance. Maille microaérée, taille réglable."], en: ["Training shorts", "A compact mark on the thigh for the session. Micro-vented knit, adjustable waist."] },
-    { id: "haut-warmup", coupe: ["Coupe ample unisexe", "Unisex relaxed fit"], cat: "sport", prix: 3900, drop: 2, tailles: T_SX, couleurs: ["noir"], compo: ["100 % polyester — polaire 330 g/m²", "100% polyester — 330 g/m² fleece"], fr: ["1/4 Zip Warm-up Top", "Le logo de la marque sur une base polaire épaisse. Col montant, deux poches doublées."], en: ["1/4 Zip Warm-up Top", "The brand logo on a thick fleece base. High collar, two lined pockets."] },
-    { id: "pantalon-warmup", coupe: ["Coupe droite, bas resserrés", "Straight fit, tapered hems"], cat: "sport", prix: 4900, drop: 2, tailles: T_SX, couleurs: ["noir"], compo: ["94 % polyester / 6 % élasthanne — 310 g/m² (doublure des poches : 65 % polyester / 35 % viscose)", "94% polyester / 6% elastane — 310 g/m² (pocket lining: 65% polyester / 35% viscose)"], fr: ["Pantalon Warm-up", "RT près de la poche gauche, REFEREE TRACKER sur la cuisse droite. Poche arrière zippée."], en: ["Warm-up pants", "RT by the left pocket, REFEREE TRACKER on the right thigh. Zipped back pocket."] },
-    { id: "veste-run-shell", coupe: ["Coupe ample unisexe", "Unisex relaxed fit"], cat: "sport", prix: 3500, drop: 2, tailles: T_S3, couleurs: ["noir"], compo: ["100 % polyester — 70 g/m²", "100% polyester — 70 g/m²"], fr: ["Veste Run Shell", "Signature complète devant, wordmark encadré dans le dos. Ultra-légère, repliable dans sa poche."], en: ["Run Shell jacket", "Full signature up front, framed wordmark on the back. Ultra-light, packs into its pocket."] },
-    { id: "sac-matchday", cat: "acc", prix: 3200, drop: 2, tailles: null, couleurs: ["noir"], compo: ["100 % polyester 600D", "100% 600D polyester"], fr: ["Sac Matchday", "Le logo complet sur le panneau avant. 46 litres, poche chaussures et bandoulière rembourrée."], en: ["Matchday bag", "The full logo on the front panel. 46 litres, shoe pocket and padded strap."] },
-    { id: "casquette-rt", cat: "acc", prix: 2200, drop: 1, tailles: null, couleurs: ["navy", "noir"], compo: ["60 % coton / 40 % polyester — 210 g/m²", "60% cotton / 40% polyester — 210 g/m²"], fr: ["Casquette RT Trucker", "Le symbole RT seul, sur une trucker six panneaux à filet. Avant rigidifié, réglage snapback."], en: ["RT Trucker cap", "The RT symbol alone on a six-panel mesh trucker. Structured front, snapback."] },
-    { id: "serviette-courtside", cat: "acc", prix: 1500, drop: 2, tailles: null, couleurs: ["noir"], compo: ["85 % polyester / 15 % polyamide — microfibre 190 g/m²", "85% polyester / 15% polyamide — 190 g/m² microfibre"], fr: ["Serviette Bench", "Une signature large, centrée en bas. Microfibre légère à séchage rapide, 50 × 100 cm."], en: ["Bench towel", "A wide signature, centred low. Light quick-dry microfibre, 50 × 100 cm."] },
-    { id: "sac-a-dos", cat: "acc", prix: 3500, drop: 2, tailles: null, couleurs: ["noir"], compo: ["100 % polyester (extérieur, doublure et mesh), enduction PU", "100% polyester (shell, lining and mesh), PU coating"], fr: ["Sac à dos Daily", "Un logo centré, sans slogan. 30 litres, compartiment chaussures et dos matelassé."], en: ["Daily backpack", "A centred logo, no slogan. 30 litres, shoe compartment and padded back."] },
-    { id: "chaussettes-court", cat: "acc", prix: 900, drop: 0, tailles: null, couleurs: ["navy", "noir", "blanc"], compo: ["75 % coton / 16 % polyester / 7 % polyamide / 2 % élasthanne", "75% cotton / 16% polyester / 7% polyamide / 2% elastane"], fr: ["Chaussettes RT", "Deux chaussettes, un logo sur chaque face extérieure. Bouclette et pointe plate."], en: ["RT socks", "Two socks, one logo on each outer side. Terry sole, flat toe seam."] },
-    { id: "gourde-rt", cat: "acc", prix: 1200, drop: 2, tailles: null, couleurs: ["noir"], compo: ["Corps en polyéthylène, bouchon en polypropylène — sans BPA", "Polyethylene body, polypropylene cap — BPA-free"], fr: ["Bidon Sport 750 ml", "Le symbole RT sur la zone lisse, à côté des empreintes de prise. Bouchon sport."], en: ["750 ml sports bottle", "The RT symbol on the smooth band, next to the finger grips. Sports cap."] },
-    { id: "gourde-inox", cat: "acc", prix: 2600, drop: 2, tailles: null, couleurs: ["inox"], compo: ["Acier inoxydable — gravure laser, 510 ml", "Stainless steel — laser engraving, 510 ml"], fr: ["Gourde Inox Gravée", "Le logo gravé au laser dans l'inox, pas d'encre. 510 ml, la pièce signature de la collection."], en: ["Engraved steel bottle", "The logo laser-engraved into the steel, no ink. 510 ml, the collection's signature piece."] },
+    { id: "hoodie-arch", cat: "ext", prix: 4500, drop: 1, tailles: T_XS3, couleurs: ["navy", "noir", "gris"],
+      compo: ["80 % coton peigné, 20 % polyester — molleton 280 g/m²", "80% combed cotton, 20% polyester — 280 g/m² fleece"],
+      fr: ["Hoodie Arch", "Le sweat à capuche d'avant et d'après-match. Molleton gratté épais, capuche doublée, poche kangourou."],
+      en: ["Hoodie Arch", "The hoodie for before and after the game. Thick brushed fleece, lined hood, kangaroo pocket."],
+      pts: [["Molleton gratté 280 g/m², chaud sans être lourd", "Capuche doublée, cordon ton sur ton", "Poignets et bas en bord-côte", "Marquage posé à plat (transfert DTF)"],
+        ["280 g/m² brushed fleece, warm without being heavy", "Lined hood, tonal drawcord", "Ribbed cuffs and hem", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "crewneck-varsity", cat: "ext", prix: 3500, drop: 2, tailles: T_XS3, couleurs: ["navy", "noir", "gris"], coupe: ["Coupe droite unisexe", "Unisex straight fit"],
+      compo: ["85 % coton biologique, 15 % polyester recyclé — 280 g/m², face extérieure 100 % coton peigné", "85% organic cotton, 15% recycled polyester — 280 g/m², 100% combed cotton outer face"],
+      fr: ["Crewneck Varsity", "Le sweat col rond des trajets et des débriefs. Coton biologique, intérieur gratté, coupe droite."],
+      en: ["Crewneck Varsity", "The crewneck for the drive and the debrief. Organic cotton, brushed inside, straight fit."],
+      pts: [["Molleton 3 fils gratté, 280 g/m²", "Col, poignets et bas en bord-côte 1 × 1", "Coupe unisexe : choisis ta taille habituelle, une en dessous si tu portes du féminin", "Marquage posé à plat (transfert DTF)"],
+        ["3-thread brushed fleece, 280 g/m²", "1 × 1 ribbed collar, cuffs and hem", "Unisex fit: take your usual size, one size down if you usually wear women's", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "tee-whistle", cat: "ext", prix: 3200, drop: 1, tailles: T_XS2, couleurs: ["noir", "ivoire"],
+      compo: ["100 % coton biologique — 220 g/m²", "100% organic cotton — 220 g/m²"],
+      fr: ["Tee Whistle oversize", "Le tee-shirt ample des jours sans match. Coton biologique épais, épaules tombantes, tombé large."],
+      en: ["Tee Whistle oversize", "The loose tee for days off. Heavy organic cotton, dropped shoulders, roomy fit."],
+      pts: [["Coton biologique épais, toucher légèrement brut", "Coupe oversize, épaules tombantes", "Col en bord-côte, renfort aux épaules", "Marquage posé à plat (transfert DTF)"],
+        ["Heavy organic cotton with a slightly raw feel", "Oversize fit, dropped shoulders", "Ribbed collar, shoulder tape", "Print applied flat (DTF transfer)"]],
+      soin: ["Lavage à 30 °C sur l'envers avec une lessive douce, surtout pour l'ivoire. Séchage à l'air libre. Ne pas repasser sur le marquage.", "Wash at 30 °C inside out with a mild detergent, especially the ivory. Air dry. Do not iron over the print."] },
+    { id: "jogger-travel", cat: "ext", prix: 3900, drop: 2, tailles: T_S3, couleurs: ["navy", "noir", "gris"], coupe: ["Coupe unisexe (pas de modèle femme chez le fabricant)", "Unisex fit (no women's model from the maker)"],
+      compo: ["Noir et marine : 85 % coton biologique en conversion, 15 % polyester recyclé — 280 g/m². Gris chiné : 82 % coton biologique, 13 % polyester recyclé, 5 % viscose", "Black and navy: 85% in-conversion organic cotton, 15% recycled polyester — 280 g/m². Heather grey: 82% organic cotton, 13% recycled polyester, 5% viscose"],
+      fr: ["Jogger Travel", "Le jogging des trajets et des attentes entre deux matchs. Molleton gratté, chevilles resserrées."],
+      en: ["Jogger Travel", "The joggers for the drive and the wait between games. Brushed fleece, cuffed ankles."],
+      pts: [["Molleton gratté 280 g/m², assorti aux sweats", "Deux poches à l'italienne, une poche arrière", "Taille et chevilles en bord-côte 2 × 2, cordon ton sur ton", "Marquage sur la cuisse (transfert DTF)"],
+        ["280 g/m² brushed fleece, matches the sweatshirts", "Two side pockets, one back pocket", "2 × 2 ribbed waist and ankles, tonal drawcord", "Print on the thigh (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "tee-everyday", cat: "ext", prix: 2500, drop: 2, tailles: T_XS3, couleurs: ["navy", "noir", "blanc"],
+      compo: ["100 % coton biologique peigné — 185 g/m²", "100% combed organic cotton — 185 g/m²"],
+      fr: ["Tee Everyday", "Le tee-shirt de tous les jours. Coton biologique peigné, coupe droite, col qui garde sa forme."],
+      en: ["Tee Everyday", "The everyday tee. Combed organic cotton, straight fit, a collar that keeps its shape."],
+      pts: [["Coton biologique peigné, 185 g/m²", "Tricoté en tube : pas de couture sur les côtés", "Col en bord-côte avec élasthanne", "Marquage posé à plat (transfert DTF)"],
+        ["Combed organic cotton, 185 g/m²", "Tubular knit: no side seams", "Ribbed collar with elastane", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "polo-arrival", cat: "ext", prix: 3200, drop: 2, tailles: T_S3, couleurs: ["navy", "blanc"],
+      compo: ["100 % coton piqué — 180 g/m²", "100% piqué cotton — 180 g/m²"],
+      fr: ["Polo Arrival", "Le polo pour arriver à la salle. Maille piquée en coton, trois boutons ton sur ton."],
+      en: ["Polo Arrival", "The polo for arriving at the venue. Cotton piqué knit, three tonal buttons."],
+      pts: [["Maille piquée en coton peigné prérétréci", "Col et bas de manches en bord-côte", "Patte trois boutons, bande de propreté au col", "Marquage posé à plat (transfert DTF)"],
+        ["Pre-shrunk combed cotton piqué", "Ribbed collar and sleeve hems", "Three-button placket, neck tape", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "tee-long-sleeve", cat: "sport", prix: 2800, drop: 2, tailles: T_SX, couleurs: ["navy", "blanc"],
+      compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"],
+      fr: ["Tee Long Sleeve", "Le manches longues des séances et des échauffements. Polyester léger qui sèche vite. RT au cœur, dos au choix."],
+      en: ["Tee Long Sleeve", "The long sleeve for sessions and warm-ups. Light, quick-dry polyester. RT on the chest, back of your choice."],
+      pts: [["Polyester 140 g/m², séchage rapide", "Col rond avec bande de propreté", "Finitions double aiguille", "Petit RT doré au cœur, dos au choix parmi 3 designs"],
+        ["140 g/m² polyester, quick-dry", "Crew neck with neck tape", "Twin-needle finish", "Small gold RT on the chest, back from 3 designs"]], soin: SOIN_SPORT },
+    { id: "tee-session", cat: "sport", prix: 2200, drop: 1, tailles: T_XS3, couleurs: ["navy", "blanc"],
+      compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"],
+      fr: ["Tee Session", "Le tee-shirt technique des séances. Manches raglan pour bouger librement, polyester léger qui sèche vite."],
+      en: ["Tee Session", "The training tee. Raglan sleeves for free movement, light quick-dry polyester."],
+      pts: [["Polyester 140 g/m², séchage rapide", "Manches raglan", "Col rond avec bande de propreté", "Marquage posé à plat (transfert DTF)"],
+        ["140 g/m² polyester, quick-dry", "Raglan sleeves", "Crew neck with neck tape", "Print applied flat (DTF transfer)"]], soin: SOIN_SPORT },
+    { id: "debardeur-session", cat: "sport", prix: 1800, drop: 2, tailles: T_SX, couleurs: ["navy", "noir"],
+      compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"],
+      fr: ["Débardeur Game Ready", "Le débardeur des séances en salle. Maille aérée, col V, biais blancs."],
+      en: ["Game Ready tank", "The tank for gym sessions. Breathable knit, V-neck, white binding."],
+      pts: [["Maille birdseye aérée, 180 g/m²", "Col V, biais blancs au col et aux emmanchures", "Coloris : noir et blanc, ou marine et blanc", "Marquage posé à plat (transfert DTF)"],
+        ["Breathable birdseye knit, 180 g/m²", "V-neck, white binding at neck and armholes", "Colours: black and white, or navy and white", "Print applied flat (DTF transfer)"]], soin: SOIN_SPORT },
+    { id: "short-session", cat: "sport", prix: 2000, drop: 2, tailles: T_SX, couleurs: ["navy", "noir"],
+      compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"],
+      fr: ["Short Training", "Le short des séances de préparation physique. Maille aérée, taille élastique réglable."],
+      en: ["Training shorts", "The shorts for conditioning sessions. Breathable knit, adjustable elastic waist."],
+      pts: [["Maille birdseye aérée, traitement antistatique", "Taille élastique avec cordon plat", "Fentes latérales, entrejambe 21 cm", "Marquage sur la cuisse (transfert DTF)"],
+        ["Breathable birdseye knit, antistatic finish", "Elastic waist with flat drawcord", "Side splits, 21 cm inseam", "Print on the thigh (DTF transfer)"]], soin: SOIN_SPORT },
+    { id: "haut-warmup", cat: "sport", prix: 3900, drop: 2, tailles: T_SX, couleurs: ["noir"], coupe: ["Taillé homme, coupe ample (pas de modèle femme chez le fabricant)", "Men's sizing, relaxed fit (no women's model from the maker)"],
+      compo: ["100 % polyester — polaire 330 g/m²", "100% polyester — 330 g/m² fleece"],
+      fr: ["1/4 Zip Warm-up Top", "La polaire à enfiler avant d'entrer en salle. Col montant, quart de zip, polaire épaisse."],
+      en: ["1/4 Zip Warm-up Top", "The fleece to pull on before you walk into the gym. High collar, quarter zip, thick fleece."],
+      pts: [["Polaire épaisse 330 g/m², non doublée", "Col montant, fermeture quart de zip", "Deux poches doublées, bas réglable par cordon", "Logo au cœur"],
+        ["Thick 330 g/m² fleece, unlined", "High collar, quarter zip", "Two lined pockets, drawcord hem", "Logo on the chest"]], soin: ["Lavage doux à 30 °C sur l'envers. Séchage à l'air libre. Pas de sèche-linge ni de repassage.", "Gentle wash at 30 °C inside out. Air dry. No tumble dryer or ironing."] },
+    { id: "pantalon-warmup", cat: "sport", prix: 4900, drop: 2, tailles: T_SX, couleurs: ["noir"],
+      compo: ["94 % polyester, 6 % élasthanne — 310 g/m² (doublure des poches : 65 % polyester, 35 % viscose)", "94% polyester, 6% elastane — 310 g/m² (pocket lining: 65% polyester, 35% viscose)"],
+      fr: ["Pantalon Warm-up", "Le pantalon des déplacements et des échauffements. Tissu extensible, bas resserrés, poche zippée."],
+      en: ["Warm-up pants", "The pants for travel and warm-ups. Stretch fabric, tapered hems, zipped pocket."],
+      pts: [["Tissu extensible 310 g/m²", "Coupe droite, bas resserrés, empiècements aux genoux", "Deux poches devant, une poche arrière zippée", "Marquage sur la jambe (transfert DTF)"],
+        ["310 g/m² stretch fabric", "Straight fit, tapered hems, knee panels", "Two front pockets, one zipped back pocket", "Print on the leg (DTF transfer)"]], soin: SOIN_TEXTILE },
+    { id: "veste-run-shell", cat: "sport", prix: 3500, drop: 2, tailles: T_S3, couleurs: ["noir"], coupe: ["Coupe ample unisexe", "Unisex relaxed fit"],
+      compo: ["100 % polyester — 70 g/m²", "100% polyester — 70 g/m²"],
+      fr: ["Veste Run Shell", "Le coupe-vent ultraléger qui se range dans sa propre poche, à garder au fond du sac."],
+      en: ["Run Shell jacket", "The ultralight windbreaker that packs into its own pocket. Keep it in your bag."],
+      pts: [["Polyester 70 g/m², ultraléger", "Capuche rangée dans le col", "Deux poches zippées, poignets élastiqués, cordon au bas", "Se replie dans sa poche"],
+        ["70 g/m² polyester, ultralight", "Hood stowed in the collar", "Two zipped pockets, elastic cuffs, drawcord hem", "Packs into its pocket"]],
+      soin: ["Lavage à 30 °C sur l'envers. Séchage à l'air libre. Pas de sèche-linge, de repassage ni de vapeur.", "Wash at 30 °C inside out. Air dry. No tumble dryer, ironing or steam."] },
+    { id: "sac-matchday", cat: "acc", prix: 3200, drop: 2, tailles: null, couleurs: ["noir"],
+      compo: ["100 % polyester 600D", "100% 600D polyester"],
+      fr: ["Sac Matchday", "Le sac de match : tenue, chaussures et serviette, chacun à sa place."],
+      en: ["Matchday bag", "The match bag: kit, shoes and towel, each in its place."],
+      pts: [["56 × 28 × 32 cm, 46 litres", "Poche chaussures et poche filet sur les côtés", "Bandoulière rembourrée amovible, deux poignées", "Logo Referee Tracker sur le panneau avant"],
+        ["56 × 28 × 32 cm, 46 litres", "Shoe pocket and mesh pocket on the sides", "Removable padded strap, two handles", "Referee Tracker logo on the front panel"]],
+      soin: ["Nettoyage local avec un chiffon humide. Pas de machine, de sèche-linge ni de repassage.", "Spot clean with a damp cloth. No machine wash, dryer or ironing."] },
+    { id: "casquette-rt", cat: "acc", prix: 2200, drop: 1, tailles: null, couleurs: ["navy", "noir"],
+      compo: ["60 % coton, 40 % polyester — 210 g/m²", "60% cotton, 40% polyester — 210 g/m²"],
+      fr: ["Casquette RT Trucker", "La trucker du trajet : avant rigide, filet respirant sur les côtés et à l'arrière."],
+      en: ["RT Trucker cap", "The trucker cap for the drive: structured front, breathable mesh at the sides and back."],
+      pts: [["Six panneaux, avant rigidifié", "Filet sur les côtés et à l'arrière", "Visière incurvée", "Taille unique, languette de réglage à l'arrière"],
+        ["Six panels, structured front", "Mesh at the sides and back", "Curved peak", "One size, adjustable strap at the back"]],
+      soin: ["Nettoyage à l'éponge. Pas de machine ni de sèche-linge.", "Sponge clean. No machine wash or dryer."] },
+    { id: "serviette-courtside", cat: "acc", prix: 1500, drop: 2, tailles: null, couleurs: ["noir"],
+      compo: ["85 % polyester, 15 % polyamide — microfibre 190 g/m²", "85% polyester, 15% polyamide — 190 g/m² microfibre"],
+      fr: ["Serviette Bench", "La serviette du banc. Microfibre légère qui sèche vite, 50 × 100 cm."],
+      en: ["Bench towel", "The bench towel. Light quick-dry microfibre, 50 × 100 cm."],
+      pts: [["Format 50 × 100 cm", "Microfibre qui sèche vite", "Élastique cousu pour la rouler"], ["50 × 100 cm", "Quick-dry microfibre", "Sewn elastic to roll it up"]],
+      soin: ["Lavage à 30 °C, marquage replié vers l'intérieur. Séchage à l'air libre, pas de sèche-linge.", "Wash at 30 °C with the print folded inwards. Air dry, no tumble dryer."] },
+    { id: "sac-a-dos", cat: "acc", prix: 3500, drop: 2, tailles: null, couleurs: ["noir"],
+      compo: ["Polyester 600D et ripstop 300D, enduction PU ; doublure et filet 100 % polyester", "600D polyester and 300D ripstop, PU coated; lining and mesh 100% polyester"],
+      fr: ["Sac à dos Daily", "Le sac à dos de la journée, avec un compartiment chaussures séparé en bas."],
+      en: ["Daily backpack", "The day backpack, with a separate shoe compartment at the bottom."],
+      pts: [["50 × 27 × 21 cm, 30 litres", "Compartiment chaussures aéré par œillets", "Dos matelassé, bretelles réglables", "Logo centré sur la face avant"],
+        ["50 × 27 × 21 cm, 30 litres", "Shoe compartment with air eyelets", "Padded back, adjustable straps", "Centred logo on the front"]],
+      soin: ["Ne pas laver. Dépoussiérer avec une brosse souple sèche.", "Do not wash. Dust with a soft dry brush."] },
+    { id: "chaussettes-court", cat: "acc", prix: 900, drop: 0, tailles: ["35/38", "39/42", "43/46"], couleurs: ["navy", "noir", "blanc"], coupe: ["Modèle unisexe, choisi à la pointure", "Unisex, chosen by shoe size"],
+      compo: ["75 % coton, 16 % polyester, 7 % polyamide, 2 % élasthanne", "75% cotton, 16% polyester, 7% polyamide, 2% elastane"],
+      fr: ["Chaussettes RT", "Les chaussettes du quotidien, sans bandes. Bouclette à l'intérieur, logo sur la face extérieure."],
+      en: ["RT socks", "Everyday socks, no stripes. Terry inside, logo on the outer side."],
+      pts: [["Vendues par paire, 3 pointures", "Bouclette intérieure, couture plate au bout du pied", "Tige de 17 à 19 cm selon la pointure", "Un logo sur la face extérieure de chaque chaussette"],
+        ["Sold as a pair, 3 sizes", "Terry inside, flat toe seam", "17 to 19 cm leg depending on size", "One logo on the outer side of each sock"]], soin: SOIN_SPORT },
+    { id: "gourde-rt", cat: "acc", prix: 1200, drop: 2, tailles: null, couleurs: ["noir"],
+      compo: ["Corps en polyéthylène haute densité, bouchon en polypropylène, sans BPA", "High-density polyethylene body, polypropylene cap, BPA-free"],
+      fr: ["Bidon Sport 750 ml", "Le bidon souple et léger à garder près du banc ou dans le sac de séance."],
+      en: ["750 ml sports bottle", "The light squeeze bottle to keep by the bench or in your training bag."],
+      pts: [["750 ml, 23,5 × 7,5 cm", "Bouchon sport, accroche-doigt", "Emblème RT au milieu du corps"], ["750 ml, 23.5 × 7.5 cm", "Sports cap, finger grip", "RT emblem in the middle"]],
+      soin: ["Lavage à la main. Pas de lave-vaisselle ni de produit abrasif sur le logo.", "Hand wash. No dishwasher or abrasive cleaner on the logo."] },
+    { id: "gourde-inox", cat: "acc", prix: 2600, drop: 2, tailles: null, couleurs: ["inox"],
+      compo: ["Acier inoxydable, double paroi", "Stainless steel, double wall"],
+      fr: ["Gourde Inox Gravée", "La gourde gravée au laser : pas d'encre, rien ne s'efface. 510 ml, double paroi."],
+      en: ["Engraved steel bottle", "Laser engraved: no ink, nothing fades. 510 ml, double wall."],
+      pts: [["510 ml, acier inoxydable double paroi", "Bouchon de sécurité", "Logo Referee Tracker gravé au laser", "Livrée dans sa boîte"], ["510 ml, double-wall stainless steel", "Safety cap", "Laser-engraved Referee Tracker logo", "Comes in its own box"]],
+      soin: ["Lavage à la main avec une éponge douce, puis séchage.", "Hand wash with a soft sponge, then dry."] },
     // Équipement arbitre : produits de marque revendus. drop 0 = pas encore en vente. car = caractéristiques [libellé, valeur, label, value].
     // Cordons vendus seulement en pack (fiche du 29/11/2026). Sonik Blast : en attente du tarif revendeur.
     { id: "fox40-classic", cat: "equip", prix: 1290, drop: 1, tailles: null, couleurs: ["noir", "bleu", "rose"], marques: ["Fox 40"], surDemande: ["rose"],
@@ -76,8 +186,7 @@
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et cordon Fox 40 P.T. System noir", "Contents", "Molten Dolfin B whistle (black or grey) and black Fox 40 P.T. System lanyard"], ["Cordon", "91 cm, réglable, adaptateur micro, fermoir de sécurité", "Lanyard", "91 cm, adjustable, microphone adapter, safety clasp"]] }
   ];
   var PAR_ID = {}; A.forEach(function (a) { PAR_ID[a.id] = a; });
-  // Désignation du produit en français (loi du 4 août 1994), affichée sous le nom. Composition des fibres : obligatoire avant l'achat
-  // (règlement UE 1007/2011) ; à remplir avec la fiche du fournisseur une fois les vêtements vierges choisis.
+  // Désignation du produit en français (loi du 4 août 1994), affichée au-dessus du nom.
   var TYPE = {
     "hoodie-arch": ["Sweat à capuche", "Hooded sweatshirt"], "crewneck-varsity": ["Sweat col rond", "Crew-neck sweatshirt"], "tee-whistle": ["T-shirt oversize", "Oversize T-shirt"],
     "jogger-travel": ["Pantalon de jogging", "Joggers"], "tee-everyday": ["T-shirt", "T-shirt"], "tee-long-sleeve": ["T-shirt manches longues", "Long-sleeve T-shirt"],
@@ -89,38 +198,71 @@
     "fox40-classic": ["Sifflet", "Whistle"], "sonik-blast": ["Sifflet", "Whistle"], "dolfin-b": ["Sifflet", "Whistle"], "blazza": ["Sifflet", "Whistle"],
     "pack-match": ["Sifflet et cordon", "Whistle and lanyard"], "pack-maillot": ["Sifflet et mini cordon", "Whistle and mini lanyard"], "pack-pts": ["Sifflet et cordon P.T. System", "Whistle and P.T. System lanyard"] };
   function type(a) { return TYPE[a.id][EN ? 1 : 0]; }
-  // Guide des tailles : mesures à plat du fournisseur, en cm, par famille. null = pas encore relevé (on ne les invente pas).
-  // Guide des tailles : mesures à plat des fiches fournisseur (catalogue v07 du 30/11/2026), en cm.
+
+  // Coupe homme / femme (03/12) : même pièce, même marquage, même prix, deux références chez le même fournisseur.
+  // H = modèle homme (catalogue v07), F = modèle femme vérifié sur la fiche fournisseur. Même table que le serveur (COUPES de logique.ts).
+  var COUPES = {
+    "hoodie-arch": { F: { tailles: T_XS2 } },
+    "tee-whistle": { F: { tailles: ["XXS/XS", "S/M", "L/XL"], compo: ["100 % coton biologique — 180 g/m² (modèle femme)", "100% organic cotton — 180 g/m² (women's model)"] } },
+    "tee-everyday": { F: { tailles: T_XS3 } },
+    "polo-arrival": { F: { tailles: T_XS3 } },
+    "tee-long-sleeve": { F: { tailles: ["XS", "S", "M", "L", "XL"] } },
+    "tee-session": { F: { tailles: T_XS2 } },
+    "debardeur-session": { F: { tailles: T_XS3 } },
+    "short-session": { F: { tailles: T_XS3 } },
+    "pantalon-warmup": { F: { tailles: T_XS2 } } };
+  var NOM_COUPE = { H: ["Homme", "Men"], F: ["Femme", "Women"] };
+  var AIDE_COUPE = { H: ["Coupe homme, droite.", "Men's cut, straight."], F: ["Coupe femme : plus ajustée aux épaules et à la taille.", "Women's cut: more fitted at the shoulders and waist."] };
+  function aCoupes(a) { return !!COUPES[a.id]; }
+  function taillesDe(a, k) { return k === "F" && COUPES[a.id] ? COUPES[a.id].F.tailles : a.tailles; }
+  function compoDe(a, k) { var f = k === "F" && COUPES[a.id] && COUPES[a.id].F.compo; return f ? f[EN ? 1 : 0] : a.compo ? a.compo[EN ? 1 : 0] : ""; }
+  function coupeTxt(k) { return k ? NOM_COUPE[k][EN ? 1 : 0] : ""; }
+
+  // Guide des tailles : mesures du vêtement posé à plat, en cm, relevées sur les fiches fournisseur (catalogue v07, vérifiées le 03/12).
+  // cols : [libellé fr, libellé en, clé] ; la clé dit comment lire la mesure (une demi-largeur se double pour donner le tour).
+  var C_HAUT = [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur", "Length", "longueur"], ["Manche", "Sleeve", "manche"]];
   var MES = {
-    "hoodie-arch": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[49, 69, 60.5], [52, 71, 61.5], [55, 73, 62.5], [58, 75, 63.5], [61, 77, 64.5], [64, 79, 65.5], [67, 81, 66.5]] },
-    "crewneck-varsity": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[48, 66, 65], [51, 68, 66], [54, 70, 67], [57, 72, 68], [60, 74, 69], [63, 76, 70], [66, 78, 71]] },
-    "tee-whistle": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[52, 69, 21.5], [55, 71, 22], [58, 73, 22.5], [61, 75, 23], [64, 77, 23.5], [67, 79, 24]] },
-    "jogger-travel": { cols: [["Entrejambe", "Inseam"], ["Demi-taille", "Half waist"]], l: [[78, 38], [78, 40], [78, 42], [78, 44], [78, 47], [78, 50]] },
-    "tee-everyday": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[47, 68, 16], [50, 70, 16.5], [53, 72, 17], [56, 74, 17.5], [59, 76, 18], [62, 78, 18.5], [65, 80, 19]] },
-    "polo-arrival": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[50, 70, 22.75], [53, 72, 23.5], [56, 74, 24.25], [59, 76, 25], [62, 78, 25.75], [65, 80, 26.5]] },
-    "tee-long-sleeve": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[49, 70, 63.25], [52, 72, 64.25], [55, 74, 65.25], [58, 76, 66.25], [61, 78, 67.25]] },
-    "tee-session": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche raglan", "Raglan sleeve"]], l: [[46, 68.5, 32.75], [49, 70.5, 34.75], [52, 72.5, 36.75], [55, 74.5, 38.75], [58, 76.5, 40.75], [61, 78.5, 42.75], [64, 80.5, 44.75]] },
-    "debardeur-session": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"]], l: [[51, 74.5], [54, 76.5], [57, 78.5], [60, 80.5], [63, 82.5]] },
-    "short-session": { cols: [["Demi-taille", "Half waist"], ["Demi-bassin", "Half hip"], ["Longueur côté", "Side length"]], l: [[34, 50.5, 50], [36, 53.5, 50.75], [38, 56.5, 51.5], [41, 59.5, 52.25], [44, 62.5, 53]] },
-    "haut-warmup": { cols: [["Demi-poitrine", "Half chest"], ["Longueur dos", "Back length"], ["Épaule + manche", "Shoulder + sleeve"]], l: [[56, 69, 76], [59, 70, 78], [63, 73, 81], [66, 76, 83], [70, 79, 85]] },
-    "pantalon-warmup": { cols: [["Demi-taille", "Half waist"], ["Demi-bassin", "Half hip"], ["Longueur côté", "Side length"]], l: [[35, 48.75, 100.75], [37, 51.75, 102], [39, 54.75, 103.25], [42, 57.75, 104.5], [45, 60.75, 105.75]] },
-    "veste-run-shell": { cols: [["Demi-poitrine", "Half chest"], ["Longueur", "Length"], ["Manche", "Sleeve"]], l: [[58, 77.5, 61.5], [61, 79.5, 63], [64, 81.5, 64.5], [67, 83.5, 66], [70, 85.5, 67.5], [73, 87.5, 69]] } };
-  function guideTailles(a) {
-    var g = MES[a.id], d = el("details", "bq-guide");
-    d.append(el("summary", null, EN ? "Size guide" : "Guide des tailles"));
-    var t = el("table"), th = el("tr"); th.append(el("th", null, EN ? "Size" : "Taille"));
-    var cols = g ? g.cols : [[EN ? "Chest width" : "Largeur de poitrine"], [EN ? "Length" : "Longueur"]];
-    cols.forEach(function (c) { th.append(el("th", null, (EN && c[1] ? c[1] : c[0]) + " (cm)")); }); t.append(th);
-    a.tailles.forEach(function (taille, i) {
-      var tr = el("tr"); tr.append(el("th", null, taille));
-      cols.forEach(function (c, j) { tr.append(el("td", null, g && g.l[i] ? String(g.l[i][j]).replace(".", EN ? "." : ",") : "—")); }); t.append(tr);
-    });
-    d.append(t);
-    d.append(el("p", null, EN ? "Product measured flat (supplier data); these are not body measurements. Compare with a garment you already wear. Between two sizes, take the larger one. Unisex and men's cuts: for a women's fit, take one size down from your usual men's size."
-      : "Mesures du produit à plat (données fournisseur), pas des mensurations du corps. Compare avec un vêtement que tu portes déjà. Entre deux tailles, prends la plus grande. Coupes homme ou unisexes : pour un porté féminin ajusté, prends une taille en dessous de ta taille homme habituelle."));
-    return d;
+    "hoodie-arch": { cols: C_HAUT, l: [[49, 69, 60.5], [52, 71, 61.5], [55, 73, 62.5], [58, 75, 63.5], [61, 77, 64.5], [64, 79, 65.5], [67, 81, 66.5]] },
+    "crewneck-varsity": { cols: C_HAUT, l: [[48, 66, 65], [51, 68, 66], [54, 70, 67], [57, 72, 68], [60, 74, 69], [63, 76, 70], [66, 78, 71]] },
+    "tee-whistle": { cols: C_HAUT, l: [[52, 69, 21.5], [55, 71, 22], [58, 73, 22.5], [61, 75, 23], [64, 77, 23.5], [67, 79, 24]] },
+    "jogger-travel": { cols: [["Demi-taille", "Half waist", "taille"], ["Entrejambe", "Inseam", "entrejambe"]], l: [[38, 78], [40, 78], [42, 78], [44, 78], [47, 78], [50, 78]] },
+    "tee-everyday": { cols: C_HAUT, l: [[47, 68, 16], [50, 70, 16.5], [53, 72, 17], [56, 74, 17.5], [59, 76, 18], [62, 78, 18.5], [65, 80, 19]] },
+    "polo-arrival": { cols: C_HAUT, l: [[50, 70, 22.75], [53, 72, 23.5], [56, 74, 24.25], [59, 76, 25], [62, 78, 25.75], [65, 80, 26.5]] },
+    "tee-long-sleeve": { cols: C_HAUT, l: [[49, 70, 63.25], [52, 72, 64.25], [55, 74, 65.25], [58, 76, 66.25], [61, 78, 67.25]] },
+    "tee-session": { cols: [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur", "Length", "longueur"], ["Manche raglan", "Raglan sleeve", "manche"]], l: [[46, 68.5, 32.75], [49, 70.5, 34.75], [52, 72.5, 36.75], [55, 74.5, 38.75], [58, 76.5, 40.75], [61, 78.5, 42.75], [64, 80.5, 44.75]] },
+    "debardeur-session": { cols: [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur", "Length", "longueur"]], l: [[51, 74.5], [54, 76.5], [57, 78.5], [60, 80.5], [63, 82.5]] },
+    "short-session": { cols: [["Demi-taille", "Half waist", "taille"], ["Demi-bassin", "Half hip", "bassin"], ["Longueur côté", "Side length", "cote"]], l: [[34, 50.5, 50], [36, 53.5, 50.75], [38, 56.5, 51.5], [41, 59.5, 52.25], [44, 62.5, 53]] },
+    "haut-warmup": { cols: [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur dos", "Back length", "longueur"], ["Épaule + manche", "Shoulder + sleeve", "manche"]], l: [[56, 69, 76], [59, 70, 78], [63, 73, 81], [66, 76, 83], [70, 79, 85]] },
+    "pantalon-warmup": { cols: [["Demi-taille", "Half waist", "taille"], ["Demi-bassin", "Half hip", "bassin"], ["Longueur côté", "Side length", "cote"]], l: [[35, 48.75, 100.75], [37, 51.75, 102], [39, 54.75, 103.25], [42, 57.75, 104.5], [45, 60.75, 105.75]] },
+    "veste-run-shell": { cols: C_HAUT, l: [[58, 77.5, 61.5], [61, 79.5, 63], [64, 81.5, 64.5], [67, 83.5, 66], [70, 85.5, 67.5], [73, 87.5, 69]] },
+    "chaussettes-court": { cols: [["Hauteur de tige", "Leg height", "tige"], ["Talon à pointe", "Heel to toe", "pied"]], l: [[17, 17], [18, 19], [19, 21]] } };
+  // Modèles femme : fiches techniques Kariban Brands relayées par TopTex (ETUDES-2026-12-02/guides-tailles-femme.md, 03/12).
+  // Mesures non publiées (demi-bassin PA1051, entrejambe PA1009) : colonne absente, jamais de case inventée.
+  var C_HAUT_F = [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur devant", "Front length", "longueur"], ["Manche raglan", "Raglan sleeve", "manche"]];
+  var MESF = {
+    "hoodie-arch": { cols: C_HAUT, l: [[45, 62, 59], [48, 64, 60], [51, 66, 61], [54, 68, 62], [57, 70, 63], [60, 72, 64]] },                                   // K473
+    "tee-whistle": { cols: C_HAUT, l: [[52, 58, 17], [58, 62, 18.5], [61, 64, 19.25]] },                                                                    // NS313
+    "tee-everyday": { cols: [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur devant", "Front length", "longueur"], ["Manche", "Sleeve", "manche"]],
+      l: [[43, 61, 16], [46, 63, 16.75], [49, 65, 17.5], [52, 67, 18.25], [55, 69, 19], [58, 71, 19.75], [61, 73, 20.5]] },                                 // K3052ORG
+    "polo-arrival": { cols: C_HAUT, l: [[43, 60, 13], [46, 62, 13.75], [49, 64, 14.5], [52, 66, 15.25], [55, 68, 16], [58, 70, 16.75], [61, 72, 17.5]] },   // K255
+    "tee-long-sleeve": { cols: C_HAUT_F, l: [[42, 62.5, 67.75], [45, 64.5, 69.5], [48, 66.5, 71.25], [51, 68.5, 73], [54, 70.5, 74.75]] },                // PA444
+    "tee-session": { cols: C_HAUT_F, l: [[42, 62, 26], [45, 64.5, 27.75], [48, 66.5, 29.5], [51, 68.75, 31.25], [54, 71, 33], [57, 73.25, 34.75]] },       // PA439
+    "debardeur-session": { cols: [["Demi-poitrine", "Half chest", "poitrine"], ["Longueur", "Length", "longueur"]], l: [[41, 65.5], [44, 67.5], [47, 69.5], [50, 71.5], [53, 73.5], [56, 75.5], [59, 77.5]] }, // PA4051
+    "short-session": { cols: [["Demi-taille (au repos)", "Half waist (relaxed)", "taille"], ["Longueur côté", "Side length", "cote"], ["Entrejambe", "Inseam", "entrejambe"]],
+      l: [[32, 37, 14.5], [34, 37.75, 14.5], [36, 38.5, 14.5], [39, 39.25, 14.5], [42, 40, 14.5], [45, 40.75, 14.5], [48, 41.5, 14.5]] },                  // PA1051
+    "pantalon-warmup": { cols: [["Demi-taille (au repos)", "Half waist (relaxed)", "taille"], ["Demi-bassin", "Half hip", "bassin"], ["Longueur côté", "Side length", "cote"]],
+      l: [[33, 44, 98], [35, 47, 99], [37, 50, 100], [39.5, 53, 101], [42, 56, 102], [44.5, 59, 103]] } };                                                  // PA1009
+  function mesDe(a, k) { return k === "F" ? MESF[a.id] || null : MES[a.id] || null; }
+  // Phrase lisible pour la taille choisie : une demi-largeur se double (tour du vêtement).
+  var LECTURE = { poitrine: [2, "de tour de poitrine", "chest all round"], taille: [2, "de tour de taille", "waist all round"], bassin: [2, "de tour de bassin", "hip all round"],
+    longueur: [1, "de long", "long"], cote: [1, "de long (côté)", "side length"], manche: [1, "de manche", "sleeve"], entrejambe: [1, "d'entrejambe", "inseam"],
+    tige: [1, "de tige", "leg"], pied: [1, "du talon à la pointe", "heel to toe"] };
+  function chiffre(n) { return String(Math.round(n * 100) / 100).replace(".", EN ? "." : ","); }
+  function lectureTaille(m, i) {
+    return m.cols.map(function (c, j) { var L = LECTURE[c[2]], v = m.l[i] && m.l[i][j]; if (v == null) return "";
+      return EN ? chiffre(v * L[0]) + " cm " + L[2] : chiffre(v * L[0]) + " cm " + L[1]; }).filter(Boolean).join(", ");
   }
-  var TEXTILES = ["sac-matchday", "casquette-rt", "serviette-courtside", "sac-a-dos", "chaussettes-court", "gourde-rt", "gourde-inox"];
+  var TEXTILES = ["sac-matchday", "casquette-rt", "serviette-courtside", "sac-a-dos", "chaussettes-court"];
   var COUL = { bleu: ["#1F5FBF", "Bleu", "Blue"], rose: ["#F0507E", "Rose", "Pink"], grisclair: ["#BFC3C8", "Gris", "Grey"], navy: ["#0A1F44", "Marine", "Navy"], noir: ["#111111", "Noir", "Black"], blanc: ["#FFFFFF", "Blanc", "White"], ivoire: ["#F1E9DA", "Ivoire", "Ivory"],
     gris: ["#A4A7AB", "Gris chiné", "Heather grey"], graphite: ["#45484D", "Graphite", "Graphite"], inox: ["#C8CBD0", "Inox", "Steel"] };
   function coul(k) { return COUL[k][EN ? 2 : 1]; }
@@ -137,16 +279,42 @@
   var VDESIGNS = {"debardeur-session":{"A":"Make the Call","B":"Third Team / Signals"},"crewneck-varsity":{"A":"Wave","B":"Signals / Third Team"},"hoodie-arch":{"A":"Wave","B":"Third Team / Courtside Film"},"tee-whistle":{"A":"Third Team / Courtside Film","B":"Make the Call"},"tee-everyday":{"A":"Wave","B":"Signals"},"short-session":{"A":"Third Team","B":"Signals"},"polo-arrival":{"A":"Third Team","B":"Signature RT"},"veste-run-shell":{"A":"Third Team","B":"Signals"},"serviette-courtside":{"A":"Wave","B":"Signals"},"haut-warmup":{"A":"Third Team","B":"Signals"},"tee-session":{"A":"Read the Play","B":"Third Team / Signals"},"pantalon-warmup":{"A":"Third Team","B":"Make the Call"},"jogger-travel":{"A":"Third Team","B":"Signals"},"chaussettes-court":{"A":"RT essentiel","B":"RT / Third Team"}};
   var VGAL = {"debardeur-session":{"navy":{"A":[["debardeur-game-ready_navy_A_face.jpg","Face"],["debardeur-game-ready_navy_A_dos.jpg","Dos"],["debardeur-game-ready_navy_A_profil.jpg","Profil"],["debardeur-game-ready_navy_A_detail.jpg","Détail du transfert"],["debardeur-game-ready_navy_A_porte-face.jpg","Porté — face"],["debardeur-game-ready_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["debardeur-game-ready_navy_B_face.jpg","Face"],["debardeur-game-ready_navy_B_dos.jpg","Dos"],["debardeur-game-ready_navy_B_profil.jpg","Profil"],["debardeur-game-ready_navy_B_detail.jpg","Détail du transfert"],["debardeur-game-ready_navy_B_porte-face.jpg","Porté — face"],["debardeur-game-ready_navy_B_porte-dos.jpg","Porté — dos"]]},"noir":{"A":[["debardeur-game-ready_noir_A_face.jpg","Face"],["debardeur-game-ready_noir_A_dos.jpg","Dos"],["debardeur-game-ready_noir_A_profil.jpg","Profil"],["debardeur-game-ready_noir_A_detail.jpg","Détail du transfert"],["debardeur-game-ready_noir_A_porte-face.jpg","Porté — face"],["debardeur-game-ready_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["debardeur-game-ready_noir_B_face.jpg","Face"],["debardeur-game-ready_noir_B_dos.jpg","Dos"],["debardeur-game-ready_noir_B_profil.jpg","Profil"],["debardeur-game-ready_noir_B_detail.jpg","Détail du transfert"],["debardeur-game-ready_noir_B_porte-face.jpg","Porté — face"],["debardeur-game-ready_noir_B_porte-dos.jpg","Porté — dos"]]}},"crewneck-varsity":{"navy":{"A":[["crewneck-varsity_navy_A_face.jpg","Face"],["crewneck-varsity_navy_A_dos.jpg","Dos"],["crewneck-varsity_navy_A_profil.jpg","Profil"],["crewneck-varsity_navy_A_detail.jpg","Détail du transfert"],["crewneck-varsity_navy_A_porte-face.jpg","Porté — face"],["crewneck-varsity_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["crewneck-varsity_navy_B_face.jpg","Face"],["crewneck-varsity_navy_B_dos.jpg","Dos"],["crewneck-varsity_navy_B_profil.jpg","Profil"],["crewneck-varsity_navy_B_detail.jpg","Détail du transfert"],["crewneck-varsity_navy_B_porte-face.jpg","Porté — face"],["crewneck-varsity_navy_B_porte-dos.jpg","Porté — dos"]]},"noir":{"A":[["crewneck-varsity_noir_A_face.jpg","Face"],["crewneck-varsity_noir_A_dos.jpg","Dos"],["crewneck-varsity_noir_A_profil.jpg","Profil"],["crewneck-varsity_noir_A_detail.jpg","Détail du transfert"],["crewneck-varsity_noir_A_porte-face.jpg","Porté — face"],["crewneck-varsity_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["crewneck-varsity_noir_B_face.jpg","Face"],["crewneck-varsity_noir_B_dos.jpg","Dos"],["crewneck-varsity_noir_B_profil.jpg","Profil"],["crewneck-varsity_noir_B_detail.jpg","Détail du transfert"],["crewneck-varsity_noir_B_porte-face.jpg","Porté — face"],["crewneck-varsity_noir_B_porte-dos.jpg","Porté — dos"]]},"gris":{"A":[["crewneck-varsity_gris-chine_A_face.jpg","Face"],["crewneck-varsity_gris-chine_A_dos.jpg","Dos"],["crewneck-varsity_gris-chine_A_profil.jpg","Profil"],["crewneck-varsity_gris-chine_A_detail.jpg","Détail du transfert"],["crewneck-varsity_gris-chine_A_porte-face.jpg","Porté — face"],["crewneck-varsity_gris-chine_A_porte-dos.jpg","Porté — dos"]],"B":[["crewneck-varsity_gris-chine_B_face.jpg","Face"],["crewneck-varsity_gris-chine_B_dos.jpg","Dos"],["crewneck-varsity_gris-chine_B_profil.jpg","Profil"],["crewneck-varsity_gris-chine_B_detail.jpg","Détail du transfert"],["crewneck-varsity_gris-chine_B_porte-face.jpg","Porté — face"],["crewneck-varsity_gris-chine_B_porte-dos.jpg","Porté — dos"]]}},"hoodie-arch":{"navy":{"A":[["hoodie-arch_navy_A_face.jpg","Face"],["hoodie-arch_navy_A_dos.jpg","Dos"],["hoodie-arch_navy_A_profil.jpg","Profil"],["hoodie-arch_navy_A_detail.jpg","Détail du transfert"],["hoodie-arch_navy_A_porte-face.jpg","Porté — face"],["hoodie-arch_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["hoodie-arch_navy_B_face.jpg","Face"],["hoodie-arch_navy_B_dos.jpg","Dos"],["hoodie-arch_navy_B_profil.jpg","Profil"],["hoodie-arch_navy_B_detail.jpg","Détail du transfert"],["hoodie-arch_navy_B_porte-face.jpg","Porté — face"],["hoodie-arch_navy_B_porte-dos.jpg","Porté — dos"]]},"noir":{"A":[["hoodie-arch_noir_A_face.jpg","Face"],["hoodie-arch_noir_A_dos.jpg","Dos"],["hoodie-arch_noir_A_profil.jpg","Profil"],["hoodie-arch_noir_A_detail.jpg","Détail du transfert"],["hoodie-arch_noir_A_porte-face.jpg","Porté — face"],["hoodie-arch_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["hoodie-arch_noir_B_face.jpg","Face"],["hoodie-arch_noir_B_dos.jpg","Dos"],["hoodie-arch_noir_B_profil.jpg","Profil"],["hoodie-arch_noir_B_detail.jpg","Détail du transfert"],["hoodie-arch_noir_B_porte-face.jpg","Porté — face"],["hoodie-arch_noir_B_porte-dos.jpg","Porté — dos"]]},"gris":{"A":[["hoodie-arch_gris-chine_A_face.jpg","Face"],["hoodie-arch_gris-chine_A_dos.jpg","Dos"],["hoodie-arch_gris-chine_A_profil.jpg","Profil"],["hoodie-arch_gris-chine_A_detail.jpg","Détail du transfert"],["hoodie-arch_gris-chine_A_porte-face.jpg","Porté — face"],["hoodie-arch_gris-chine_A_porte-dos.jpg","Porté — dos"]],"B":[["hoodie-arch_gris-chine_B_face.jpg","Face"],["hoodie-arch_gris-chine_B_dos.jpg","Dos"],["hoodie-arch_gris-chine_B_profil.jpg","Profil"],["hoodie-arch_gris-chine_B_detail.jpg","Détail du transfert"],["hoodie-arch_gris-chine_B_porte-face.jpg","Porté — face"],["hoodie-arch_gris-chine_B_porte-dos.jpg","Porté — dos"]]}},"tee-whistle":{"noir":{"A":[["tee-whistle-oversize_noir_A_face.jpg","Face"],["tee-whistle-oversize_noir_A_dos.jpg","Dos"],["tee-whistle-oversize_noir_A_profil.jpg","Profil"],["tee-whistle-oversize_noir_A_detail.jpg","Détail du transfert"],["tee-whistle-oversize_noir_A_porte-face.jpg","Porté — face"],["tee-whistle-oversize_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-whistle-oversize_noir_B_face.jpg","Face"],["tee-whistle-oversize_noir_B_dos.jpg","Dos"],["tee-whistle-oversize_noir_B_profil.jpg","Profil"],["tee-whistle-oversize_noir_B_detail.jpg","Détail du transfert"],["tee-whistle-oversize_noir_B_porte-face.jpg","Porté — face"],["tee-whistle-oversize_noir_B_porte-dos.jpg","Porté — dos"]]},"ivoire":{"A":[["tee-whistle-oversize_ivoire_A_face.jpg","Face"],["tee-whistle-oversize_ivoire_A_dos.jpg","Dos"],["tee-whistle-oversize_ivoire_A_profil.jpg","Profil"],["tee-whistle-oversize_ivoire_A_detail.jpg","Détail du transfert"],["tee-whistle-oversize_ivoire_A_porte-face.jpg","Porté — face"],["tee-whistle-oversize_ivoire_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-whistle-oversize_ivoire_B_face.jpg","Face"],["tee-whistle-oversize_ivoire_B_dos.jpg","Dos"],["tee-whistle-oversize_ivoire_B_profil.jpg","Profil"],["tee-whistle-oversize_ivoire_B_detail.jpg","Détail du transfert"],["tee-whistle-oversize_ivoire_B_porte-face.jpg","Porté — face"],["tee-whistle-oversize_ivoire_B_porte-dos.jpg","Porté — dos"]]}},"tee-everyday":{"navy":{"A":[["tee-everyday_navy_A_face.jpg","Face"],["tee-everyday_navy_A_dos.jpg","Dos"],["tee-everyday_navy_A_profil.jpg","Profil"],["tee-everyday_navy_A_detail.jpg","Détail du transfert"],["tee-everyday_navy_A_porte-face.jpg","Porté — face"],["tee-everyday_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-everyday_navy_B_face.jpg","Face"],["tee-everyday_navy_B_dos.jpg","Dos"],["tee-everyday_navy_B_profil.jpg","Profil"],["tee-everyday_navy_B_detail.jpg","Détail du transfert"],["tee-everyday_navy_B_porte-face.jpg","Porté — face"],["tee-everyday_navy_B_porte-dos.jpg","Porté — dos"]]},"noir":{"A":[["tee-everyday_noir_A_face.jpg","Face"],["tee-everyday_noir_A_dos.jpg","Dos"],["tee-everyday_noir_A_profil.jpg","Profil"],["tee-everyday_noir_A_detail.jpg","Détail du transfert"],["tee-everyday_noir_A_porte-face.jpg","Porté — face"],["tee-everyday_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-everyday_noir_B_face.jpg","Face"],["tee-everyday_noir_B_dos.jpg","Dos"],["tee-everyday_noir_B_profil.jpg","Profil"],["tee-everyday_noir_B_detail.jpg","Détail du transfert"],["tee-everyday_noir_B_porte-face.jpg","Porté — face"],["tee-everyday_noir_B_porte-dos.jpg","Porté — dos"]]},"blanc":{"A":[["tee-everyday_blanc_A_face.jpg","Face"],["tee-everyday_blanc_A_dos.jpg","Dos"],["tee-everyday_blanc_A_profil.jpg","Profil"],["tee-everyday_blanc_A_detail.jpg","Détail du transfert"],["tee-everyday_blanc_A_porte-face.jpg","Porté — face"],["tee-everyday_blanc_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-everyday_blanc_B_face.jpg","Face"],["tee-everyday_blanc_B_dos.jpg","Dos"],["tee-everyday_blanc_B_profil.jpg","Profil"],["tee-everyday_blanc_B_detail.jpg","Détail du transfert"],["tee-everyday_blanc_B_porte-face.jpg","Porté — face"],["tee-everyday_blanc_B_porte-dos.jpg","Porté — dos"]]}},"short-session":{"navy":{"A":[["short-training_navy_A_face.jpg","Face"],["short-training_navy_A_dos.jpg","Dos"],["short-training_navy_A_profil.jpg","Profil"],["short-training_navy_A_detail.jpg","Détail du transfert"],["short-training_navy_A_porte-face.jpg","Porté — face"],["short-training_navy_A_porte-trois-quarts-droit.jpg","Porté — trois-quarts droit"]],"B":[["short-training_navy_B_face.jpg","Face"],["short-training_navy_B_dos.jpg","Dos"],["short-training_navy_B_profil.jpg","Profil"],["short-training_navy_B_detail.jpg","Détail du transfert"],["short-training_navy_B_porte-face.jpg","Porté — face"],["short-training_navy_B_porte-trois-quarts-droit.jpg","Porté — trois-quarts droit"]]},"noir":{"A":[["short-training_noir_A_face.jpg","Face"],["short-training_noir_A_dos.jpg","Dos"],["short-training_noir_A_profil.jpg","Profil"],["short-training_noir_A_detail.jpg","Détail du transfert"],["short-training_noir_A_porte-face.jpg","Porté — face"],["short-training_noir_A_porte-trois-quarts-droit.jpg","Porté — trois-quarts droit"]],"B":[["short-training_noir_B_face.jpg","Face"],["short-training_noir_B_dos.jpg","Dos"],["short-training_noir_B_profil.jpg","Profil"],["short-training_noir_B_detail.jpg","Détail du transfert"],["short-training_noir_B_porte-face.jpg","Porté — face"],["short-training_noir_B_porte-trois-quarts-droit.jpg","Porté — trois-quarts droit"]]}},"polo-arrival":{"navy":{"A":[["polo-arrival_navy_A_face.jpg","Face"],["polo-arrival_navy_A_dos.jpg","Dos"],["polo-arrival_navy_A_profil.jpg","Profil"],["polo-arrival_navy_A_detail.jpg","Détail du transfert"],["polo-arrival_navy_A_porte-face.jpg","Porté — face"],["polo-arrival_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["polo-arrival_navy_B_face.jpg","Face"],["polo-arrival_navy_B_dos.jpg","Dos"],["polo-arrival_navy_B_profil.jpg","Profil"],["polo-arrival_navy_B_detail.jpg","Détail du transfert"],["polo-arrival_navy_B_porte-face.jpg","Porté — face"],["polo-arrival_navy_B_porte-dos.jpg","Porté — dos"]]},"blanc":{"A":[["polo-arrival_blanc_A_face.jpg","Face"],["polo-arrival_blanc_A_dos.jpg","Dos"],["polo-arrival_blanc_A_profil.jpg","Profil"],["polo-arrival_blanc_A_detail.jpg","Détail du transfert"],["polo-arrival_blanc_A_porte-face.jpg","Porté — face"],["polo-arrival_blanc_A_porte-dos.jpg","Porté — dos"]],"B":[["polo-arrival_blanc_B_face.jpg","Face"],["polo-arrival_blanc_B_dos.jpg","Dos"],["polo-arrival_blanc_B_profil.jpg","Profil"],["polo-arrival_blanc_B_detail.jpg","Détail du transfert"],["polo-arrival_blanc_B_porte-face.jpg","Porté — face"],["polo-arrival_blanc_B_porte-dos.jpg","Porté — dos"]]}},"veste-run-shell":{"noir":{"A":[["veste-run-shell_noir_A_face.jpg","Face"],["veste-run-shell_noir_A_dos.jpg","Dos"],["veste-run-shell_noir_A_profil.jpg","Profil"],["veste-run-shell_noir_A_detail.jpg","Détail du transfert"],["veste-run-shell_noir_A_porte-face.jpg","Porté — face"],["veste-run-shell_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["veste-run-shell_noir_B_face.jpg","Face"],["veste-run-shell_noir_B_dos.jpg","Dos"],["veste-run-shell_noir_B_profil.jpg","Profil"],["veste-run-shell_noir_B_detail.jpg","Détail du transfert"],["veste-run-shell_noir_B_porte-face.jpg","Porté — face"],["veste-run-shell_noir_B_porte-dos.jpg","Porté — dos"]]}},"serviette-courtside":{"noir":{"A":[["serviette-bench_noir_A_face.jpg","Face"],["serviette-bench_noir_A_dos.jpg","Dos"],["serviette-bench_noir_A_detail-logo.jpg","Détail du logo"],["serviette-bench_noir_A_detail-matiere.jpg","Détail microfibre"],["serviette-bench_noir_A_porte-face.jpg","Porté — face"],["serviette-bench_noir_A_porte-trois-quarts.jpg","Porté — trois-quarts"]],"B":[["serviette-bench_noir_B_face.jpg","Face"],["serviette-bench_noir_B_dos.jpg","Dos"],["serviette-bench_noir_B_detail-logo.jpg","Détail du logo"],["serviette-bench_noir_B_detail-matiere.jpg","Détail microfibre"],["serviette-bench_noir_B_porte-face.jpg","Porté — face"],["serviette-bench_noir_B_porte-trois-quarts.jpg","Porté — trois-quarts"]]}},"haut-warmup":{"noir":{"A":[["warm-up-top_noir_A_face.jpg","Face"],["warm-up-top_noir_A_detail-logo.jpg","Détail du logo"],["warm-up-top_noir_A_detail-zip.jpg","Détail col et zip"],["warm-up-top_noir_A_detail-matiere.jpg","Détail polaire"],["warm-up-top_noir_A_porte-face.jpg","Porté — face"],["warm-up-top_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["warm-up-top_noir_B_face.jpg","Face"],["warm-up-top_noir_B_detail-logo.jpg","Détail du logo"],["warm-up-top_noir_B_detail-zip.jpg","Détail col et zip"],["warm-up-top_noir_B_detail-matiere.jpg","Détail polaire"],["warm-up-top_noir_B_porte-face.jpg","Porté — face"],["warm-up-top_noir_B_porte-dos.jpg","Porté — dos"]]}},"tee-session":{"navy":{"A":[["tee-session_navy_A_face.jpg","Face"],["tee-session_navy_A_dos.jpg","Dos"],["tee-session_navy_A_profil.jpg","Profil"],["tee-session_navy_A_detail.jpg","Détail du transfert"],["tee-session_navy_A_porte-face.jpg","Porté — face"],["tee-session_navy_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-session_navy_B_face.jpg","Face"],["tee-session_navy_B_dos.jpg","Dos"],["tee-session_navy_B_profil.jpg","Profil"],["tee-session_navy_B_detail.jpg","Détail du transfert"],["tee-session_navy_B_porte-face.jpg","Porté — face"],["tee-session_navy_B_porte-dos.jpg","Porté — dos"]]},"blanc":{"A":[["tee-session_blanc_A_face.jpg","Face"],["tee-session_blanc_A_dos.jpg","Dos"],["tee-session_blanc_A_profil.jpg","Profil"],["tee-session_blanc_A_detail.jpg","Détail du transfert"],["tee-session_blanc_A_porte-face.jpg","Porté — face"],["tee-session_blanc_A_porte-dos.jpg","Porté — dos"]],"B":[["tee-session_blanc_B_face.jpg","Face"],["tee-session_blanc_B_dos.jpg","Dos"],["tee-session_blanc_B_profil.jpg","Profil"],["tee-session_blanc_B_detail.jpg","Détail du transfert"],["tee-session_blanc_B_porte-face.jpg","Porté — face"],["tee-session_blanc_B_porte-dos.jpg","Porté — dos"]]}},"pantalon-warmup":{"noir":{"A":[["pantalon-warm-up_noir_A_face.jpg","Face"],["pantalon-warm-up_noir_A_dos.jpg","Dos"],["pantalon-warm-up_noir_A_profil.jpg","Profil"],["pantalon-warm-up_noir_A_detail.jpg","Détail du transfert"],["pantalon-warm-up_noir_A_porte-face.jpg","Porté — face"],["pantalon-warm-up_noir_A_porte-dos.jpg","Porté — dos"]],"B":[["pantalon-warm-up_noir_B_face.jpg","Face"],["pantalon-warm-up_noir_B_dos.jpg","Dos"],["pantalon-warm-up_noir_B_profil.jpg","Profil"],["pantalon-warm-up_noir_B_detail.jpg","Détail du transfert"],["pantalon-warm-up_noir_B_porte-face.jpg","Porté — face"],["pantalon-warm-up_noir_B_porte-dos.jpg","Porté — dos"]]}},"jogger-travel":{"navy":{"A":[["jogger-travel_navy_A_face.jpg","Face"],["jogger-travel_navy_A_dos.jpg","Dos"],["jogger-travel_navy_A_profil.jpg","Profil"],["jogger-travel_navy_A_detail.jpg","Détail du transfert"],["jogger-travel_navy_A_porte-face.jpg","Porté — face"],["jogger-travel_navy_A_porte-profil-droit.jpg","Porté — profil droit"]],"B":[["jogger-travel_navy_B_face.jpg","Face"],["jogger-travel_navy_B_dos.jpg","Dos"],["jogger-travel_navy_B_profil.jpg","Profil"],["jogger-travel_navy_B_detail.jpg","Détail du transfert"],["jogger-travel_navy_B_porte-face.jpg","Porté — face"],["jogger-travel_navy_B_porte-profil-droit.jpg","Porté — profil droit"]]},"noir":{"A":[["jogger-travel_noir_A_face.jpg","Face"],["jogger-travel_noir_A_dos.jpg","Dos"],["jogger-travel_noir_A_profil.jpg","Profil"],["jogger-travel_noir_A_detail.jpg","Détail du transfert"],["jogger-travel_noir_A_porte-face.jpg","Porté — face"],["jogger-travel_noir_A_porte-profil-droit.jpg","Porté — profil droit"]],"B":[["jogger-travel_noir_B_face.jpg","Face"],["jogger-travel_noir_B_dos.jpg","Dos"],["jogger-travel_noir_B_profil.jpg","Profil"],["jogger-travel_noir_B_detail.jpg","Détail du transfert"],["jogger-travel_noir_B_porte-face.jpg","Porté — face"],["jogger-travel_noir_B_porte-profil-droit.jpg","Porté — profil droit"]]},"gris":{"A":[["jogger-travel_gris-chine_A_face.jpg","Face"],["jogger-travel_gris-chine_A_dos.jpg","Dos"],["jogger-travel_gris-chine_A_profil.jpg","Profil"],["jogger-travel_gris-chine_A_detail.jpg","Détail du transfert"],["jogger-travel_gris-chine_A_porte-face.jpg","Porté — face"],["jogger-travel_gris-chine_A_porte-profil-droit.jpg","Porté — profil droit"]],"B":[["jogger-travel_gris-chine_B_face.jpg","Face"],["jogger-travel_gris-chine_B_dos.jpg","Dos"],["jogger-travel_gris-chine_B_profil.jpg","Profil"],["jogger-travel_gris-chine_B_detail.jpg","Détail du transfert"],["jogger-travel_gris-chine_B_porte-face.jpg","Porté — face"],["jogger-travel_gris-chine_B_porte-profil-droit.jpg","Porté — profil droit"]]}},"chaussettes-court":{"navy":{"A":[["chaussettes-rt_navy_A_profil.jpg","Profil"],["chaussettes-rt_navy_A_paire.jpg","La paire"],["chaussettes-rt_navy_A_detail-logo.jpg","Détail du logo"],["chaussettes-rt_navy_A_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_navy_A_porte-face.jpg","Porté — face"],["chaussettes-rt_navy_A_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]],"B":[["chaussettes-rt_navy_B_profil.jpg","Profil"],["chaussettes-rt_navy_B_paire.jpg","La paire"],["chaussettes-rt_navy_B_detail-logo.jpg","Détail du logo"],["chaussettes-rt_navy_B_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_navy_B_porte-face.jpg","Porté — face"],["chaussettes-rt_navy_B_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]]},"noir":{"A":[["chaussettes-rt_noir_A_profil.jpg","Profil"],["chaussettes-rt_noir_A_paire.jpg","La paire"],["chaussettes-rt_noir_A_detail-logo.jpg","Détail du logo"],["chaussettes-rt_noir_A_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_noir_A_porte-face.jpg","Porté — face"],["chaussettes-rt_noir_A_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]],"B":[["chaussettes-rt_noir_B_profil.jpg","Profil"],["chaussettes-rt_noir_B_paire.jpg","La paire"],["chaussettes-rt_noir_B_detail-logo.jpg","Détail du logo"],["chaussettes-rt_noir_B_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_noir_B_porte-face.jpg","Porté — face"],["chaussettes-rt_noir_B_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]]},"blanc":{"A":[["chaussettes-rt_blanc_A_profil.jpg","Profil"],["chaussettes-rt_blanc_A_paire.jpg","La paire"],["chaussettes-rt_blanc_A_detail-logo.jpg","Détail du logo"],["chaussettes-rt_blanc_A_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_blanc_A_porte-face.jpg","Porté — face"],["chaussettes-rt_blanc_A_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]],"B":[["chaussettes-rt_blanc_B_profil.jpg","Profil"],["chaussettes-rt_blanc_B_paire.jpg","La paire"],["chaussettes-rt_blanc_B_detail-logo.jpg","Détail du logo"],["chaussettes-rt_blanc_B_detail-maille.jpg","Détail de la maille"],["chaussettes-rt_blanc_B_porte-face.jpg","Porté — face"],["chaussettes-rt_blanc_B_porte-trois-quarts-dos.jpg","Porté — trois-quarts dos"]]}}};
 
-  // Long Sleeve : 3 designs de dos au choix (PDF du 02/12), l'avant RT reste le même.
+  // Tee Long Sleeve : 3 designs de dos (PDF du 02/12). L'avant est le même pour les trois (petit RT doré au cœur) :
+  // la vue de face du D03 livrée dans le ZIP montrait le dos par erreur, on reprend celle du D01 (b197).
   VDESIGNS["tee-long-sleeve"] = { "D01": "Read the Game", "D02": "Signature RT", "D03": "Third Team" };
-  VGAL["tee-long-sleeve"] = { "navy": {
-      "D01": [["tee-long-sleeve_navy_D01_face.jpg", "Face"], ["tee-long-sleeve_navy_D01_dos.jpg", "Dos"]],
-      "D02": [["tee-long-sleeve_navy_D02_face.jpg", "Face"], ["tee-long-sleeve_navy_D02_dos.jpg", "Dos"]],
-      "D03": [["tee-long-sleeve_navy_D03_face.jpg", "Face"], ["tee-long-sleeve_navy_D03_dos.jpg", "Dos"]] },
-    "blanc": {
-      "D01": [["tee-long-sleeve_blanc_D01_face.jpg", "Face"], ["tee-long-sleeve_blanc_D01_dos.jpg", "Dos"]],
-      "D02": [["tee-long-sleeve_blanc_D02_face.jpg", "Face"], ["tee-long-sleeve_blanc_D02_dos.jpg", "Dos"]],
-      "D03": [["tee-long-sleeve_blanc_D03_face.jpg", "Face"], ["tee-long-sleeve_blanc_D03_dos.jpg", "Dos"]] } };
+  VGAL["tee-long-sleeve"] = {};
+  ["navy", "blanc"].forEach(function (c) {
+    VGAL["tee-long-sleeve"][c] = {};
+    ["D01", "D02", "D03"].forEach(function (d) { VGAL["tee-long-sleeve"][c][d] = [["tee-long-sleeve_" + c + "_D01_face.jpg", "Face"], ["tee-long-sleeve_" + c + "_" + d + "_dos.jpg", "Dos"]]; });
+  });
+  // Ce que porte chaque design, devant et dos (relevé sur les visuels du 02/12) : affiché sous le choix du design.
+  var VDESC = {
+    "hoodie-arch": { A: ["Devant : petit logo RT Referee Tracker au cœur. Dos : « THREE TEAMS ONE GAME » en grand.", "Front: small RT Referee Tracker logo on the chest. Back: large “THREE TEAMS ONE GAME”."],
+      B: ["Devant : « THIRD TEAM » en grand. Dos : « THIRD TEAM », photo de salle et « READ THE PLAY, MAKE THE CALL ».", "Front: large “THIRD TEAM”. Back: “THIRD TEAM”, arena photo and “READ THE PLAY, MAKE THE CALL”."] },
+    "crewneck-varsity": { A: ["Devant : « THREE TEAMS ONE GAME » en grand. Dos : « REFEREE TRACKER » sous la nuque.", "Front: large “THREE TEAMS ONE GAME”. Back: “REFEREE TRACKER” below the collar."],
+      B: ["Devant : graphisme Third Team aux lignes de terrain. Dos : « THIRD TEAM » en haut du dos.", "Front: Third Team court-line graphic. Back: “THIRD TEAM” across the upper back."] },
+    "tee-whistle": { A: ["Devant : « THIRD TEAM » au cœur. Dos : « THIRD TEAM », photo de salle et « READ THE PLAY, MAKE THE CALL ».", "Front: “THIRD TEAM” on the chest. Back: “THIRD TEAM”, arena photo and “READ THE PLAY, MAKE THE CALL”."],
+      B: ["Devant : RT au cœur. Dos : « MAKE THE CALL » en grand, en lettres manuscrites.", "Front: RT on the chest. Back: large hand-lettered “MAKE THE CALL”."] },
+    "jogger-travel": { A: ["Monogramme RT sur la cuisse.", "RT monogram on the thigh."], B: ["RT et « THIRD TEAM » sur la cuisse.", "RT and “THIRD TEAM” on the thigh."] },
+    "tee-everyday": { A: ["Devant : « THREE TEAMS ONE GAME » en grand. Dos : « REFEREE TRACKER » sous la nuque.", "Front: large “THREE TEAMS ONE GAME”. Back: “REFEREE TRACKER” below the collar."],
+      B: ["Devant : petit logo au cœur. Dos : graphisme Third Team aux lignes de terrain.", "Front: small logo on the chest. Back: Third Team court-line graphic."] },
+    "polo-arrival": { A: ["Devant : logo RT Referee Tracker au cœur. Dos : « THIRD TEAM » en haut du dos.", "Front: RT Referee Tracker logo on the chest. Back: “THIRD TEAM” across the upper back."],
+      B: ["Devant : RT au cœur. Dos : « REFEREE TRACKER » en haut du dos.", "Front: RT on the chest. Back: “REFEREE TRACKER” across the upper back."] },
+    "tee-long-sleeve": { D01: ["Devant : petit RT doré au cœur. Dos : « READ THE GAME » et un ballon.", "Front: small gold RT on the chest. Back: “READ THE GAME” and a ball."],
+      D02: ["Devant : petit RT doré au cœur. Dos : logo RT Referee Tracker.", "Front: small gold RT on the chest. Back: RT Referee Tracker logo."],
+      D03: ["Devant : petit RT doré au cœur. Dos : « THIRD TEAM » et RT.", "Front: small gold RT on the chest. Back: “THIRD TEAM” and RT."] },
+    "tee-session": { A: ["Devant : petit logo au cœur. Dos : « READ THE PLAY » en grand.", "Front: small logo on the chest. Back: large “READ THE PLAY”."],
+      B: ["Devant : « THIRD TEAM ». Dos : graphisme Third Team aux lignes de terrain.", "Front: “THIRD TEAM”. Back: Third Team court-line graphic."] },
+    "debardeur-session": { A: ["Devant : RT au cœur. Dos : « MAKE THE CALL » en grand.", "Front: RT on the chest. Back: large “MAKE THE CALL”."],
+      B: ["Devant : « THIRD TEAM ». Dos : graphisme Third Team aux lignes de terrain.", "Front: “THIRD TEAM”. Back: Third Team court-line graphic."] },
+    "short-session": { A: ["RT sur la cuisse.", "RT on the thigh."], B: ["RT et « THIRD TEAM » sur la cuisse.", "RT and “THIRD TEAM” on the thigh."] },
+    "haut-warmup": { A: ["Logo RT Referee Tracker au cœur.", "RT Referee Tracker logo on the chest."], B: ["Monogramme RT au cœur.", "RT monogram on the chest."] },
+    "pantalon-warmup": { A: ["RT près de la poche, « THIRD TEAM » le long de la jambe.", "RT by the pocket, “THIRD TEAM” down the leg."], B: ["RT près de la poche, « MAKE THE CALL » sur la cuisse.", "RT by the pocket, “MAKE THE CALL” on the thigh."] },
+    "veste-run-shell": { A: ["Devant : logo RT Referee Tracker au cœur. Dos : « THIRD TEAM » en grand.", "Front: RT Referee Tracker logo on the chest. Back: large “THIRD TEAM”."],
+      B: ["Devant : RT au cœur. Dos : graphisme Third Team aux lignes de terrain.", "Front: RT on the chest. Back: Third Team court-line graphic."] },
+    "serviette-courtside": { A: ["« THREE TEAMS ONE GAME » en bas de la serviette.", "“THREE TEAMS ONE GAME” at the bottom of the towel."], B: ["Graphisme Third Team aux lignes de terrain, en bas de la serviette.", "Third Team court-line graphic at the bottom of the towel."] },
+    "chaussettes-court": { A: ["RT sur la face extérieure de chaque chaussette.", "RT on the outer side of each sock."], B: ["RT et « THIRD TEAM » sur la face extérieure.", "RT and “THIRD TEAM” on the outer side."] } };
+
   function vues(a, c, d) {
     var vg = VGAL[a.id];
     if (vg) {   // produit à designs : galerie par coloris et par design
@@ -159,38 +327,52 @@
   function image(a, c, d) { return vues(a, c || a.couleurs[0], d)[0].src; }
   function montre(a, c) { return (VGAL[a.id] || GAL[a.id])[c] ? c : a.couleurs[0]; }
   function premierDesign(a) { return VDESIGNS[a.id] ? Object.keys(VDESIGNS[a.id])[0] : null; }
+  // Vignette d'un design : la vue qui le montre le mieux (le dos, sinon le détail du marquage).
+  function vueDesign(a, c, d) { var v = vues(a, c, d); return (v.filter(function (x) { return /^(Dos|Détail du transfert|Détail du logo)/.test(x.a); })[0] || v[0]).src; }
 
   var T = EN ? {
-    cats: { tout: "All", ext: "Off court", sport: "Training", acc: "Bags & accessories" },
-    drop1: "Made to order", drop2: "Coming soon", bientot: "Coming soon", ferme: "The shop opens soon",
-    taille: "Size", qte: "Quantity", ajouter: "Add to my cart", ajoute: "Added to cart", unique: "One size", indispo: "Not available yet", surDemande: "Colour on request",
-    panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total",
-    L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."],
-      domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
-    offert: "offered", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
-    prixOuverture: "price shown when the shop opens", gratuit: "free",
-    recap: ["Made to order: shipped within 3 weeks.", "Prices in euros, all charges included (VAT not applicable).", "14 days to withdraw after you receive your order; return postage is paid by you."],
-    cgv: "I accept the <a href=\"../terms-of-sale.html#shop\" target=\"_blank\" rel=\"noopener\">terms of sale</a>.",
-    payer: "Pay", ouverture: "Opening the secure payment page…", bientotPay: "Pay · soon available",
-    merci: "Thank you! Your order is recorded. You'll get a confirmation by email.", annule: "Payment cancelled: nothing has been charged.",
+    bientot: "Coming soon", drop2: "Coming soon", ferme: "The shop opens soon: browse the collection now.",
+    taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added", choisirTaille: "Choose your size", unique: "One size", indispo: "Not available yet", surDemande: "Colour on request",
+    coloris: "Colour", design: "Design", coupe: "Fit", guide: "Size guide", fermerGuide: "Hide the size guide",
+    guideAide: "Garment measurements laid flat, from the maker, in cm. Lay a garment that fits you well on a table and compare. Between two sizes, take the larger one.",
+    guideAbsent: "The maker does not publish a size chart for this model: take your usual size.", photoHomme: "Photos show the men's model; the women's model has a more fitted cut.",
+    matiere: "Material and fit", entretien: "Care", livraisonRetours: "Delivery and returns", carac: "Specifications",
+    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ". Pickup point €4.49 or home delivery €6.99, free pickup point from €59. 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
+    panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total", remise: "Promo code",
+    L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."], domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
+    offert: "free", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
+    promo: "Promo code", appliquer: "Apply", retirerCode: "Remove", verif: "Checking…", promoOk: "Code {c}: −{p}",
+    payer: "Pay", ouverture: "Opening the secure payment page…", bientotPay: "Pay · opens soon",
+    merci: "Thank you! Your payment is accepted. Your order and its tracking are below; a confirmation is on its way by email.", annule: "Payment cancelled: nothing has been charged.",
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
-    E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
-    voir: "See", aria: "Open the cart"
+    E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
+      DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
+      PROMO: "This code is not valid (unknown, expired or used up).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+    suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to contact@referee-tracker.fr with your payment email.",
+    etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
+    rembourse: "This order has been refunded.", conteste: "A payment dispute is open on this order.", garderLien: "Keep this link to follow your order:",
+    voir: "View", aria: "Open the cart"
   } : {
-    cats: { tout: "Tout", ext: "Extérieur", sport: "Sport", acc: "Sacs & accessoires" },
-    drop1: "Fabriqué à la commande", drop2: "Bientôt", bientot: "Bientôt", ferme: "Ouverture de la boutique bientôt",
-    taille: "Taille", qte: "Quantité", ajouter: "Ajouter à mon panier", ajoute: "Ajouté au panier", unique: "Taille unique", indispo: "Pas encore disponible", surDemande: "Coloris sur demande",
-    panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total",
-    L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."],
-      domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
+    bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
+    taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté", choisirTaille: "Choisis ta taille", unique: "Taille unique", indispo: "Pas encore disponible", surDemande: "Coloris sur demande",
+    coloris: "Coloris", design: "Design", coupe: "Coupe", guide: "Guide des tailles", fermerGuide: "Masquer le guide des tailles",
+    guideAide: "Mesures du vêtement posé à plat, données par le fabricant, en cm. Pose sur une table un vêtement qui te va bien et compare. Entre deux tailles, prends la plus grande.",
+    guideAbsent: "Le fabricant ne publie pas de tableau pour ce modèle : prends ta taille habituelle.", photoHomme: "Photos du modèle homme ; le modèle femme a une coupe plus ajustée.",
+    matiere: "Matière et coupe", entretien: "Entretien", livraisonRetours: "Livraison et retours", carac: "Caractéristiques",
+    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ". Point relais 4,49 € ou domicile 6,99 €, point relais offert dès 59 €. 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
+    panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total", remise: "Code promo",
+    L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."], domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
-    prixOuverture: "prix affiché à l'ouverture de la boutique", gratuit: "gratuit",
-    recap: ["Fabriqué à la commande : expédié sous 3 semaines.", "Prix en euros, toutes charges comprises (TVA non applicable).", "14 jours pour te rétracter après réception ; les frais de retour sont à ta charge."],
-    cgv: "J'accepte les <a href=\"../cgv.html#boutique\" target=\"_blank\" rel=\"noopener\">conditions générales de vente</a>.",
+    promo: "Code promo", appliquer: "Appliquer", retirerCode: "Retirer", verif: "Vérification…", promoOk: "Code {c} : −{p}",
     payer: "Payer", ouverture: "Ouverture de la page de paiement sécurisée…", bientotPay: "Payer · bientôt disponible",
-    merci: "Merci ! Ta commande est enregistrée. Tu vas recevoir une confirmation par e-mail.", annule: "Paiement annulé : rien n'a été prélevé.",
+    merci: "Merci ! Ton paiement est accepté. Ta commande et son suivi sont ci-dessous ; une confirmation part par e-mail.", annule: "Paiement annulé : rien n'a été prélevé.",
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
-    E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+    E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
+      DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
+      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+    suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à contact@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
+    etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
+    rembourse: "Cette commande a été remboursée.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Garde ce lien pour suivre ta commande :",
     voir: "Voir", aria: "Ouvrir le panier"
   };
 
@@ -206,17 +388,19 @@
     var j = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });   // AAAA-MM-JJ à Paris
     return DONS.filter(function (d) { return d.id === a.id && d.couleur === c && j >= d.debut && j <= d.fin; })[0];
   }
-  // Prix d'un article dans un coloris (prixC : prix propre à un coloris, aucun pour l'instant).
   function prixDe(a, c) { return a.prixC && a.prixC[c] != null ? a.prixC[c] : a.prix; }
   function eur(c) { if (c == null) return EN ? "Price coming soon" : "Prix à venir"; var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function nom(a) { return (EN ? a.en : a.fr)[0]; }
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function $(id) { return document.getElementById(id); }
+  function appel(corps) {
+    return fetch(SB + "/functions/v1/boutique", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.statusHttp = r.status; return j; }); }, function () { return { ok: false, error: "RESEAU" }; });
+  }
 
   // Vente : la base décide (fermée, ou en cas d'erreur : catalogue seul).
   // Frais de livraison en centimes : [panier sous le seuil, panier au-dessus]. Affichage seulement : le serveur applique la même grille.
-  // La base peut envoyer sa propre grille (livraison) ; sinon on garde celle-ci.
   var GRILLE = { seuil: 5900, relais: [449, 0], domicile: [699, 299] };
   var V = { actif: false, drop: 0 };
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
@@ -227,24 +411,37 @@
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
     }).catch(function () {});
   function enVente(a) { return V.actif && a.drop > 0 && a.drop <= V.drop; }
-  function badge(a) { return a.drop === 0 ? T.bientot : a.drop === 1 ? (a.cat === "equip" ? (EN ? "Available" : "Disponible") : T.drop1) : T.drop2; }
 
   /* ---------- Panier (localStorage : confort seulement) ---------- */
+  // Une ligne = article + coupe + taille + coloris + design. Les lignes devenues impossibles (catalogue changé) sont oubliées.
+  function ligneValide(l) {
+    var a = PAR_ID[l.id]; if (!a || !(l.qte > 0) || a.couleurs.indexOf(l.couleur) < 0) return false;
+    var k = l.coupe || (aCoupes(a) ? "H" : ""); if (k && !aCoupes(a)) return false;
+    var t = taillesDe(a, k); if (t ? t.indexOf(l.taille) < 0 : l.taille) return false;
+    if (VDESIGNS[a.id] && l.design && !VDESIGNS[a.id][l.design]) return false;
+    l.coupe = k; return true;
+  }
   var P = [];
-  try { P = JSON.parse(localStorage.getItem(STOCK) || "[]").filter(function (l) { return PAR_ID[l.id] && l.qte > 0 && PAR_ID[l.id].couleurs.indexOf(l.couleur) >= 0; }); } catch (e) { P = []; }
-  function garder() { try { localStorage.setItem(STOCK, JSON.stringify(P)); } catch (e) {} majPanier(); }
-  function ajouter(id, taille, couleur, qte, design) {
-    var l = P.filter(function (x) { return x.id === id && x.taille === taille && x.couleur === couleur && (x.design || null) === (design || null); })[0];
-    if (l) l.qte = Math.min(5, l.qte + qte); else P.push({ id: id, taille: taille, couleur: couleur, qte: qte, design: design || null });
+  try { P = JSON.parse(localStorage.getItem(STOCK) || "[]").filter(ligneValide); } catch (e) { P = []; }
+  var PROMO = null, promoMinuterie = null;
+  function garder() { try { localStorage.setItem(STOCK, JSON.stringify(P)); } catch (e) {} majPanier(); if (PROMO) { clearTimeout(promoMinuterie); promoMinuterie = setTimeout(function () { verifierPromo(PROMO.code, true); }, 400); } }
+  function ajouter(id, taille, couleur, qte, design, coupe) {
+    var l = P.filter(function (x) { return x.id === id && x.taille === taille && x.couleur === couleur && (x.design || null) === (design || null) && (x.coupe || "") === (coupe || ""); })[0];
+    if (l) l.qte = Math.min(5, l.qte + qte); else P.push({ id: id, taille: taille, couleur: couleur, qte: qte, design: design || null, coupe: coupe || "" });
     garder();
+  }
+  function lignesServeur() { return P.map(function (l) { return { id: l.id, taille: l.taille, couleur: l.couleur, qte: l.qte, design: l.design || "", coupe: l.coupe || "" }; }); }
+  function detailLigne(l) {
+    var a = PAR_ID[l.id];
+    return [coul(l.couleur), l.design && VDESIGNS[l.id] ? (EN ? "design " : "design ") + VDESIGNS[l.id][l.design] : "", l.coupe && aCoupes(a) ? (EN ? coupeTxt(l.coupe).toLowerCase() + "'s fit" : "coupe " + coupeTxt(l.coupe).toLowerCase()) : "",
+      l.taille ? (EN ? "size " : "taille ") + l.taille : ""].filter(Boolean).join(" · ");
   }
 
   /* ---------- Catalogue ---------- */
-  // Rangement : une section par univers (hors terrain, entraînement, sacs et accessoires), comme le catalogue.
-  // Carte produit : tuile claire (même fond que les visuels), vue de dos au survol, pastilles qui changent le coloris sur place.
-  function carte(a, grande) {
-    var c = el("div", "bq-carte" + (grande ? " grande" : "")), choix = a.couleurs[0], choixD = premierDesign(a);
-    var lien = el("button", "bq-img"); lien.type = "button"; lien.setAttribute("aria-label", nom(a));
+  // Carte : la pièce sur sa vitrine claire, vue de dos au survol ; dessous, sur le fond du site : nom, désignation, options, prix.
+  function carte(a) {
+    var c = el("div", "bq-carte"), choix = a.couleurs[0], choixD = premierDesign(a);   // pas <article> : site.css centre les articles des guides
+    var lien = el("button", "bq-img"); lien.type = "button"; lien.setAttribute("aria-label", (EN ? "View " : "Voir ") + nom(a));
     var im = el("img"), dos = el("img", "dos");
     im.alt = ""; dos.alt = ""; im.loading = dos.loading = "lazy"; im.width = dos.width = 600; im.height = dos.height = 600;
     function poser() {
@@ -253,155 +450,213 @@
       if (d) dos.src = d.src; dos.hidden = !d;
     }
     lien.append(im, dos);
+    if (a.drop !== 1) lien.append(el("span", "bq-statut", a.drop === 0 ? T.bientot : T.drop2));
     lien.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
-    // Texte façon grande boutique : statut, nom, désignation (loi de 1994), une seule ligne designs + coloris, prix.
-    // La description complète vit dans la fiche : sur la carte elle finissait coupée en plein mot (b196).
     var tx = el("div", "bq-txt");
-    tx.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)));
     var n = el("button", "bq-nom", nom(a)); n.type = "button"; n.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
     tx.append(n, el("span", "bq-cat", type(a)));
-    var meta = a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0]);
-    if (VDESIGNS[a.id]) meta = Object.keys(VDESIGNS[a.id]).length + " designs · " + meta;
-    tx.append(el("span", "bq-cat bq-nbdesigns", meta));
-    var px = el("span", "bq-prix", eur(prixDe(a, choix))); if (a.avant) px.append(" ", el("s", null, eur(a.avant)));
+    var meta = [];
+    if (VDESIGNS[a.id]) meta.push(Object.keys(VDESIGNS[a.id]).length + " designs");
+    meta.push(a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0]));
+    if (aCoupes(a)) meta.push(EN ? "men & women" : "homme et femme");
+    tx.append(el("span", "bq-meta", meta.join(" · ")));
+    var bas = el("div", "bq-bas"), px = el("span", "bq-prix", eur(prixDe(a, choix)));
     if (a.couleurs.length > 1) {
-      var pa = el("div", "bq-pastilles"); pa.setAttribute("role", "group"); pa.setAttribute("aria-label", EN ? "Colours" : "Coloris");
+      var pa = el("div", "bq-pastilles"); pa.setAttribute("role", "group"); pa.setAttribute("aria-label", T.coloris);
       a.couleurs.forEach(function (k) {
         var b = el("button"); b.type = "button"; b.style.background = COUL[k][0]; b.title = coul(k);
         b.setAttribute("aria-label", coul(k)); b.setAttribute("aria-pressed", String(k === choix));
-        b.addEventListener("click", function () { choix = k; poser(); px.firstChild.nodeValue = eur(prixDe(a, k)); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
+        b.addEventListener("click", function () { choix = k; poser(); px.textContent = eur(prixDe(a, k)); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
         pa.append(b);
       });
-      tx.append(pa);
+      bas.append(pa);
     }
-    tx.append(px);
+    bas.append(px); tx.append(bas);
     poser(); c.append(lien, tx);
     return c;
   }
   function dessinerGrille() {
-    [["ext", "bq-ext"], ["sport", "bq-sport"], ["acc", "bq-acc"]].forEach(function (z) {
+    [["ext", "bq-ext"], ["sport", "bq-sport"], ["acc", "bq-acc"], ["equip", "bq-equip"]].forEach(function (z) {
       var zone = $(z[1]); if (!zone) return; zone.textContent = "";
       A.filter(function (a) { return a.cat === z[0]; }).forEach(function (a) { zone.append(carte(a)); });
     });
+    var zd = $("bq-drop"); if (zd) { zd.textContent = ""; A.filter(function (a) { return a.drop === 1 && a.cat !== "equip"; }).forEach(function (a) { zd.append(carte(a)); }); }
   }
-  var zoneEquip = $("bq-equip");   // rubrique à part : équipement arbitre (produits de marque)
-  if (zoneEquip) A.filter(function (a) { return a.cat === "equip"; }).forEach(function (a) { zoneEquip.append(carte(a)); });
-  var zoneDrop = $("bq-drop");
-  if (zoneDrop) A.filter(function (a) { return a.drop === 1; }).forEach(function (a, i) { zoneDrop.append(carte(a, i === 0)); });
   document.querySelectorAll("[data-bq-voir]").forEach(function (b) { b.addEventListener("click", function () { ouvrirFiche(b.dataset.bqVoir); }); });
 
   /* ---------- Fiche article ---------- */
   var fiche = $("bq-fiche");
+  function champ(cls, libelle) {   // groupe d'options : légende « Libellé : valeur choisie »
+    var fs = el("fieldset", "bq-opt " + cls), lg = el("legend"), v = el("b");
+    lg.append(libelle + (EN ? ": " : " : "), v); fs.append(lg); return { fs: fs, v: v, lg: lg };
+  }
+  function pli(titre, contenu, ouvert) {
+    var d = el("details", "bq-pli"); d.open = !!ouvert; d.append(el("summary", null, titre));
+    var b = el("div", "bq-pli-c"); contenu.forEach(function (x) { b.append(typeof x === "string" ? el("p", null, x) : x); }); d.append(b); return d;
+  }
   function ouvrirFiche(id, couleur) {
     var a = PAR_ID[id], z = $("bq-fiche-z"); z.textContent = "";
-    var choixC = a.couleurs.indexOf(couleur) >= 0 ? couleur : a.couleurs[0], choixD = premierDesign(a);
-    var gal = el("div", "bq-galerie"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
-    im.width = 600; im.height = 600;
-    // Images du coloris choisi (face, dos, trois-quarts, porté) ; sinon on le dit clairement.
-    function montrerCouleur() {
-      var V4 = vues(a, choixC, choixD), m = montre(a, choixC);
-      function vue(v) { im.src = v.src; im.alt = nom(a) + ", " + coul(choixC) + " : " + v.t; }
+    var E = { c: a.couleurs.indexOf(couleur) >= 0 ? couleur : a.couleurs[0], d: premierDesign(a), k: aCoupes(a) ? "H" : "", t: "", q: 1 };
+    var bloque = a.drop === 0 || (V.actif && !enVente(a));
+    // galerie : la pièce sur sa vitrine claire, vignettes dessous
+    var gal = el("div", "bq-galerie"), scene = el("div", "bq-scene"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
+    im.width = 600; im.height = 600; scene.append(im); gal.append(scene, mini, note);
+    gal.classList.toggle("equip", a.cat === "equip");
+    var c = el("div", "bq-fiche-c");
+    c.append(el("p", "bq-fiche-type", type(a)), el("h2", "bq-fiche-nom", nom(a)));
+    var px = el("p", "bq-fiche-prix", eur(prixDe(a, E.c))); c.append(px, el("p", "bq-accroche", (EN ? a.en : a.fr)[1]));
+    var ligneDon = el("p", "bq-don"); ligneDon.hidden = true; c.append(ligneDon);
+    // coloris
+    var fC = champ("bq-couleurs", T.coloris);
+    a.couleurs.forEach(function (k) {
+      var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-c"; r.value = k; r.checked = k === E.c;
+      var sw = el("span", "bq-vign"); sw.setAttribute("aria-hidden", "true"); var vi = el("img"); vi.alt = ""; vi.width = 64; vi.height = 64; sw.append(vi);
+      l.append(r, sw, el("span", "sr", coul(k))); l.title = coul(k); fC.fs.append(l);
+      r.addEventListener("change", function () { E.c = k; rendre(); });
+    });
+    c.append(fC.fs);
+    // design : vignette du marquage + ce qu'il y a devant et au dos
+    var fD = null, descD = null;
+    if (VDESIGNS[a.id]) {
+      fD = champ("bq-designs", T.design);
+      Object.keys(VDESIGNS[a.id]).forEach(function (k) {
+        var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-d"; r.value = k; r.checked = k === E.d;
+        var sw = el("span", "bq-vign"); var vi = el("img"); vi.alt = ""; vi.width = 96; vi.height = 96; sw.append(vi);
+        l.append(r, sw, el("span", "bq-dnom", VDESIGNS[a.id][k])); fD.fs.append(l);
+        r.addEventListener("change", function () { E.d = k; rendre(); });
+      });
+      descD = el("p", "bq-aide bq-ddesc"); fD.fs.append(descD); c.append(fD.fs);
+    }
+    // coupe homme / femme (pièces qui existent dans les deux modèles)
+    var fK = null, aideK = null;
+    if (aCoupes(a)) {
+      fK = champ("bq-coupes", T.coupe);
+      var seg = el("div", "bq-seg");
+      ["H", "F"].forEach(function (k) {
+        var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-k"; r.value = k; r.checked = k === E.k;
+        l.append(r, el("span", null, coupeTxt(k))); seg.append(l);
+        r.addEventListener("change", function () { E.k = k; if (taillesDe(a, k).indexOf(E.t) < 0) E.t = ""; dessinerTailles(); rendre(); });
+      });
+      aideK = el("p", "bq-aide"); fK.fs.append(seg, aideK); c.append(fK.fs);
+    } else if (a.coupe) c.append(el("p", "bq-aide bq-coupe-fixe", a.coupe[EN ? 1 : 0] + "."));
+    // taille : boutons, guide relié à la taille choisie, lecture en clair des mesures
+    var fT = null, zoneT = null, infoT = null, guide = null, btnGuide = null;
+    if (a.tailles) {
+      fT = champ("bq-tailles", T.taille);
+      btnGuide = el("button", "bq-lien", T.guide); btnGuide.type = "button"; btnGuide.setAttribute("aria-expanded", "false");
+      fT.lg.append(btnGuide);   // dans la légende : sur la ligne « Taille », jamais par-dessus les boutons
+      zoneT = el("div", "bq-pills"); infoT = el("p", "bq-aide bq-tinfo"); infoT.setAttribute("aria-live", "polite");
+      guide = el("div", "bq-guide"); guide.hidden = true;
+      fT.fs.append(zoneT, infoT, guide); c.append(fT.fs);
+      btnGuide.addEventListener("click", function () { guide.hidden = !guide.hidden; btnGuide.setAttribute("aria-expanded", String(!guide.hidden)); btnGuide.textContent = guide.hidden ? T.guide : T.fermerGuide; dessinerGuide(); });
+    } else c.append(el("p", "bq-aide bq-coupe-fixe", T.unique + "."));
+    function dessinerTailles() {
+      if (!zoneT) return; zoneT.textContent = "";
+      taillesDe(a, E.k).forEach(function (t) {
+        var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-t"; r.value = t; r.checked = t === E.t;
+        l.append(r, el("span", null, t)); zoneT.append(l);
+        r.addEventListener("change", function () { E.t = t; majTaille(); });
+      });
+      majTaille();
+    }
+    function majTaille() {
+      if (!fT) return;
+      fT.v.textContent = E.t || "";
+      var m = mesDe(a, E.k), i = taillesDe(a, E.k).indexOf(E.t);
+      infoT.textContent = !E.t ? "" : m && m.l[i] ? (EN ? "Size " : "Taille ") + E.t + (EN ? ": " : " : ") + lectureTaille(m, i) + (EN ? " (garment, laid flat)." : " (vêtement posé à plat).") : "";
+      infoT.hidden = !infoT.textContent;
+      dessinerGuide(); majBouton();
+    }
+    function dessinerGuide() {
+      if (!guide || guide.hidden) return; guide.textContent = "";
+      var m = mesDe(a, E.k), ts = taillesDe(a, E.k);
+      if (!m) { guide.append(el("p", null, T.guideAbsent)); return; }
+      var tb = el("table"), th = el("tr"); th.append(el("th", null, T.taille));
+      m.cols.forEach(function (col) { th.append(el("th", null, col[EN ? 1 : 0] + " (cm)")); }); tb.append(th);
+      ts.forEach(function (t, i) {
+        var tr = el("tr", t === E.t ? "choisie" : null); tr.append(el("th", null, t));
+        m.cols.forEach(function (col, j) { tr.append(el("td", null, m.l[i] && m.l[i][j] != null ? chiffre(m.l[i][j]) : "—")); }); tb.append(tr);
+      });
+      var w = el("div", "bq-guide-t"); w.append(tb); guide.append(w, el("p", null, T.guideAide));
+    }
+    // quantité + ajout au panier
+    var ligneAchat = el("div", "bq-achat"), pas = el("div", "bq-pas"), moins = el("button", null, "−"), plus = el("button", null, "+"), nq = el("span", null, "1");
+    moins.type = plus.type = "button"; moins.setAttribute("aria-label", T.moins); plus.setAttribute("aria-label", T.plus);
+    moins.addEventListener("click", function () { if (E.q > 1) { E.q--; nq.textContent = E.q; majBouton(); } });
+    plus.addEventListener("click", function () { if (E.q < 5) { E.q++; nq.textContent = E.q; majBouton(); } });
+    pas.append(moins, nq, plus); pas.setAttribute("role", "group"); pas.setAttribute("aria-label", T.qte);
+    var b = el("button", "btn btn-gold bq-plein"); b.type = "button";
+    ligneAchat.append(pas, b); c.append(ligneAchat);
+    var noteSD = el("p", "bq-aide"); noteSD.hidden = true; c.append(noteSD);
+    function majBouton() {
+      var sd = !!a.surDemande && a.surDemande.indexOf(E.c) >= 0;
+      if (bloque) { b.disabled = true; b.textContent = a.drop === 0 ? T.indispo : T.drop2; }
+      else if (sd) { b.disabled = true; b.textContent = T.surDemande; }
+      else if (a.tailles && !E.t) { b.disabled = true; b.textContent = T.choisirTaille; }
+      else { b.disabled = false; b.textContent = T.ajouter + " · " + eur(prixDe(a, E.c) * E.q); }
+      moins.disabled = E.q <= 1; plus.disabled = E.q >= 5;
+      noteSD.hidden = !sd; if (sd) noteSD.textContent = EN ? coul(E.c) + " is available on request: write to contact@referee-tracker.fr." : coul(E.c) + " : disponible sur demande, écris à contact@referee-tracker.fr.";
+    }
+    b.addEventListener("click", function () {
+      if (b.disabled) return;
+      ajouter(a.id, E.t || "", E.c, E.q, E.d, E.k);
+      b.textContent = T.ajoute; setTimeout(function () { fiche.close(); ouvrirPanier(); }, 350);
+    });
+    // informations : matière et coupe, entretien, livraison et retours (obligatoires avant l'achat), caractéristiques des sifflets
+    var compo = el("p"), listePts = el("ul");
+    var contenuMat = [compo, listePts];
+    if (a.cat !== "equip") c.append(pli(T.matiere, contenuMat, true));
+    if (a.soin) c.append(pli(T.entretien, [a.soin[EN ? 1 : 0]]));
+    if (a.cat === "equip") {
+      var tb2 = el("table", "bq-car"); (a.car || []).forEach(function (r) { var tr = el("tr"); tr.append(el("th", null, r[EN ? 2 : 0]), el("td", null, r[EN ? 3 : 1])); tb2.append(tr); });
+      var mq = a.marques.join(EN ? " and " : " et "), plusM = a.marques.length > 1;
+      c.append(pli(T.carac, [tb2, EN ? "Genuine " + mq + (plusM ? " products" : " product") + (a.id === "fox40-classic" ? ", customised by Referee Tracker" : ", resold by Referee Tracker") + ". Referee Tracker has no partnership with " + mq + "."
+        : (plusM ? "Produits officiels " : "Produit officiel ") + mq + (a.id === "fox40-classic" ? ", personnalisé par Referee Tracker" : (plusM ? ", revendus par Referee Tracker" : ", revendu par Referee Tracker")) + ". Referee Tracker n'a pas de partenariat avec " + mq + "."], true));
+      c.append(pli(T.livraisonRetours, [a.delai[EN ? 1 : 0], EN ? "14 days to withdraw after delivery, if the whistle's sealed bag has not been opened (hygiene). 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception, si le sachet scellé du sifflet n'a pas été ouvert (hygiène). Garantie légale de conformité de 2 ans."]));
+    } else c.append(pli(T.livraisonRetours, [T.livTxt(V.expedition && enVente(a) ? date(V.expedition) : "")]));
+    c.append(el("p", "bq-mention", a.cat === "equip" ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (a.id === "fox40-classic" ? (EN ? "Black RT edition: AI-generated images. Other photos: manufacturer or retailer." : "Édition RT noire : images générées par IA. Autres photos : fabricant ou distributeur.") : (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur."))
+      : (EN ? "Supplier photos with the RT print added digitally; worn views generated by AI. Not contractual." : "Photos du support fournisseur avec le marquage RT ajouté numériquement ; vues portées générées par IA. Non contractuel.")));
+    // rendu : tout ce qui dépend du coloris, du design et de la coupe
+    function rendre() {
+      var V4 = vues(a, E.c, E.d), m = montre(a, E.c);
+      function vue(v) { im.src = v.src; im.alt = nom(a) + ", " + coul(E.c) + " : " + v.t; }
       vue(V4[0]); mini.textContent = "";
       V4.forEach(function (v, i) {
-        var b = el("button", "bq-vue"); b.type = "button"; b.setAttribute("aria-label", v.t); b.setAttribute("aria-pressed", String(i === 0));
-        var t = el("img"); t.src = v.src; t.alt = ""; t.width = 72; t.height = 72; t.loading = "lazy"; b.append(t);
-        b.addEventListener("click", function () { vue(v); mini.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
-        mini.append(b);
+        var bb = el("button", "bq-vue"); bb.type = "button"; bb.setAttribute("aria-label", v.t); bb.setAttribute("aria-pressed", String(i === 0));
+        var t = el("img"); t.src = v.src; t.alt = ""; t.width = 72; t.height = 72; t.loading = "lazy"; bb.append(t);
+        bb.addEventListener("click", function () { vue(v); mini.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === bb)); }); });
+        mini.append(bb);
       });
-      var sansLogo = a.id === "fox40-classic" && choixC !== "noir";   // seules les maquettes noires montrent le logo RT
-      note.textContent = sansLogo ? (EN ? "Photo of the plain whistle: the RT logo is added on the side, as on the black one." : "Photo du sifflet sans logo : le logo RT est ajouté sur le flanc, comme sur le noir.") : m === choixC ? "" : (EN ? "Image shown in " + coul(m) + ": the " + coul(choixC) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(choixC).toLowerCase() + " arrive bientôt.");
-      note.hidden = m === choixC && !sansLogo;
-      if (nomC) nomC.textContent = coul(choixC);
-      lienPartage(a.id, choixC);
-      if (px) px.firstChild.nodeValue = eur(prixDe(a, choixC));   // prix du coloris choisi
-      var d = don(a, choixC); if (ligneDon) { ligneDon.hidden = !d; ligneDon.textContent = d ? (EN ? d.en : d.fr) : ""; }
-      var sd = !!a.surDemande && a.surDemande.indexOf(choixC) >= 0;
-      if (b && !bloque) { b.disabled = sd; b.textContent = sd ? T.surDemande : T.ajouter + " (" + eur(prixDe(a, choixC)) + ")"; }
-      if (noteSD) { noteSD.hidden = !sd; noteSD.textContent = EN ? coul(choixC) + " is available on request: write to contact@referee-tracker.fr." : coul(choixC) + " : disponible sur demande, écris à contact@referee-tracker.fr."; }
+      var sansLogo = a.id === "fox40-classic" && E.c !== "noir";   // seules les maquettes noires montrent le logo RT
+      var msgs = [];
+      if (sansLogo) msgs.push(EN ? "Photo of the plain whistle: the RT logo is added on the side, as on the black one." : "Photo du sifflet sans logo : le logo RT est ajouté sur le flanc, comme sur le noir.");
+      else if (m !== E.c) msgs.push(EN ? "Image shown in " + coul(m) + ": the " + coul(E.c) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(E.c).toLowerCase() + " arrive bientôt.");
+      if (E.k === "F") msgs.push(T.photoHomme);
+      note.textContent = msgs.join(" "); note.hidden = !msgs.length;
+      fC.v.textContent = coul(E.c);
+      fC.fs.querySelectorAll("label").forEach(function (l) { var k = l.querySelector("input").value; l.querySelector("img").src = image(a, k, E.d); });
+      if (fD) {
+        fD.v.textContent = VDESIGNS[a.id][E.d];
+        fD.fs.querySelectorAll("label").forEach(function (l) { l.querySelector("img").src = vueDesign(a, E.c, l.querySelector("input").value); });
+        descD.textContent = VDESC[a.id] && VDESC[a.id][E.d] ? VDESC[a.id][E.d][EN ? 1 : 0] : "";
+      }
+      if (fK) { fK.v.textContent = coupeTxt(E.k); aideK.textContent = AIDE_COUPE[E.k][EN ? 1 : 0]; }
+      compo.textContent = (EN ? "Composition: " : "Composition : ") + compoDe(a, E.k);
+      listePts.textContent = ""; (a.pts ? a.pts[EN ? 1 : 0] : []).forEach(function (p) { listePts.append(el("li", null, p)); });
+      lienPartage(a.id, E.c);
+      px.textContent = eur(prixDe(a, E.c));
+      var d = don(a, E.c); ligneDon.hidden = !d; ligneDon.textContent = d ? (EN ? d.en : d.fr) : "";
+      majBouton();
     }
-    var cadre = el("div", "bq-cadre"); cadre.append(im);   // photos des supports fournisseurs, marquages simulés (note générale en bas de page)
-    gal.classList.toggle("blanc", a.cat === "equip");
-    gal.append(cadre, mini, note);
-    var c = el("div", "bq-fiche-c");
-    c.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)), el("h2", null, nom(a)), el("p", "bq-fiche-cat", type(a)));
-    var px = el("p", "bq-fiche-prix", eur(prixDe(a, choixC))); if (a.avant) px.append(" ", el("s", null, eur(a.avant))); c.append(px);
-    c.append(el("p", null, (EN ? a.en : a.fr)[1]));
-    // Informations obligatoires avant l'achat : composition (textiles), délai, garanties légales.
-    var infos = el("ul", "bq-infos");
-    if (a.cat === "ext" || a.cat === "sport" || TEXTILES.indexOf(a.id) >= 0) infos.append(el("li", null, (EN ? "Composition: " : "Composition : ") + (a.compo ? (EN ? a.compo[1] : a.compo[0]) : (EN ? "[to be completed]" : "[à compléter]"))));
-    if (a.coupe) infos.append(el("li", null, (EN ? "Fit: " : "Coupe : ") + (EN ? a.coupe[1] : a.coupe[0])));
-    if (a.cat !== "equip") infos.append(el("li", null, EN ? "Images: supplier photos with digitally simulated RT marking, generated views — not contractual." : "Visuels : photos du support fournisseur avec marquage RT simulé par IA, vues générées — non contractuels."));
-    if (a.cat === "equip") infos.append(el("li", null, a.delai[EN ? 1 : 0]));
-    else infos.append(el("li", null, V.expedition && a.drop > 0 && a.drop <= V.drop ? (EN ? "Made to order: shipped by " : "Fabriqué à la commande : expédié au plus tard le ") + date(V.expedition) : (EN ? "Made to order: shipped within 3 weeks." : "Fabriqué à la commande : expédié sous 3 semaines.")));
-    if (a.cat === "equip") {
-      var mq = a.marques.join(EN ? " and " : " et "), plus = a.marques.length > 1;
-      // Exception d'hygiène (art. L. 221-28, 5°) : valable seulement si chaque sifflet part sous sachet scellé.
-      infos.append(el("li", null, EN ? "14 days to withdraw after delivery, if the whistle's sealed bag has not been opened (hygiene). 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception, si le sachet scellé du sifflet n'a pas été ouvert (hygiène). Garantie légale de conformité de 2 ans."),
-        el("li", null, EN ? "Genuine " + mq + (plus ? " products" : " product") + (a.id === "fox40-classic" ? ", customised by Referee Tracker" : ", resold by Referee Tracker") + ". Referee Tracker has no partnership with " + mq + "."
-          : (plus ? "Produits officiels " : "Produit officiel ") + mq + (a.id === "fox40-classic" ? ", personnalisé par Referee Tracker" : (plus ? ", revendus par Referee Tracker" : ", revendu par Referee Tracker")) + ". Referee Tracker n'a pas de partenariat avec " + mq + "."));
-    } else infos.append(el("li", null, EN ? "14 days to withdraw after delivery. 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception. Garantie légale de conformité de 2 ans."));
-    var ligneDon = el("p", "bq-don"); ligneDon.hidden = true;
-    c.append(infos, ligneDon);
-    if (a.car) {
-      var dc = el("details", "bq-guide bq-car"), tb = el("table");
-      dc.append(el("summary", null, EN ? "Specifications" : "Caractéristiques"));
-      a.car.forEach(function (r) { var tr = el("tr"); tr.append(el("th", null, r[EN ? 2 : 0]), el("td", null, r[EN ? 3 : 1])); tb.append(tr); });
-      dc.append(tb); c.append(dc);
-    }
-    var fsC = el("fieldset", "bq-couleurs"), lg = el("legend", null, (EN ? "Colour" : "Coloris") + " : "), nomC = el("b");
-    lg.append(nomC); fsC.append(lg);
-    a.couleurs.forEach(function (k) {
-      var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-c"; r.value = k; r.checked = k === choixC;
-      var sw = el("span"); sw.title = coul(k); sw.setAttribute("aria-hidden", "true");
-      var vi = el("img"); vi.src = image(a, k, choixD); vi.alt = ""; vi.width = 64; vi.height = 64; sw.append(vi);   // vignette du produit dans ce coloris
-      var sr = el("span", "sr", coul(k));
-      r.addEventListener("change", function () { choixC = k; montrerCouleur(); });
-      l.append(r, sw, sr); fsC.append(l);
-    });
-    c.append(fsC);
-    // Choix du design (marquage) : chaque pièce existe en plusieurs designs, le client choisit à l'achat.
-    if (VDESIGNS[a.id]) {
-      var fsD = el("fieldset", "bq-tailles bq-designs"), lgD = el("legend", null, "Design : "), nomD = el("b");
-      lgD.append(nomD); fsD.append(lgD);
-      Object.keys(VDESIGNS[a.id]).forEach(function (k) {
-        var l = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-d"; r.value = k; r.checked = k === choixD;
-        l.append(r, el("span", null, VDESIGNS[a.id][k])); fsD.append(l);
-      });
-      nomD.textContent = VDESIGNS[a.id][choixD];
-      fsD.addEventListener("change", function (e) { choixD = e.target.value; nomD.textContent = VDESIGNS[a.id][choixD]; montrerCouleur(); });
-      c.append(fsD);
-    }
-    var choixT = null;
-    if (a.tailles) {
-      var fs = el("fieldset", "bq-tailles"); fs.append(el("legend", null, T.taille));
-      a.tailles.forEach(function (t, i) {
-        var l = el("label"); var r = el("input"); r.type = "radio"; r.name = "bq-t"; r.value = t; if (i === 2) r.checked = true;
-        l.append(r, el("span", null, t)); fs.append(l);
-      });
-      c.append(fs, guideTailles(a)); choixT = fs;
-    } else c.append(el("p", "bq-aide", T.unique));
-    var q = el("label", "bq-qte"); q.append(T.qte + " ");
-    var sel = el("select"); for (var i = 1; i <= 5; i++) { var o = el("option", null, String(i)); o.value = i; sel.append(o); } q.append(sel); c.append(q);
-    var b = el("button", "btn btn-gold bq-plein", T.ajouter + " (" + eur(prixDe(a, choixC)) + ")"); b.type = "button";
-    var bloque = a.drop === 0 || (V.actif && !enVente(a)), noteSD = el("p", "bq-aide"); noteSD.hidden = true;
-    if (bloque) { b.disabled = true; b.textContent = a.drop === 0 ? T.indispo : T.drop2; }   // vente ouverte : seulement le drop en cours
-    b.addEventListener("click", function () {
-      var t = choixT ? (choixT.querySelector("input:checked") || {}).value : "";
-      ajouter(a.id, t || "", choixC, Number(sel.value), choixD);
-      b.textContent = T.ajoute; setTimeout(function () { fiche.close(); ouvrirPanier(); }, 400);
-    });
-    c.append(b, noteSD, el("p", "bq-aide", a.cat === "equip" ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (a.id === "fox40-classic" ? (EN ? "Black RT edition: AI-generated images. Other photos: manufacturer or retailer." : "Édition RT noire : images générées par IA. Autres photos : fabricant ou distributeur.") : (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur.")) : (EN ? "Images and models are generated by artificial intelligence; they are not contractual." : "Visuels et mannequins générés par intelligence artificielle, non contractuels.")));
     z.append(gal, c);
-    montrerCouleur();
-    fiche.showModal();
+    dessinerTailles(); rendre();
+    fiche.showModal(); z.scrollTop = 0; fiche.scrollTop = 0;
   }
   // Lien partageable : ?article=hoodie-arch&color=noir (retiré à la fermeture).
   function lienPartage(id, c) {
     try { var u = new URL(location.href); if (id) { u.searchParams.set("article", id); u.searchParams.set("color", c); } else { u.searchParams.delete("article"); u.searchParams.delete("color"); } history.replaceState(null, "", u.pathname + u.search); } catch (e) {}
   }
   fiche.addEventListener("close", function () { lienPartage(null); });
-  document.querySelectorAll("[data-bq-fermer]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
-  [fiche, $("bq-panier")].forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
 
   /* ---------- Panier et commande ---------- */
   var dlg = $("bq-panier"), bouton = $("bq-ouvrir");
@@ -418,9 +673,8 @@
       var a = PAR_ID[l.id], li = el("li", "bq-ligne");
       var im = el("img"); im.src = image(a, l.couleur, l.design); im.alt = ""; im.width = 84; im.height = 84;
       var tx = el("div", "bq-ligne-t");
-      tx.append(el("b", null, nom(a)), el("span", null, coul(l.couleur) + (l.taille ? ", " + T.taille.toLowerCase() + " " + l.taille : "") + (l.design && VDESIGNS[l.id] ? (EN ? ", design " : ", design ") + VDESIGNS[l.id][l.design] : "")));
+      tx.append(el("b", null, nom(a)), el("span", null, detailLigne(l)));
       if (V.actif && !enVente(a)) tx.append(el("span", "bq-indispo", T.indispo));
-      // quantité : − 1 +
       var q = el("div", "bq-pas"), moins = el("button", null, "−"), plus = el("button", null, "+"), nq = el("span", null, String(l.qte));
       moins.type = plus.type = "button"; moins.setAttribute("aria-label", T.moins + " " + nom(a)); plus.setAttribute("aria-label", T.plus + " " + nom(a));
       plus.disabled = l.qte >= 5;
@@ -450,38 +704,99 @@
     var coche = dlg.querySelector('input[name="bq-liv"]:checked');
     if (coche && coche.closest("label").hidden) coche.checked = false;
     var liv = (dlg.querySelector('input[name="bq-liv"]:checked') || {}).value;
-    var port = liv && GRILLE[liv] ? GRILLE[liv][haut] : 0;
+    var port = liv && GRILLE[liv] ? GRILLE[liv][haut] : 0, rem = PROMO ? Math.min(PROMO.remise, st) : 0;
     $("bq-st").textContent = eur(st);
+    $("bq-rm-l").hidden = !rem; $("bq-rm").textContent = "−" + eur(rem); $("bq-rm-c").textContent = PROMO ? PROMO.code : "";
     $("bq-lv").textContent = !liv ? "—" : port === 0 ? T.offert : eur(port);
-    $("bq-tt").textContent = eur(st + port) + (liv ? "" : " + " + T.livraison.toLowerCase());
+    $("bq-tt").textContent = eur(st - rem + port) + (liv ? "" : " + " + T.livraison.toLowerCase());
+    $("bq-code-x").hidden = !PROMO; $("bq-code-ok").hidden = !!PROMO; $("bq-code").readOnly = !!PROMO;
     var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked;
     var pay = $("bq-payer"); pay.disabled = !pret;
-    pay.textContent = V.actif ? T.payer + (liv ? " " + eur(st + port) : "") : T.bientotPay;
+    pay.textContent = V.actif ? T.payer + (liv ? " " + eur(st - rem + port) : "") : T.bientotPay;
   }
-  dlg.addEventListener("change", majPanier);
+  dlg.addEventListener("change", function (e) { if (e.target.id !== "bq-code") majPanier(); });
+  // Code promo : le serveur le vérifie sur le panier réel (prix du serveur) ; il sera revérifié au paiement.
+  function verifierPromo(code, silencieux) {
+    var m = $("bq-code-msg"); code = String(code || "").trim().toUpperCase();
+    if (!code) { PROMO = null; m.textContent = ""; majPanier(); return; }
+    if (!silencieux) m.textContent = T.verif;
+    appel({ action: "promo", code_promo: code, lignes: lignesServeur() }).then(function (j) {
+      if (j.ok) { PROMO = { code: j.code, remise: j.remise }; m.textContent = T.promoOk.replace("{c}", j.code).replace("{p}", eur(j.remise)); m.className = "bq-code-msg ok"; }
+      else { PROMO = null; m.textContent = j.error === "RESEAU" ? T.reseau : T.E[j.error] || T.E.PROMO; m.className = "bq-code-msg"; }
+      majPanier();
+    });
+  }
+  $("bq-code-ok").addEventListener("click", function () { verifierPromo($("bq-code").value); });
+  $("bq-code").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); verifierPromo($("bq-code").value); } });
+  $("bq-code-x").addEventListener("click", function () { PROMO = null; $("bq-code").value = ""; $("bq-code-msg").textContent = ""; majPanier(); $("bq-code").focus(); });
   $("bq-payer").addEventListener("click", function () {
     var b = $("bq-payer"), m = $("bq-msg"); b.disabled = true; m.textContent = T.ouverture;
-    fetch(SB + "/functions/v1/boutique", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "commander", lignes: P.map(function (l) { return { id: l.id, taille: l.taille, couleur: l.couleur, qte: l.qte, design: l.design || "" }; }),
-        livraison: dlg.querySelector('input[name="bq-liv"]:checked').value, accepte_cgv: $("bq-cgv").checked, retour: EN ? "boutique_en" : "boutique" }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.ok && j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
-        if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
-        throw new Error(T.E[j.error] || T.erreur);
-      }); }, function () { throw new Error(T.reseau); })
-      .catch(function (e) { m.textContent = e.message; b.disabled = !V.actif; });
+    appel({ action: "commander", lignes: lignesServeur(), livraison: dlg.querySelector('input[name="bq-liv"]:checked').value, accepte_cgv: $("bq-cgv").checked,
+      retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }).then(function (j) {
+      if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
+      if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
+      if (j.error === "PROMO") { PROMO = null; $("bq-code-msg").textContent = T.E.PROMO; majPanier(); }
+      m.textContent = j.error === "RESEAU" ? T.reseau : T.E[j.error] || T.erreur; b.disabled = !V.actif;
+    });
   });
+  document.querySelectorAll("[data-bq-fermer]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
+  [fiche, dlg].forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
+
+  /* ---------- Suivi de commande (retour de paiement, lien du mail) ---------- */
+  var dSuivi = el("dialog", "bq-dlg bq-suivi"), zS = el("div", "bq-suivi-z"), xS = el("button", "bq-fermer", "×");
+  xS.type = "button"; xS.setAttribute("aria-label", EN ? "Close" : "Fermer"); xS.addEventListener("click", function () { dSuivi.close(); });
+  dSuivi.setAttribute("aria-labelledby", "bq-suivi-h"); dSuivi.append(xS, zS); page.append(dSuivi);
+  dSuivi.addEventListener("click", function (e) { if (e.target === dSuivi) dSuivi.close(); });
+  var ETAPES = ["payee", "fournisseur", "marquage", "expediee"];
+  function ouvrirSuivi(session, essai) {
+    zS.textContent = ""; zS.append(el("h2", null, T.suivi), el("p", "bq-aide", T.suiviAttente)); zS.firstChild.id = "bq-suivi-h";
+    if (!dSuivi.open) dSuivi.showModal();
+    appel({ action: "suivi", session: session }).then(function (j) {
+      if (j.ok) return rendreSuivi(j.commande, session);
+      if (j.statusHttp === 404 && (essai || 0) < 5) { setTimeout(function () { ouvrirSuivi(session, (essai || 0) + 1); }, 2000); return; }   // Stripe prévient le serveur quelques secondes après le paiement
+      zS.lastChild.textContent = j.error === "RESEAU" ? T.reseau : T.suiviIntrouvable;
+    });
+  }
+  function rendreSuivi(cmd, session) {
+    zS.textContent = "";
+    var h = el("h2", null, T.suivi); h.id = "bq-suivi-h"; zS.append(h, el("p", "bq-aide", T.suiviDu + date(cmd.cree_le)));
+    if (cmd.statut === "remboursee" || cmd.statut === "remboursee_partiel") zS.append(el("p", "bq-alerte", T.rembourse));
+    else if (cmd.statut === "contestee") zS.append(el("p", "bq-alerte", T.conteste));
+    else {
+      var ol = el("ol", "bq-etapes"), rang = Math.max(0, ETAPES.indexOf(cmd.statut === "remise" ? "expediee" : cmd.statut)), fini = rang === ETAPES.length - 1;
+      T.etapes.forEach(function (t, i) { var li = el("li", i < rang || fini ? "fait" : i === rang ? "en-cours" : null, t); if (i === rang) li.setAttribute("aria-current", "step"); ol.append(li); });
+      zS.append(ol);
+      if (cmd.lien_suivi) { var a2 = el("a", "btn btn-gold", T.suivreColis); a2.href = cmd.lien_suivi; a2.target = "_blank"; a2.rel = "noopener"; zS.append(a2, el("p", "bq-aide", (cmd.transporteur === "colissimo" ? "Colissimo" : "Mondial Relay") + " · " + cmd.suivi)); }
+      else if (cmd.expedition) zS.append(el("p", "bq-aide", T.expAuPlusTard.replace("{d}", date(cmd.expedition))));
+    }
+    var ul = el("ul", "bq-suivi-lignes");
+    (cmd.lignes || []).forEach(function (l) {
+      var a = PAR_ID[l.id], li = el("li");
+      li.append(el("b", null, l.qte + " × " + (a ? nom(a) : l.nom)), el("span", null, [l.couleur && COUL[l.couleur] ? coul(l.couleur) : "", l.design ? "design " + l.design : "", l.coupe ? (EN ? coupeTxt(l.coupe).toLowerCase() + "'s fit" : "coupe " + coupeTxt(l.coupe).toLowerCase()) : "", l.taille ? (EN ? "size " : "taille ") + l.taille : ""].filter(Boolean).join(" · ")));
+      ul.append(li);
+    });
+    zS.append(ul, el("p", "bq-suivi-total", T.total + (EN ? ": " : " : ") + eur(cmd.total)));
+    var lien = location.origin + location.pathname + "?suivi=" + encodeURIComponent(session);
+    var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
+  }
 
   /* ---------- Démarrage ---------- */
-  var retour = /[?&]commande=(merci|annule)\b/.exec(location.search);
-  if (retour) {
+  var q0 = new URLSearchParams(location.search);
+  var retour = q0.get("commande"), sessionRetour = q0.get("session"), sessionSuivi = q0.get("suivi");
+  if (retour === "merci" || retour === "annule" || sessionSuivi) {
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    if (retour[1] === "merci") { P = []; garder(); }
-    var info = $("bq-info"); info.textContent = retour[1] === "merci" ? T.merci : T.annule; info.hidden = false;
+    if (retour === "merci") { P = []; garder(); }
+    if (retour) { var info = $("bq-info"); info.textContent = retour === "merci" ? T.merci : T.annule; info.hidden = false; }
   }
   dessinerGrille(); majPanier();
-  var lien = new URLSearchParams(location.search);
-  vente.then(function () { if (PAR_ID[lien.get("article")]) ouvrirFiche(lien.get("article"), lien.get("color")); });
+  vente.then(function () {
+    if (V.actif) fichesGoogle();
+    $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
+    majPanier();
+    var s = retour === "merci" ? sessionRetour : sessionSuivi;
+    if (s && /^cs_[A-Za-z0-9_]{2,200}$/.test(s)) ouvrirSuivi(s, 0);
+    else if (PAR_ID[q0.get("article")]) ouvrirFiche(q0.get("article"), q0.get("color"));
+  });
   // Fiches produit pour Google (prix, disponibilité) : ajoutées seulement quand la vente est ouverte et que l'article a un vrai prix.
   function fichesGoogle() {
     var liste = A.filter(function (a) { return enVente(a) && a.prix != null; }).map(function (a) {
@@ -495,9 +810,4 @@
     sc.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: liste.map(function (p, i) { return { "@type": "ListItem", position: i + 1, item: p }; }) });
     document.head.appendChild(sc);
   }
-  vente.then(function () {
-    if (V.actif) fichesGoogle();
-    $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
-    majPanier();
-  });
 })();
