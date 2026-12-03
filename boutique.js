@@ -254,14 +254,15 @@
     }
     lien.append(im, dos);
     lien.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
-    // Texte façon grande boutique : statut, nom, catégorie, nombre de coloris, prix.
+    // Texte façon grande boutique : statut, nom, désignation (loi de 1994), une seule ligne designs + coloris, prix.
+    // La description complète vit dans la fiche : sur la carte elle finissait coupée en plein mot (b196).
     var tx = el("div", "bq-txt");
     tx.append(el("span", "bq-statut" + (a.drop === 1 ? " ok" : ""), badge(a)));
     var n = el("button", "bq-nom", nom(a)); n.type = "button"; n.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
     tx.append(n, el("span", "bq-cat", type(a)));
-    tx.append(el("span", "bq-desc", (EN ? a.en : a.fr)[1]));
-    if (VDESIGNS[a.id]) tx.append(el("span", "bq-cat bq-nbdesigns", Object.keys(VDESIGNS[a.id]).length + (EN ? " back designs to choose from" : " designs au choix")));
-    tx.append(el("span", "bq-cat", a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0])));
+    var meta = a.couleurs.length > 1 ? a.couleurs.length + (EN ? " colours" : " coloris") : coul(a.couleurs[0]);
+    if (VDESIGNS[a.id]) meta = Object.keys(VDESIGNS[a.id]).length + " designs · " + meta;
+    tx.append(el("span", "bq-cat bq-nbdesigns", meta));
     var px = el("span", "bq-prix", eur(prixDe(a, choix))); if (a.avant) px.append(" ", el("s", null, eur(a.avant)));
     if (a.couleurs.length > 1) {
       var pa = el("div", "bq-pastilles"); pa.setAttribute("role", "group"); pa.setAttribute("aria-label", EN ? "Colours" : "Coloris");

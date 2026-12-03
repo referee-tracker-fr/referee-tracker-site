@@ -823,6 +823,10 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq{background:radial-gradient(55% 34% at 88% 2%,rgba(23,56,110,.10),transparent 60%),radial-gradient(45% 30% at 6% 26%,rgba(245,180,0,.08),transparent 60%),var(--canvas);color:var(--encre)}
 .bq .btn{padding:14px 26px;font-weight:700}
 .bq :focus-visible{outline:2px solid var(--marque);outline-offset:3px}
+/* b196 — plus rien ne se marche dessus : bandeau du site opaque au-dessus du magasin clair (fini le texte qui
+   transparaît derrière), et les sections visées par les ancres s'arrêtent sous le bandeau et la barre des rayons. */
+body:has(.bq) .top{background:#060D1F;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.08)}
+.bq .bq-sec{scroll-margin-top:152px}
 /* haut de page : vitrine produit — gros titre italique à gauche, vraies photos produit posées à droite sur fond marine */
 .bq-hero{margin:0;padding:128px 0 60px;position:relative;background:radial-gradient(100% 130% at 88% -10%,#17386E 0%,#0A1F44 45%,#060D1F 100%)}
 .bq-hero-g{display:grid;grid-template-columns:1.08fr 1fr;gap:28px;align-items:center}
@@ -833,47 +837,51 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-hero-cta{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
 .bq-hero-p{position:relative;height:clamp(300px,34vw,440px)}
 .bq-hero-p img{position:absolute;background:#fff;border-radius:16px;padding:10px;object-fit:contain;box-shadow:0 30px 70px rgba(2,6,18,.55)}
-.bq-hero-p img:nth-child(1){left:0;top:4%;width:56%;height:82%;transform:rotate(-4deg)}
-.bq-hero-p img:nth-child(2){right:1%;top:0;width:42%;height:44%;transform:rotate(3deg)}
-.bq-hero-p img:nth-child(3){right:14%;bottom:0;width:30%;height:52%;transform:rotate(6deg)}
+.bq-hero-p img:nth-child(1){left:0;top:4%;width:56%;height:82%;transform:rotate(-2.5deg)}
+.bq-hero-p img:nth-child(2){right:1%;top:0;width:40%;height:44%;transform:rotate(2deg)}
+.bq-hero-p img:nth-child(3){right:12%;bottom:0;width:29%;height:52%;transform:rotate(3.5deg)}
 @media (max-width:900px){.bq-hero{padding:104px 0 44px}.bq-hero-g{grid-template-columns:1fr;gap:30px}.bq-hero-p{height:300px;max-width:440px}}
-/* réassurance : pastilles en verre léger sous le héros */
+/* réassurance : cartes blanches nettes sous le héros (plus de verre flou : rien ne transparaît) */
 .bq-garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px auto 0;padding:0 20px;position:relative;z-index:3}
-.bq-garanties li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
-.bq-garanties svg{flex:none;width:22px;height:22px;color:var(--encre)}
-.bq-garanties span{display:flex;flex-direction:column;font-size:.82rem;color:var(--gris);line-height:1.35}.bq-garanties b{color:var(--encre);font-size:.9rem}
+.bq-garanties li{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--trait);box-shadow:0 10px 30px rgba(10,31,68,.08)}
+.bq-garanties svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--encre)}
+.bq-garanties span{display:flex;flex-direction:column;gap:1px;font-size:.82rem;color:var(--gris);line-height:1.4}.bq-garanties b{color:var(--encre);font-size:.9rem;line-height:1.3}
+@media (max-width:640px){.bq-garanties{gap:8px;padding:0 14px}.bq-garanties li{flex-direction:column;gap:8px;padding:13px 12px}.bq-garanties b{font-size:.84rem}.bq-garanties span{font-size:.78rem}}
 .bq-info,.bq-etat{max-width:620px;margin:32px auto 0;padding:12px 16px;border-radius:10px;text-align:center;font-size:.92rem;background:#FFF6DC;border:1px solid #F0D98A;color:var(--encre)}
 .bq-etat[hidden],.bq-info[hidden]{display:none}
 /* sections */
-.bq-sec{margin:64px 0 0;padding:0}
-.bq-sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.bq-sec{margin:84px 0 0;padding:0}
+.bq-sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .bq-sec-t h2{margin:0;font:italic 800 clamp(1.5rem,2.8vw,2.1rem)/1.15 var(--font);letter-spacing:-.015em;text-transform:uppercase;color:var(--encre)}.bq-sec-t p{margin:0;color:var(--gris)}
-.bq-drop{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 14px}
-/* rayons : barre d'ancres collante en verre dépoli (liquid glass) */
-.bq-cats{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 10px;position:sticky;top:78px;z-index:30;padding:8px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 36px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);width:fit-content;max-width:100%}
-.bq-cats a{font:600 14px/1 var(--font);color:var(--encre);text-decoration:none;padding:10px 16px;border-radius:999px;transition:background .2s}
-.bq-cats a:hover{background:rgba(10,31,68,.08)}
-.bq-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 14px}
+.bq-drop{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 18px}
+/* rayons : bande opaque pleine largeur (le verre dépoli laissait transparaître les produits), collée sous le bandeau.
+   Le contenu disparaît derrière une bande nette au lieu de défiler autour d'une pastille. */
+.bq-cats{display:flex;justify-content:center;gap:4px;margin:44px 0 0;position:sticky;top:70px;z-index:30;padding:10px 6px;border-radius:16px;background:#fff;border:1px solid var(--trait);box-shadow:0 10px 26px rgba(10,31,68,.08);width:100%;overflow-x:auto;scrollbar-width:none}   /* top:70 = 2px glissés sous le bandeau opaque : aucun jour entre les deux */
+.bq-cats::-webkit-scrollbar{display:none}
+.bq-cats a{flex:none;font:600 14px/1 var(--font);color:var(--encre);text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.bq-cats a:hover{background:rgba(10,31,68,.07)}
+@media (max-width:700px){.bq-cats{position:static;margin:36px 0 0;border-radius:14px;border-top:1px solid var(--trait);justify-content:flex-start}}
+.bq-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 18px}
 .bq-carte{display:flex;flex-direction:column;min-width:0}
-.bq-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--trait);border-radius:14px;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s}
-@media (hover:hover){.bq-carte:hover .bq-img{transform:translateY(-4px);box-shadow:0 18px 44px rgba(10,31,68,.14)}}
-.bq-img img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:opacity .3s}
+.bq-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--trait);border-radius:14px;background:#fff;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.bq-img img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.bq-carte:hover .bq-img{border-color:#CBD0DB}.bq-carte:hover .bq-img img{transform:scale(1.045)}}
 .bq-img .dos{opacity:0}
 @media (hover:hover){.bq-img:hover .dos:not([hidden]){opacity:1}.bq-img:hover:has(.dos:not([hidden])) img:first-child{opacity:0}}
-.bq-txt{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0}
-.bq-statut{font-size:.85rem;font-weight:600;color:var(--gris)}.bq-statut.ok{color:#9A6B00}
-.bq-nom{padding:0;border:0;background:none;color:var(--encre);font:700 1rem var(--font);text-align:left;cursor:pointer}
+.bq-txt{display:flex;flex-direction:column;gap:3px;padding:12px 2px 0}
+.bq-statut{font-size:.8rem;font-weight:600;color:#8A92A3}.bq-statut.ok{color:#9A6B00}
+.bq-nom{padding:0;border:0;background:none;color:var(--encre);font:700 1.02rem var(--font);text-align:left;cursor:pointer}
 .bq-nom:hover{text-decoration:underline;text-underline-offset:3px}
-.bq-cat{font-size:.9rem;color:var(--gris)}
-.bq-desc{margin:4px 0 2px;font-size:.88rem;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bq-prix{margin-top:8px;font-weight:700;color:var(--encre)}.bq-prix s{color:var(--gris);font-weight:400;margin-left:6px}
-.bq-pastilles{display:flex;gap:8px;margin-top:8px}
-.bq-pastilles button{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid rgba(10,31,68,.3);cursor:pointer}
+.bq-cat{font-size:.86rem;color:var(--gris)}
+.bq-desc{display:none}   /* la description vit dans la fiche : sur la carte elle finissait coupée en plein mot */
+.bq-prix{margin-top:9px;font:800 1.02rem var(--font);color:var(--encre)}.bq-prix s{color:var(--gris);font-weight:400;margin-left:6px}
+.bq-pastilles{display:flex;gap:8px;margin-top:9px}
+.bq-pastilles button{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(10,31,68,.28);box-shadow:inset 0 0 0 2px #fff;cursor:pointer}
 .bq-pastilles button[aria-pressed="true"]{outline:1.5px solid var(--encre);outline-offset:2px}
 .bq-note{max-width:720px;margin:56px auto 0;padding-bottom:64px;text-align:center;font-size:.86rem;color:var(--gris)}
-/* bande signature : compacte, en verre clair */
-.bq-feature{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin:56px auto 0;max-width:760px;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(10,31,68,.10),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
-.bq-feature-i img{display:block;width:100%;border-radius:12px}
+/* bande signature : carte blanche compacte (plus de verre), image carrée bien cadrée */
+.bq-feature{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin:72px auto 0;max-width:760px;padding:18px 22px;border-radius:18px;background:#fff;border:1px solid var(--trait);box-shadow:0 12px 34px rgba(10,31,68,.09)}
+.bq-feature-i img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--tuile)}   /* height:auto : sinon l'attribut height de l'image gagne et la gourde sortait de sa carte */
 .bq-feature-t h2{margin:0 0 6px;font:italic 800 1.25rem/1.1 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:var(--encre)}
 .bq-feature-t>p{margin:0 0 4px;color:var(--gris);line-height:1.55;font-size:.95rem}
 .bq-feature-p{font-weight:800;font-size:1.05rem;color:var(--encre);margin:6px 0 10px!important}
@@ -884,7 +892,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-bande-t h2{margin:0 0 6px;font:italic 800 clamp(1.4rem,2.6vw,1.9rem)/1.15 var(--font);letter-spacing:-.015em;text-transform:uppercase;color:var(--encre)}
 .bq-bande-t p{margin:0 0 18px;color:var(--gris)}
 .bq-bande-i{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.bq-bande-i img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:16px;background:#fff;border:1px solid var(--trait)}
+.bq-bande-i img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:16px;background:#fff;border:1px solid var(--trait)}
 @media (max-width:700px){.bq-bande-i{grid-template-columns:repeat(2,1fr)}}
 .bq-ouvrir{position:fixed;right:16px;bottom:16px;z-index:50;padding:14px 22px}.bq-ouvrir[hidden]{display:none}
 .bq-ouvrir span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:#111;color:var(--gold2);font-size:13px}
@@ -898,7 +906,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-fermer{position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:999px;border:0;background:var(--tuile2);color:var(--encre);font-size:24px;line-height:1;cursor:pointer}
 .bq-fiche{display:grid;grid-template-columns:1.25fr 1fr}
 .bq-galerie{display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff}
-.bq-fiche-img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:4%;box-sizing:border-box}
+.bq-fiche-img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:4%;box-sizing:border-box}
 .bq-vues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .bq-vue{padding:0;border:1px solid var(--trait);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;aspect-ratio:1}
 .bq-vue img{display:block;width:100%;height:100%;object-fit:contain}
@@ -972,9 +980,11 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .bq-msg{min-height:0;font-size:.9rem;color:#A35200;margin:8px 0 0}.bq-msg:empty{display:none}
 .bq-secu{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:.8rem;color:var(--gris)}.bq-secu svg{width:14px;height:14px}
 .bq-seuil{margin:0}
-@media (max-width:900px){.bq-garanties{grid-template-columns:1fr 1fr;gap:8px 16px}.bq-grille,.bq-drop{grid-template-columns:1fr 1fr;gap:30px 10px}
+@media (max-width:900px){.bq-garanties{grid-template-columns:1fr 1fr;gap:10px}.bq-grille,.bq-drop{grid-template-columns:1fr 1fr;gap:34px 12px}
+  .bq-sec{margin:60px 0 0}.bq .bq-intro{margin:36px auto 0;text-align:left;font-size:.95rem}
   .bq-fiche{grid-template-columns:1fr}.bq-fiche-c{padding:8px 18px 28px}}
-@media (max-width:560px){.bq-nom{font-size:.95rem}.bq-cat{font-size:.88rem}
+@media (max-width:560px){.bq-nom{font-size:.95rem}.bq-cat{font-size:.84rem}
+  .bq-statut{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bq-hero-cta .btn{flex:1;justify-content:center}.bq-couleurs label>span[aria-hidden]{width:60px;height:60px}}
 .bq-dlg .bq-statut.ok{color:#A35200}.bq-dlg .bq-statut{color:var(--gris)}
 .bq-infos{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--tuile);font-size:.86rem;color:var(--encre)}.bq-infos li{padding:2px 0}
