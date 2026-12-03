@@ -1,4 +1,7 @@
 // Sert les fichiers du site et ajoute les en-têtes de sécurité (impossibles sur GitHub Pages).
+// 03/12/2026 : pages produits de la boutique (/boutique/<id>/, /en/shop/<id>/), plan des produits et flux Google (boutique-pages.js).
+import { routeBoutique } from "./boutique-pages.js";
+
 const ENTETES = {
   "X-Frame-Options": "DENY",
   "Content-Security-Policy": "frame-ancestors 'none'",
@@ -16,9 +19,13 @@ export default {
       u.hostname = "www.referee-tracker.fr";
       return Response.redirect(u.toString(), 301);
     }
+    // Boutique : pages produits écrites à la volée d'après le catalogue. En cas de souci, on retombe sur le site normal.
+    let r = null;
+    try { r = await routeBoutique(u, env, fetch); } catch (e) { r = null; }
+    if (r && r.status >= 300 && r.status < 400) return r;
     // Dossier (/, /en/, /guides/…) : on sert son index.html, sans changer l'adresse.
     const chemin = u.pathname.endsWith("/") ? u.pathname + "index.html" : u.pathname;
-    let r = await env.ASSETS.fetch(new URL(chemin, u), req);
+    if (!r) r = await env.ASSETS.fetch(new URL(chemin, u), req);
     let statut = r.status;
     if (statut === 404 && !u.pathname.endsWith("/") && !u.pathname.split("/").pop().includes(".")) {
       // /guides -> /guides/ (comme GitHub Pages)

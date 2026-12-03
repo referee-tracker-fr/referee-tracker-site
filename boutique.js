@@ -9,6 +9,9 @@
   var page = document.querySelector(".bq");
   if (!page) return;
   var EN = page.dataset.lang === "en";
+  // Adresse propre de chaque produit (/boutique/<id>/) : servie par le worker du site en ligne seulement.
+  var RACINE = EN ? "/en/shop/" : "/boutique/", PROPRE = location.hostname === "www.referee-tracker.fr";
+  function urlProduit(id) { return RACINE + id + "/"; }
   var SB = "https://jlstedchnmdteazuqbly.supabase.co";
   var CLE = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb"; // clé publique (publishable) : pas un secret
   var IMG = "/img/boutique/";
@@ -382,7 +385,7 @@
     guideAide: "Garment measurements laid flat, from the maker, in cm. Lay a garment that fits you well on a table and compare. Between two sizes, take the larger one.",
     guideAbsent: "The maker does not publish a size chart for this model: take your usual size.", photoHomme: "Photos show the men's model; the women's model has a more fitted cut.",
     matiere: "Material and fit", entretien: "Care", livraisonRetours: "Delivery and returns", carac: "Specifications",
-    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ". Pickup point €4.49 or home delivery €7.49, free pickup point from €59. 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
+    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ", delivered within 7 days of shipping at the latest. Pickup point €4.49 or home delivery €7.49, free pickup point from €59. 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total", remise: "Promo code",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping. You enter your pickup point on the payment page."], domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
     offert: "free", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
@@ -396,6 +399,14 @@
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to contact@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     rembourse: "This order has been refunded.", conteste: "A payment dispute is open on this order.", garderLien: "Keep this link to follow your order:",
+    livAuPlusTard: "Delivered by {d} at the latest.", reference: "Order reference:",
+    retTitre: "Withdraw from your order", retIntro: "You have 14 days after receiving your order to withdraw, without giving a reason. You will receive an acknowledgement by email right away.",
+    retBouton: "Withdraw from the contract here", retRef: "Order reference (in your confirmation email)", retEmail: "Email address used for the order", retArticles: "Items concerned",
+    retMessage: "Message (optional)", retConfirmer: "Confirm withdrawal", retEnvoi: "Sending…", retErrRef: "Enter the order reference, for example TT-A1B2C3.",
+    retErrEmail: "Enter the email address used for the order.", retErrArticles: "Tick at least one item.", retMerciTitre: "Withdrawal received",
+    retMerci: "Your withdrawal from order {ref} was received on {d}.", retMail: "An acknowledgement has been sent to you by email, with the return address. Return the items within 14 days; we refund you within 14 days.",
+    retPasMail: "Our email could not be sent: keep this page and write to contact@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
+    retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to contact@referee-tracker.fr.",
     voir: "View", aria: "Open the cart"
   } : {
     bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
@@ -404,7 +415,7 @@
     guideAide: "Mesures du vêtement posé à plat, données par le fabricant, en cm. Pose sur une table un vêtement qui te va bien et compare. Entre deux tailles, prends la plus grande.",
     guideAbsent: "Le fabricant ne publie pas de tableau pour ce modèle : prends ta taille habituelle.", photoHomme: "Photos du modèle homme ; le modèle femme a une coupe plus ajustée.",
     matiere: "Matière et coupe", entretien: "Entretien", livraisonRetours: "Livraison et retours", carac: "Caractéristiques",
-    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ". Point relais 4,49 € ou domicile 7,49 €, point relais offert dès 59 €. 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
+    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ", livré au plus tard 7 jours après l'expédition. Point relais 4,49 € ou domicile 7,49 €, point relais offert dès 59 €. 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total", remise: "Code promo",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition. Tu indiques ton point relais sur la page de paiement."], domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
@@ -418,6 +429,14 @@
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à contact@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     rembourse: "Cette commande a été remboursée.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Garde ce lien pour suivre ta commande :",
+    livAuPlusTard: "Livraison au plus tard le {d}.", reference: "Référence de commande :",
+    retTitre: "Se rétracter d'une commande", retIntro: "Tu as 14 jours après la réception pour te rétracter, sans donner de motif. Tu reçois aussitôt un accusé de réception par e-mail.",
+    retBouton: "Me rétracter du contrat", retRef: "Référence de commande (dans ton e-mail de confirmation)", retEmail: "Adresse e-mail de la commande", retArticles: "Articles concernés",
+    retMessage: "Message (facultatif)", retConfirmer: "Confirmer la rétractation", retEnvoi: "Envoi…", retErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.",
+    retErrEmail: "Indique l'adresse e-mail utilisée pour la commande.", retErrArticles: "Coche au moins un article.", retMerciTitre: "Rétractation reçue",
+    retMerci: "Ta rétractation pour la commande {ref} a été reçue le {d}.", retMail: "Un accusé de réception t'a été envoyé par e-mail, avec l'adresse de retour. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.",
+    retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à contact@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
+    retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à contact@referee-tracker.fr.",
     voir: "Voir", aria: "Ouvrir le panier"
   };
 
@@ -498,7 +517,10 @@
     if (a.drop !== 1) lien.append(el("span", "bq-statut", a.drop === 0 ? T.bientot : T.drop2));
     lien.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
     var tx = el("div", "bq-txt");
-    var n = el("button", "bq-nom", nom(a)); n.type = "button"; n.addEventListener("click", function () { ouvrirFiche(a.id, choix); });
+    // Le nom est un vrai lien vers la page du produit (/boutique/<id>/, servie par le worker) : Google peut le suivre.
+    // Clic simple : la fiche s'ouvre sur place ; Ctrl/Cmd-clic ou clic molette : nouvel onglet, comme un lien normal.
+    var n = el("a", "bq-nom", nom(a)); n.href = urlProduit(a.id);
+    n.addEventListener("click", function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; e.preventDefault(); ouvrirFiche(a.id, choix); });
     tx.append(n, el("span", "bq-cat", type(a)));
     var meta = [];
     if (VDESIGNS[a.id]) meta.push(Object.keys(VDESIGNS[a.id]).length + " designs");
@@ -539,9 +561,11 @@
     var d = el("details", "bq-pli"); d.open = !!ouvert; d.append(el("summary", null, titre));
     var b = el("div", "bq-pli-c"); contenu.forEach(function (x) { b.append(typeof x === "string" ? el("p", null, x) : x); }); d.append(b); return d;
   }
-  function ouvrirFiche(id, couleur) {
+  function ouvrirFiche(id, couleur, taille) {
     var a = PAR_ID[id], z = $("bq-fiche-z"); z.textContent = "";
     var E = { c: a.couleurs.indexOf(couleur) >= 0 ? couleur : a.couleurs[0], d: premierDesign(a), k: aCoupes(a) ? "H" : "", t: "", q: 1 };
+    // Taille présélectionnée par l'adresse (?size=M, liens Google Shopping) ; une taille du seul modèle femme bascule sur la coupe femme.
+    if (taille) { if (taillesDe(a, E.k).indexOf(taille) >= 0) E.t = taille; else if (aCoupes(a) && taillesDe(a, "F").indexOf(taille) >= 0) { E.k = "F"; E.t = taille; } }
     var bloque = a.drop === 0 || (V.actif && !enVente(a));
     // galerie : la pièce sur sa vitrine claire, vignettes dessous
     var gal = el("div", "bq-galerie"), scene = el("div", "bq-scene"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
@@ -697,11 +721,18 @@
     dessinerTailles(); rendre();
     fiche.showModal(); z.scrollTop = 0; fiche.scrollTop = 0;
   }
-  // Lien partageable : ?article=hoodie-arch&color=noir (retiré à la fermeture).
+  // Lien partageable. En ligne (www) : l'adresse propre du produit, /boutique/hoodie-arch/?color=noir, servie par le worker
+  // avec une page complète pour Google ; ailleurs (essais en local, secours GitHub Pages) : ?article=hoodie-arch&color=noir.
   function lienPartage(id, c) {
-    try { var u = new URL(location.href); if (id) { u.searchParams.set("article", id); u.searchParams.set("color", c); } else { u.searchParams.delete("article"); u.searchParams.delete("color"); } history.replaceState(null, "", u.pathname + u.search); } catch (e) {}
+    try {
+      if (PROPRE) { history.replaceState(null, "", id ? urlProduit(id) + (c ? "?color=" + encodeURIComponent(c) : "") : RACINE); return; }
+      var u = new URL(location.href); if (id) { u.searchParams.set("article", id); u.searchParams.set("color", c); } else { u.searchParams.delete("article"); u.searchParams.delete("color"); } history.replaceState(null, "", u.pathname + u.search);
+    } catch (e) {}
   }
-  fiche.addEventListener("close", function () { lienPartage(null); });
+  fiche.addEventListener("close", function () {
+    lienPartage(null);
+    var ssr = document.querySelector(".bq-ssr"); if (ssr) ssr.remove();   // résumé du produit écrit par le worker pour Google : plus utile une fois la fiche fermée
+  });
 
   /* ---------- Panier et commande ---------- */
   var dlg = $("bq-panier"), bouton = $("bq-ouvrir");
@@ -742,7 +773,7 @@
       var k = l.querySelector("input").value, g = GRILLE[k];
       l.hidden = !g; if (g) l.querySelector(".bq-lp").textContent = g[haut] === 0 ? T.offert : eur(g[haut]);
     });
-    var ex = $("bq-exp"); ex.hidden = !V.expedition; if (V.expedition) ex.textContent = (EN ? "Shipped by " : "Expédition au plus tard le ") + date(V.expedition) + (EN ? ", then 3 to 5 days of transport." : ", puis 3 à 5 jours de transport.");
+    var ex = $("bq-exp"); ex.hidden = !V.expedition; if (V.expedition) ex.textContent = (EN ? "Shipped by " : "Expédition au plus tard le ") + date(V.expedition) + (EN ? ", delivered by " : ", livraison au plus tard le ") + date(plus7(V.expedition)) + ".";
     $("bq-barre").style.width = Math.min(100, Math.round(st / GRILLE.seuil * 100)) + "%";
     $("bq-jauge").classList.toggle("ok", st >= GRILLE.seuil);
     $("bq-seuil").textContent = !GRILLE.relais ? "" : st >= GRILLE.seuil ? T.seuilOk : T.seuilReste.replace("{p}", eur(GRILLE.seuil - st));
@@ -812,8 +843,9 @@
       T.etapes.forEach(function (t, i) { var li = el("li", i < rang || fini ? "fait" : i === rang ? "en-cours" : null, t); if (i === rang) li.setAttribute("aria-current", "step"); ol.append(li); });
       zS.append(ol);
       if (cmd.lien_suivi) { var a2 = el("a", "btn btn-gold", T.suivreColis); a2.href = cmd.lien_suivi; a2.target = "_blank"; a2.rel = "noopener"; zS.append(a2, el("p", "bq-aide", (cmd.transporteur === "colissimo" ? "Colissimo" : "Mondial Relay") + " · " + cmd.suivi)); }
-      else if (cmd.expedition) zS.append(el("p", "bq-aide", T.expAuPlusTard.replace("{d}", date(cmd.expedition))));
+      else if (cmd.expedition) zS.append(el("p", "bq-aide", T.expAuPlusTard.replace("{d}", date(cmd.expedition)) + " " + T.livAuPlusTard.replace("{d}", date(cmd.livraison_max || plus7(cmd.expedition)))));
     }
+    if (cmd.reference) zS.append(el("p", "bq-aide", T.reference + " " + cmd.reference));
     var ul = el("ul", "bq-suivi-lignes");
     (cmd.lignes || []).forEach(function (l) {
       var a = PAR_ID[l.id], li = el("li");
@@ -821,12 +853,70 @@
       ul.append(li);
     });
     zS.append(ul, el("p", "bq-suivi-total", T.total + (EN ? ": " : " : ") + eur(cmd.total)));
-    var lien = location.origin + location.pathname + "?suivi=" + encodeURIComponent(session);
+    var lien = location.origin + RACINE + "?suivi=" + encodeURIComponent(session);
     var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
+    if (cmd.retractation_le) zS.append(el("p", "bq-ok", T.retDejaLe.replace("{d}", new Date(cmd.retractation_le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" }))));
+    else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0) zS.append(formRetractation(cmd, session));
   }
+  function plus7(j) { var d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10); }
+
+  /* ---------- Rétractation en ligne (obligatoire depuis le 19/06/2026, C. conso L221-21) ----------
+     Depuis la page de suivi (commande connue), ou par la référence TT-XXXXXX et l'e-mail de la commande (lien « Me rétracter d'une
+     commande » de la boutique). Le serveur envoie aussitôt un accusé de réception daté par mail et prévient Clément. */
+  function formRetractation(cmd, session) {
+    var box = el("section", "bq-retract"); box.setAttribute("aria-labelledby", "bq-retract-h");
+    var h = el("h3", null, T.retTitre); h.id = "bq-retract-h"; box.append(h, el("p", "bq-aide", T.retIntro));
+    var ouvrir = el("button", "btn btn-ghost bq-retract-b", T.retBouton); ouvrir.type = "button"; box.append(ouvrir);
+    function formulaire() {
+      ouvrir.remove();
+      var f = el("form", "bq-retract-f"); f.noValidate = true;
+      var refIn = null, mail = el("input"), msg = el("textarea"), choix = [];
+      if (!session) { var lr = el("label", null, T.retRef); refIn = el("input"); refIn.placeholder = "TT-XXXXXX"; refIn.autocomplete = "off"; refIn.maxLength = 12; lr.append(refIn); f.append(lr); }
+      var le = el("label", null, T.retEmail); mail.type = "email"; mail.autocomplete = "email"; mail.maxLength = 200; le.append(mail); f.append(le);
+      if (cmd && (cmd.lignes || []).length > 1) {
+        var fs = el("fieldset"); fs.append(el("legend", null, T.retArticles));
+        cmd.lignes.forEach(function (l, i) { var lab = el("label", "bq-retract-c"), cb = el("input"); cb.type = "checkbox"; cb.checked = true; cb.value = String(i); choix.push(cb);
+          lab.append(cb, el("span", null, l.qte + " × " + (PAR_ID[l.id] ? nom(PAR_ID[l.id]) : l.nom) + (l.taille ? " · " + l.taille : ""))); fs.append(lab); });
+        f.append(fs);
+      }
+      var lm = el("label", null, T.retMessage); msg.rows = 2; msg.maxLength = 500; lm.append(msg); f.append(lm);
+      var ok = el("button", "btn btn-gold", T.retConfirmer); ok.type = "submit";
+      var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
+      f.append(ok, info); box.append(f); (refIn || mail).focus();
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); info.textContent = "";
+        if (refIn && !/^\s*(TT[-\s]?)?[A-Za-z0-9_]{6}\s*$/i.test(refIn.value)) { info.textContent = T.retErrRef; refIn.focus(); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim())) { info.textContent = T.retErrEmail; mail.focus(); return; }
+        var arts = choix.filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); });
+        if (choix.length && !arts.length) { info.textContent = T.retErrArticles; return; }
+        ok.disabled = true; info.textContent = T.retEnvoi;
+        appel({ action: "retractation", session: session || "", reference: refIn ? refIn.value.trim() : "", email: mail.value.trim(), articles: arts.length === choix.length ? [] : arts, message: msg.value.trim(), confirme: true }).then(function (j) {
+          ok.disabled = false;
+          if (j.ok) {
+            box.textContent = "";
+            var quand = new Date(j.le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" });
+            box.append(el("h3", null, T.retMerciTitre), el("p", "bq-ok", T.retMerci.replace("{ref}", j.reference).replace("{d}", quand)), el("p", "bq-aide", j.mail ? T.retMail : T.retPasMail));
+            return;
+          }
+          info.textContent = j.error === "INCONNUE" ? T.retInconnue : j.error === "DEJA_REMBOURSEE" ? T.rembourse : j.error === "DEJA_FAITE" ? T.retDeja : j.error === "RESEAU" ? T.reseau : T.retErreur;
+        });
+      });
+    }
+    ouvrir.addEventListener("click", formulaire);
+    return box;
+  }
+  function ouvrirRetractation() {
+    zS.textContent = ""; var h = el("h2", null, T.retTitre); h.id = "bq-suivi-h"; zS.append(h);
+    var f = formRetractation(null, null); f.querySelector("h3").remove(); zS.append(f); f.querySelector(".bq-retract-b").click();
+    if (!dSuivi.open) dSuivi.showModal();
+  }
+  var lienRet = $("bq-retract-ouvrir");
+  if (lienRet) lienRet.addEventListener("click", function (e) { e.preventDefault(); ouvrirRetractation(); });
 
   /* ---------- Démarrage ---------- */
   var q0 = new URLSearchParams(location.search);
+  // Page produit (/boutique/<id>/ ou /en/shop/<id>/, servie par le worker) : la fiche de ce produit s'ouvre d'elle-même.
+  var mChemin = /^\/(?:boutique|en\/shop)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(location.pathname), idChemin = mChemin ? mChemin[1] : null;
   var retour = q0.get("commande"), sessionRetour = q0.get("session"), sessionSuivi = q0.get("suivi");
   if (retour === "merci" || retour === "annule" || sessionSuivi) {
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
@@ -841,24 +931,17 @@
   var dessine = false;
   Promise.race([Promise.all([vente, catalogue]), new Promise(function (ok) { setTimeout(ok, 3500); })]).then(function () {
     dessine = true; dessinerGrille(); majPanier();
-    if (V.actif) fichesGoogle();
     $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
     majPanier();
     var s = retour === "merci" ? sessionRetour : sessionSuivi;
     if (s && /^cs_[A-Za-z0-9_]{2,200}$/.test(s)) ouvrirSuivi(s, 0);
-    else if (PAR_ID[q0.get("article")]) ouvrirFiche(q0.get("article"), q0.get("color"));
+    else if (q0.get("retractation") !== null) ouvrirRetractation();
+    else if (PAR_ID[q0.get("article") || idChemin]) ouvrirFiche(q0.get("article") || idChemin, q0.get("color"), q0.get("size"));
   });
-  // Fiches produit pour Google (prix, disponibilité) : ajoutées seulement quand la vente est ouverte et que l'article a un vrai prix.
-  function fichesGoogle() {
-    var liste = A.filter(function (a) { return enVente(a) && a.prix != null; }).map(function (a) {
-      return { "@type": "Product", name: nom(a), category: type(a), description: (EN ? a.en : a.fr)[1], image: location.origin + image(a),
-        brand: { "@type": "Brand", name: a.marques ? a.marques.join(" / ") : "Referee Tracker" },
-        offers: { "@type": "Offer", price: (a.prix / 100).toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/" + (a.cat === "equip" ? "InStock" : "MadeToOrder"),
-          url: location.origin + location.pathname + "?article=" + a.id } };
-    });
-    if (!liste.length) return;
-    var sc = document.createElement("script"); sc.type = "application/ld+json";
-    sc.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: liste.map(function (p, i) { return { "@type": "ListItem", position: i + 1, item: p }; }) });
-    document.head.appendChild(sc);
-  }
+  // Bouton du résumé produit écrit par le worker : ouvre la fiche sur place.
+  document.querySelectorAll(".bq-ssr-choisir").forEach(function (b) {
+    b.addEventListener("click", function (e) { if (!PAR_ID[b.dataset.id]) return; e.preventDefault(); ouvrirFiche(b.dataset.id); });
+  });
+  // Données structurées des produits : écrites par le worker dans chaque page produit (/boutique/<id>/), dans le HTML de départ
+  // comme Google le demande (un balisage ajouté par JavaScript est lu moins souvent et moins sûrement pour Shopping).
 })();
