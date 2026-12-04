@@ -2,7 +2,7 @@
    fond marine avec les lignes du terrain (body::before de site.css), cartes bleu nuit à bord fin, Montserrat,
    titres en italique épais comme le logo, or réservé à ce qui fait avancer (boutons, choix actif).
    Les pièces sont posées sur une vitrine claire : les photos fournisseur sont sur fond blanc, le blanc s'y fond (multiply). */
-.bq{--vitrine:#E8ECF3;--muet:#7F8BA6;color:var(--text)}
+.bq{--vitrine:#FFFFFF;--muet:#7F8BA6;color:var(--text)}
 .guide:has(.bq){padding:0}
 body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--line)}   /* bandeau opaque : rien ne transparaît */
 .bq .btn{padding:14px 24px}
@@ -319,3 +319,59 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-relais-l small{color:var(--muet);font-size:.76rem}
 .bq-relais-ok{display:grid;gap:2px;margin:0 0 6px;font-size:.88rem;color:var(--muted)}
 .bq-lien{background:none;border:0;padding:0;color:var(--gold2);font:inherit;font-size:.86rem;text-decoration:underline;cursor:pointer}
+
+/* ===== 05/12 : refonte (fond blanc pur, photos portées, sifflets à l'honneur, fin de page compacte, panier en deux étapes) ===== */
+.bq-hero-p img{object-fit:cover;padding:0;background:#fff}
+.bq-hero-p img:nth-child(1){object-position:50% 20%}
+.bq-ia{grid-column:2;margin:6px 0 0;font-size:.72rem;color:var(--muet);text-align:right}
+.bq-statut-don{background:linear-gradient(90deg,#F0507E,#1F5FBF)!important;color:#fff!important}
+/* encart sifflets */
+.bq-sifflets{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;align-items:center;gap:26px;margin:34px auto 0;padding:18px 26px 18px 18px;border-radius:24px;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.bq-sifflets:hover{border-color:var(--gold2)}
+.bq-sifflets-i{display:block;border-radius:16px;background:#fff;overflow:hidden}
+.bq-sifflets-i img{display:block;width:100%;height:auto}
+.bq-sifflets-t{display:flex;flex-direction:column;gap:10px;color:var(--muted);line-height:1.5}
+.bq-sifflets-t b{font:italic 900 clamp(1.4rem,2.6vw,2rem)/1.05 var(--font);text-transform:uppercase;color:#fff}
+.bq-sifflets-t strong{color:#fff;white-space:nowrap}
+.bq-sifflets-don{padding:10px 14px;border-radius:12px;background:rgba(240,80,126,.12);border:1px solid rgba(240,80,126,.35);color:#fff;font-weight:600;font-size:.92rem}
+.bq-sifflets-cta{align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--gold);color:#0A1F44;font-weight:700;font-size:.92rem}
+/* fin de page : une question + questions fréquentes, puis trois liens */
+.bq-fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 40px;margin:90px 0 0;padding:34px 0 90px;border-top:1px solid var(--line)}
+.bq-fin-q h2{margin:0 0 8px;font:italic 900 1.6rem/1.1 var(--font);text-transform:uppercase;color:#fff}
+.bq-fin-q p{margin:0 0 16px;color:var(--muted)}
+.bq-fin-q .bq-fin-mail{margin:12px 0 0;font-size:.88rem}
+.bq-fin-faq details{border-bottom:1px solid var(--line);padding:13px 0}
+.bq-fin-faq details:first-child{border-top:1px solid var(--line)}
+.bq-fin-faq summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.bq-fin-faq summary::-webkit-details-marker{display:none}
+.bq-fin-faq summary::after{content:"+";color:var(--gold2);font-weight:800}
+.bq-fin-faq details[open] summary::after{content:"−"}
+.bq-fin-faq p{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.bq-fin-liens{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 0;font-size:.86rem}
+.bq-fin-liens a{color:var(--muted)}.bq-fin-liens a:hover{color:var(--gold2)}
+/* panier en deux étapes */
+body:has(dialog[open]) .bq-ouvrir{display:none}
+.bq-tiroir .btn[hidden],.bq-tiroir [hidden]{display:none!important}
+.bq-retour{width:38px;height:38px;margin-right:6px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.bq-retour[hidden]{display:none}
+.bq-t-tete h2{flex:1}
+.bq-pas-etapes{display:flex;gap:8px;margin:0;padding:10px 22px;list-style:none;border-bottom:1px solid var(--line);counter-reset:e}
+.bq-pas-etapes[hidden]{display:none}
+.bq-pas-etapes li{flex:1;display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--muet);counter-increment:e}
+.bq-pas-etapes li::before{content:counter(e);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;border:1px solid var(--line);font-size:.75rem}
+.bq-pas-etapes li[aria-current]{color:#fff}.bq-pas-etapes li[aria-current]::before{background:var(--gold);border-color:var(--gold);color:#0A1F44}
+.bq-pas-etapes li.fait::before{content:"✓";background:var(--green);border-color:var(--green);color:#fff}
+.bq-promo summary{cursor:pointer;font-weight:600;color:var(--gold2);font-size:.92rem;margin-bottom:8px}
+.bq-promo:not([open]) .bq-code-msg{display:none}
+.bq-compte{margin:4px 0 0;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.bq-compte-ok{margin:0 0 6px;color:var(--muted)}.bq-compte-ok b{color:#fff;word-break:break-all}
+.bq-compte-t{margin:0 0 4px;font-weight:800;color:#fff}
+.bq-connexion .bq-retract-f{margin-top:10px}
+.bq-cnx-liens{margin:10px 0 0}.bq-cnx-liens a{color:var(--gold2)}
+.bq-rgpd{margin-top:10px}.bq-rgpd a{color:var(--gold2)}
+#bq-legal{margin:18px 0 10px}
+@media (max-width:760px){
+  .bq-ia{grid-column:1;text-align:left}
+  .bq-sifflets{grid-template-columns:1fr;padding:14px}
+  .bq-fin{grid-template-columns:1fr;margin-top:60px;padding-bottom:110px}
+}

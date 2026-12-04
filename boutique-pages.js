@@ -38,7 +38,7 @@ export async function lireBoutique(fetchFn) {
   return Array.isArray(fiches) && fiches.length ? { fiches: fiches.filter((f) => f && ID.test(String(f.id)) && f.visible !== false), vente: vente || {} } : null;
 }
 
-export const enVente = (f, v) => v?.actif === true && f.visible !== false && Number(f.drop) > 0 && Number(f.drop) <= (Number(v.drop_ouvert) || 0) && Number.isInteger(f.prix) && f.prix > 0;
+export const enVente = (f, v) => v?.actif === true && f.visible !== false && Number(f.drop) > 0 && Number.isInteger(f.prix) && f.prix > 0;   // 05/12 : plus de vagues (drops)
 const commandables = (f) => (f.couleurs || []).filter((c) => !(f.surDemande || []).includes(c.k));
 const marque = (f) => (f.cat === "equip" ? (f.equip?.marques || [])[0] || "Referee Tracker" : "Third Team");
 const propre = (f) => f.cat !== "equip";   // marque propre Third Team : référence maison (mpn), pas de code-barres
