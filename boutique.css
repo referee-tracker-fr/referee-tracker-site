@@ -298,3 +298,17 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-ok{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#BBF7D0}
 .bq-retract-lien{max-width:760px;margin:-60px auto 0;padding-bottom:84px;font-size:.86rem;color:var(--muet)}
 .bq-retract-lien a{color:var(--muted)}.bq-retract-lien a:hover{color:var(--gold2)}
+/* 04/12 — choix du point relais dans le panier (liste du transporteur) */
+.bq-relais{margin:10px 0 4px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}
+.bq-relais-t{margin:0 0 8px;font-weight:800;color:#fff;font-size:.92rem}
+.bq-relais-f{display:flex;gap:8px}
+.bq-relais-f input{flex:1;min-width:0;font:inherit;color:#fff;background:var(--bg2);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px}
+.bq-relais-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.bq-relais-l label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:10px;cursor:pointer}
+.bq-relais-l label:has(input:checked){border-color:var(--gold)}
+.bq-relais-l input{margin-top:3px;accent-color:var(--gold)}
+.bq-relais-l span{display:grid;gap:2px;font-size:.86rem;color:var(--muted)}
+.bq-relais-l b,.bq-relais-ok b{color:#fff;font-size:.9rem}
+.bq-relais-l small{color:var(--muet);font-size:.76rem}
+.bq-relais-ok{display:grid;gap:2px;margin:0 0 6px;font-size:.88rem;color:var(--muted)}
+.bq-lien{background:none;border:0;padding:0;color:var(--gold2);font:inherit;font-size:.86rem;text-decoration:underline;cursor:pointer}

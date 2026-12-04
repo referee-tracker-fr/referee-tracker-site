@@ -397,9 +397,15 @@
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
       PROMO: "This code is not valid (unknown, expired or used up).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to contact@referee-tracker.fr with your payment email.",
-    etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
+    etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
+    enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
+    annTitre: "Cancel my order", annIntro: "Nothing has been made yet: you can cancel and get a full refund to your card.", annBouton: "Cancel my order",
+    annEmail: "Email address used for the order", annConfirmer: "Confirm cancellation", annOk: "Your order is cancelled. You are refunded {m} to your card, within 5 to 10 business days depending on your bank.",
+    annTard: "Production has started: cancellation is no longer possible, but you can still withdraw after delivery.", annInconnue: "This email address does not match the order.",
     rembourse: "This order has been refunded.", conteste: "A payment dispute is open on this order.", garderLien: "Keep this link to follow your order:",
     livAuPlusTard: "Delivered by {d} at the latest.", reference: "Order reference:",
+    relaisTitre: "Your pickup point", relaisCp: "Postcode", relaisVoir: "Show pickup points", relaisChoisis: "Choose your pickup point to be able to pay.",
+    relaisAucun: "No pickup point found around this postcode.", relaisChanger: "Change pickup point", relaisRecherche: "Looking for pickup points…",
     retTitre: "Withdraw from your order", retIntro: "You have 14 days after receiving your order to withdraw, without giving a reason. You will receive an acknowledgement by email right away.",
     retBouton: "Withdraw from the contract here", retRef: "Order reference (in your confirmation email)", retEmail: "Email address used for the order", retArticles: "Items concerned",
     retMessage: "Message (optional)", retConfirmer: "Confirm withdrawal", retEnvoi: "Sending…", retErrRef: "Enter the order reference, for example TT-A1B2C3.",
@@ -427,9 +433,15 @@
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
       PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à contact@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
-    etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
+    etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
+    enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
+    annTitre: "Annuler ma commande", annIntro: "Rien n'est encore fabriqué : tu peux annuler et être remboursé intégralement sur ta carte.", annBouton: "Annuler ma commande",
+    annEmail: "Adresse e-mail de la commande", annConfirmer: "Confirmer l'annulation", annOk: "Ta commande est annulée. Tu es remboursé de {m} sur ta carte, sous 5 à 10 jours ouvrés selon ta banque.",
+    annTard: "La fabrication a commencé : l'annulation n'est plus possible, mais tu pourras te rétracter après la réception.", annInconnue: "Cette adresse e-mail ne correspond pas à la commande.",
     rembourse: "Cette commande a été remboursée.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Garde ce lien pour suivre ta commande :",
     livAuPlusTard: "Livraison au plus tard le {d}.", reference: "Référence de commande :",
+    relaisTitre: "Ton point relais", relaisCp: "Code postal", relaisVoir: "Voir les points relais", relaisChoisis: "Choisis ton point relais pour pouvoir payer.",
+    relaisAucun: "Aucun point relais trouvé autour de ce code postal.", relaisChanger: "Changer de point relais", relaisRecherche: "Recherche des points relais…",
     retTitre: "Se rétracter d'une commande", retIntro: "Tu as 14 jours après la réception pour te rétracter, sans donner de motif. Tu reçois aussitôt un accusé de réception par e-mail.",
     retBouton: "Me rétracter du contrat", retRef: "Référence de commande (dans ton e-mail de confirmation)", retEmail: "Adresse e-mail de la commande", retArticles: "Articles concernés",
     retMessage: "Message (facultatif)", retConfirmer: "Confirmer la rétractation", retEnvoi: "Envoi…", retErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.",
@@ -470,7 +482,7 @@
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (d && d.actif === true) V = { actif: true, drop: Number(d.drop_ouvert) || 0, expedition: typeof d.expedition === "string" ? d.expedition : null };
+      if (d && d.actif === true) V = { actif: true, drop: Number(d.drop_ouvert) || 0, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true };
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
     }).catch(function () {});
@@ -780,17 +792,59 @@
     var coche = dlg.querySelector('input[name="bq-liv"]:checked');
     if (coche && coche.closest("label").hidden) coche.checked = false;
     var liv = (dlg.querySelector('input[name="bq-liv"]:checked') || {}).value;
+    dessinerRelais(liv);
     var port = liv && GRILLE[liv] ? GRILLE[liv][haut] : 0, rem = PROMO ? Math.min(PROMO.remise, st) : 0;
     $("bq-st").textContent = eur(st);
     $("bq-rm-l").hidden = !rem; $("bq-rm").textContent = "−" + eur(rem); $("bq-rm-c").textContent = PROMO ? PROMO.code : "";
     $("bq-lv").textContent = !liv ? "—" : port === 0 ? T.offert : eur(port);
     $("bq-tt").textContent = eur(st - rem + port) + (liv ? "" : " + " + T.livraison.toLowerCase());
     $("bq-code-x").hidden = !PROMO; $("bq-code-ok").hidden = !!PROMO; $("bq-code").readOnly = !!PROMO;
-    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked;
+    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS);
     var pay = $("bq-payer"); pay.disabled = !pret;
     pay.textContent = V.actif ? T.payer + (liv ? " " + eur(st - rem + port) : "") : T.bientotPay;
   }
-  dlg.addEventListener("change", function (e) { if (e.target.id !== "bq-code") majPanier(); });
+  /* Point relais choisi dans le panier (liste du transporteur, quand la boutique l'a branché : V.relais_choix).
+     Sans service, ou s'il ne répond pas : le client indique son point sur la page de paiement, comme avant. */
+  var RELAIS = null, relaisPanne = false, relaisListe = null;
+  function relaisExige() { return V.relais_choix === true && !relaisPanne; }
+  function dessinerRelais(liv) {
+    var z = $("bq-relais");
+    if (!z) { z = el("div", "bq-relais"); z.id = "bq-relais"; $("bq-liv-opts").after(z); }
+    z.hidden = !(liv === "relais" && relaisExige());
+    if (z.hidden || z.dataset.etat === (RELAIS ? "choisi:" + RELAIS.code : relaisListe ? "liste" : "vide")) return;
+    z.dataset.etat = RELAIS ? "choisi:" + RELAIS.code : relaisListe ? "liste" : "vide"; z.textContent = "";
+    z.append(el("p", "bq-relais-t", T.relaisTitre));
+    if (RELAIS) {
+      var c = el("p", "bq-relais-ok"); c.append(el("b", null, RELAIS.nom), el("span", null, RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville));
+      var ch = el("button", "bq-lien", T.relaisChanger); ch.type = "button"; ch.addEventListener("click", function () { RELAIS = null; majPanier(); });
+      z.append(c, ch); return;
+    }
+    var f = el("div", "bq-relais-f"), cp = el("input"), go = el("button", "btn btn-ghost btn-sm", T.relaisVoir), msg = el("p", "bq-msg");
+    cp.inputMode = "numeric"; cp.maxLength = 5; cp.placeholder = T.relaisCp; cp.setAttribute("aria-label", T.relaisCp); cp.autocomplete = "postal-code"; go.type = "button";
+    f.append(cp, go); z.append(f, msg, el("p", "bq-aide", T.relaisChoisis));
+    function chercher() {
+      if (!/^\d{5}$/.test(cp.value.trim())) { msg.textContent = T.relaisCp + " ?"; cp.focus(); return; }
+      msg.textContent = T.relaisRecherche; go.disabled = true;
+      appel({ action: "points_relais", cp: cp.value.trim() }).then(function (j) {
+        go.disabled = false;
+        if (!j.ok && j.error === "INDISPONIBLE") { relaisPanne = true; z.hidden = true; majPanier(); return; }   // service absent : page de paiement
+        if (!j.ok || !(j.points || []).length) { msg.textContent = j.ok ? T.relaisAucun : T.reseau; return; }
+        msg.textContent = ""; relaisListe = j.points;
+        var ul = el("ul", "bq-relais-l");
+        j.points.forEach(function (p) {
+          var li = el("li"), lab = el("label"), r = el("input"); r.type = "radio"; r.name = "bq-relais-c"; r.value = p.code;
+          var t = el("span"); t.append(el("b", null, p.nom), el("span", null, p.adresse + ", " + p.cp + " " + p.ville + " · " + (p.distance >= 1000 ? (p.distance / 1000).toFixed(1).replace(".", EN ? "." : ",") + " km" : p.distance + " m")));
+          if (p.horaires) t.append(el("small", null, p.horaires));
+          lab.append(r, t); li.append(lab); ul.append(li);
+          r.addEventListener("change", function () { RELAIS = p; relaisListe = null; majPanier(); });
+        });
+        z.querySelector(".bq-relais-l") && z.querySelector(".bq-relais-l").remove(); z.append(ul);
+      });
+    }
+    go.addEventListener("click", chercher);
+    cp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); chercher(); } });
+  }
+  dlg.addEventListener("change", function (e) { if (e.target.id !== "bq-code" && e.target.name !== "bq-relais-c") majPanier(); });
   // Code promo : le serveur le vérifie sur le panier réel (prix du serveur) ; il sera revérifié au paiement.
   function verifierPromo(code, silencieux) {
     var m = $("bq-code-msg"); code = String(code || "").trim().toUpperCase();
@@ -807,8 +861,9 @@
   $("bq-code-x").addEventListener("click", function () { PROMO = null; $("bq-code").value = ""; $("bq-code-msg").textContent = ""; majPanier(); $("bq-code").focus(); });
   $("bq-payer").addEventListener("click", function () {
     var b = $("bq-payer"), m = $("bq-msg"); b.disabled = true; m.textContent = T.ouverture;
-    appel({ action: "commander", lignes: lignesServeur(), livraison: dlg.querySelector('input[name="bq-liv"]:checked').value, accepte_cgv: $("bq-cgv").checked,
-      retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }).then(function (j) {
+    var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville } : {};
+    appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
+      retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr)).then(function (j) {
       if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
       if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
       if (j.error === "PROMO") { PROMO = null; $("bq-code-msg").textContent = T.E.PROMO; majPanier(); }
@@ -823,7 +878,7 @@
   xS.type = "button"; xS.setAttribute("aria-label", EN ? "Close" : "Fermer"); xS.addEventListener("click", function () { dSuivi.close(); });
   dSuivi.setAttribute("aria-labelledby", "bq-suivi-h"); dSuivi.append(xS, zS); page.append(dSuivi);
   dSuivi.addEventListener("click", function (e) { if (e.target === dSuivi) dSuivi.close(); });
-  var ETAPES = ["payee", "fournisseur", "marquage", "expediee"];
+  var ETAPES = ["payee", "fournisseur", "marquage", "expediee", "livree"];
   function ouvrirSuivi(session, essai) {
     zS.textContent = ""; zS.append(el("h2", null, T.suivi), el("p", "bq-aide", T.suiviAttente)); zS.firstChild.id = "bq-suivi-h";
     if (!dSuivi.open) dSuivi.showModal();
@@ -842,6 +897,8 @@
       var ol = el("ol", "bq-etapes"), rang = Math.max(0, ETAPES.indexOf(cmd.statut === "remise" ? "expediee" : cmd.statut)), fini = rang === ETAPES.length - 1;
       T.etapes.forEach(function (t, i) { var li = el("li", i < rang || fini ? "fait" : i === rang ? "en-cours" : null, t); if (i === rang) li.setAttribute("aria-current", "step"); ol.append(li); });
       zS.append(ol);
+      if (cmd.statut === "livree" && cmd.livree_le) zS.append(el("p", "bq-ok", T.livreLe.replace("{d}", date(cmd.livree_le))));
+      else if (cmd.suivi_etat === "en_relais") zS.append(el("p", "bq-ok", T.enRelais));
       if (cmd.lien_suivi) { var a2 = el("a", "btn btn-gold", T.suivreColis); a2.href = cmd.lien_suivi; a2.target = "_blank"; a2.rel = "noopener"; zS.append(a2, el("p", "bq-aide", (cmd.transporteur === "colissimo" ? "Colissimo" : "Mondial Relay") + " · " + cmd.suivi)); }
       else if (cmd.expedition) zS.append(el("p", "bq-aide", T.expAuPlusTard.replace("{d}", date(cmd.expedition)) + " " + T.livAuPlusTard.replace("{d}", date(cmd.livraison_max || plus7(cmd.expedition)))));
     }
@@ -855,6 +912,7 @@
     zS.append(ul, el("p", "bq-suivi-total", T.total + (EN ? ": " : " : ") + eur(cmd.total)));
     var lien = location.origin + RACINE + "?suivi=" + encodeURIComponent(session);
     var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
+    if (cmd.annulable) zS.append(formAnnulation(session));   // rien n'est encore fabriqué : annulation et remboursement immédiats
     if (cmd.retractation_le) zS.append(el("p", "bq-ok", T.retDejaLe.replace("{d}", new Date(cmd.retractation_le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" }))));
     else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0) {
       var fr = formRetractation(cmd, session); zS.append(fr);
@@ -907,6 +965,31 @@
       });
     }
     ouvrir.addEventListener("click", formulaire);
+    return box;
+  }
+  /* ---------- Annulation en ligne (tant que rien n'est fabriqué) : remboursement intégral immédiat par le serveur ---------- */
+  function formAnnulation(session) {
+    var box = el("section", "bq-retract bq-annul"); box.setAttribute("aria-labelledby", "bq-annul-h");
+    var h = el("h3", null, T.annTitre); h.id = "bq-annul-h"; box.append(h, el("p", "bq-aide", T.annIntro));
+    var ouvrir = el("button", "btn btn-ghost", T.annBouton); ouvrir.type = "button"; box.append(ouvrir);
+    ouvrir.addEventListener("click", function () {
+      ouvrir.remove();
+      var f = el("form", "bq-retract-f"); f.noValidate = true;
+      var le = el("label", null, T.annEmail), mail = el("input"); mail.type = "email"; mail.autocomplete = "email"; mail.maxLength = 200; le.append(mail);
+      var ok = el("button", "btn btn-gold", T.annConfirmer); ok.type = "submit";
+      var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
+      f.append(le, ok, info); box.append(f); mail.focus();
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); info.textContent = "";
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim())) { info.textContent = T.retErrEmail; mail.focus(); return; }
+        ok.disabled = true; info.textContent = T.retEnvoi;
+        appel({ action: "annuler", session: session, email: mail.value.trim(), confirme: true }).then(function (j) {
+          ok.disabled = false;
+          if (j.ok) { box.textContent = ""; box.append(el("h3", null, T.annTitre), el("p", "bq-ok", T.annOk.replace("{m}", eur(j.montant)))); return; }
+          info.textContent = j.error === "INCONNUE" ? T.annInconnue : j.error === "TROP_TARD" ? T.annTard : j.error === "RESEAU" ? T.reseau : T.retErreur;
+        });
+      });
+    });
     return box;
   }
   function ouvrirRetractation() {
