@@ -1,8 +1,8 @@
-/* REF CLIPS sur www.referee-tracker.fr/clips/ (déc. 2026) — styles propres à la page, repris du site clips (refonte « table de montage »). Complète site.css.
+/* REF CLIPS sur www.referee-tracker.fr/clips/ (déc. 2026), repris du site clips — refonte « table de montage » (nov. 2026). Complète rt.css (base commune avec referee-tracker.fr).
    Identité de l'app : bleu nuit, jaune, et les 4 couleurs de thèmes (violations, fautes, mécanique, gestion). */
 :root{--viol:#3B82F6;--faute:#FF3355;--meca:#22C55E;--gest:#A855F7;--disp:800 italic 1em/1 var(--font)}
 
-/* En-tête et pied de page : ceux du site (site.css). */
+/* En-tête : celui du site (site.css). */
 /* ---------- Héros : texte centré, puis la table de montage ---------- */
 .hero.studio{padding:140px 0 70px;text-align:center;position:relative;overflow:hidden}
 .hero.studio .halo{position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;pointer-events:none;
@@ -89,6 +89,9 @@
 .final .btn-ghost{margin-left:10px}
 @media (max-width:560px){.final .btn-ghost{margin:12px 0 0}}
 
+/* Pied de page : celui du site, avec une colonne REF CLIPS en plus. */
+@media (min-width:861px){.pied{grid-template-columns:1.15fr repeat(4,1fr);gap:30px}}
+
 /* ---------- Téléphone : court et utile (le logiciel s'installe sur ordinateur) ---------- */
 @media (max-width:960px){.themes{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
@@ -114,3 +117,32 @@
   .final{padding:36px 18px}
 }
 @media (prefers-reduced-motion:reduce){.f-tete,.f-m,.f-m em,.touches kbd{animation:none}.f-m{opacity:1}.fenetre{transform:none}}
+
+/* ---------- Pages de contenu : Fonctionnalités, Télécharger, guides (déc. 2026) ---------- */
+.page-hero{padding:150px 0 0}
+.fil{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.fil a{color:var(--muted);text-decoration:none}.fil a:hover{color:var(--gold2)}
+.fil span{opacity:.6}
+.page-hero h1{font:800 italic clamp(2rem,4.4vw,3.3rem)/1.06 var(--font);letter-spacing:-.01em;margin:16px 0 18px;text-wrap:balance;max-width:860px}
+.page-hero .lead{max-width:680px}
+.page-article{padding:30px 0 40px}
+.article{max-width:840px}
+.article h2{font:800 italic clamp(1.45rem,2.6vw,1.95rem)/1.15 var(--font);margin:46px 0 14px}
+.article h3{font:700 1.1rem/1.35 var(--font);margin:30px 0 10px;color:#fff}
+.article p{color:var(--muted);margin:12px 0}
+.article li{color:var(--muted);margin:6px 0}
+.article ul,.article ol{padding-left:24px;margin:14px 0}
+.article strong{color:#fff}
+.article a{color:var(--gold2)}
+.article code{font-family:var(--mono);font-size:.88em;color:var(--gold2)}
+.article .encart{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:14px 22px;margin:26px 0}
+.article .encart p{margin:8px 0}
+.lire-aussi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.lire-aussi li{margin:0}
+.lire-aussi a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:#fff;font-weight:700;font-size:15px;transition:border-color .2s,transform .2s}
+.lire-aussi a:hover{border-color:rgba(245,180,0,.4);transform:translateY(-2px)}
+.lire-aussi a span{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-size:13.5px}
+.dl-boutons{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0;padding:0;list-style:none}
+.dl-boutons li{margin:0}
+@media (max-width:700px){.lire-aussi{grid-template-columns:1fr}}
+@media (max-width:760px){.page-hero{padding:102px 0 0}.page-article{padding:10px 0 20px}.dl-boutons li{width:100%}.dl-boutons .btn{width:100%;justify-content:center}}

@@ -27,7 +27,37 @@
     <image:image><image:loc>https://www.referee-tracker.fr/clips/img/codes.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/clips/img/rapport.webp</image:loc></image:image>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/clips/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
+  <url><loc>https://www.referee-tracker.fr/clips/fonctionnalites.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/telecharger.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/"/>
@@ -35,6 +65,36 @@
     <image:image><image:loc>https://www.referee-tracker.fr/clips/img/dessin.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/clips/img/codes.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/clips/img/rapport.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/features.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/download.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
   </url>
   <url><loc>https://www.referee-tracker.fr/tarifs.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/>
