@@ -180,7 +180,7 @@
   function chargerFactures() {
     var A = R().acces();
     if (!A || !A.client_stripe) { D.fac = { factures: [], carte: null, client: false }; accueil(); factures(); return; }
-    fonction("paiement", { action: "factures" }).then(function (j) {
+    fonction("paiement", { action: "factures", langue: EN ? "en" : "fr" }).then(function (j) {
       D.fac = j.ok ? { factures: Array.isArray(j.factures) ? j.factures : [], carte: j.carte || null, client: true } : { factures: null, carte: null, client: true };
     }, function () { D.fac = { factures: null, carte: null, client: true }; }).then(function () { accueil(); factures(); });
   }
