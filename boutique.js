@@ -856,7 +856,11 @@
     var lien = location.origin + RACINE + "?suivi=" + encodeURIComponent(session);
     var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
     if (cmd.retractation_le) zS.append(el("p", "bq-ok", T.retDejaLe.replace("{d}", new Date(cmd.retractation_le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" }))));
-    else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0) zS.append(formRetractation(cmd, session));
+    else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0) {
+      var fr = formRetractation(cmd, session); zS.append(fr);
+      // Lien « se rétracter » de Mon compte (?suivi=<session>&retractation=1) : le formulaire s'ouvre directement, une seule fois.
+      if (retractAuto) { retractAuto = false; fr.querySelector(".bq-retract-b").click(); fr.scrollIntoView({ block: "start" }); }
+    }
   }
   function plus7(j) { var d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10); }
 
@@ -914,7 +918,7 @@
   if (lienRet) lienRet.addEventListener("click", function (e) { e.preventDefault(); ouvrirRetractation(); });
 
   /* ---------- Démarrage ---------- */
-  var q0 = new URLSearchParams(location.search);
+  var q0 = new URLSearchParams(location.search), retractAuto = q0.get("retractation") !== null;
   // Page produit (/boutique/<id>/ ou /en/shop/<id>/, servie par le worker) : la fiche de ce produit s'ouvre d'elle-même.
   var mChemin = /^\/(?:boutique|en\/shop)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(location.pathname), idChemin = mChemin ? mChemin[1] : null;
   var retour = q0.get("commande"), sessionRetour = q0.get("session"), sessionSuivi = q0.get("suivi");
