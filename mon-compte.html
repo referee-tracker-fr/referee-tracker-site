@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="site.css?v=b199">
+  <link rel="stylesheet" href="site.css?v=b200">
   <title>Mon compte | Referee Tracker</title>
   <meta name="description" content="Ton compte Referee Tracker : ton abonnement, tes factures et ta carte, tes commandes Third Team, ton mot de passe. Résiliation en ligne.">
   <link rel="canonical" href="https://www.referee-tracker.fr/mon-compte.html">
@@ -77,32 +77,21 @@
 <p class="cp-app">Tu cherches tes matchs, tes indemnités ou ta progression ? <a href="https://app.referee-tracker.fr">C'est dans l'app</a>.</p>
 </aside>
 </div>
-<div id="cp-compte" class="cpx" hidden>
-<aside class="cpx-cote">
-<div class="cpx-moi"><span class="cpx-avatar" aria-hidden="true">RT</span><div><b>Mon compte</b><span class="cp-qui"></span></div></div>
-<nav class="cpx-nav" aria-label="Rubriques de mon compte">
-<a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Tableau de bord</a>
-<a href="#abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Mon abonnement</a>
-<a href="#commandes" data-r="commandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Mes commandes</a>
-<a href="#factures" data-r="factures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Mes factures</a>
-<a href="#informations" data-r="informations"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mes informations</a>
-<a href="#securite" data-r="securite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Sécurité</a>
-<a href="#preferences" data-r="preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Préférences</a>
-<a href="#donnees" data-r="donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Mes données</a>
-<button type="button" class="cpx-sortie" data-cp-sortir><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>Se déconnecter</button>
+<div id="cp-compte" class="cx" hidden>
+<section class="cx-pass" aria-labelledby="cx-nom">
+<span class="cx-avatar" aria-hidden="true">R</span>
+<div class="cx-id"><h2 id="cx-nom">Mon compte</h2><p class="cx-mail cp-qui"></p><p class="cx-badges"></p></div>
+<div class="cx-pass-act"><a class="btn btn-gold" href="https://app.referee-tracker.fr">Ouvrir l'app</a><button type="button" class="btn btn-ghost" data-cp-sortir>Se déconnecter</button></div>
+</section>
+<nav class="cx-onglets" aria-label="Rubriques de mon compte">
+<a href="#accueil" data-r="accueil">Vue d'ensemble</a><a href="#abonnement" data-r="abonnement">Abonnement</a><a href="#commandes" data-r="commandes">Commandes</a><a href="#factures" data-r="factures">Factures</a><a href="#profil" data-r="profil">Profil</a><a href="#securite" data-r="securite">Sécurité</a>
 </nav>
-<a class="btn btn-gold cpx-app" href="https://app.referee-tracker.fr">Ouvrir l'app</a>
-</aside>
-<div class="cpx-main">
-<section class="cp-carte cpx-r" data-r="accueil" aria-labelledby="cpx-h1"><h2 id="cpx-h1">Bonjour</h2><div data-z="accueil"></div></section>
-<section class="cp-carte cpx-r" data-r="abonnement" aria-labelledby="cpx-h2" hidden><h2 id="cpx-h2">Mon abonnement</h2><div id="cp-zone"></div><p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p><p class="cp-aide">Tes matchs, tes indemnités et ta progression restent dans l'app, quelle que soit ta formule.</p></section>
-<section class="cp-carte cpx-r" data-r="commandes" aria-labelledby="cpx-h3" hidden><h2 id="cpx-h3">Mes commandes</h2><div data-z="commandes"></div></section>
-<section class="cp-carte cpx-r" data-r="factures" aria-labelledby="cpx-h4" hidden><h2 id="cpx-h4">Mes factures</h2><div data-z="factures"></div></section>
-<section class="cp-carte cpx-r" data-r="informations" aria-labelledby="cpx-h5" hidden><h2 id="cpx-h5">Mes informations</h2><div data-z="informations"></div></section>
-<section class="cp-carte cpx-r" data-r="securite" aria-labelledby="cpx-h6" hidden><h2 id="cpx-h6">Sécurité</h2><div data-z="securite"></div></section>
-<section class="cp-carte cpx-r" data-r="preferences" aria-labelledby="cpx-h7" hidden><h2 id="cpx-h7">Préférences</h2><div data-z="preferences"></div></section>
-<section class="cp-carte cpx-r" data-r="donnees" aria-labelledby="cpx-h8" hidden><h2 id="cpx-h8">Mes données</h2><div data-z="donnees"></div><p class="cp-aide"><a href="https://app.referee-tracker.fr/confidentialite.html">Comment tes données sont protégées</a></p></section>
-</div>
+<section class="cx-r" data-r="accueil" aria-labelledby="cx-t1"><h2 id="cx-t1" class="sr">Vue d'ensemble</h2><div data-z="accueil"></div></section>
+<section class="cx-r" data-r="abonnement" aria-labelledby="cx-t2" hidden><h2 id="cx-t2">Abonnement</h2><div id="cp-zone"></div><p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p><p class="cx-txt">Tes matchs, tes indemnités et ta progression restent dans l'app, quelle que soit ta formule.</p></section>
+<section class="cx-r" data-r="commandes" aria-labelledby="cx-t3" hidden><h2 id="cx-t3">Commandes</h2><div data-z="commandes"></div></section>
+<section class="cx-r" data-r="factures" aria-labelledby="cx-t4" hidden><h2 id="cx-t4">Factures</h2><div data-z="factures"></div></section>
+<section class="cx-r" data-r="profil" aria-labelledby="cx-t5" hidden><h2 id="cx-t5">Profil</h2><div data-z="profil"></div></section>
+<section class="cx-r" data-r="securite" aria-labelledby="cx-t6" hidden><h2 id="cx-t6">Sécurité</h2><div data-z="securite"></div><p class="cx-txt"><a class="cp-lien" href="https://app.referee-tracker.fr/confidentialite.html">Comment tes données sont protégées</a></p></section>
 </div>
 </article>
 </div>
@@ -119,7 +108,7 @@
   </div>
 </footer>
 <script src="site.js?v=b125" defer></script>
-<script src="compte.js?v=b199" defer></script>
-<script src="compte-espace.js?v=b199" defer></script>
+<script src="compte.js?v=b200" defer></script>
+<script src="compte-espace.js?v=b200" defer></script>
 </body>
 </html>
