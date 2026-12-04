@@ -446,8 +446,8 @@
       dernierEnvoi = { inscription_id: rep.inscription_id, jeton: rep.jeton || "", uploads: rep.uploads || [] };
       // b70 — places limitées : réponse « attente » → message liste d'attente, pas d'upload.
       if (rep.attente) {
-        $("#h-5").textContent = t("Demande bien reçue", "Request received");
-        $("#h-5").nextElementSibling.innerHTML = t("Les accès sont ouverts progressivement. <strong>On te prévient par e-mail</strong> dès que ton accès est prêt : rien à refaire de ton côté.", "Access is opened gradually. <strong>We'll let you know by e-mail</strong> as soon as your access is ready: nothing else to do on your side.");
+        $("#h-5").textContent = t("Inscription bien reçue", "Sign-up received");
+        $("#h-5").nextElementSibling.innerHTML = t("Les comptes sont ouverts au fur et à mesure. <strong>On te prévient par e-mail</strong> dès que le tien est prêt : rien à refaire de ton côté.", "Access is opened gradually. <strong>We'll let you know by e-mail</strong> as soon as your access is ready: nothing else to do on your side.");
         $("#done-mail").textContent = t("Confirmation envoyée à ", "Confirmation sent to ") + val("email_connexion") + ".";
         afficher(5);
         return;

@@ -16,9 +16,9 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="../site.css?v=b182">
+  <link rel="stylesheet" href="../site.css?v=b198">
   <title>My account | Referee Tracker</title>
-  <meta name="description" content="Your Referee Tracker account: your plan, its status, change plan, cancel, invoices and card.">
+  <meta name="description" content="Your Referee Tracker account: your subscription, invoices and card, Third Team orders, password. Cancel online.">
   <link rel="canonical" href="https://www.referee-tracker.fr/en/my-account.html">
   <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/mon-compte.html">
   <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/my-account.html">
@@ -36,7 +36,7 @@
       <a class="l" href="shop/">Shop</a>
       <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Log in</a>
       <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><a href="./#fonctions">The app</a><a href="./#refclips">REF CLIPS</a><a href="guides/">Guides</a><a href="pricing.html">Pricing</a><a href="shop/">Shop</a><a href="https://app.referee-tracker.fr">Log in</a><a class="menu-lang" href="../mon-compte.html" hreflang="fr" lang="fr">🌐 Français</a></div></details>
-      <a class="btn btn-gold btn-sm" href="my-account.html">My account</a>
+      <a class="btn btn-gold btn-sm" href="../signup.html">Free trial</a>
     </nav>
   </div>
 </header>
@@ -44,11 +44,11 @@
 <div class="wrap">
 <article class="cp" data-lang="en">
 <div class="tarifs-tete">
-<span class="eyebrow">My account</span>
 <h1>My account</h1>
-<p class="lead">Your plan, its status, your invoices and your card. Log in with the same account as the app.</p>
+<p class="lead">Your subscription, invoices, Third Team orders and account security. Your games and fees are in the app.</p>
 </div>
 <noscript><p class="cp-carte">Turn on JavaScript to log in.</p></noscript>
+<div class="cp-entree" id="cp-entree">
 <form id="cp-connexion" class="cp-carte" hidden novalidate>
 <h2>Log in</h2>
 <label class="cp-champ">Email<input id="cp-email" type="email" autocomplete="username" inputmode="email" required></label>
@@ -56,7 +56,7 @@
 <button class="btn btn-gold cp-plein" type="submit">Log in</button>
 <button class="cp-lien" type="button" id="cp-oubli">Forgot your password?</button>
 <p class="cp-msg" role="status" aria-live="polite"></p>
-<p class="cp-bas">No account yet? <a href="../signup.html">Sign up</a></p>
+<p class="cp-bas">No account yet? <a href="../signup.html">Start my free month</a></p>
 </form>
 <form id="cp-code" class="cp-carte" hidden novalidate>
 <h2>Two-factor authentication</h2>
@@ -66,12 +66,46 @@
 <button class="cp-lien" type="button" data-cp-sortir>Cancel</button>
 <p class="cp-msg" role="status" aria-live="polite"></p>
 </form>
-<section id="cp-compte" class="cp-carte" hidden aria-labelledby="cp-h">
-<div class="cp-tete"><h2 id="cp-h">My subscription</h2><button class="cp-lien" type="button" data-cp-sortir>Log out</button></div>
+<aside class="cp-guide" aria-labelledby="cp-guide-h">
+<h2 id="cp-guide-h">In your account</h2>
+<ul class="cp-points">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg><span><b>Your subscription</b>Your plan and its status; change it or cancel online.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-5-3-5 3z"/></svg><span><b>Your invoices and card</b>All your invoices, your card kept up to date.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span><b>Your orders</b>Tracking for your Third Team orders.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your security</b>Your password and two-factor authentication.</span></li>
+</ul>
+<p class="cp-app">Looking for your games, fees or progress? <a href="https://app.referee-tracker.fr">They're in the app</a>.</p>
+</aside>
+</div>
+<div id="cp-compte" hidden>
+<section class="cp-carte cp-bandeau" aria-label="Your account">
 <p class="cp-qui"></p>
+<div class="cp-actions"><a class="btn btn-gold" href="https://app.referee-tracker.fr">Open the app</a><button class="btn btn-ghost" type="button" data-cp-sortir>Log out</button></div>
+</section>
+<div class="cp-grille">
+<section class="cp-carte cp-large" id="resilier" aria-labelledby="cp-h">
+<h2 id="cp-h">My subscription</h2>
 <div id="cp-zone"></div>
 <p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p>
 </section>
+<section class="cp-carte" aria-labelledby="cp-cmd-h">
+<h2 id="cp-cmd-h">My orders</h2>
+<div id="cp-commandes"><p class="cp-aide">Loading…</p></div>
+</section>
+<section class="cp-carte" aria-labelledby="cp-sec-h">
+<h2 id="cp-sec-h">Security</h2>
+<dl class="cp-infos"><div><dt>Email</dt><dd id="cp-email-v"></dd></div><div><dt>Two-factor authentication</dt><dd id="cp-2fa">…</dd></div></dl>
+<button type="button" class="btn btn-ghost" id="cp-mdp-lien">Change my password</button>
+<p class="cp-msg" id="cp-sec-msg" role="status" aria-live="polite"></p>
+</section>
+<section class="cp-carte" aria-labelledby="cp-don-h">
+<h2 id="cp-don-h">My data</h2>
+<p>Download all your data or delete your account: it's done in the app, under <b>My profile</b>, with the button at the top right.</p>
+<a class="btn btn-ghost" href="https://app.referee-tracker.fr">Open the app</a>
+<p class="cp-aide"><a href="https://app.referee-tracker.fr/confidentialite.html">How your data is protected</a></p>
+</section>
+</div>
+</div>
 </article>
 </div>
 </main>
@@ -79,7 +113,7 @@
   <div class="wrap">
    <nav class="pied" aria-label="Site links">
     <div class="pied-marque"><a class="brand" href="./" aria-label="Referee Tracker, home"><img src="../img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="../img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><p>The tracking app for basketball referees: appointments, match fees, payments, progress and video analysis.</p></div>
-    <div><h3>The app</h3><ul><li><a href="./#fonctions">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="shop/">Third Team shop</a></li><li><a href="https://clips.referee-tracker.fr/en/">REF CLIPS, video analysis</a></li><li><a href="https://app.referee-tracker.fr">Log in</a></li><li><a href="../signup.html">Request access</a></li></ul></div>
+    <div><h3>The app</h3><ul><li><a href="./#fonctions">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="shop/">Third Team shop</a></li><li><a href="https://clips.referee-tracker.fr/en/">REF CLIPS, video analysis</a></li><li><a href="https://app.referee-tracker.fr">Log in</a></li><li><a href="../signup.html">Create an account</a></li><li><a href="my-account.html">My account</a></li></ul></div>
     <div><h3>Guides</h3><ul><li><a href="guides/basketball-referee-app.html">Basketball referee app</a></li><li><a href="guides/referee-fees-payment-tracking.html">Match fee tracking</a></li><li><a href="guides/basketball-referee-fees.html">How fees are calculated</a></li><li><a href="guides/referee-season-planning.html">Planning your season</a></li><li><a href="guides/basketball-referee-video-analysis.html">Referee video analysis</a></li><li><a href="guides/basketball-referee-game-checklist.html">Pre-game checklist</a></li><li><a href="guides/improve-as-basketball-referee.html">Improve as a referee</a></li><li><a href="guides/basketball-referee-calendar.html">Referee calendar</a></li><li><a href="guides/">All guides</a></li></ul></div>
     <div><h3>Info</h3><ul><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Legal notice (FR)</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Privacy (FR)</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">Terms of use (FR)</a></li><li><a href="my-account.html#resilier">Cancel your contract</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul></div>
    </nav>
@@ -87,6 +121,6 @@
   </div>
 </footer>
 <script src="../site.js?v=b125" defer></script>
-<script src="../compte.js?v=b176" defer></script>
+<script src="../compte.js?v=b198" defer></script>
 </body>
 </html>

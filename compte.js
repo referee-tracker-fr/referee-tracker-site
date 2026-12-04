@@ -11,7 +11,12 @@
   var PRIX = { essentiel: [2.49, 19.99], pro: [4.99, 39.99], elite: [6.99, 55.99], clips: [3.99, 31.99], option: [2.49, 19.99], fondateur: 34.99 };
   var NOMS = { essentiel: "Essentiel", pro: "Pro", elite: EN ? "Elite" : "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder" : "Fondateur" };
   var T = EN ? {
-    ferme: "Subscriptions open soon. You keep full access to the app.",
+    ferme: "You have full access to the app. Your plan and invoices will show here.",
+    connecteA: "Logged in as ", a2fOui: "On", a2fNon: "Off: you can turn it on in the app, under My profile.",
+    mdpOk: "A link to choose a new password has just been sent to {e}.",
+    cmdVide: "No order yet.", cmdAttente: "Your Third Team orders will show here. The tracking link is also in your confirmation email.",
+    cmdVoir: "Track", cmdBoutique: "Visit the shop", cmdArticles: "{n} item(s)",
+    ST: { payee: "Paid, being prepared", fournisseur: "Being prepared", marquage: "Being printed", expediee: "Shipped", remise: "Handed over", remboursee: "Refunded", remboursee_partiel: "Partly refunded", contestee: "Disputed" },
     reseau: "Can't connect right now, try again in a moment.", erreur: "Something went wrong, try again in a moment.",
     identifiants: "Wrong email or password.", champs: "Enter your email and password.", connexion: "Logging in…",
     oubliEmail: "Enter your email above first.", oubliOk: "If this email has an account, you'll get a link to choose a new password.",
@@ -48,7 +53,12 @@
       PAS_DE_FORMULE: "No paid plan in progress: choose a plan.", AUCUN_PAIEMENT: "No payment found for this account.", MAJEUR: "Tick the box « I am 18 or have my legal guardian's consent » to continue.", DELAI_DEPASSE: "The 14-day withdrawal period is over. You can still cancel your contract.", FORMULE: "This plan isn't available.",
       AUTH: "Your session has expired: log in again.", DEJA_ABONNE: "You already have an active plan: use “Change plan”." }
   } : {
-    ferme: "Les abonnements ouvriront bientôt. Ton accès à l'app reste complet.",
+    ferme: "Ton accès à l'app est complet. Ta formule et tes factures s'afficheront ici.",
+    connecteA: "Connecté avec ", a2fOui: "Activée", a2fNon: "Non activée : tu peux l'activer dans l'app, rubrique Mon profil.",
+    mdpOk: "Un lien pour choisir un nouveau mot de passe vient de partir à {e}.",
+    cmdVide: "Aucune commande pour l'instant.", cmdAttente: "Tes commandes Third Team s'afficheront ici. Le lien de suivi est aussi dans ton e-mail de confirmation.",
+    cmdVoir: "Suivre", cmdBoutique: "Voir la boutique", cmdArticles: "{n} article(s)",
+    ST: { payee: "Payée, en préparation", fournisseur: "En préparation", marquage: "Marquage en cours", expediee: "Expédiée", remise: "Remise en main propre", remboursee: "Remboursée", remboursee_partiel: "Remboursée en partie", contestee: "En litige" },
     reseau: "Connexion impossible pour le moment, réessaie dans un instant.", erreur: "Une erreur est survenue, réessaie dans un instant.",
     identifiants: "E-mail ou mot de passe incorrect.", champs: "Indique ton e-mail et ton mot de passe.", connexion: "Connexion…",
     oubliEmail: "Indique d'abord ton e-mail au-dessus.", oubliOk: "Si cet e-mail a un compte, tu vas recevoir un lien pour choisir un nouveau mot de passe.",
@@ -121,6 +131,7 @@
 
   function afficher(quoi) {
     fConn.hidden = quoi !== "connexion"; fCode.hidden = quoi !== "code"; bloc.hidden = quoi !== "compte";
+    if ($("cp-entree")) $("cp-entree").hidden = quoi === "compte";
     var cible = quoi === "connexion" ? $("cp-email") : quoi === "code" ? $("cp-totp") : null;
     if (cible) cible.focus();
   }
@@ -168,7 +179,7 @@
   document.querySelectorAll("[data-cp-sortir]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (S) auth("logout?scope=local", null, S.access_token).catch(function () {});
-      oublier(); A = null; zone.textContent = ""; msg(bloc, ""); afficher("connexion");
+      oublier(); A = null; zone.textContent = ""; msg(bloc, ""); if ($("cp-commandes")) $("cp-commandes").textContent = ""; afficher("connexion");
     });
   });
 
@@ -185,7 +196,45 @@
   function montrerCompte() {
     afficher("compte");
     bloc.querySelector(".cp-qui").textContent = S.email ? T.connecte + S.email : "";
+    if ($("cp-email-v")) $("cp-email-v").textContent = S.email || "";
+    securite(); commandes();
     return charger();
+  }
+
+  /* ---------- Sécurité : double authentification, mot de passe ---------- */
+  function securite() {
+    if (!$("cp-2fa")) return;
+    jeton().then(function (j) { return auth("user", null, j, "GET"); }).then(function (r) {
+      var actif = ((r.j && r.j.factors) || []).some(function (x) { return x.factor_type === "totp" && x.status === "verified" && !/^admin/i.test(x.friendly_name || ""); });
+      if (r.j && r.j.email && !S.email) { S.email = r.j.email; $("cp-email-v").textContent = S.email; }
+      $("cp-2fa").textContent = actif ? T.a2fOui : T.a2fNon;
+    }).catch(function () { $("cp-2fa").textContent = "—"; });
+  }
+  if ($("cp-mdp-lien")) $("cp-mdp-lien").addEventListener("click", function () {
+    var b = $("cp-mdp-lien"), m = $("cp-sec-msg"); if (!S || !S.email) return;
+    b.disabled = true;
+    auth("recover", { email: S.email, gotrue_meta_security: {} })
+      .then(function () { msg(m, T.mdpOk.replace("{e}", S.email)); }, function () { msg(m, T.reseau); })
+      .then(function () { setTimeout(function () { b.disabled = false; }, 30000); });   // un seul mail par demi-minute
+  });
+
+  /* ---------- Commandes Third Team (fonction « boutique », action mes_commandes) ---------- */
+  function commandes() {
+    var z = $("cp-commandes"); if (!z) return;
+    var base = EN ? "shop/" : "boutique/";   // la page anglaise est dans /en/
+    jeton().then(function (j) {
+      return fetch(SB + "/functions/v1/boutique", { method: "POST", headers: { apikey: CLE, Authorization: "Bearer " + j, "Content-Type": "application/json" }, body: JSON.stringify({ action: "mes_commandes" }) });
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok && Array.isArray(j.commandes) ? j.commandes : null; }); })
+      .catch(function () { return null; })
+      .then(function (liste) {
+        if (!liste) { z.innerHTML = '<p class="cp-aide">' + esc(T.cmdAttente) + '</p><a class="btn btn-ghost" href="' + base + '">' + esc(T.cmdBoutique) + "</a>"; return; }
+        if (!liste.length) { z.innerHTML = '<p class="cp-aide">' + esc(T.cmdVide) + '</p><a class="btn btn-ghost" href="' + base + '">' + esc(T.cmdBoutique) + "</a>"; return; }
+        z.innerHTML = '<ul class="cp-cmd">' + liste.slice(0, 20).map(function (c) {
+          var n = Number(c.articles) || 0, tot = (Number(c.total) || 0) / 100;
+          return "<li><div><b>" + esc(date(c.cree_le)) + "</b><span>" + esc(T.cmdArticles.replace("{n}", n)) + " · " + esc(eur(tot)) + '</span><span class="cp-st">' + esc(T.ST[c.statut] || c.statut || "") + "</span></div>" +
+            (typeof c.session === "string" && /^cs_[A-Za-z0-9_]+$/.test(c.session) ? '<a class="cp-lien" href="' + base + "?suivi=" + encodeURIComponent(c.session) + '">' + esc(T.cmdVoir) + "</a>" : "") + "</li>";
+        }).join("") + "</ul>";
+      });
   }
   function charger() {
     return jeton().then(function (j) { return rpc("rt_mon_acces", j); })

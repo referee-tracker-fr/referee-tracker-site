@@ -49,6 +49,11 @@ section{padding:96px 0;position:relative}
 .nav a.l:hover{color:#fff}
 @media (max-width:900px){.nav a.l,.nav .btn-ghost{display:none}}
 @media (max-width:900px){.nav .btn-ghost.lang{display:inline-flex}}.nav .lang{padding-left:12px;padding-right:12px}
+/* Menu du haut : même casse partout, en capitales comme le nom REF CLIPS */
+.nav a.l,.nav .btn-sm,.menu-mob-p a:not(.menu-lang){text-transform:uppercase;letter-spacing:.05em}
+.nav a.l{font-size:13px}.nav .btn-sm{font-size:13px}
+/* Petits téléphones : le panneau du menu occupe la largeur de l'écran au lieu de déborder à gauche */
+@media (max-width:520px){.nav .menu-mob .menu-mob-p{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 
 /* ---- héros ---- */
 .hero{padding:150px 0 90px;overflow:hidden;isolation:isolate}
@@ -815,6 +820,31 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .guide .tarifs .fondateur .pn-cgv{max-width:420px;margin:10px auto;font-size:.84rem;line-height:1.45;text-align:center}
 .cp-aide a{color:var(--gold2)}
 .cp [hidden]{display:none!important}
+/* Mon compte en tableau de bord : connexion + ce qu'on trouve dans le compte, puis abonnement, commandes, sécurité, données */
+.cp{max-width:980px}
+.cp-entree{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+.cp-entree>.cp-carte{margin-top:0}
+.cp-guide{padding:26px 24px;border-radius:var(--r);background:linear-gradient(160deg,rgba(245,180,0,.07),rgba(255,255,255,.02) 55%);border:1px solid var(--line)}
+.cp .cp-guide h2{font-size:1.15rem;margin:0 0 16px}
+.cp-points{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}
+.cp-points li{display:flex;gap:12px;align-items:flex-start}
+.cp-points svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--gold)}
+.cp-points span{display:flex;flex-direction:column;color:var(--muted);font-size:.9rem;line-height:1.45}.cp-points b{color:var(--text);font-size:.98rem}
+.cp-app{margin:0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.cp-app a{color:var(--gold);font-weight:700}
+.cp-bandeau{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 22px!important}
+.cp-bandeau .cp-qui{margin:0;font-size:.95rem}.cp-bandeau .cp-actions{margin:0}
+.cp-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.cp-grille>.cp-carte{margin-top:0;display:flex;flex-direction:column;align-items:flex-start}.cp-grille>.cp-carte>*{max-width:100%}
+.cp-grille>.cp-carte .cp-infos,.cp-grille>.cp-carte .cp-cmd,.cp-grille>.cp-carte #cp-commandes{width:100%}
+.cp-grille>.cp-carte .cp-aide{margin-top:12px}.cp-large{grid-column:1/-1;display:block!important}
+.cp-infos{margin:0 0 16px;display:grid;gap:10px}.cp-infos div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cp-infos dt{color:var(--muted);font-size:.9rem}.cp-infos dd{margin:0;font-weight:600;font-size:.92rem;overflow-wrap:anywhere;text-align:right}
+.cp-cmd{list-style:none;margin:0;padding:0}
+.cp-cmd li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cp-cmd li>div{display:flex;flex-direction:column;gap:2px;font-size:.92rem}.cp-cmd li>div span{color:var(--muted)}
+.cp-cmd .cp-st{color:var(--gold2)!important;font-weight:600}
+@media (max-width:900px){.cp-grille{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.cp-entree,.cp-grille{grid-template-columns:1fr}.cp-entree .cp-guide{order:2}}
 .g2-auteur{display:flex;gap:14px;align-items:flex-start;max-width:760px;margin:40px auto 0;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.g2-auteur img{flex:none;margin-top:2px}.guide article .g2-auteur p{margin:0;font-size:.92rem;color:var(--muted)}.g2-auteur b{color:var(--text)}
 /* Finitions : chiffres alignés et à chasse fixe (les styles de la boutique sont dans boutique.css) */
 .tab td,.pc-prix,.pn-total b,.cp-total{font-variant-numeric:tabular-nums}
