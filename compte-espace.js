@@ -25,7 +25,8 @@
     cmdIntro: "Your Third Team orders and their tracking.", cmdVide: "No order yet. Your orders and their tracking will show here.",
     cmdAttente: "Your orders will show here as soon as the shop service is available. The tracking link is also in your confirmation email.",
     ref: "Order", nArt: ["{n} item", "{n} items"], voir: "Details", retour: "All my orders", passee: "Placed on {d}",
-    livRelais: "Delivery to a pickup point", livDomicile: "Home delivery", etapes: ["Paid", "Being prepared", "Being printed", "Shipped"],
+    livRelais: "Delivery to a pickup point", livDomicile: "Home delivery", etapes: ["Paid", "Being prepared", "Being printed", "Shipped", "Delivered"],
+    livreeLe: "Delivered on {d}.", annuler2: "Cancel my order", SE: { en_transit: "Your parcel is on its way.", en_relais: "Your parcel is waiting for you at the pickup point.", livre: "Your parcel has been delivered.", incident: "A delivery problem has been reported: write to us and we will sort it out." },
     sousTotal: "Subtotal", remise: "Discount", port: "Delivery", offert: "Free", total: "Total",
     livMax: "Delivered by {d} at the latest.", suiviTxt: "{t}, tracking number {n}", suivreColis: "Track my parcel", facPdf: "Invoice (PDF)",
     retracter: "Withdraw from this order", question: "A question about this order?", ecrire: "Write to us",
@@ -62,7 +63,8 @@
     cmdIntro: "Tes commandes Third Team et leur suivi.", cmdVide: "Aucune commande pour l'instant. Tes commandes et leur suivi s'afficheront ici.",
     cmdAttente: "Tes commandes s'afficheront ici dès que le service de la boutique sera disponible. Le lien de suivi est aussi dans ton e-mail de confirmation.",
     ref: "Commande", nArt: ["{n} article", "{n} articles"], voir: "Détails", retour: "Toutes mes commandes", passee: "Passée le {d}",
-    livRelais: "Livraison en point relais", livDomicile: "Livraison à domicile", etapes: ["Payée", "En préparation", "Marquage", "Expédiée"],
+    livRelais: "Livraison en point relais", livDomicile: "Livraison à domicile", etapes: ["Payée", "En préparation", "Marquage", "Expédiée", "Livrée"],
+    livreeLe: "Livrée le {d}.", annuler2: "Annuler ma commande", SE: { en_transit: "Ton colis est en route.", en_relais: "Ton colis t'attend au point relais.", livre: "Ton colis a été livré.", incident: "Un incident de livraison est signalé : écris-nous, on s'en occupe." },
     sousTotal: "Sous-total", remise: "Remise", port: "Livraison", offert: "Offerte", total: "Total",
     livMax: "Livrée au plus tard le {d}.", suiviTxt: "{t}, numéro de suivi {n}", suivreColis: "Suivre mon colis", facPdf: "Facture (PDF)",
     retracter: "Me rétracter de cette commande", question: "Une question sur cette commande ?", ecrire: "Écris-nous",
@@ -91,10 +93,10 @@
     E: { MFA_REQUIRED: "Reconnecte-toi avec ton code de double authentification pour faire ça.", AUTH_REQUIRED: "Ta session a expiré : reconnecte-toi.", CONFIRMATION: "Tape SUPPRIMER pour confirmer.", TELEPHONE: "Ce numéro ne semble pas correct : indique un mobile français." }
   };
   var ST = EN
-    ? { payee: "Paid", fournisseur: "Being prepared", marquage: "Being printed", expediee: "Shipped", remise: "Handed over", remboursee: "Refunded", remboursee_partiel: "Partly refunded", contestee: "Disputed" }
-    : { payee: "Payée", fournisseur: "En préparation", marquage: "Marquage en cours", expediee: "Expédiée", remise: "Remise en main propre", remboursee: "Remboursée", remboursee_partiel: "Remboursée en partie", contestee: "En litige" };
-  var TON = { payee: "info", fournisseur: "info", marquage: "info", expediee: "ok", remise: "ok", remboursee: "off", remboursee_partiel: "off", contestee: "warn" };
-  var ETAPE = { payee: 0, fournisseur: 1, marquage: 2, expediee: 3, remise: 3 };
+    ? { payee: "Paid", fournisseur: "Being prepared", marquage: "Being printed", expediee: "Shipped", livree: "Delivered", remise: "Handed over", remboursee: "Refunded", remboursee_partiel: "Partly refunded", contestee: "Disputed" }
+    : { payee: "Payée", fournisseur: "En préparation", marquage: "Marquage en cours", expediee: "Expédiée", livree: "Livrée", remise: "Remise en main propre", remboursee: "Remboursée", remboursee_partiel: "Remboursée en partie", contestee: "En litige" };
+  var TON = { payee: "info", fournisseur: "info", marquage: "info", expediee: "ok", livree: "ok", remise: "ok", remboursee: "off", remboursee_partiel: "off", contestee: "warn" };
+  var ETAPE = { payee: 0, fournisseur: 1, marquage: 2, expediee: 3, livree: 4, remise: 4 };
   var DP = EN ? ": " : " : ";   // deux-points : espace avant en français, pas en anglais
 
   /* ---------- Outils ---------- */
@@ -293,12 +295,16 @@
         }).join("") + "</ul>" +
         '<div class="cx-dt-bas"><div class="cx-liv">' +
           (k.suivi ? "<p><b>" + esc(T.suiviTxt.replace("{t}", k.transporteur === "colissimo" ? "Colissimo" : "Mondial Relay").replace("{n}", k.suivi)) + "</b></p>" : "") +
+          (k.livree_le ? "<p>" + esc(T.livreeLe.replace("{d}", date(k.livree_le))) + "</p>"
+            : T.SE[k.suivi_etat] ? '<p class="' + (k.suivi_etat === "incident" ? "cx-alerte" : "") + '">' + esc(T.SE[k.suivi_etat]) + "</p>" : "") +
           (k.livraison_max && e !== undefined && e < 3 ? "<p>" + esc(T.livMax.replace("{d}", date(k.livraison_max))) + "</p>" : "") +
           '<div class="cp-actions">' +
             (k.lien_suivi && /^https:\/\//.test(k.lien_suivi) ? '<a class="btn btn-gold" href="' + esc(k.lien_suivi) + '" target="_blank" rel="noopener">' + esc(T.suivreColis) + "</a>" : "") +
             (pdf ? '<a class="btn btn-ghost" href="' + esc(pdf) + '" target="_blank" rel="noopener">' + esc(T.facPdf) + "</a>" : "") +
           "</div>" +
-          (!k.retractation_le && !special ? '<a class="cp-lien" href="' + BOUTIQUE + "?suivi=" + encodeURIComponent(c.session) + '&amp;retractation=1">' + esc(T.retracter) + "</a>" : "") +
+          // Annulation (avant expédition, décidée par le serveur) puis rétractation : les deux formulaires sont sur la page de suivi de la boutique.
+          (k.annulable === true && !special ? '<a class="cp-lien" href="' + BOUTIQUE + "?suivi=" + encodeURIComponent(c.session) + '">' + esc(T.annuler2) + "</a>"
+            : !k.retractation_le && !special ? '<a class="cp-lien" href="' + BOUTIQUE + "?suivi=" + encodeURIComponent(c.session) + '&amp;retractation=1">' + esc(T.retracter) + "</a>" : "") +
           '<p class="cx-txt">' + esc(T.question) + ' <a class="cp-lien" href="mailto:' + CONTACT + "?subject=" + encodeURIComponent((EN ? "Order " : "Commande ") + numero) + '">' + esc(T.ecrire) + "</a></p>" +
         "</div>" +
         '<dl class="cx-tot"><div><dt>' + esc(T.sousTotal) + "</dt><dd>" + esc(eur(sousTotal)) + "</dd></div>" +
