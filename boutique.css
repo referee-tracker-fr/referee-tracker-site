@@ -289,8 +289,8 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-retract h3{margin:0 0 6px;font:800 1.05rem/1.3 var(--font);color:#fff}
 .bq-retract-f{display:grid;gap:12px;margin-top:12px}
 .bq-retract-f label{display:grid;gap:6px;font-size:.9rem;font-weight:600;color:var(--muted)}
-.bq-retract-f input,.bq-retract-f textarea{font:inherit;color:#fff;background:var(--bg2);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}
-.bq-retract-f input:focus,.bq-retract-f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bq-retract-f input,.bq-retract-f textarea,.bq-retract-f select{font:inherit;color:#fff;background:var(--bg2);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}
+.bq-retract-f input:focus,.bq-retract-f textarea:focus,.bq-retract-f select:focus{outline:2px solid var(--gold);outline-offset:1px}
 .bq-retract-f fieldset{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin:0}
 .bq-retract-f legend{font-size:.9rem;font-weight:700;color:var(--muted);padding:0 6px}
 .bq-retract-f .bq-retract-c{display:flex;align-items:center;gap:10px;font-weight:500;color:#fff}
@@ -298,6 +298,13 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-ok{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#BBF7D0}
 .bq-retract-lien{max-width:760px;margin:-60px auto 0;padding-bottom:84px;font-size:.86rem;color:var(--muet)}
 .bq-retract-lien a{color:var(--muted)}.bq-retract-lien a:hover{color:var(--gold2)}
+/* Service client : champ piège anti-robots (hors écran, jamais vu ni atteint au clavier) et aide sous le motif */
+.bq-piege{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.bq-sav .bq-aide a{color:var(--gold2)}
+.bq-aide-sec{max-width:760px;margin:40px auto 0;padding:28px 0 24px;border-top:1px solid var(--line)}.bq-aide-sec h2{margin:0 0 8px;font-size:1.1rem;font-weight:800;color:#fff}
+.bq-aide-sec details{border-top:1px solid var(--line);padding:12px 0}.bq-aide-sec details:last-of-type{border-bottom:1px solid var(--line)}
+.bq-aide-sec summary{cursor:pointer;font-weight:700;color:#fff}.bq-aide-sec details p{margin:8px 0 0;color:var(--muted);font-size:.93rem;line-height:1.55}
+.bq-aide-sec .bq-aide-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;color:var(--muted);font-size:.9rem}
 /* 04/12 — choix du point relais dans le panier (liste du transporteur) */
 .bq-relais{margin:10px 0 4px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}
 .bq-relais-t{margin:0 0 8px;font-weight:800;color:#fff;font-size:.92rem}

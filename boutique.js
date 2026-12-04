@@ -395,8 +395,8 @@
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
     E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
-      PROMO: "This code is not valid (unknown, expired or used up).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
-    suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to contact@referee-tracker.fr with your payment email.",
+      PROMO: "This code is not valid (unknown, expired or used up).", PROMO_MIN: "This code applies from {m} of items.", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+    suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to boutique@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
     annTitre: "Cancel my order", annIntro: "Nothing has been made yet: you can cancel and get a full refund to your card.", annBouton: "Cancel my order",
@@ -411,8 +411,16 @@
     retMessage: "Message (optional)", retConfirmer: "Confirm withdrawal", retEnvoi: "Sending…", retErrRef: "Enter the order reference, for example TT-A1B2C3.",
     retErrEmail: "Enter the email address used for the order.", retErrArticles: "Tick at least one item.", retMerciTitre: "Withdrawal received",
     retMerci: "Your withdrawal from order {ref} was received on {d}.", retMail: "An acknowledgement has been sent to you by email, with the return address. Return the items within 14 days; we refund you within 14 days.",
-    retPasMail: "Our email could not be sent: keep this page and write to contact@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
-    retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to contact@referee-tracker.fr.",
+    retPasMail: "Our email could not be sent: keep this page and write to boutique@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
+    retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to boutique@referee-tracker.fr.",
+    savTitre: "Customer service", savIntro: "A question, a size to exchange, a problem with your parcel? Write to us: we answer within 2 business days, usually sooner.",
+    savMotif: "Your request", savMotifs: { question: "Question before buying", suivi: "Where is my order?", echange: "Exchange a size", defaut: "Damaged item or print defect", colis: "Parcel not received or delivery problem", retour: "Return", autre: "Other request" },
+    savRef: "Order reference (in your confirmation email)", savEmail: "Your email address (the one used for the order)", savNom: "First name (optional)", savMessage: "Your message", savEnvoyer: "Send my request",
+    savRetourAide: "To withdraw (14 days after delivery), the withdrawal form is faster: you get the return address right away.", savRetourLien: "Open the withdrawal form",
+    savEchangeAide: "One size exchange per order, within 30 days of delivery, item unworn and unwashed: you send it back, we ship the new size at no cost.", savDefautAide: "After sending, reply to our acknowledgement email with a photo of the defect.",
+    savOk: "Request {n} sent. An acknowledgement is on its way by email; we answer within 2 business days.", savOkSansMail: "Request {n} sent. Our acknowledgement email could not be sent, but we will answer you.",
+    savErrMessage: "Write a few words about your request.", savErrRef: "Enter the order reference, for example TT-A1B2C3.", savTrop: "Too many requests today: write directly to boutique@referee-tracker.fr.",
+    savQuestion: "A question about this order?", savBoutonSuivi: "Contact customer service", savMail: "Or by email: boutique@referee-tracker.fr",
     voir: "View", aria: "Open the cart"
   } : {
     bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
@@ -431,8 +439,8 @@
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
     E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
-      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
-    suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à contact@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
+      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+    suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à boutique@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
     annTitre: "Annuler ma commande", annIntro: "Rien n'est encore fabriqué : tu peux annuler et être remboursé intégralement sur ta carte.", annBouton: "Annuler ma commande",
@@ -447,8 +455,16 @@
     retMessage: "Message (facultatif)", retConfirmer: "Confirmer la rétractation", retEnvoi: "Envoi…", retErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.",
     retErrEmail: "Indique l'adresse e-mail utilisée pour la commande.", retErrArticles: "Coche au moins un article.", retMerciTitre: "Rétractation reçue",
     retMerci: "Ta rétractation pour la commande {ref} a été reçue le {d}.", retMail: "Un accusé de réception t'a été envoyé par e-mail, avec l'adresse de retour. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.",
-    retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à contact@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
-    retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à contact@referee-tracker.fr.",
+    retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à boutique@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
+    retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à boutique@referee-tracker.fr.",
+    savTitre: "Service client", savIntro: "Une question, une taille à échanger, un souci de colis ? Écris-nous : on te répond sous 2 jours ouvrés, souvent bien avant.",
+    savMotif: "Ta demande", savMotifs: { question: "Question avant d'acheter", suivi: "Où en est ma commande ?", echange: "Échanger une taille", defaut: "Article abîmé ou défaut de flocage", colis: "Colis non reçu ou problème de livraison", retour: "Retour", autre: "Autre demande" },
+    savRef: "Référence de commande (dans ton e-mail de confirmation)", savEmail: "Ton adresse e-mail (celle de la commande)", savNom: "Prénom (facultatif)", savMessage: "Ton message", savEnvoyer: "Envoyer ma demande",
+    savRetourAide: "Pour te rétracter (14 jours après réception), le formulaire de rétractation est plus rapide : tu reçois tout de suite l'adresse de retour.", savRetourLien: "Ouvrir le formulaire de rétractation",
+    savEchangeAide: "Un échange de taille par commande, dans les 30 jours après réception, article non porté et non lavé : tu le renvoies, on t'expédie la nouvelle taille sans frais.", savDefautAide: "Après l'envoi, réponds à notre accusé de réception avec une photo du défaut.",
+    savOk: "Demande {n} envoyée. Un accusé de réception part par e-mail ; on te répond sous 2 jours ouvrés.", savOkSansMail: "Demande {n} envoyée. Notre accusé de réception n'a pas pu partir, mais on te répondra.",
+    savErrMessage: "Écris quelques mots sur ta demande.", savErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.", savTrop: "Trop de demandes aujourd'hui : écris directement à boutique@referee-tracker.fr.",
+    savQuestion: "Une question sur cette commande ?", savBoutonSuivi: "Contacter le service client", savMail: "Ou par e-mail : boutique@referee-tracker.fr",
     voir: "Voir", aria: "Ouvrir le panier"
   };
 
@@ -482,7 +498,7 @@
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (d && d.actif === true) V = { actif: true, drop: Number(d.drop_ouvert) || 0, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true };
+      if (d && d.actif === true) V = { actif: true, drop: Number(d.drop_ouvert) || 0, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, fabricant: typeof d.fabricant === "string" ? d.fabricant.slice(0, 200) : null };
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
     }).catch(function () {});
@@ -676,7 +692,7 @@
       else if (a.tailles && !E.t) { b.disabled = true; b.textContent = T.choisirTaille; }
       else { b.disabled = false; b.textContent = T.ajouter + " · " + eur(prixDe(a, E.c) * E.q); }
       moins.disabled = E.q <= 1; plus.disabled = E.q >= 5;
-      noteSD.hidden = !sd; if (sd) noteSD.textContent = EN ? coul(E.c) + " is available on request: write to contact@referee-tracker.fr." : coul(E.c) + " : disponible sur demande, écris à contact@referee-tracker.fr.";
+      noteSD.hidden = !sd; if (sd) noteSD.textContent = EN ? coul(E.c) + " is available on request: write to boutique@referee-tracker.fr." : coul(E.c) + " : disponible sur demande, écris à boutique@referee-tracker.fr.";
     }
     b.addEventListener("click", function () {
       if (b.disabled) return;
@@ -697,6 +713,9 @@
     } else c.append(pli(T.livraisonRetours, [T.livTxt(V.expedition && enVente(a) ? date(V.expedition) : "")]));
     c.append(el("p", "bq-mention", a.cat === "equip" ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (a.id === "fox40-classic" ? (EN ? "Black RT edition: AI-generated images. Other photos: manufacturer or retailer." : "Édition RT noire : images générées par IA. Autres photos : fabricant ou distributeur.") : (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur."))
       : (EN ? "Supplier photos with the RT print added digitally; worn views generated by AI. Not contractual." : "Photos du support fournisseur avec le marquage RT ajouté numériquement ; vues portées générées par IA. Non contractuel.")));
+    // Sécurité des produits (UE 2023/988, art. 19) : fabricant (Third Team, marque propre) avec adresses postale et électronique, référence.
+    if (a.cat !== "equip") c.append(el("p", "bq-mention", (EN ? "Manufacturer: Third Team (" : "Fabricant : Third Team (") + (typeof V.fabricant === "string" && V.fabricant ? V.fabricant : "Referee Tracker") +
+      "), boutique@referee-tracker.fr. " + (EN ? "Product reference: " : "Référence produit : ") + a.id + "."));
     // rendu : tout ce qui dépend du coloris, du design et de la coupe
     function rendre() {
       var V4 = vues(a, E.c, E.d), m = montre(a, E.c);
@@ -852,7 +871,7 @@
     if (!silencieux) m.textContent = T.verif;
     appel({ action: "promo", code_promo: code, lignes: lignesServeur() }).then(function (j) {
       if (j.ok) { PROMO = { code: j.code, remise: j.remise }; m.textContent = T.promoOk.replace("{c}", j.code).replace("{p}", eur(j.remise)); m.className = "bq-code-msg ok"; }
-      else { PROMO = null; m.textContent = j.error === "RESEAU" ? T.reseau : T.E[j.error] || T.E.PROMO; m.className = "bq-code-msg"; }
+      else { PROMO = null; m.textContent = j.error === "RESEAU" ? T.reseau : j.error === "PROMO_MIN" ? T.E.PROMO_MIN.replace("{m}", eur(j.min)) : T.E[j.error] || T.E.PROMO; m.className = "bq-code-msg"; }
       majPanier();
     });
   }
@@ -866,8 +885,9 @@
       retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr)).then(function (j) {
       if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
       if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
-      if (j.error === "PROMO") { PROMO = null; $("bq-code-msg").textContent = T.E.PROMO; majPanier(); }
-      m.textContent = j.error === "RESEAU" ? T.reseau : T.E[j.error] || T.erreur; b.disabled = !V.actif;
+      var tx = j.error === "PROMO_MIN" ? T.E.PROMO_MIN.replace("{m}", eur(j.min)) : null;
+      if (j.error === "PROMO" || j.error === "PROMO_MIN") { PROMO = null; $("bq-code-msg").textContent = tx || T.E.PROMO; majPanier(); }
+      m.textContent = j.error === "RESEAU" ? T.reseau : tx || T.E[j.error] || T.erreur; b.disabled = !V.actif;
     });
   });
   document.querySelectorAll("[data-bq-fermer]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
@@ -919,6 +939,10 @@
       // Lien « se rétracter » de Mon compte (?suivi=<session>&retractation=1) : le formulaire s'ouvre directement, une seule fois.
       if (retractAuto) { retractAuto = false; fr.querySelector(".bq-retract-b").click(); fr.scrollIntoView({ block: "start" }); }
     }
+    // Service client depuis la commande : la commande est déjà connue (pas de référence à retaper).
+    var sv = el("section", "bq-retract"), bs = el("button", "btn btn-ghost", T.savBoutonSuivi); bs.type = "button";
+    sv.append(el("h3", null, T.savQuestion), bs); zS.append(sv);
+    bs.addEventListener("click", function () { var f = formSav(cmd.statut === "livree" ? "echange" : "suivi", session); sv.replaceWith(f); f.querySelector("select").focus(); });
   }
   function plus7(j) { var d = new Date(j + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10); }
 
@@ -1000,6 +1024,66 @@
   var lienRet = $("bq-retract-ouvrir");
   if (lienRet) lienRet.addEventListener("click", function (e) { e.preventDefault(); ouvrirRetractation(); });
 
+  /* ---------- Service client : motif, commande, message → accusé daté au client par mail, demande dans l'admin et la boîte boutique@ ----------
+     Motifs liés à une commande : le serveur vérifie la référence (ou la page de suivi) avec l'e-mail de la commande. */
+  var MOTIFS_CMD = ["suivi", "echange", "defaut", "colis", "retour"];
+  function formSav(motif0, session) {
+    var box = el("section", "bq-retract bq-sav"); box.setAttribute("aria-labelledby", "bq-sav-h");
+    var h = el("h3", null, T.savTitre); h.id = "bq-sav-h"; box.append(h, el("p", "bq-aide", T.savIntro));
+    var f = el("form", "bq-retract-f"); f.noValidate = true;
+    var lmo = el("label", null, T.savMotif), mo = el("select");
+    Object.keys(T.savMotifs).forEach(function (k) { var o = el("option", null, T.savMotifs[k]); o.value = k; mo.append(o); });
+    mo.value = T.savMotifs[motif0] ? motif0 : "question"; lmo.append(mo);
+    var aide = el("p", "bq-aide");
+    var lr = el("label", null, T.savRef), refIn = el("input"); refIn.placeholder = "TT-XXXXXX"; refIn.autocomplete = "off"; refIn.maxLength = 12; lr.append(refIn);
+    var le = el("label", null, T.savEmail), mail = el("input"); mail.type = "email"; mail.autocomplete = "email"; mail.maxLength = 200; le.append(mail);
+    var ln = el("label", null, T.savNom), nomIn = el("input"); nomIn.autocomplete = "given-name"; nomIn.maxLength = 80; ln.append(nomIn);
+    var lm = el("label", null, T.savMessage), msg = el("textarea"); msg.rows = 4; msg.maxLength = 2000; lm.append(msg);
+    // Champ piège : invisible et hors clavier pour un humain, rempli par les robots (le serveur ignore alors la demande).
+    var piege = el("input", "bq-piege"); piege.name = "site_web"; piege.tabIndex = -1; piege.autocomplete = "off"; piege.setAttribute("aria-hidden", "true");
+    var ok = el("button", "btn btn-gold", T.savEnvoyer); ok.type = "submit";
+    var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
+    f.append(lmo, aide); if (!session) f.append(lr);
+    f.append(le, ln, lm, piege, ok, info, el("p", "bq-aide", T.savMail)); box.append(f);
+    function maj() {
+      var k = mo.value; lr.style.display = MOTIFS_CMD.indexOf(k) < 0 ? "none" : ""; aide.textContent = "";   // (display:grid des labels l'emporterait sur hidden)
+      if (k === "retour") {
+        var a = el("a", null, T.savRetourLien); a.href = "?retractation";
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          var b = session ? zS.querySelector(".bq-retract-b") : null;
+          if (b) { b.click(); b.closest(".bq-retract") && b.closest(".bq-retract").scrollIntoView({ block: "start" }); } else if (!session) ouvrirRetractation();
+        });
+        aide.append(T.savRetourAide + " ", a);
+      } else if (k === "echange") aide.textContent = T.savEchangeAide;
+      else if (k === "defaut") aide.textContent = T.savDefautAide;
+      aide.style.display = aide.textContent ? "" : "none";
+    }
+    mo.addEventListener("change", maj); maj();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); info.textContent = "";
+      var k = mo.value, avecCmd = MOTIFS_CMD.indexOf(k) >= 0;
+      if (avecCmd && !session && !/^\s*(TT[-\s]?)?[A-Za-z0-9_]{6}\s*$/i.test(refIn.value)) { info.textContent = T.savErrRef; refIn.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim())) { info.textContent = T.retErrEmail; mail.focus(); return; }
+      if (msg.value.trim().length < 5) { info.textContent = T.savErrMessage; msg.focus(); return; }
+      ok.disabled = true; info.textContent = T.retEnvoi;
+      appel({ action: "sav", motif: k, session: avecCmd ? session || "" : "", reference: avecCmd && !session ? refIn.value.trim() : "", email: mail.value.trim(), nom: nomIn.value.trim(),
+        message: msg.value.trim(), site_web: piege.value, langue: EN ? "en" : "fr" }).then(function (j) {
+        ok.disabled = false;
+        if (j.ok) { var titre = !!box.querySelector("h3"); box.textContent = ""; if (titre) box.append(el("h3", null, T.savTitre)); box.append(el("p", "bq-ok", (j.accuse === false ? T.savOkSansMail : T.savOk).replace("{n}", j.numero))); return; }
+        info.textContent = j.error === "INCONNUE" ? T.retInconnue : j.error === "TROP" ? T.savTrop : j.error === "MESSAGE" ? T.savErrMessage : j.error === "EMAIL" ? T.retErrEmail : j.error === "RESEAU" ? T.reseau : T.retErreur;
+      });
+    });
+    return box;
+  }
+  function ouvrirSav(motif) {
+    zS.textContent = ""; var h = el("h2", null, T.savTitre); h.id = "bq-suivi-h"; zS.append(h);
+    var f = formSav(motif, null); f.querySelector("h3").remove(); zS.append(f);
+    if (!dSuivi.open) dSuivi.showModal();
+    f.querySelector("select").focus();
+  }
+  document.querySelectorAll("[data-bq-sav]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); ouvrirSav(a.getAttribute("data-bq-sav")); }); });
+
   /* ---------- Démarrage ---------- */
   var q0 = new URLSearchParams(location.search), retractAuto = q0.get("retractation") !== null;
   // Page produit (/boutique/<id>/ ou /en/shop/<id>/, servie par le worker) : la fiche de ce produit s'ouvre d'elle-même.
@@ -1023,6 +1107,7 @@
     var s = retour === "merci" ? sessionRetour : sessionSuivi;
     if (s && /^cs_[A-Za-z0-9_]{2,200}$/.test(s)) ouvrirSuivi(s, 0);
     else if (q0.get("retractation") !== null) ouvrirRetractation();
+    else if (q0.get("service-client") !== null || q0.get("support") !== null) ouvrirSav(q0.get("motif"));
     else if (PAR_ID[q0.get("article") || idChemin]) ouvrirFiche(q0.get("article") || idChemin, q0.get("color"), q0.get("size"));
   });
   // Bouton du résumé produit écrit par le worker : ouvre la fiche sur place.
