@@ -18,16 +18,31 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="site.css?v=b182">
   <title>Tarifs de Referee Tracker : au mois ou à la saison</title>
-  <meta name="description" content="Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 1 mois d'essai sans carte bancaire, -20 % à la saison, sans engagement.">
+  <meta name="description" content="Les formules et les tarifs de Referee Tracker, l'application de suivi des arbitres de basket, sont en préparation. Demande ton accès à l'app en attendant.">
   <link rel="canonical" href="https://www.referee-tracker.fr/tarifs.html">
   <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html">
   <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/pricing.html">
   <link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/tarifs.html">
   <meta property="og:title" content="Tarifs de Referee Tracker : au mois ou à la saison | Referee Tracker">
-  <meta property="og:description" content="Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 1 mois d'essai sans carte bancaire, -20 % à la saison, sans engagement.">
+  <meta property="og:description" content="Les formules et les tarifs de Referee Tracker, l'application de suivi des arbitres de basket, sont en préparation. Demande ton accès à l'app en attendant.">
   <meta property="og:url" content="https://www.referee-tracker.fr/tarifs.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.referee-tracker.fr/"},{"@type":"ListItem","position":2,"name":"Tarifs","item":"https://www.referee-tracker.fr/tarifs.html"}]}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que se passe-t-il à la fin du mois d'essai ?","acceptedAnswer":{"@type":"Answer","text":"Rien n'est prélevé. Ton compte passe en lecture seule : tes données sont gardées et tu peux toujours les consulter. Tu choisis une formule quand tu veux pour tout retrouver."}},{"@type":"Question","name":"Comment résilier ?","acceptedAnswer":{"@type":"Answer","text":"Sur le site, page Mon compte, avec le bouton « Résilier votre contrat ». Tu reçois une confirmation par e-mail. "}},{"@type":"Question","name":"Puis-je changer de formule ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Pour monter (par exemple de Pro à Élite), tu paies seulement la différence. Pour descendre, le changement prend effet à la saison suivante."}},{"@type":"Question","name":"Que se passe-t-il en septembre ?","acceptedAnswer":{"@type":"Answer","text":"L'abonnement au mois reprend en septembre. En août, tu reçois un e-mail de rappel avec la date limite pour résilier si tu ne veux pas continuer."}},{"@type":"Question","name":"Ai-je un droit de rétractation ?","acceptedAnswer":{"@type":"Answer","text":"Oui : 14 jours après ton paiement. Si tu as demandé l'accès immédiat, tu paies seulement la part déjà utilisée et le reste t'est remboursé. Les détails seront dans les conditions générales de vente, à l'ouverture du paiement."}}]}</script>
+  <style>
+    /* Tarifs en préparation : la page reste floutée tant que les formules ne sont pas définitives.
+       Pour rouvrir la page : retirer la classe en-prep sur <main>, le bloc .prep et les attributs inert/aria-hidden de .wrap. */
+    .en-prep{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+    .en-prep>.wrap{filter:blur(14px) saturate(.9);opacity:.5;pointer-events:none;user-select:none;-webkit-user-select:none}
+    .prep{position:absolute;inset:72px 0 0;z-index:5;display:grid;place-items:center;padding:24px 20px}
+    .prep-c{width:100%;max-width:470px;text-align:center;padding:34px 28px 30px;border-radius:24px;background:rgba(10,31,68,.5);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(2,6,18,.55),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+    .prep-b{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 13px;border-radius:999px;background:rgba(245,180,0,.14);border:1px solid rgba(245,180,0,.4);color:var(--gold2);font-size:.86rem;font-weight:700}
+    .prep-b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(245,180,0,.6);animation:prepPouls 2s infinite}
+    @keyframes prepPouls{70%{box-shadow:0 0 0 8px rgba(245,180,0,0)}100%{box-shadow:0 0 0 0 rgba(245,180,0,0)}}
+    .prep-c h2{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
+    .prep-c p{margin:0 auto 24px;max-width:360px;color:#D5DDEC;line-height:1.6}
+    .prep-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    @media (max-width:480px){.prep-cta .btn{flex:1 1 100%;justify-content:center}}
+  </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -46,8 +61,9 @@
     </nav>
   </div>
 </header>
-<main id="contenu" class="guide">
-<div class="wrap">
+<main id="contenu" class="guide en-prep">
+<div class="prep" role="region" aria-labelledby="prep-h"><div class="prep-c"><span class="prep-b">En préparation</span><h2 id="prep-h">Les tarifs arrivent bientôt</h2><p>Nous finalisons les formules et les prix de Referee Tracker. En attendant, tu peux demander ton accès à l'application.</p><div class="prep-cta"><a class="btn btn-gold" href="inscription.html">Demander un accès</a><a class="btn btn-ghost" href="./#fonctions">Découvrir l'app</a></div></div></div>
+<div class="wrap" inert aria-hidden="true">
 <article class="tarifs">
 <div class="tarifs-tete">
 <span class="eyebrow">Tarifs</span>
