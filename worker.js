@@ -16,11 +16,19 @@ export default {
       u.hostname = "www.referee-tracker.fr";
       return Response.redirect(u.toString(), 301);
     }
+    // /index.html, /en/index.html… : une seule adresse par page pour Google, celle du dossier (paramètres gardés).
+    if (u.pathname.endsWith("/index.html")) {
+      u.pathname = u.pathname.slice(0, -"index.html".length);
+      return Response.redirect(u.toString(), 301);
+    }
     // Dossier (/, /en/, /guides/…) : on sert son index.html, sans changer l'adresse.
     const chemin = u.pathname.endsWith("/") ? u.pathname + "index.html" : u.pathname;
     let r = await env.ASSETS.fetch(new URL(chemin, u), req);
     let statut = r.status;
     if (statut === 404 && !u.pathname.endsWith("/") && !u.pathname.split("/").pop().includes(".")) {
+      // Adresse sans « .html » : /guides/agenda-arbitre-basket -> /guides/agenda-arbitre-basket.html
+      const page = await env.ASSETS.fetch(new URL(u.pathname + ".html", u));
+      if (page.ok) { u.pathname += ".html"; return Response.redirect(u.toString(), 301); }
       // /guides -> /guides/ (comme GitHub Pages)
       const dossier = await env.ASSETS.fetch(new URL(u.pathname + "/index.html", u));
       if (dossier.ok) { u.pathname += "/"; return Response.redirect(u.toString(), 301); }
