@@ -12,15 +12,10 @@
   var NOMS = { essentiel: "Essentiel", pro: "Pro", elite: EN ? "Elite" : "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder" : "Fondateur" };
   var T = EN ? {
     ferme: "You have full access to the app. Your plan and invoices will show here.",
-    connecteA: "Logged in as ", a2fOui: "On", a2fNon: "Off: you can turn it on in the app, under My profile.",
-    mdpOk: "A link to choose a new password has just been sent to {e}.",
-    cmdVide: "No order yet.", cmdAttente: "Your Third Team orders will show here. The tracking link is also in your confirmation email.",
-    cmdVoir: "Track", cmdBoutique: "Visit the shop", cmdArticles: "{n} item(s)",
-    ST: { payee: "Paid, being prepared", fournisseur: "Being prepared", marquage: "Being printed", expediee: "Shipped", remise: "Handed over", remboursee: "Refunded", remboursee_partiel: "Partly refunded", contestee: "Disputed" },
     reseau: "Can't connect right now, try again in a moment.", erreur: "Something went wrong, try again in a moment.",
     identifiants: "Wrong email or password.", champs: "Enter your email and password.", connexion: "Logging in…",
     oubliEmail: "Enter your email above first.", oubliOk: "If this email has an account, you'll get a link to choose a new password.",
-    code: "Enter the 6 digits of the code.", codeFaux: "Wrong code, try again.", connecte: "Logged in as ",
+    code: "Enter the 6 digits of the code.", codeFaux: "Wrong code, try again.",
     merci: "Thank you, your payment is recorded. Your plan turns on in a moment.", annule: "Payment cancelled: nothing was charged.",
     complet: "Full access, free during the test phase.", essai: "Free trial, all features open, until {d}.",
     lecture: "Read-only account", depuis: " since {d}", resilie: ". Contract cancelled: access until {d}, no more payments.",
@@ -54,15 +49,10 @@
       AUTH: "Your session has expired: log in again.", DEJA_ABONNE: "You already have an active plan: use “Change plan”." }
   } : {
     ferme: "Ton accès à l'app est complet. Ta formule et tes factures s'afficheront ici.",
-    connecteA: "Connecté avec ", a2fOui: "Activée", a2fNon: "Non activée : tu peux l'activer dans l'app, rubrique Mon profil.",
-    mdpOk: "Un lien pour choisir un nouveau mot de passe vient de partir à {e}.",
-    cmdVide: "Aucune commande pour l'instant.", cmdAttente: "Tes commandes Third Team s'afficheront ici. Le lien de suivi est aussi dans ton e-mail de confirmation.",
-    cmdVoir: "Suivre", cmdBoutique: "Voir la boutique", cmdArticles: "{n} article(s)",
-    ST: { payee: "Payée, en préparation", fournisseur: "En préparation", marquage: "Marquage en cours", expediee: "Expédiée", remise: "Remise en main propre", remboursee: "Remboursée", remboursee_partiel: "Remboursée en partie", contestee: "En litige" },
     reseau: "Connexion impossible pour le moment, réessaie dans un instant.", erreur: "Une erreur est survenue, réessaie dans un instant.",
     identifiants: "E-mail ou mot de passe incorrect.", champs: "Indique ton e-mail et ton mot de passe.", connexion: "Connexion…",
     oubliEmail: "Indique d'abord ton e-mail au-dessus.", oubliOk: "Si cet e-mail a un compte, tu vas recevoir un lien pour choisir un nouveau mot de passe.",
-    code: "Tape les 6 chiffres du code.", codeFaux: "Code incorrect, réessaie.", connecte: "Connecté avec ",
+    code: "Tape les 6 chiffres du code.", codeFaux: "Code incorrect, réessaie.",
     merci: "Merci, ton paiement est enregistré, ta formule s'active dans un instant.", annule: "Paiement annulé : rien n'a été prélevé.",
     complet: "Accès complet offert pendant la phase de test.", essai: "Essai gratuit, toutes les fonctions ouvertes, jusqu'au {d}.",
     lecture: "Compte en lecture seule", depuis: " depuis le {d}", resilie: ". Contrat résilié : accès jusqu'au {d}, plus aucun prélèvement.",
@@ -179,7 +169,7 @@
   document.querySelectorAll("[data-cp-sortir]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (S) auth("logout?scope=local", null, S.access_token).catch(function () {});
-      oublier(); A = null; zone.textContent = ""; msg(bloc, ""); if ($("cp-commandes")) $("cp-commandes").textContent = ""; afficher("connexion");
+      oublier(); A = null; zone.textContent = ""; msg(bloc, ""); document.dispatchEvent(new CustomEvent("rt-compte:sortie")); afficher("connexion");
     });
   });
 
@@ -195,47 +185,21 @@
   }
   function montrerCompte() {
     afficher("compte");
-    bloc.querySelector(".cp-qui").textContent = S.email ? T.connecte + S.email : "";
-    if ($("cp-email-v")) $("cp-email-v").textContent = S.email || "";
-    securite(); commandes();
+    bloc.querySelectorAll(".cp-qui").forEach(function (x) { x.textContent = S.email || ""; });
+    document.dispatchEvent(new CustomEvent("rt-compte:connecte"));   // rubriques de l'espace (compte-espace.js)
     return charger();
   }
-
-  /* ---------- Sécurité : double authentification, mot de passe ---------- */
-  function securite() {
-    if (!$("cp-2fa")) return;
-    jeton().then(function (j) { return auth("user", null, j, "GET"); }).then(function (r) {
-      var actif = ((r.j && r.j.factors) || []).some(function (x) { return x.factor_type === "totp" && x.status === "verified" && !/^admin/i.test(x.friendly_name || ""); });
-      if (r.j && r.j.email && !S.email) { S.email = r.j.email; $("cp-email-v").textContent = S.email; }
-      $("cp-2fa").textContent = actif ? T.a2fOui : T.a2fNon;
-    }).catch(function () { $("cp-2fa").textContent = "—"; });
-  }
-  if ($("cp-mdp-lien")) $("cp-mdp-lien").addEventListener("click", function () {
-    var b = $("cp-mdp-lien"), m = $("cp-sec-msg"); if (!S || !S.email) return;
-    b.disabled = true;
-    auth("recover", { email: S.email, gotrue_meta_security: {} })
-      .then(function () { msg(m, T.mdpOk.replace("{e}", S.email)); }, function () { msg(m, T.reseau); })
-      .then(function () { setTimeout(function () { b.disabled = false; }, 30000); });   // un seul mail par demi-minute
-  });
-
-  /* ---------- Commandes Third Team (fonction « boutique », action mes_commandes) ---------- */
-  function commandes() {
-    var z = $("cp-commandes"); if (!z) return;
-    var base = EN ? "shop/" : "boutique/";   // la page anglaise est dans /en/
-    jeton().then(function (j) {
-      return fetch(SB + "/functions/v1/boutique", { method: "POST", headers: { apikey: CLE, Authorization: "Bearer " + j, "Content-Type": "application/json" }, body: JSON.stringify({ action: "mes_commandes" }) });
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok && Array.isArray(j.commandes) ? j.commandes : null; }); })
-      .catch(function () { return null; })
-      .then(function (liste) {
-        if (!liste) { z.innerHTML = '<p class="cp-aide">' + esc(T.cmdAttente) + '</p><a class="btn btn-ghost" href="' + base + '">' + esc(T.cmdBoutique) + "</a>"; return; }
-        if (!liste.length) { z.innerHTML = '<p class="cp-aide">' + esc(T.cmdVide) + '</p><a class="btn btn-ghost" href="' + base + '">' + esc(T.cmdBoutique) + "</a>"; return; }
-        z.innerHTML = '<ul class="cp-cmd">' + liste.slice(0, 20).map(function (c) {
-          var n = Number(c.articles) || 0, tot = (Number(c.total) || 0) / 100;
-          return "<li><div><b>" + esc(date(c.cree_le)) + "</b><span>" + esc(T.cmdArticles.replace("{n}", n)) + " · " + esc(eur(tot)) + '</span><span class="cp-st">' + esc(T.ST[c.statut] || c.statut || "") + "</span></div>" +
-            (typeof c.session === "string" && /^cs_[A-Za-z0-9_]+$/.test(c.session) ? '<a class="cp-lien" href="' + base + "?suivi=" + encodeURIComponent(c.session) + '">' + esc(T.cmdVoir) + "</a>" : "") + "</li>";
-        }).join("") + "</ul>";
-      });
-  }
+  // Petit accès partagé avec compte-espace.js : jeton à jour, appels Auth, état de l'abonnement, déconnexion.
+  window.RT_COMPTE = {
+    EN: EN, SB: SB, CLE: CLE,
+    jeton: function () { return jeton(); },
+    auth: function (chemin, corps, j, methode) { return auth(chemin, corps, j, methode); },
+    email: function () { return S && S.email || ""; },
+    acces: function () { return A; },
+    resume: function () { return A && A.paiement_actif ? resume() : T.ferme; },
+    court: function () { return court(); },
+    sortir: function () { var b = document.querySelector("[data-cp-sortir]"); if (b) b.click(); }
+  };
   function charger() {
     return jeton().then(function (j) { return rpc("rt_mon_acces", j); })
       .then(function (r) { A = r && typeof r.pack === "string" ? r : null; }, function (e) { if (e.message === T.E.AUTH) throw e; A = null; })
@@ -243,7 +207,7 @@
         if (!A || !A.paiement_actif) return;
         return rpc("rt_paiement_public").then(function (p) { pub = p; }, function () { pub = null; });
       })
-      .then(dessiner)
+      .then(function () { dessiner(); document.dispatchEvent(new CustomEvent("rt-compte:acces")); })
       .catch(function (e) { oublier(); afficher("connexion"); msg(fConn, e.message); });
   }
 
@@ -256,6 +220,17 @@
     var suite = A.formule_suivante ? T.suite.replace("{f}", NOMS[A.formule_suivante] + (A.clips_suivant ? " + REF CLIPS" : "")) : "";
     if (A.formule === "fondateur") return T.fondateurE.replace("{d}", date(A.payee_jusqu_au));
     return f + (A.periode === "mois" ? T.mois : T.saisonE).replace("{d}", date(A.payee_jusqu_au)) + suite;
+  }
+  // Version courte pour la tuile du tableau de bord : [titre, détail].
+  function court() {
+    var jusqu = function (d) { return d ? (EN ? "Until " : "Jusqu'au ") + date(d) : ""; };
+    if (!A || !A.paiement_actif || A.pack === "complet") return [EN ? "Full access" : "Accès complet", EN ? "Free during the test phase" : "Offert pendant la phase de test"];
+    if (A.essai) return [EN ? "Free trial" : "Essai gratuit", jusqu(A.essai_fin)];
+    if (A.pack === "lecture_seule") return [EN ? "Read-only" : "Lecture seule", A.payee_jusqu_au ? (EN ? "Since " : "Depuis le ") + date(A.payee_jusqu_au) : ""];
+    if (A.formule === "fondateur") return [NOMS.fondateur, jusqu(A.payee_jusqu_au)];
+    var nom = (NOMS[A.formule] || "") + (A.option_clips ? " + REF CLIPS" : "") + (A.periode === "mois" ? (EN ? " · monthly" : " · au mois") : A.periode === "saison" ? (EN ? " · per season" : " · à la saison") : "");
+    if (A.resilie_le) return [nom, (EN ? "Cancelled, access until " : "Résilié, accès jusqu'au ") + date(A.payee_jusqu_au)];
+    return [nom, (EN ? "Active until " : "Actif jusqu'au ") + date(A.payee_jusqu_au)];
   }
   function abonneEnCours() { return A.etat === "actif" && A.pack !== "lecture_seule" && !A.resilie_le && ["essentiel", "pro", "elite"].indexOf(A.formule) >= 0; }
   function avecOption(f) { return f === "essentiel" || f === "pro"; }
