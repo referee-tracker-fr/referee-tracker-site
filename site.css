@@ -49,6 +49,11 @@ section{padding:96px 0;position:relative}
 .nav a.l:hover{color:#fff}
 @media (max-width:900px){.nav a.l,.nav .btn-ghost{display:none}}
 @media (max-width:900px){.nav .btn-ghost.lang{display:inline-flex}}.nav .lang{padding-left:12px;padding-right:12px}
+/* Menu du haut : même casse partout, en capitales comme le nom REF CLIPS */
+.nav a.l,.nav .btn-sm,.menu-mob-p a:not(.menu-lang){text-transform:uppercase;letter-spacing:.05em}
+.nav a.l{font-size:13px}.nav .btn-sm{font-size:13px}
+/* Petits téléphones : le panneau du menu occupe la largeur de l'écran au lieu de déborder à gauche */
+@media (max-width:520px){.nav .menu-mob .menu-mob-p{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 
 /* ---- héros ---- */
 .hero{padding:150px 0 90px;overflow:hidden;isolation:isolate}
