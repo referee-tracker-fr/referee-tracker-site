@@ -10,5 +10,8 @@
     "html_handling": "none",
     "not_found_handling": "none",
     "run_worker_first": true
-  }
+  },
+  // Aperçus des PR (Workers Builds lance « npx wrangler preview » sur les branches autres que main) :
+  // ce bloc, même vide, est obligatoire pour cette commande. Sans effet sur la mise en ligne (wrangler deploy).
+  "previews": {}
 }

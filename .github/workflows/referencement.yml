@@ -1,0 +1,21 @@
+# Contrôle de référencement : échoue si une page publique a un titre ou une description trop longs, une adresse canonique
+# absente ou fausse, des liens de langue incomplets, plusieurs h1, une absence du plan du site, un lien interne cassé
+# ou des données structurées illisibles. Détail des règles : outils/verifier-seo.mjs.
+name: Référencement
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  seo:
+    name: Contrôle SEO
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier les pages publiques
+        run: node outils/verifier-seo.mjs
