@@ -351,22 +351,33 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-sifflets-t strong{color:#fff;white-space:nowrap}
 .bq-sifflets-don{padding:10px 14px;border-radius:12px;background:rgba(240,80,126,.12);border:1px solid rgba(240,80,126,.35);color:#fff;font-weight:600;font-size:.92rem}
 .bq-sifflets-cta{align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--gold);color:#0A1F44;font-weight:700;font-size:.92rem}
-/* fin de page : une question + questions fréquentes, puis trois liens */
-.bq-fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 40px;margin:90px 0 0;padding:34px 0 90px;border-top:1px solid var(--line)}
-.bq-fin-q h2{margin:0 0 8px;font:italic 900 1.6rem/1.1 var(--font);text-transform:uppercase;color:#fff}
-.bq-fin-q p{margin:0 0 16px;color:var(--muted)}
-.bq-fin-q .bq-fin-mail{margin:12px 0 0;font-size:.88rem}
-.bq-fin-q .bq-fin-groupe{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:#D5DDEC}
-.bq-fin-groupe a{color:var(--gold2);font-weight:700;text-underline-offset:3px}
-.bq-fin-faq details{border-bottom:1px solid var(--line);padding:13px 0}
-.bq-fin-faq details:first-child{border-top:1px solid var(--line)}
+/* fin de page : « Besoin d'aide ? » en trois portes (question, ma commande, groupe), questions fréquentes sur deux colonnes, une ligne de liens */
+.bq-fin{margin:96px 0 0;padding:0 0 110px}
+.bq-fin-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin:0 0 18px}
+.bq-fin-tete h2{margin:0;font:italic 900 clamp(1.6rem,3vw,2.3rem)/1.08 var(--font);letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.bq-fin-tete p{margin:0;color:#D5DDEC}
+.bq-fin-routes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line)}
+.bq-fin-routes li+li{border-left:1px solid var(--line)}
+.bq-fin-routes a{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;padding:22px 20px 22px 24px;color:var(--text);text-decoration:none;transition:background .2s}
+.bq-fin-routes b{display:block;margin:0 0 4px;font-size:1.05rem;color:#fff;transition:color .2s}
+.bq-fin-routes a span span{display:block;color:#B9C4DA;font-size:.9rem;line-height:1.45}
+.bq-fin-ch{flex:none;width:22px;height:22px;color:var(--gold2);transition:transform .2s}
+.bq-fin-routes a:focus-visible{outline:2px solid var(--gold2);outline-offset:-4px}
+@media (hover:hover){.bq-fin-routes a:hover{background:rgba(255,255,255,.045)}.bq-fin-routes a:hover b{color:var(--gold2)}.bq-fin-routes a:hover .bq-fin-ch{transform:translateX(3px)}}
+.bq-fin-faq{margin:52px 0 0}
+.bq-fin-faq h3{margin:0 0 10px;font-size:1.15rem;font-weight:800;color:#fff}
+.bq-fin-faq-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+.bq-fin-faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.bq-fin-faq-l>div>details:first-child{border-top:1px solid var(--line)}
 .bq-fin-faq summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .bq-fin-faq summary::-webkit-details-marker{display:none}
 .bq-fin-faq summary::after{content:"+";color:var(--gold2);font-weight:800}
 .bq-fin-faq details[open] summary::after{content:"−"}
-.bq-fin-faq p{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
-.bq-fin-liens{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 0;font-size:.86rem}
-.bq-fin-liens a{color:var(--muted)}.bq-fin-liens a:hover{color:var(--gold2)}
+.bq-fin-faq summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:4px}
+.bq-fin-faq p{margin:8px 0 0;color:#C3CCDD;font-size:.92rem;line-height:1.6;max-width:62ch}
+.bq-fin-liens{display:flex;flex-wrap:wrap;gap:8px 26px;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem}
+.bq-fin-liens a{color:#C3CCDD;text-underline-offset:3px}.bq-fin-liens a:hover{color:var(--gold2)}
+
 /* panier en deux étapes */
 body:has(dialog[open]) .bq-ouvrir{display:none}
 .bq-tiroir .btn[hidden],.bq-tiroir [hidden]{display:none!important}
@@ -391,5 +402,12 @@ body:has(dialog[open]) .bq-ouvrir{display:none}
 @media (max-width:760px){
   .bq-ia{grid-column:1;text-align:left}
   .bq-sifflets{grid-template-columns:1fr;padding:14px}
-  .bq-fin{grid-template-columns:1fr;margin-top:60px;padding-bottom:110px}
+  .bq-fin{margin-top:64px}
+  .bq-fin-routes{grid-template-columns:1fr}
+  .bq-fin-routes li+li{border-left:0;border-top:1px solid var(--line)}
+  .bq-fin-routes a{padding:18px 16px 18px 18px}
+  .bq-fin-faq{margin-top:40px}
+  .bq-fin-faq-l{grid-template-columns:1fr}
+  .bq-fin-faq-l>div+div>details:first-child{border-top:0}
+  .bq-fin-liens{flex-direction:column;gap:12px}
 }
