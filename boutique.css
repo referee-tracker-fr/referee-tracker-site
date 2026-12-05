@@ -104,41 +104,42 @@
 /* fiche article */
 .bq-fiche{display:grid;grid-template-columns:1.12fr 1fr}
 .bq-galerie{display:flex;flex-direction:column;gap:10px;padding:18px;position:sticky;top:0;align-self:start}
-.bq-scene{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.bq-scene{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;overflow:hidden}
 .bq-fiche-img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
-.bq-vues{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.bq-vue{padding:0;border:2px solid transparent;border-radius:10px;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.bq-vues{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.bq-vue{padding:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;cursor:pointer;aspect-ratio:1;overflow:hidden;transition:box-shadow .2s}
 .bq-vue img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.bq-vue[aria-pressed="true"]{border-color:var(--gold2)}
+.bq-vue[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
 .bq-note-c{margin:0;padding:9px 12px;border-radius:10px;font-size:.84rem;line-height:1.5;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .bq-note-c[hidden]{display:none}
 .bq-fiche-c{padding:40px 30px 30px 12px;min-width:0}
-.bq-fiche-type{margin:0;color:var(--muted);font-size:.9rem}
-.bq-fiche-nom{margin:4px 50px 6px 0;font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff}
-.bq-fiche-prix{margin:0 0 12px;font:800 1.3rem var(--font);color:#fff;font-variant-numeric:tabular-nums}
-.bq-accroche{margin:0;color:#D5DDEC;line-height:1.6}
+.bq-fiche-type{margin:0;font:700 12px/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}   /* étiquette (charte : .eyebrow) */
+.bq-fiche-nom{margin:8px 50px 8px 0;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:#fff}
+.bq-fiche-prix{margin:0 0 16px;font:800 1.55rem var(--font);color:#fff;font-variant-numeric:tabular-nums}
+.bq-accroche{margin:0;padding-bottom:20px;border-bottom:1px solid var(--line);color:#D5DDEC;line-height:1.65;font-size:1rem}
 .bq-don{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(240,80,126,.12);border:1px solid rgba(240,80,126,.35);color:#FBCFE0;font-size:.88rem;line-height:1.5}.bq-don[hidden]{display:none}
 /* groupes d'options */
-.bq-opt{border:0;padding:0;margin:24px 0 0;min-width:0}
-.bq-opt legend{padding:0;margin:0 0 10px;font-weight:700;font-size:.95rem;color:#fff}
+.bq-opt{border:0;padding:0;margin:22px 0 0;min-width:0}
+.bq-opt legend{display:flex;align-items:baseline;gap:6px;width:100%;padding:0;margin:0 0 10px;font-weight:700;font-size:.92rem;color:#fff}
 .bq-opt legend b{font-weight:500;color:var(--muted)}
 .bq-opt label{position:relative;cursor:pointer}
 .bq-opt input{position:absolute;opacity:0;pointer-events:none}
-.bq-vign{display:block;border-radius:12px;overflow:hidden;border:2px solid transparent;transition:border-color .2s}
+.bq-vign{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);transition:box-shadow .2s,border-color .2s}
 .bq-vign img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.bq-opt input:checked+.bq-vign{border-color:var(--gold2)}
+.bq-opt input:checked+.bq-vign{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
 .bq-opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .bq-couleurs{display:flex;flex-wrap:wrap;gap:8px}
-.bq-couleurs .bq-vign{width:64px;height:64px}
-.bq-designs{display:grid;grid-template-columns:repeat(auto-fill,88px);gap:10px}
+.bq-couleurs .bq-vign{width:68px;height:68px}
+.bq-designs{display:grid;grid-template-columns:repeat(auto-fill,104px);gap:12px}
 .bq-designs label{display:flex;flex-direction:column;gap:6px}
 .bq-designs .bq-vign{aspect-ratio:1}
-.bq-dnom{font-size:.84rem;font-weight:600;line-height:1.3;color:var(--muted)}
+.bq-dnom{font-size:.84rem;font-weight:600;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bq-designs input:checked~.bq-dnom{color:#fff}
 .bq-ddesc{grid-column:1/-1;margin:2px 0 0}
-.bq-seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.bq-seg span{display:block;padding:10px 26px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--muted);text-align:center;transition:background .2s,color .2s}
-.bq-seg input:checked+span{background:#fff;color:#0A1F44}
+.bq-seg{display:flex;flex-wrap:wrap;gap:8px}   /* coupe homme / femme : même dessin que les tailles */
+.bq-seg span{display:grid;place-items:center;min-width:104px;height:46px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);font-weight:600;font-size:.95rem;color:#fff;transition:background .15s,border-color .15s}
+.bq-seg label:hover span{border-color:rgba(255,255,255,.5)}
+.bq-seg input:checked+span{background:#fff;border-color:#fff;color:#0A1F44}
 .bq-tailles legend{display:flex;align-items:baseline;gap:6px;width:100%}
 .bq-lien{margin-left:auto;padding:0;border:0;background:none;color:var(--gold2);font:600 .88rem var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bq-pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -159,6 +160,7 @@
 /* quantité et ajout */
 /* le bouton d'achat reste au bas de la fenêtre pendant qu'on choisit coloris, design et taille (05/12) */
 .bq-achat{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:2;margin:22px -30px 0 -12px;padding:14px 30px 14px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+.bq-achat .bq-plein{min-height:54px;font-size:1rem;justify-content:center}
 .bq-pas{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px}
 .bq-pas button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer;border-radius:999px}
 .bq-pas button:hover:not(:disabled){background:rgba(255,255,255,.08)}
@@ -280,6 +282,19 @@
   .bq-seg span{padding:10px 20px}
   .bq-achat .bq-pas{display:none}   /* la quantité se change dans le panier : tout l'espace pour le bouton */
   .bq-achat .bq-plein{padding-left:12px;padding-right:12px;white-space:nowrap}}
+@media (max-width:700px){
+  #bq-fiche{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0}
+  #bq-fiche .bq-fermer{position:fixed;top:10px;right:10px}
+  #bq-fiche .bq-galerie{padding:0 0 4px}
+  #bq-fiche .bq-scene{display:none}
+  #bq-fiche .bq-vues{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 0 6px;scrollbar-width:none}
+  #bq-fiche .bq-vues::-webkit-scrollbar{display:none}
+  #bq-fiche .bq-vue{flex:0 0 88%;border:0;border-radius:0;scroll-snap-align:center;cursor:default}
+  #bq-fiche .bq-vue[aria-pressed="true"]{box-shadow:none}
+  #bq-fiche .bq-vue img{object-fit:contain;padding:6%}
+  #bq-fiche .bq-note-c{margin:0 18px}
+  .bq-fiche-c{padding:14px 18px 26px}
+}
 @media (prefers-reduced-motion:reduce){.bq *{transition:none!important;animation:none!important}}
 
 /* 03/12 — résumé du produit écrit par le worker en tête des pages produits (/boutique/<id>/) : lisible sans JavaScript et par Google */
