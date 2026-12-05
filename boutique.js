@@ -412,11 +412,22 @@
     retMessage: "Message (optional)", retConfirmer: "Confirm withdrawal", retEnvoi: "Sending…", retErrRef: "Enter the order reference, for example TT-A1B2C3.",
     retErrEmail: "Enter the email address used for the order.", retErrArticles: "Tick at least one item.", retMerciTitre: "Withdrawal received",
     retMerci: "Your withdrawal from order {ref} was received on {d}.", retMail: "An acknowledgement has been sent to you by email, with the return address. Return the items within 14 days; we refund you within 14 days.",
+    retAvantEnvoi: "Your order had not left yet: these items will not be sent, there is nothing to return. We refund you within 14 days; an acknowledgement has been sent to you by email.",
+    retHorsDelai: "The 14-day period after receipt seems to have passed: we are looking at your request and will reply by email within 2 business days. Please do not send anything back before our answer.",
     retPasMail: "Our email could not be sent: keep this page and write to boutique@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
     retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to boutique@referee-tracker.fr.",
     commander: "Checkout", livEtape: "chosen at the next step", livOfferte: "free (pickup point)",
     cnxTitre: "Sign in to order", cnxIntro: "Your order is linked to your Referee Tracker account: you follow it there, step by step.", cnxEmail: "Email", cnxMdp: "Password", cnxBouton: "Sign in",
     cnxCreer: "Create an account", cnxOubli: "Forgot your password?", cnxManque: "Enter your email and password.", cnxEnCours: "Signing in…", cnxFaux: "Wrong email or password.",
+    cpCreerTitre: "Create your account", cpCreerIntro: "An email and a password are all you need. We send you a code to check your address.",
+    cpMdpTitre: "New password", cpMdpIntro: "Enter your email: we send you a code to choose a new password.", cpPrenom: "First name (optional)",
+    cpEnvoyer: "Get my code", cpEnvoye: "Code sent to {e}. It can take a minute; check your spam folder too.", cpCodeLib: "Code received by email (6 digits)",
+    cpMdpLib: "Choose a password (at least 10 characters)", cpMdpNouveau: "New password (at least 10 characters)", cpCreerBouton: "Create my account", cpMdpBouton: "Change my password",
+    cpRenvoyer: "Send a new code", cpRenvoye: "New code sent.", cpAutreEmail: "Change email", cpDejaCompte: "I already have an account", cpRetour: "Back to sign in",
+    cpRgpd: "Your email and first name are used for your orders and their tracking.", cpRgpdLien: "Privacy",
+    cpErrEmail: "Enter a valid email address.", cpTrop: "Too many requests: try again in an hour.", cpMail: "The email could not be sent: try again in a few minutes.",
+    cpCode: "Wrong code ({n} tries left).", cpCodeFormat: "The code has 6 digits.", cpExpire: "This code is no longer valid: ask for a new one.", cpBloque: "Too many tries: ask for a new code.",
+    cpMdpCourt: "Password too short: at least 10 characters.", cpDeja: "This address already has an account: sign in.", cpPret: "Your account is ready: sign in with your new password.",
     cnxConnecte: "Signed in as", cnxChanger: "Use another account", cnxRequis: "Sign in to pay", autreCompte: "This order belongs to another account: sign in with the email address used for the order.",
     savTitre: "Customer service", savIntro: "A question, a size to exchange, a problem with your parcel? Write to us: we answer within 2 business days, usually sooner.",
     savMotif: "Your request", savMotifs: { question: "Question before buying", suivi: "Where is my order?", echange: "Exchange a size", defaut: "Damaged item or print defect", colis: "Parcel not received or delivery problem", retour: "Return", groupe: "Group order (club, committee, league)", autre: "Other request" },
@@ -462,11 +473,22 @@
     retMessage: "Message (facultatif)", retConfirmer: "Confirmer la rétractation", retEnvoi: "Envoi…", retErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.",
     retErrEmail: "Indique l'adresse e-mail utilisée pour la commande.", retErrArticles: "Coche au moins un article.", retMerciTitre: "Rétractation reçue",
     retMerci: "Ta rétractation pour la commande {ref} a été reçue le {d}.", retMail: "Un accusé de réception t'a été envoyé par e-mail, avec l'adresse de retour. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.",
+    retAvantEnvoi: "Ta commande n'était pas encore partie : ces articles ne te seront pas envoyés, rien à renvoyer. Nous te remboursons sous 14 jours ; un accusé de réception t'a été envoyé par e-mail.",
+    retHorsDelai: "Le délai de 14 jours après la réception semble dépassé : on regarde ta demande et on te répond par e-mail sous 2 jours ouvrés. Ne renvoie rien avant notre réponse.",
     retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à boutique@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
     retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à boutique@referee-tracker.fr.",
     commander: "Commander", livEtape: "choisie à l'étape suivante", livOfferte: "offerte (point relais)",
     cnxTitre: "Connecte-toi pour commander", cnxIntro: "Ta commande est rattachée à ton compte Referee Tracker : tu la suis là, étape par étape.", cnxEmail: "E-mail", cnxMdp: "Mot de passe", cnxBouton: "Me connecter",
     cnxCreer: "Créer un compte", cnxOubli: "Mot de passe oublié ?", cnxManque: "Indique ton e-mail et ton mot de passe.", cnxEnCours: "Connexion…", cnxFaux: "E-mail ou mot de passe incorrect.",
+    cpCreerTitre: "Crée ton compte", cpCreerIntro: "Un e-mail et un mot de passe suffisent. On t'envoie un code pour vérifier ton adresse.",
+    cpMdpTitre: "Nouveau mot de passe", cpMdpIntro: "Indique ton e-mail : on t'envoie un code pour choisir un nouveau mot de passe.", cpPrenom: "Prénom (facultatif)",
+    cpEnvoyer: "Recevoir mon code", cpEnvoye: "Code envoyé à {e}. Il peut mettre une minute à arriver ; regarde aussi dans les indésirables.", cpCodeLib: "Code reçu par e-mail (6 chiffres)",
+    cpMdpLib: "Choisis un mot de passe (10 caractères minimum)", cpMdpNouveau: "Nouveau mot de passe (10 caractères minimum)", cpCreerBouton: "Créer mon compte", cpMdpBouton: "Changer mon mot de passe",
+    cpRenvoyer: "Renvoyer un code", cpRenvoye: "Nouveau code envoyé.", cpAutreEmail: "Changer d'e-mail", cpDejaCompte: "J'ai déjà un compte", cpRetour: "Retour à la connexion",
+    cpRgpd: "Ton e-mail et ton prénom servent à tes commandes et à leur suivi.", cpRgpdLien: "Confidentialité",
+    cpErrEmail: "Indique une adresse e-mail valide.", cpTrop: "Trop de demandes : réessaie dans une heure.", cpMail: "L'e-mail n'a pas pu partir : réessaie dans quelques minutes.",
+    cpCode: "Code incorrect ({n} essais restants).", cpCodeFormat: "Le code a 6 chiffres.", cpExpire: "Ce code n'est plus valable : demande un nouveau code.", cpBloque: "Trop d'essais : demande un nouveau code.",
+    cpMdpCourt: "Mot de passe trop court : 10 caractères minimum.", cpDeja: "Cette adresse a déjà un compte : connecte-toi.", cpPret: "Ton compte est prêt : connecte-toi avec ton nouveau mot de passe.",
     cnxConnecte: "Connecté :", cnxChanger: "Changer de compte", cnxRequis: "Connecte-toi pour payer", autreCompte: "Cette commande appartient à un autre compte : connecte-toi avec l'adresse e-mail de la commande.",
     savTitre: "Service client", savIntro: "Une question, une taille à échanger, un souci de colis ? Écris-nous : on te répond sous 2 jours ouvrés, souvent bien avant.",
     savMotif: "Ta demande", savMotifs: { question: "Question avant d'acheter", suivi: "Où en est ma commande ?", echange: "Échanger une taille", defaut: "Article abîmé ou défaut de flocage", colis: "Colis non reçu ou problème de livraison", retour: "Retour", groupe: "Commande de groupe (club, comité, ligue)", autre: "Autre demande" },
@@ -808,26 +830,98 @@
       return sessionGardee(r.j, s.email).access_token;
     });
   }
-  function formConnexion(apres) {
-    var box = el("div", "bq-connexion"), f = el("form", "bq-retract-f"); f.noValidate = true;
-    box.append(el("p", "bq-compte-t", T.cnxTitre), el("p", "bq-aide", T.cnxIntro));
-    var le = el("label", null, T.cnxEmail), mail = el("input"); mail.type = "email"; mail.autocomplete = "username"; mail.maxLength = 200; le.append(mail);
-    var lp = el("label", null, T.cnxMdp), mdp = el("input"); mdp.type = "password"; mdp.autocomplete = "current-password"; mdp.maxLength = 200; lp.append(mdp);
-    var ok = el("button", "btn btn-gold", T.cnxBouton); ok.type = "submit";
-    var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
-    var liens = el("p", "bq-aide bq-cnx-liens"), a1 = el("a", null, T.cnxCreer), a2 = el("a", null, T.cnxOubli);
-    a1.href = EN ? "/signup.html" : "/inscription.html"; a2.href = EN ? "/en/my-account.html" : "/mon-compte.html"; liens.append(a1, " · ", a2);
-    f.append(le, lp, ok, info); box.append(f, liens);
-    f.addEventListener("submit", function (e) {
-      e.preventDefault(); info.textContent = "";
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim()) || !mdp.value) { info.textContent = T.cnxManque; return; }
-      ok.disabled = true; info.textContent = T.cnxEnCours;
-      authAppel("token?grant_type=password", { email: mail.value.trim(), password: mdp.value }).then(function (r) {
-        ok.disabled = false; mdp.value = "";
-        if (!r.ok || !r.j.access_token) { info.textContent = T.cnxFaux; return; }
-        sessionGardee(r.j, mail.value.trim()); apres();
-      });
+  /* Trois écrans dans le panier (05/12, « comme une vraie boutique ») : se connecter ; créer un compte (e-mail → code à 6 chiffres
+     reçu par mail → mot de passe) ; mot de passe oublié (même chemin). Le compte créé est un compte Referee Tracker simple, sans rien
+     d'arbitre : il sert aux commandes et à leur suivi. Après création ou changement, la connexion se fait toute seule. */
+  var EMAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function champ2(libelle, type, auto, max) { var l = el("label", null, libelle), i = el("input"); i.type = type; i.autocomplete = auto; i.maxLength = max; l.append(i); return { l: l, i: i }; }
+  function lienBouton(txt, fn) { var a = el("button", "bq-lien", txt); a.type = "button"; a.addEventListener("click", fn); return a; }
+  function erreurCompte(j) {
+    var e = j && j.error;
+    return e === "EMAIL" ? T.cpErrEmail : e === "TROP" ? T.cpTrop : e === "MAIL" ? T.cpMail : e === "CODE" ? T.cpCode.replace("{n}", j.reste != null ? j.reste : "?")
+      : e === "CODE_EXPIRE" ? T.cpExpire : e === "CODE_BLOQUE" ? T.cpBloque : e === "MDP" ? T.cpMdpCourt : e === "DEJA" ? T.cpDeja : e === "RESEAU" ? T.reseau : T.retErreur;
+  }
+  function seConnecter(email, mdp) {
+    return authAppel("token?grant_type=password", { email: email, password: mdp }).then(function (r) {
+      if (!r.ok || !r.j.access_token) return false; sessionGardee(r.j, email); return true;
     });
+  }
+  function formConnexion(apres) {
+    var box = el("div", "bq-connexion");
+    function info() { var p = el("p", "bq-msg"); p.setAttribute("role", "status"); p.setAttribute("aria-live", "polite"); return p; }
+    function vueCnx(email0, msg0) {
+      box.textContent = "";
+      var f = el("form", "bq-retract-f"); f.noValidate = true;
+      box.append(el("p", "bq-compte-t", T.cnxTitre), el("p", "bq-aide", T.cnxIntro));
+      var m = champ2(T.cnxEmail, "email", "username", 200), p = champ2(T.cnxMdp, "password", "current-password", 200); m.i.value = email0 || "";
+      var ok = el("button", "btn btn-gold", T.cnxBouton); ok.type = "submit"; var msg = info(); msg.textContent = msg0 || "";
+      var liens = el("p", "bq-aide bq-cnx-liens");
+      liens.append(lienBouton(T.cnxCreer, function () { vueCode("creer", m.i.value.trim()); }), " · ", lienBouton(T.cnxOubli, function () { vueCode("mdp", m.i.value.trim()); }));
+      f.append(m.l, p.l, ok, msg); box.append(f, liens);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); msg.textContent = "";
+        var em = m.i.value.trim();
+        if (!EMAIL_OK.test(em) || !p.i.value) { msg.textContent = T.cnxManque; return; }
+        ok.disabled = true; msg.textContent = T.cnxEnCours;
+        seConnecter(em, p.i.value).then(function (bon) { ok.disabled = false; p.i.value = ""; if (bon) apres(); else msg.textContent = T.cnxFaux; });
+      });
+    }
+    // but : « creer » (nouveau compte) ou « mdp » (mot de passe oublié). Étape 1 : l'adresse ; étape 2 : le code et le mot de passe.
+    function vueCode(but, email0) {
+      box.textContent = "";
+      var creer = but === "creer";
+      box.append(el("p", "bq-compte-t", creer ? T.cpCreerTitre : T.cpMdpTitre), el("p", "bq-aide", creer ? T.cpCreerIntro : T.cpMdpIntro));
+      var f1 = el("form", "bq-retract-f"); f1.noValidate = true;
+      var pr = creer ? champ2(T.cpPrenom, "text", "given-name", 40) : null, m = champ2(T.cnxEmail, "email", "email", 200); m.i.value = email0 || "";
+      // Champ piège : invisible et hors clavier pour un humain, rempli par les robots (le serveur ne fait alors rien).
+      var piege = el("input", "bq-piege"); piege.name = "site_web"; piege.tabIndex = -1; piege.autocomplete = "off"; piege.setAttribute("aria-hidden", "true");
+      var ok1 = el("button", "btn btn-gold", T.cpEnvoyer); ok1.type = "submit"; var msg1 = info();
+      if (pr) f1.append(pr.l); f1.append(m.l, piege, ok1, msg1);
+      if (creer) { var rg = el("p", "bq-aide"), a = el("a", null, T.cpRgpdLien); a.href = "https://app.referee-tracker.fr/confidentialite.html"; rg.append(T.cpRgpd + " ", a, "."); f1.append(rg); }
+      var retour = el("p", "bq-aide bq-cnx-liens"); retour.append(lienBouton(creer ? T.cpDejaCompte : T.cpRetour, function () { vueCnx(m.i.value.trim()); }));
+      box.append(f1, retour);
+      function demander(email, prenom, apresEnvoi, bouton, zone) {
+        bouton.disabled = true; zone.textContent = T.retEnvoi;
+        appel({ action: "compte_code", email: email, but: but, prenom: prenom, langue: EN ? "en" : "fr", site_web: piege.value }).then(function (j) {
+          bouton.disabled = false; zone.textContent = "";
+          if (j.ok) apresEnvoi(); else zone.textContent = erreurCompte(j);
+        });
+      }
+      f1.addEventListener("submit", function (e) {
+        e.preventDefault(); msg1.textContent = "";
+        var em = m.i.value.trim(), prenom = pr ? pr.i.value.trim() : "";
+        if (!EMAIL_OK.test(em)) { msg1.textContent = T.cpErrEmail; m.i.focus(); return; }
+        demander(em, prenom, function () { etape2(em, prenom); }, ok1, msg1);
+      });
+      function etape2(email, prenom) {
+        box.textContent = "";
+        box.append(el("p", "bq-compte-t", creer ? T.cpCreerTitre : T.cpMdpTitre), el("p", "bq-aide bq-cp-envoye", T.cpEnvoye.replace("{e}", email)));
+        var f2 = el("form", "bq-retract-f"); f2.noValidate = true;
+        var c = champ2(T.cpCodeLib, "text", "one-time-code", 6); c.i.inputMode = "numeric"; c.i.pattern = "[0-9]*";
+        var n = champ2(creer ? T.cpMdpLib : T.cpMdpNouveau, "password", "new-password", 72); n.i.minLength = 10;
+        var ok2 = el("button", "btn btn-gold", creer ? T.cpCreerBouton : T.cpMdpBouton); ok2.type = "submit"; var msg2 = info();
+        f2.append(c.l, n.l, ok2, msg2);
+        var liens = el("p", "bq-aide bq-cnx-liens");
+        var renvoi = lienBouton(T.cpRenvoyer, function () { demander(email, prenom, function () { msg2.textContent = T.cpRenvoye; }, renvoi, msg2); });
+        liens.append(renvoi, " · ", lienBouton(T.cpAutreEmail, function () { vueCode(but, email); }));
+        box.append(f2, liens); c.i.focus();
+        f2.addEventListener("submit", function (e) {
+          e.preventDefault(); msg2.textContent = "";
+          var code = c.i.value.replace(/\s/g, ""), mdp = n.i.value;
+          if (!/^\d{6}$/.test(code)) { msg2.textContent = T.cpCodeFormat; c.i.focus(); return; }
+          if (mdp.length < 10) { msg2.textContent = T.cpMdpCourt; n.i.focus(); return; }
+          ok2.disabled = true; msg2.textContent = T.cnxEnCours;
+          appel({ action: "compte_valider", email: email, but: but, code: code, mdp: mdp, prenom: prenom }).then(function (j) {
+            if (!j.ok) { ok2.disabled = false; if (j.error === "DEJA") vueCnx(email, T.cpDeja); else msg2.textContent = erreurCompte(j); return; }
+            seConnecter(email, mdp).then(function (bon) {
+              ok2.disabled = false; n.i.value = "";
+              if (bon) apres(); else vueCnx(email, T.cpPret);   // compte prêt mais connexion impossible pour l'instant : on la propose
+            });
+          });
+        });
+      }
+    }
+    vueCnx("");
     return box;
   }
   function dessinerCompte() {
@@ -1128,7 +1222,9 @@
           if (j.ok) {
             box.textContent = "";
             var quand = new Date(j.le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" });
-            box.append(el("h3", null, T.retMerciTitre), el("p", "bq-ok", T.retMerci.replace("{ref}", j.reference).replace("{d}", quand)), el("p", "bq-aide", j.mail ? T.retMail : T.retPasMail));
+            // 05/12 : pas encore partie (rien à renvoyer) ; hors délai (on regarde, rien n'est promis) ; sinon renvoi des articles.
+            box.append(el("h3", null, T.retMerciTitre), el("p", "bq-ok", T.retMerci.replace("{ref}", j.reference).replace("{d}", quand)),
+              el("p", "bq-aide", j.hors_delai ? T.retHorsDelai : j.avant_envoi ? T.retAvantEnvoi : j.mail ? T.retMail : T.retPasMail));
             return;
           }
           info.textContent = j.error === "INCONNUE" ? T.retInconnue : j.error === "DEJA_REMBOURSEE" ? T.rembourse : j.error === "DEJA_FAITE" ? T.retDeja : j.error === "RESEAU" ? T.reseau : T.retErreur;
