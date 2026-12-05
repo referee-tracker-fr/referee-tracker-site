@@ -338,6 +338,7 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 /* ===== 05/12 : refonte (fond blanc pur, photos portées, sifflets à l'honneur, fin de page compacte, panier en deux étapes) ===== */
 .bq-hero-p img{object-fit:cover;padding:0;background:#fff}
 .bq-hero-p img:nth-child(1){object-position:50% 20%}
+.bq-hero-p img:nth-child(2){object-position:50% 22%}   /* le dos « THREE TEAMS ONE GAME » en entier */
 .bq-ia{grid-column:2;margin:6px 0 0;font-size:.72rem;color:var(--muet);text-align:right}
 .bq-statut-don{background:linear-gradient(90deg,#F0507E,#1F5FBF)!important;color:#fff!important}
 /* encart sifflets */

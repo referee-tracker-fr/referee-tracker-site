@@ -27,69 +27,69 @@
   var A = [
     { id: "hoodie-arch", cat: "ext", prix: 4500, drop: 1, tailles: T_XS3, couleurs: ["navy", "noir", "gris"],
       compo: ["80 % coton peigné, 20 % polyester — molleton 280 g/m²", "80% combed cotton, 20% polyester — 280 g/m² fleece"],
-      fr: ["Hoodie Arch", "Le sweat à capuche d'avant et d'après-match. Molleton gratté épais, capuche doublée, poche kangourou."],
-      en: ["Hoodie Arch", "The hoodie for before and after the game. Thick brushed fleece, lined hood, kangaroo pocket."],
-      pts: [["Molleton gratté 280 g/m², chaud sans être lourd", "Capuche doublée, cordon ton sur ton", "Poignets et bas en bord-côte", "Marquage posé à plat (transfert DTF)"],
-        ["280 g/m² brushed fleece, warm without being heavy", "Lined hood, tonal drawcord", "Ribbed cuffs and hem", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+      fr: ["Hoodie Arch", "Ton sweat d'avant-match et du trajet retour. Molleton épais et doux, capuche doublée, poche kangourou."],
+      en: ["Hoodie Arch", "Your hoodie for the drive in and the drive home. Thick soft fleece, lined hood, kangaroo pocket."],
+      pts: [["Molleton gratté 280 g/m² : chaud sans être lourd", "Capuche doublée, cordon ton sur ton", "Poignets et bas en bord-côte qui tiennent", "Marquage par transfert DTF, posé à plat"],
+        ["280 g/m² brushed fleece: warm, not heavy", "Lined hood, tonal drawcord", "Ribbed cuffs and hem that hold their shape", "DTF transfer print, applied flat"]], soin: SOIN_TEXTILE },
     { id: "crewneck-varsity", cat: "ext", prix: 4500, drop: 1, tailles: T_XS3, couleurs: ["navy", "noir", "gris"], coupe: ["Coupe droite unisexe", "Unisex straight fit"],
-      compo: ["85 % coton biologique, 15 % polyester recyclé — 280 g/m², face extérieure 100 % coton peigné", "85% organic cotton, 15% recycled polyester — 280 g/m², 100% combed cotton outer face"],
-      fr: ["Crewneck Varsity", "Le sweat col rond des trajets et des débriefs. Coton biologique, intérieur gratté, coupe droite."],
-      en: ["Crewneck Varsity", "The crewneck for the drive and the debrief. Organic cotton, brushed inside, straight fit."],
-      pts: [["Molleton 3 fils gratté, 280 g/m²", "Col, poignets et bas en bord-côte 1 × 1", "Coupe unisexe : choisis ta taille habituelle, une en dessous si tu portes du féminin", "Marquage posé à plat (transfert DTF)"],
-        ["3-thread brushed fleece, 280 g/m²", "1 × 1 ribbed collar, cuffs and hem", "Unisex fit: take your usual size, one size down if you usually wear women's", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+      compo: ["85 % coton, 15 % polyester — 280 g/m², face extérieure 100 % coton peigné", "85% cotton, 15% polyester — 280 g/m², 100% combed cotton outer face"],
+      fr: ["Crewneck Varsity", "Le col rond sobre pour la route, le débrief et le café d'après-match. Intérieur gratté, coupe droite."],
+      en: ["Crewneck Varsity", "The clean crewneck for the road, the debrief and the post-game coffee. Brushed inside, straight fit."],
+      pts: [["Molleton 3 fils gratté, 280 g/m²", "Col, poignets et bas en bord-côte 1 × 1", "Coupe unisexe : ta taille habituelle, une en dessous si tu portes du féminin", "Marquage par transfert DTF, posé à plat"],
+        ["Brushed 3-end fleece, 280 g/m²", "1 × 1 ribbed collar, cuffs and hem", "Unisex fit: your usual size, one down if you wear women's sizes", "DTF transfer print, applied flat"]], soin: SOIN_TEXTILE },
     { id: "tee-whistle", cat: "ext", prix: 3200, drop: 0, tailles: T_XS2, couleurs: ["noir", "ivoire"],
-      compo: ["100 % coton biologique — 220 g/m²", "100% organic cotton — 220 g/m²"],
-      fr: ["Tee Whistle oversize", "Le tee-shirt ample des jours sans match. Coton biologique épais, épaules tombantes, tombé large."],
-      en: ["Tee Whistle oversize", "The loose tee for days off. Heavy organic cotton, dropped shoulders, roomy fit."],
-      pts: [["Coton biologique épais, toucher légèrement brut", "Coupe oversize, épaules tombantes", "Col en bord-côte, renfort aux épaules", "Marquage posé à plat (transfert DTF)"],
-        ["Heavy organic cotton with a slightly raw feel", "Oversize fit, dropped shoulders", "Ribbed collar, shoulder tape", "Print applied flat (DTF transfer)"]],
+      compo: ["100 % coton — 220 g/m²", "100% cotton — 220 g/m²"],
+      fr: ["Tee Whistle oversize", "Le tee-shirt ample des jours sans match. Coton épais, épaules tombantes, tombé large."],
+      en: ["Tee Whistle oversize", "The loose tee for days off. Heavy cotton, dropped shoulders, roomy fit."],
+      pts: [["Coton épais, toucher légèrement brut", "Coupe oversize, épaules tombantes", "Col en bord-côte, renfort aux épaules", "Marquage posé à plat (transfert DTF)"],
+        ["Heavy cotton with a slightly raw feel", "Oversize fit, dropped shoulders", "Ribbed collar, shoulder tape", "Print applied flat (DTF transfer)"]],
       soin: ["Lavage à 30 °C sur l'envers avec une lessive douce, surtout pour l'ivoire. Séchage à l'air libre. Ne pas repasser sur le marquage.", "Wash at 30 °C inside out with a mild detergent, especially the ivory. Air dry. Do not iron over the print."] },
     { id: "jogger-travel", cat: "ext", prix: 4500, drop: 1, tailles: T_S3, couleurs: ["navy", "noir", "gris"], coupe: ["Coupe unisexe (pas de modèle femme chez le fabricant)", "Unisex fit (no women's model from the maker)"],
-      compo: ["Noir et marine : 85 % coton biologique en conversion, 15 % polyester recyclé — 280 g/m². Gris chiné : 82 % coton biologique, 13 % polyester recyclé, 5 % viscose", "Black and navy: 85% in-conversion organic cotton, 15% recycled polyester — 280 g/m². Heather grey: 82% organic cotton, 13% recycled polyester, 5% viscose"],
-      fr: ["Jogger Travel", "Le jogging des trajets et des attentes entre deux matchs. Molleton gratté, chevilles resserrées."],
-      en: ["Jogger Travel", "The joggers for the drive and the wait between games. Brushed fleece, cuffed ankles."],
-      pts: [["Molleton gratté 280 g/m², assorti aux sweats", "Deux poches à l'italienne, une poche arrière", "Taille et chevilles en bord-côte 2 × 2, cordon ton sur ton", "Marquage sur la cuisse (transfert DTF)"],
-        ["280 g/m² brushed fleece, matches the sweatshirts", "Two side pockets, one back pocket", "2 × 2 ribbed waist and ankles, tonal drawcord", "Print on the thigh (DTF transfer)"]], soin: SOIN_TEXTILE },
+      compo: ["Noir et marine : 85 % coton, 15 % polyester — 280 g/m². Gris chiné : 82 % coton, 13 % polyester, 5 % viscose", "Black and navy: 85% cotton, 15% polyester — 280 g/m². Heather grey: 82% cotton, 13% polyester, 5% viscose"],
+      fr: ["Jogger Travel", "Le jogging des déplacements : confortable pendant le trajet, propre en arrivant à la salle. Chevilles resserrées."],
+      en: ["Jogger Travel", "The jogger for away games: comfy on the road, smart when you walk into the gym. Cuffed ankles."],
+      pts: [["Molleton gratté 280 g/m², assorti aux sweats", "Deux poches à l'italienne et une poche arrière", "Taille et chevilles en bord-côte, cordon ton sur ton", "Marquage sur la cuisse (transfert DTF)"],
+        ["280 g/m² brushed fleece, matching the sweatshirts", "Two slanted pockets and a back pocket", "Ribbed waist and ankles, tonal drawcord", "Print on the thigh (DTF transfer)"]], soin: SOIN_TEXTILE },
     { id: "tee-everyday", cat: "ext", prix: 2500, drop: 1, tailles: T_XS3, couleurs: ["navy", "noir", "blanc"],
-      compo: ["100 % coton biologique peigné — 185 g/m²", "100% combed organic cotton — 185 g/m²"],
-      fr: ["Tee Everyday", "Le tee-shirt de tous les jours. Coton biologique peigné, coupe droite, col qui garde sa forme."],
-      en: ["Tee Everyday", "The everyday tee. Combed organic cotton, straight fit, a collar that keeps its shape."],
-      pts: [["Coton biologique peigné, 185 g/m²", "Tricoté en tube : pas de couture sur les côtés", "Col en bord-côte avec élasthanne", "Marquage posé à plat (transfert DTF)"],
-        ["Combed organic cotton, 185 g/m²", "Tubular knit: no side seams", "Ribbed collar with elastane", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+      compo: ["100 % coton peigné — 185 g/m²", "100% combed cotton — 185 g/m²"],
+      fr: ["Tee Everyday", "Le t-shirt de tous les jours, sous le sweat ou tout seul. Coton peigné doux, coupe droite, col qui tient."],
+      en: ["Tee Everyday", "The everyday tee, under a sweatshirt or on its own. Soft combed cotton, straight fit, a collar that keeps its shape."],
+      pts: [["Coton peigné, 185 g/m²", "Tricoté en tube : pas de couture sur les côtés", "Col en bord-côte avec élasthanne", "Marquage par transfert DTF, posé à plat"],
+        ["Combed cotton, 185 g/m²", "Tubular knit: no side seams", "Ribbed collar with elastane", "DTF transfer print, applied flat"]], soin: SOIN_TEXTILE },
     { id: "polo-arrival", cat: "ext", prix: 2800, drop: 1, tailles: T_S3, couleurs: ["navy", "blanc"],
       compo: ["100 % coton piqué — 180 g/m²", "100% piqué cotton — 180 g/m²"],
-      fr: ["Polo Arrival", "Le polo pour arriver à la salle. Maille piquée en coton, trois boutons ton sur ton."],
-      en: ["Polo Arrival", "The polo for arriving at the venue. Cotton piqué knit, three tonal buttons."],
-      pts: [["Maille piquée en coton peigné prérétréci", "Col et bas de manches en bord-côte", "Patte trois boutons, bande de propreté au col", "Marquage posé à plat (transfert DTF)"],
-        ["Pre-shrunk combed cotton piqué", "Ribbed collar and sleeve hems", "Three-button placket, neck tape", "Print applied flat (DTF transfer)"]], soin: SOIN_TEXTILE },
+      fr: ["Polo Arrival", "Le polo pour arriver à la salle avec une tenue nette. Maille piquée en coton, trois boutons ton sur ton."],
+      en: ["Polo Arrival", "The polo for walking into the gym looking sharp. Cotton piqué, three tonal buttons."],
+      pts: [["Maille piquée en coton peigné prérétréci", "Col et bas de manches en bord-côte", "Patte trois boutons, bande de propreté au col", "Marquage par transfert DTF, posé à plat"],
+        ["Pre-shrunk combed cotton piqué", "Ribbed collar and sleeve hems", "Three-button placket, neck tape", "DTF transfer print, applied flat"]], soin: SOIN_TEXTILE },
     { id: "tee-long-sleeve", cat: "sport", prix: 3200, drop: 1, tailles: T_SX, couleurs: ["navy", "blanc"],
       compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"],
-      fr: ["Tee Long Sleeve", "Le manches longues des séances et des échauffements. Polyester léger qui sèche vite. RT au cœur, dos au choix."],
-      en: ["Tee Long Sleeve", "The long sleeve for sessions and warm-ups. Light, quick-dry polyester. RT on the chest, back of your choice."],
+      fr: ["Tee Long Sleeve", "Les manches longues de l'échauffement et des séances d'hiver. Léger, il sèche vite. RT au cœur, dos au choix."],
+      en: ["Tee Long Sleeve", "Long sleeves for warm-ups and winter sessions. Light and quick-drying. RT on the chest, choice of back."],
       pts: [["Polyester 140 g/m², séchage rapide", "Col rond avec bande de propreté", "Finitions double aiguille", "Petit RT doré au cœur, dos au choix parmi 3 designs"],
         ["140 g/m² polyester, quick-dry", "Crew neck with neck tape", "Twin-needle finish", "Small gold RT on the chest, back from 3 designs"]], soin: SOIN_SPORT },
     { id: "tee-session", cat: "sport", prix: 2600, drop: 1, tailles: T_XS3, couleurs: ["navy", "blanc"],
       compo: ["100 % polyester — 140 g/m²", "100% polyester — 140 g/m²"],
-      fr: ["Tee Session", "Le tee-shirt technique des séances. Manches raglan pour bouger librement, polyester léger qui sèche vite."],
-      en: ["Tee Session", "The training tee. Raglan sleeves for free movement, light quick-dry polyester."],
+      fr: ["Tee Session", "Le tee technique des séances physiques et des tests. Manches raglan pour bouger librement, il sèche vite."],
+      en: ["Tee Session", "The technical tee for fitness sessions and tests. Raglan sleeves to move freely, quick-drying."],
       pts: [["Polyester 140 g/m², séchage rapide", "Manches raglan", "Col rond avec bande de propreté", "Marquage posé à plat (transfert DTF)"],
         ["140 g/m² polyester, quick-dry", "Raglan sleeves", "Crew neck with neck tape", "Print applied flat (DTF transfer)"]], soin: SOIN_SPORT },
     { id: "debardeur-session", cat: "sport", prix: 3000, drop: 1, tailles: T_SX, couleurs: ["navy", "noir"],
       compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"],
-      fr: ["Débardeur Game Ready", "Le débardeur des séances en salle. Maille aérée, col V, biais blancs."],
-      en: ["Game Ready tank", "The tank for gym sessions. Breathable knit, V-neck, white binding."],
+      fr: ["Débardeur Game Ready", "Le débardeur des séances en salle quand ça chauffe. Maille aérée, col V, finitions blanches."],
+      en: ["Game Ready tank", "The tank top for gym sessions when it heats up. Airy mesh, V-neck, white trims."],
       pts: [["Maille birdseye aérée, 180 g/m²", "Col V, biais blancs au col et aux emmanchures", "Coloris : noir et blanc, ou marine et blanc", "Marquage posé à plat (transfert DTF)"],
         ["Breathable birdseye knit, 180 g/m²", "V-neck, white binding at neck and armholes", "Colours: black and white, or navy and white", "Print applied flat (DTF transfer)"]], soin: SOIN_SPORT },
     { id: "short-session", cat: "sport", prix: 2500, drop: 1, tailles: T_SX, couleurs: ["navy", "noir"],
       compo: ["100 % polyester birdseye — 180 g/m²", "100% birdseye polyester — 180 g/m²"],
-      fr: ["Short Training", "Le short des séances de préparation physique. Maille aérée, taille élastique réglable."],
-      en: ["Training shorts", "The shorts for conditioning sessions. Breathable knit, adjustable elastic waist."],
+      fr: ["Short Training", "Le short des séances de préparation physique. Maille aérée, taille élastique réglable, rien ne gêne."],
+      en: ["Training shorts", "The shorts for fitness sessions. Airy mesh, adjustable elastic waist, nothing gets in the way."],
       pts: [["Maille birdseye aérée, traitement antistatique", "Taille élastique avec cordon plat", "Fentes latérales, entrejambe 21 cm", "Marquage sur la cuisse (transfert DTF)"],
         ["Breathable birdseye knit, antistatic finish", "Elastic waist with flat drawcord", "Side splits, 21 cm inseam", "Print on the thigh (DTF transfer)"]], soin: SOIN_SPORT },
     { id: "haut-warmup", cat: "sport", prix: 3900, drop: 1, tailles: T_SX, couleurs: ["noir"], coupe: ["Taillé homme, coupe ample (pas de modèle femme chez le fabricant)", "Men's sizing, relaxed fit (no women's model from the maker)"],
       compo: ["100 % polyester — polaire 330 g/m²", "100% polyester — 330 g/m² fleece"],
-      fr: ["1/4 Zip Warm-up Top", "La polaire à enfiler avant d'entrer en salle. Col montant, quart de zip, polaire épaisse."],
-      en: ["1/4 Zip Warm-up Top", "The fleece to pull on before you walk into the gym. High collar, quarter zip, thick fleece."],
+      fr: ["1/4 Zip Warm-up Top", "La polaire à enfiler avant d'entrer sur le terrain. Col montant, quart de zip, épaisse et chaude."],
+      en: ["1/4 Zip Warm-up Top", "The fleece to pull on before stepping onto the court. High collar, quarter zip, thick and warm."],
       pts: [["Polaire épaisse 330 g/m², non doublée", "Col montant, fermeture quart de zip", "Deux poches doublées, bas réglable par cordon", "Logo au cœur"],
         ["Thick 330 g/m² fleece, unlined", "High collar, quarter zip", "Two lined pockets, drawcord hem", "Logo on the chest"]], soin: ["Lavage doux à 30 °C sur l'envers. Séchage à l'air libre. Pas de sèche-linge ni de repassage.", "Gentle wash at 30 °C inside out. Air dry. No tumble dryer or ironing."] },
     { id: "pantalon-warmup", cat: "sport", prix: 4900, drop: 0, tailles: T_SX, couleurs: ["noir"],
@@ -100,19 +100,19 @@
         ["310 g/m² stretch fabric", "Straight fit, tapered hems, knee panels", "Two front pockets, one zipped back pocket", "Print on the leg (DTF transfer)"]], soin: SOIN_TEXTILE },
     { id: "veste-run-shell", cat: "sport", prix: 3500, drop: 1, tailles: T_S3, couleurs: ["noir"], coupe: ["Coupe ample unisexe", "Unisex relaxed fit"],
       compo: ["100 % polyester — 70 g/m²", "100% polyester — 70 g/m²"],
-      fr: ["Veste Run Shell", "Le coupe-vent ultraléger qui se range dans sa propre poche, à garder au fond du sac."],
-      en: ["Run Shell jacket", "The ultralight windbreaker that packs into its own pocket. Keep it in your bag."],
+      fr: ["Veste Run Shell", "Le coupe-vent ultraléger qui se range dans sa propre poche : toujours au fond du sac, jamais encombrant."],
+      en: ["Run Shell jacket", "The ultralight windbreaker that packs into its own pocket: always in your bag, never in the way."],
       pts: [["Polyester 70 g/m², ultraléger", "Capuche rangée dans le col", "Deux poches zippées, poignets élastiqués, cordon au bas", "Se replie dans sa poche"],
         ["70 g/m² polyester, ultralight", "Hood stowed in the collar", "Two zipped pockets, elastic cuffs, drawcord hem", "Packs into its pocket"]],
       soin: ["Lavage à 30 °C sur l'envers. Séchage à l'air libre. Pas de sèche-linge, de repassage ni de vapeur.", "Wash at 30 °C inside out. Air dry. No tumble dryer, ironing or steam."] },
     { id: "sac-matchday", cat: "acc", prix: 3600, drop: 1, tailles: null, couleurs: ["noir"],
       compo: ["100 % polyester 600D", "100% 600D polyester"],
-      fr: ["Sac Matchday", "Le sac de match : tenue, chaussures et serviette, chacun à sa place."],
-      en: ["Matchday bag", "The match bag: kit, shoes and towel, each in its place."],
+      fr: ["Sac Matchday", "Le sac du jour de match : tenue, chaussures et serviette, chacun à sa place. 46 litres."],
+      en: ["Matchday bag", "The match-day bag: kit, shoes and towel, each in its place. 46 litres."],
       pts: [["56 × 28 × 32 cm, 46 litres", "Poche chaussures et poche filet sur les côtés", "Bandoulière rembourrée amovible, deux poignées", "Logo Referee Tracker sur le panneau avant"],
         ["56 × 28 × 32 cm, 46 litres", "Shoe pocket and mesh pocket on the sides", "Removable padded strap, two handles", "Referee Tracker logo on the front panel"]],
       soin: ["Nettoyage local avec un chiffon humide. Pas de machine, de sèche-linge ni de repassage.", "Spot clean with a damp cloth. No machine wash, dryer or ironing."] },
-    { id: "casquette-rt", cat: "acc", prix: 2800, drop: 1, tailles: null, couleurs: ["navy", "noir"],
+    { id: "casquette-rt", cat: "acc", prix: 2800, drop: 0, tailles: null, couleurs: ["navy", "noir"],
       compo: ["60 % coton, 40 % polyester — 210 g/m²", "60% cotton, 40% polyester — 210 g/m²"],
       fr: ["Casquette RT Trucker", "La trucker du trajet : avant rigide, filet respirant sur les côtés et à l'arrière."],
       en: ["RT Trucker cap", "The trucker cap for the drive: structured front, breathable mesh at the sides and back."],
@@ -121,14 +121,14 @@
       soin: ["Nettoyage à l'éponge. Pas de machine ni de sèche-linge.", "Sponge clean. No machine wash or dryer."] },
     { id: "serviette-courtside", cat: "acc", prix: 1800, drop: 1, tailles: null, couleurs: ["noir"],
       compo: ["85 % polyester, 15 % polyamide — microfibre 190 g/m²", "85% polyester, 15% polyamide — 190 g/m² microfibre"],
-      fr: ["Serviette Bench", "La serviette du banc. Microfibre légère qui sèche vite, 50 × 100 cm."],
-      en: ["Bench towel", "The bench towel. Light quick-dry microfibre, 50 × 100 cm."],
+      fr: ["Serviette Bench", "La serviette du banc et de la mi-temps. Microfibre légère qui sèche vite, elle se roule et se glisse dans le sac."],
+      en: ["Bench towel", "The towel for the bench and half-time. Light quick-dry microfibre that rolls up into your bag."],
       pts: [["Format 50 × 100 cm", "Microfibre qui sèche vite", "Élastique cousu pour la rouler"], ["50 × 100 cm", "Quick-dry microfibre", "Sewn elastic to roll it up"]],
       soin: ["Lavage à 30 °C, marquage replié vers l'intérieur. Séchage à l'air libre, pas de sèche-linge.", "Wash at 30 °C with the print folded inwards. Air dry, no tumble dryer."] },
     { id: "sac-a-dos", cat: "acc", prix: 3800, drop: 1, tailles: null, couleurs: ["noir"],
       compo: ["Polyester 600D et ripstop 300D, enduction PU ; doublure et filet 100 % polyester", "600D polyester and 300D ripstop, PU coated; lining and mesh 100% polyester"],
-      fr: ["Sac à dos Daily", "Le sac à dos de la journée, avec un compartiment chaussures séparé en bas."],
-      en: ["Daily backpack", "The day backpack, with a separate shoe compartment at the bottom."],
+      fr: ["Sac à dos Daily", "Le sac à dos de tous les jours, avec un compartiment chaussures séparé en bas. 30 litres."],
+      en: ["Daily backpack", "The everyday backpack, with a separate shoe compartment at the bottom. 30 litres."],
       pts: [["50 × 27 × 21 cm, 30 litres", "Compartiment chaussures aéré par œillets", "Dos matelassé, bretelles réglables", "Logo centré sur la face avant"],
         ["50 × 27 × 21 cm, 30 litres", "Shoe compartment with air eyelets", "Padded back, adjustable straps", "Centred logo on the front"]],
       soin: ["Ne pas laver. Dépoussiérer avec une brosse souple sèche.", "Do not wash. Dust with a soft dry brush."] },
@@ -140,27 +140,27 @@
         ["Sold as a pair, 3 sizes", "Terry inside, flat toe seam", "17 to 19 cm leg depending on size", "One logo on the outer side of each sock"]], soin: SOIN_SPORT },
     { id: "gourde-rt", cat: "acc", prix: 1500, drop: 1, tailles: null, couleurs: ["noir"],
       compo: ["Corps en polyéthylène haute densité, bouchon en polypropylène, sans BPA", "High-density polyethylene body, polypropylene cap, BPA-free"],
-      fr: ["Bidon Sport 750 ml", "Le bidon souple et léger à garder près du banc ou dans le sac de séance."],
-      en: ["750 ml sports bottle", "The light squeeze bottle to keep by the bench or in your training bag."],
+      fr: ["Bidon Sport 750 ml", "Le bidon souple et léger à garder près du banc ou dans le sac de séance. 750 ml."],
+      en: ["750 ml sports bottle", "The light squeeze bottle to keep by the bench or in your training bag. 750 ml."],
       pts: [["750 ml, 23,5 × 7,5 cm", "Bouchon sport, accroche-doigt", "Emblème RT au milieu du corps"], ["750 ml, 23.5 × 7.5 cm", "Sports cap, finger grip", "RT emblem in the middle"]],
       soin: ["Lavage à la main. Pas de lave-vaisselle ni de produit abrasif sur le logo.", "Hand wash. No dishwasher or abrasive cleaner on the logo."] },
     { id: "gourde-inox", cat: "acc", prix: 2900, drop: 1, tailles: null, couleurs: ["inox"],
       compo: ["Acier inoxydable, double paroi", "Stainless steel, double wall"],
-      fr: ["Gourde Inox Gravée", "La gourde gravée au laser : pas d'encre, rien ne s'efface. 510 ml, double paroi."],
-      en: ["Engraved steel bottle", "Laser engraved: no ink, nothing fades. 510 ml, double wall."],
+      fr: ["Gourde Inox Gravée", "La gourde gravée au laser : pas d'encre, rien ne s'efface. Double paroi, 510 ml, livrée dans sa boîte."],
+      en: ["Engraved steel bottle", "Laser-engraved: no ink, nothing fades. Double wall, 510 ml, comes in its own box."],
       pts: [["510 ml, acier inoxydable double paroi", "Bouchon de sécurité", "Logo Referee Tracker gravé au laser", "Livrée dans sa boîte"], ["510 ml, double-wall stainless steel", "Safety cap", "Laser-engraved Referee Tracker logo", "Comes in its own box"]],
       soin: ["Lavage à la main avec une éponge douce, puis séchage.", "Hand wash with a soft sponge, then dry."] },
     // Équipement arbitre : produits de marque revendus. drop 0 = pas encore en vente. car = caractéristiques [libellé, valeur, label, value].
     // Cordons vendus seulement en pack (fiche du 29/11/2026). Sonik Blast : en attente du tarif revendeur.
     // 05/12 : vendu tel quel, sans logo ajouté (une marque ne se modifie pas sans l'accord écrit du fabricant, C. propr. intell. L713-4).
     { id: "fox40-classic", cat: "equip", prix: 990, drop: 1, tailles: null, couleurs: ["noir", "bleu", "rose"], marques: ["Fox 40"],
-      fr: ["Fox 40 Classic", "Sans bille, le Fox 40 Classic ne se bloque pas, ne gèle pas et sonne net dès le premier souffle. 3 chambres, 115 dB. Livré neuf dans son emballage d'origine, sans cordon. Pour chaque sifflet rose ou bleu vendu, 1 € est reversé à la recherche contre le cancer."],
-      en: ["Fox 40 Classic", "Pealess, the Fox 40 Classic never jams, never freezes and sounds clean from the first breath. 3 chambers, 115 dB. Supplied new in its original packaging, without lanyard. For every pink or blue whistle sold, €1 goes to cancer research."],
+      fr: ["Fox 40 Classic", "Le classique sans bille : il ne se bloque pas, ne gèle pas et sonne net dès le premier souffle. Livré neuf, sans cordon. Pour chaque sifflet rose ou bleu, 1 € reversé à la recherche contre le cancer."],
+      en: ["Fox 40 Classic", "The classic pealess whistle: never jams, never freezes, sounds clean from the first breath. Supplied new, without lanyard. For every pink or blue whistle, €1 goes to cancer research."],
       delai: ["Expédié sous 1 à 2 semaines.", "Shipped within 1 to 2 weeks."],
       car: [["Type", "3 chambres, sans bille", "Type", "3 chambers, pealess"], ["Puissance", "115 dB", "Loudness", "115 dB"], ["Matière", "Plastique ABS", "Material", "ABS plastic"], ["Poids", "Environ 9 g", "Weight", "About 9 g"], ["Cordon", "non fourni", "Lanyard", "not included"]] },
     { id: "dolfin-b", cat: "equip", prix: 1190, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten"],
-      fr: ["Molten Dolfin B", "Conçu pour le basket, le Dolfin B est très utilisé par les arbitres de championnat. Il donne un son sec et immédiat sur deux fréquences à la fois, qu'on entend même dans une salle pleine. Embout résistant à la morsure, cordon fourni. Fabriqué au Japon."],
-      en: ["Molten Dolfin B", "Designed for basketball, the Dolfin B is a favourite of league referees. It gives a sharp, instant sound on two frequencies at once, heard even in a full gym. Bite-resistant mouthpiece, lanyard included. Made in Japan."],
+      fr: ["Molten Dolfin B", "Pensé pour le basket : un son sec sur deux fréquences, qui passe au-dessus d'une salle pleine. Embout résistant à la morsure, cordon fourni."],
+      en: ["Molten Dolfin B", "Designed for basketball: a sharp sound on two frequencies that cuts through a full gym. Bite-resistant mouthpiece, lanyard included."],
       delai: ["Expédié sous 48 h s'il est en stock, sinon sous 1 à 2 semaines.", "Shipped within 48 hours if in stock, otherwise within 1 to 2 weeks."],
       car: [["Type", "Sans bille, son direct", "Type", "Pealess, direct sound"], ["Puissance", "Plus de 124 dB", "Loudness", "Over 124 dB"], ["Fréquences", "4,10 et 3,74 kHz", "Frequencies", "4.10 and 3.74 kHz"], ["Dimensions", "53 × 17,5 × 25,5 mm", "Size", "53 × 17.5 × 25.5 mm"], ["Poids", "8 g", "Weight", "8 g"], ["Cordon", "fourni", "Lanyard", "included"], ["Origine", "Japon", "Made in", "Japan"]] },
     { id: "sonik-blast", cat: "equip", prix: 1190, drop: 0, tailles: null, couleurs: ["noir"], marques: ["Fox 40"],
@@ -169,23 +169,23 @@
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Type", "Sans bille, embout souple CMG", "Type", "Pealess, soft CMG mouth grip"], ["Puissance", "Environ 120 dB", "Loudness", "About 120 dB"], ["Cordon", "non fourni", "Lanyard", "not included"]] },
     { id: "blazza", cat: "equip", prix: 4790, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Molten"],
-      fr: ["Molten Blazza", "Le sifflet haut de gamme de Molten pour le basket. Son embout en titane donne un son direct qui monte très vite. Deux fréquences, 113 dB, cordon fourni. Commandé pour toi chez le fournisseur."],
-      en: ["Molten Blazza", "Molten's top-end basketball whistle. Its titanium mouthpiece gives a direct sound that rises very fast. Two frequencies, 113 dB, lanyard included. Ordered for you from the supplier."],
+      fr: ["Molten Blazza", "Le haut de gamme de Molten pour le basket : embout en titane, son direct qui monte très vite. Cordon fourni. Commandé pour toi chez le fournisseur."],
+      en: ["Molten Blazza", "Molten's top-end basketball whistle: titanium mouthpiece, a direct sound that rises very fast. Lanyard included. Ordered for you from the supplier."],
       delai: ["Sur commande uniquement : expédié sous 2 à 3 semaines.", "Made to order only: shipped within 2 to 3 weeks."],
       car: [["Type", "Sans bille, spécial basket", "Type", "Pealess, made for basketball"], ["Embout", "Titane", "Mouthpiece", "Titanium"], ["Puissance", "113 dB", "Loudness", "113 dB"], ["Fréquences", "3,74 et 4,10 kHz", "Frequencies", "3.74 and 4.10 kHz"], ["Cordon", "fourni", "Lanyard", "included"]] },
     { id: "pack-match", cat: "equip", prix: 1490, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Fox 40"],
-      fr: ["Pack Match", "Le Dolfin B avec le cordon de sécurité Fox 40 Break-away : son fermoir s'ouvre si on tire dessus. Environ 48 cm, il se referme et se règle facilement. Le coloris du cordon dépend du stock."],
-      en: ["Match pack", "The Dolfin B with the Fox 40 Break-away safety lanyard: its clasp opens if pulled. About 48 cm, easy to close and adjust. Lanyard colour depends on stock."],
+      fr: ["Pack Match", "Le Dolfin B et son cordon de sécurité Fox 40 Break-away, qui s'ouvre si on tire dessus. Prêt pour le match. Coloris du cordon selon le stock du fournisseur."],
+      en: ["Match pack", "The Dolfin B with its Fox 40 Break-away safety lanyard, which opens if pulled. Ready for the game. Lanyard colour depends on the supplier's stock."],
       delai: ["Expédié sous 1 à 2 semaines.", "Shipped within 1 to 2 weeks."],
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et cordon tour de cou Fox 40 Break-away", "Contents", "Molten Dolfin B whistle (black or grey) and Fox 40 Break-away neck lanyard"], ["Cordon", "Environ 48 cm, fermoir de sécurité", "Lanyard", "About 48 cm, safety clasp"]] },
     { id: "pack-maillot", cat: "equip", prix: 1490, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Smitty"],
-      fr: ["Pack Maillot", "Pour arbitrer en maillot col V : le mini cordon Smitty d'origine (23 cm, 2 clips métal) s'accroche à la boucle du maillot. Le sifflet reste à portée de main, sans rien autour du cou. Avec le Dolfin B."],
-      en: ["Jersey pack", "For officiating in a V-neck jersey: the original Smitty mini lanyard (23 cm, 2 metal clips) clips to the jersey loop. The whistle stays at hand with nothing round your neck. With the Dolfin B."],
+      fr: ["Pack Maillot", "Pour arbitrer en maillot col V : le mini cordon Smitty (23 cm, 2 clips) s'accroche au maillot, le Dolfin B reste à portée de main, rien autour du cou."],
+      en: ["Jersey pack", "For refereeing in a V-neck jersey: the Smitty mini lanyard (23 cm, 2 clips) clips to the jersey, the Dolfin B stays at hand, nothing round your neck."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et mini cordon Smitty 9 pouces noir", "Contents", "Molten Dolfin B whistle (black or grey) and black Smitty 9-inch mini lanyard"], ["Cordon", "23 cm, 2 clips métal", "Lanyard", "23 cm, 2 metal clips"]] },
     { id: "pack-pts", cat: "equip", prix: 1690, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Fox 40"],
-      fr: ["Pack PT System", "Pour les matchs où le chrono se déclenche au sifflet : le cordon Fox 40 P.T. System, avec son adaptateur micro, compatible Precision Timing System. Il fonctionne avec les sifflets sans bille Fox 40 et le Dolfin B, fourni ici."],
-      en: ["PT System pack", "For games where the clock starts on the whistle: the Fox 40 P.T. System lanyard with its microphone adapter, compatible with Precision Timing System. It works with Fox 40 pealess whistles and the Dolfin B, included here."],
+      fr: ["Pack PT System", "Pour les matchs où le chrono démarre au sifflet : le cordon Fox 40 P.T. System et son adaptateur micro, compatible Precision Timing, avec le Dolfin B."],
+      en: ["PT System pack", "For games where the clock starts on the whistle: the Fox 40 P.T. System lanyard and its microphone adapter, Precision Timing compatible, with the Dolfin B."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et cordon Fox 40 P.T. System noir", "Contents", "Molten Dolfin B whistle (black or grey) and black Fox 40 P.T. System lanyard"], ["Cordon", "91 cm, réglable, adaptateur micro, fermoir de sécurité", "Lanyard", "91 cm, adjustable, microphone adapter, safety clasp"]] }
   ];
@@ -207,7 +207,7 @@
   // H = modèle homme (catalogue v07), F = modèle femme vérifié sur la fiche fournisseur. Même table que le serveur (COUPES de logique.ts).
   var COUPES = {
     "hoodie-arch": { F: { tailles: T_XS2 } },
-    "tee-whistle": { F: { tailles: ["XXS/XS", "S/M", "L/XL"], compo: ["100 % coton biologique — 180 g/m² (modèle femme)", "100% organic cotton — 180 g/m² (women's model)"] } },
+    "tee-whistle": { F: { tailles: ["XXS/XS", "S/M", "L/XL"], compo: ["100 % coton — 180 g/m² (modèle femme)", "100% cotton — 180 g/m² (women's model)"] } },
     "tee-everyday": { F: { tailles: T_XS3 } },
     "polo-arrival": { F: { tailles: T_XS3 } },
     "tee-long-sleeve": { F: { tailles: ["XS", "S", "M", "L", "XL"] } },
@@ -272,7 +272,7 @@
     gris: ["#A4A7AB", "Gris chiné", "Heather grey"], graphite: ["#45484D", "Graphite", "Graphite"], inox: ["#C8CBD0", "Inox", "Steel"] };
   function coul(k) { return COUL[k][EN ? 2 : 1]; }
   // Galerie : pour chaque article et chaque coloris, les vues livrées (fichier img/boutique/{article}_{coloris}_{vue}.jpg, intitulé).
-  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"ivoire":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"jogger-travel":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-everyday":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]],"blanc":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"debardeur-session":{"navy":[["face","Face"],["profil","Profil"]],"noir":[["face","Face"],["profil","Profil"]]},"short-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"haut-warmup":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-zip","Détail du zip"]]},"pantalon-warmup":{"noir":[["face","Face"],["detail-cuisse","Détail de la cuisse"],["dos","Dos"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"sac-matchday":{"noir":[["trois-quarts","Trois-quarts"],["detail-logo","Détail du logo"],["detail-rangement","Détail du rangement"]]},"sac-a-dos":{"noir":[["trois-quarts","Trois-quarts"],["detail-face","Détail de la face"],["detail-logo","Détail du logo"]]},"casquette-rt":{"navy":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]],"noir":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]]},"serviette-courtside":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["dos","Dos"]]},"chaussettes-court":{"navy":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"noir":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"blanc":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]]},"gourde-rt":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-bouchon","Détail du bouchon"]]},"gourde-inox":{"inox":[["face","Face"],["trois-quarts","Trois-quarts"],["detail-gravure","Détail de la gravure"]]},"fox40-classic":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["emballage","Emballage"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["emballage","Emballage"]],"grisclair":[["trois-quarts","Trois-quarts"],["profil","Profil"],["emballage","Emballage"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"pack-match":{"noir":[["contenu","Le contenu du pack","pack-match_noir_contenu"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["monte","Monté sur un sifflet","cordon-breakaway_noir_monte"],["emballage","Emballage","dolfin-b_noir_emballage"]],"grisclair":[["contenu","Le contenu du pack","pack-match_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-maillot":{"noir":[["contenu","Le contenu du pack","pack-maillot_noir_contenu"],["cordon","Cordon","mini-cordon_noir_ensemble"],["emballage","Emballage","dolfin-b_noir_emballage"]],"grisclair":[["contenu","Le contenu du pack","pack-maillot_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["cordon","Cordon","mini-cordon_noir_ensemble"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-pts":{"noir":[["contenu","Le sifflet du pack","pack-pts_noir_contenu"],["emballage","Emballage","dolfin-b_noir_emballage"]],"grisclair":[["contenu","Le sifflet du pack","pack-pts_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]}};
+  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"ivoire":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"jogger-travel":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-everyday":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]],"blanc":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"debardeur-session":{"navy":[["face","Face"],["profil","Profil"]],"noir":[["face","Face"],["profil","Profil"]]},"short-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"haut-warmup":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-zip","Détail du zip"]]},"pantalon-warmup":{"noir":[["face","Face"],["detail-cuisse","Détail de la cuisse"],["dos","Dos"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"sac-matchday":{"noir":[["trois-quarts","Trois-quarts"],["detail-logo","Détail du logo"],["detail-rangement","Détail du rangement"]]},"sac-a-dos":{"noir":[["trois-quarts","Trois-quarts"],["detail-face","Détail de la face"],["detail-logo","Détail du logo"]]},"casquette-rt":{"navy":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]],"noir":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]]},"serviette-courtside":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["dos","Dos"]]},"chaussettes-court":{"navy":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"noir":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"blanc":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]]},"gourde-rt":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-bouchon","Détail du bouchon"]]},"gourde-inox":{"inox":[["face","Face"],["trois-quarts","Trois-quarts"],["detail-gravure","Détail de la gravure"]]},"fox40-classic":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["profil","Profil"],["trois-quarts","Trois-quarts"]],"grisclair":[["profil","Profil"],["trois-quarts","Trois-quarts"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"pack-match":{"noir":[["contenu","Le contenu du pack","pack-match_noir_contenu"],["trois-quarts","Trois-quarts","dolfin-b_noir_trois-quarts"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["profil","Profil","dolfin-b_noir_profil"]],"grisclair":[["contenu","Le contenu du pack","pack-match_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-maillot":{"noir":[["contenu","Le contenu du pack","pack-maillot_noir_contenu"],["trois-quarts","Trois-quarts","dolfin-b_noir_trois-quarts"],["cordon","Cordon","mini-cordon_noir_ensemble"],["profil","Profil","dolfin-b_noir_profil"]],"grisclair":[["contenu","Le contenu du pack","pack-maillot_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["cordon","Cordon","mini-cordon_noir_ensemble"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-pts":{"noir":[["contenu","Le sifflet du pack","pack-pts_noir_contenu"],["trois-quarts","Trois-quarts","dolfin-b_noir_trois-quarts"],["profil","Profil","dolfin-b_noir_profil"]],"grisclair":[["contenu","Le sifflet du pack","pack-pts_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]}};
   var VUE_EN = { "Face": "Front", "Dos": "Back", "Trois-quarts": "Three-quarter", "Porté": "Worn", "Porté de dos": "Worn, back", "Détail du marquage": "Print detail",
     "Pliée de face": "Folded", "Déployée": "Unfolded", "Détail de la bande": "Band detail", "Paire de face": "Pair, front", "Arrière et talons": "Back and heels",
     "Détail de la tige": "Leg detail", "Portées aux chevilles": "Worn", "Bouchon ouvert": "Cap open", "Profil": "Side", "Dessus": "Top", "Emballage": "Packaging", "Avec son cordon": "With its lanyard", "Cordon": "Lanyard", "Détail du logo": "Logo detail",
@@ -511,7 +511,9 @@
     bleu: { fr: "1 € reversé à la lutte contre les cancers masculins", en: "€1 goes to the fight against men's cancers" } };
   function don(a, c) {
     var d = a.cat === "equip" && DONS[c]; if (!d) return null;
-    var o = ORGANISMES[c] ? (EN ? " (" + ORGANISMES[c] + ")" : " (" + ORGANISMES[c] + ")") : "";
+    // 05/12 : organismes réglés dans l'admin (Boutique › Réglages), lus avec l'état de la boutique ; sinon ceux écrits ici.
+    var nomO = (V.dons && typeof V.dons[c] === "string" && V.dons[c]) || ORGANISMES[c];
+    var o = nomO ? " (" + nomO + ")" : "";
     return { fr: d.fr + o + " pour chaque sifflet " + (c === "rose" ? "rose" : "bleu") + " vendu, toute l'année. Montant et preuve du don publiés chaque trimestre.",
       en: d.en + o + " for every " + (c === "rose" ? "pink" : "blue") + " whistle sold, all year round. Total and proof of the donation published every quarter." };
   }
@@ -534,7 +536,8 @@
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (d && d.actif === true) V = { actif: true, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, vendeur: typeof d.vendeur === "string" ? d.vendeur.slice(0, 200) : null };
+      if (d && d.actif === true) V = { actif: true, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, vendeur: typeof d.vendeur === "string" ? d.vendeur.slice(0, 200) : null,
+        dons: d.dons && typeof d.dons === "object" ? { rose: String(d.dons.rose || "").slice(0, 120), bleu: String(d.dons.bleu || "").slice(0, 120) } : null };
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
     }).catch(function () {});
@@ -1175,7 +1178,7 @@
     var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
     if (cmd.annulable) zS.append(formAnnulation(session));   // rien n'est encore fabriqué : annulation et remboursement immédiats
     if (cmd.retractation_le) zS.append(el("p", "bq-ok", T.retDejaLe.replace("{d}", new Date(cmd.retractation_le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" }))));
-    else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0) {
+    else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0 && !/^cs_ech_/.test(session) && cmd.total > 0) {   // échange à 0 € : pas de rétractation
       var fr = formRetractation(cmd, session); zS.append(fr);
       // Lien « se rétracter » de Mon compte (?suivi=<session>&retractation=1) : le formulaire s'ouvre directement, une seule fois.
       if (retractAuto) { retractAuto = false; fr.querySelector(".bq-retract-b").click(); fr.scrollIntoView({ block: "start" }); }
@@ -1227,7 +1230,7 @@
               el("p", "bq-aide", j.hors_delai ? T.retHorsDelai : j.avant_envoi ? T.retAvantEnvoi : j.mail ? T.retMail : T.retPasMail));
             return;
           }
-          info.textContent = j.error === "INCONNUE" ? T.retInconnue : j.error === "DEJA_REMBOURSEE" ? T.rembourse : j.error === "DEJA_FAITE" ? T.retDeja : j.error === "RESEAU" ? T.reseau : T.retErreur;
+          info.textContent = j.error === "INCONNUE" ? T.retInconnue : j.error === "ECHANGE" ? (EN ? "This is a size exchange: write to boutique@referee-tracker.fr." : "C'est un échange de taille : écris à boutique@referee-tracker.fr.") : j.error === "DEJA_REMBOURSEE" ? T.rembourse : j.error === "DEJA_FAITE" ? T.retDeja : j.error === "RESEAU" ? T.reseau : T.retErreur;
         });
       });
     }
