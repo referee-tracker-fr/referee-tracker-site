@@ -424,17 +424,6 @@ body:has(dialog[open]) .bq-ouvrir{display:none}
   .bq-fin-faq-l{grid-template-columns:1fr}
   .bq-fin-faq-l>div+div>details:first-child{border-top:0}
   .bq-fin-liens{flex-direction:column;gap:12px}
-}/* Pied de page du site, version boutique (ce fichier n'est chargé que sur /boutique/ et /en/shop/ ; le HTML commun du pied n'est pas touché).
-   Sous la boutique : pas de présentation de l'app, et la colonne Guides réduite à « Tous les guides ».
-   Les liens restent dans la page (Google les voit), et chaque guide reste lié depuis toutes les autres pages du site. */
-footer .pied-marque p{display:none}
-.pied>div:has(a[href$="/guides/"]) li:not(:has(>a[href$="/guides/"])){display:none}
-footer{padding-top:48px}
-.pied-bas{margin-top:36px}
+}/* Bas de page : le pied commun du site (pied() de la charte) s'affiche tel quel ; ici, seulement deux réglages propres à la boutique. */
 body:has(#bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier flottant ne cache pas la dernière ligne */
 body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au bouton d'inscription fixe, absent de la boutique */
-@media (max-width:860px){
-  .pied{row-gap:28px}
-  .pied>div:nth-child(2){grid-row:span 2}   /* L'app à gauche ; Guides puis Infos empilés à droite */
-}
-@media (max-width:340px){.pied>div:nth-child(2){grid-row:auto}}
