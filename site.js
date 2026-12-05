@@ -30,7 +30,7 @@
     var enOtm = location.pathname.indexOf("/en/") === 0, im = logo.querySelectorAll("img");
     logo.href = enOtm ? "/en/otm/" : "/otm/"; logo.setAttribute("aria-label", "OTM Tracker");
     if (im[0]) im[0].src = "/img/otm/logo-icon-sm.png";
-    if (im[1]) { im[1].src = "/img/otm/logo-wordmark-sm.png"; im[1].alt = "OTM Tracker"; im[1].width = 93; }
+    if (im[1]) { im[1].src = "/img/otm/logo-wordmark-sm.png"; im[1].alt = "OTM Tracker"; im[1].width = 83; }
   }
   /* Pied de page : colonnes repliées sur téléphone, ouvertes sur ordinateur (les liens restent dans la page) */
   if (window.matchMedia) {

@@ -31,7 +31,7 @@ const TEXTES = {
 // data-commun = page partagée (guides, tarifs, compte…) : site.js y montre le logo OTM Tracker aux visiteurs venus par OTM Tracker.
 export function marque(chemin) {
   const en = /^\/*en\//.test(chemin), r = rubrique(chemin), acc = en ? "home" : "accueil";
-  if (r === "otm") return `<a class="brand" href="${en ? "/en/otm/" : "/otm/"}" aria-label="OTM Tracker, ${acc}"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="93" height="34"></a>`;
+  if (r === "otm") return `<a class="brand" href="${en ? "/en/otm/" : "/otm/"}" aria-label="OTM Tracker, ${acc}"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="83" height="34"></a>`;
   return `<a class="brand" href="${en ? "/en/" : "/"}" aria-label="Referee Tracker, ${acc}"${r === "rt" || r === "clips" ? "" : " data-commun"}><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34"></a>`;
 }
 // Rubrique d'une page : rt (accueil), clips, otm, guides, tarifs, ou "" (compte, pages légales…)
@@ -100,7 +100,7 @@ export function pied(chemin, lienLangue = "") {
   const colonnes = r === "boutique" ? P.boutique : P.colonnes;
   // Rubrique OTM : logo et inscription d'OTM Tracker
   const logo = r === "otm"
-    ? `<a class="brand" href="${en ? "/en/otm/" : "/otm/"}" aria-label="OTM Tracker, ${en ? "home" : "accueil"}"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="93" height="34" loading="lazy"></a>`
+    ? `<a class="brand" href="${en ? "/en/otm/" : "/otm/"}" aria-label="OTM Tracker, ${en ? "home" : "accueil"}"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="83" height="34" loading="lazy"></a>`
     : `<a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a>`;
   const inscr = r === "otm" ? P.cta[0][0] + "?profil=otm" : P.cta[0][0];
   const cols = colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
