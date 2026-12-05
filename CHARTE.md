@@ -9,7 +9,7 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - Le menu et le pied de page de toutes les pages sont fabriqués par `menu()` et `pied()` dans `outils/verifier-seo.mjs`. On ne les modifie jamais à la main dans une page.
 - Menu : **OUTILS ▾** (Referee Tracker, REF CLIPS, puis OTM Tracker) · **GUIDES** · **TARIFS** · **BOUTIQUE** (ajoutée quand la boutique passe en ligne) · Se connecter · Mon compte.
 - La rubrique en cours est soulignée en jaune (classe `on`), la page exacte porte `aria-current="page"`.
-- Pied de page : identique partout. Bloc marque avec « M'inscrire » et « Se connecter », puis 4 colonnes (Outils, REF CLIPS, Guides, Infos). Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
+- Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Se connecter », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
 - Ajouter la boutique : une entrée `["/boutique/", "Boutique"]` (EN `["/en/shop/", "Shop"]`) après Tarifs dans `menu()`, et la rubrique `boutique` dans `rubrique()` pour `boutique/` et `en/shop/`.
 - Ajouter OTM Tracker : un produit `otm` dans `produits` (lien `/otm/`, EN `/en/otm/`) quand la page existe.

@@ -224,7 +224,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:6px}
 
 /* ---- pied ---- */
 footer{border-top:1px solid var(--line);padding:60px 0 28px;color:var(--muted);font-size:14px;background:linear-gradient(180deg,rgba(10,22,48,0),rgba(10,22,48,.7))}
-.pied{display:grid;grid-template-columns:1.15fr repeat(4,1fr);gap:30px}
+.pied{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:34px}
 .pied-marque .brand{display:inline-flex}.pied-marque p{margin:16px 0 0;max-width:320px;color:var(--muted);line-height:1.6}
 .pied h3{margin:0 0 16px;color:#fff;font:800 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
 .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
@@ -846,3 +846,8 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
   .pied-col[open] summary::after{transform:translateY(2px) rotate(-135deg)}
   .pied-col ul{padding:0 2px 18px}
 }
+/* Pied de page court : liens légaux sur une seule ligne en bas */
+.pied-legaux{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.pied-legaux a{color:#9AA7C2}.pied-legaux a:hover{color:#fff}
+.pied-bas{align-items:center}
+.pied-bas .legal{flex-basis:100%;max-width:none;margin-top:4px}
