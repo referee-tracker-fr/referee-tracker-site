@@ -10,6 +10,17 @@
 
   // Page anglaise (signup.html) : messages en anglais ; rien ne change dans ce qui est envoyé au serveur.
   const EN = document.documentElement.lang === "en";
+  // Visiteur venu par OTM Tracker (?profil=otm, ou choix gardé sur l'appareil) : logo d'OTM Tracker en haut. Rien n'est envoyé au serveur.
+  try {
+    if (new URLSearchParams(location.search).get("profil") === "otm") localStorage.setItem("rt-univers", "otm");
+    const logo = document.querySelector(".topbar .brand");
+    if (logo && localStorage.getItem("rt-univers") === "otm") {
+      const im = logo.querySelectorAll("img");
+      logo.href = EN ? "/en/otm/" : "/otm/"; logo.setAttribute("aria-label", "OTM Tracker");
+      if (im[0]) im[0].src = "/img/otm/logo-icon-sm.png";
+      if (im[1]) { im[1].src = "/img/otm/logo-wordmark-sm.png"; im[1].alt = "OTM Tracker"; }
+    }
+  } catch (_) { /* stockage indisponible : logo habituel */ }
   // Anti-robot : heure d'ouverture du formulaire ; le serveur écarte un envoi fait en moins de 4 s ou avec le champ piège rempli.
   const T0 = Date.now();
   // Formule choisie dans le panier (?formule=pro&periode=saison&clips=1) : affichée en haut et jointe à la demande.

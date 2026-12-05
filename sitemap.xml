@@ -276,4 +276,14 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html"/>
 </url>
+<url><loc>https://www.referee-tracker.fr/otm/</loc><lastmod>2026-12-05</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/otm/</loc><lastmod>2026-12-05</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+</url>
 </urlset>

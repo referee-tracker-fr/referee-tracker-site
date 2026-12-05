@@ -12,7 +12,8 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - Pied de page : identique partout. Bloc marque avec « M'inscrire » et « Se connecter », puis 4 colonnes (Outils, REF CLIPS, Guides, Infos). Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
 - Ajouter la boutique : une entrée `["/boutique/", "Boutique"]` (EN `["/en/shop/", "Shop"]`) après Tarifs dans `menu()`, et la rubrique `boutique` dans `rubrique()` pour `boutique/` et `en/shop/`.
-- Ajouter OTM Tracker : un produit `otm` dans `produits` (lien `/otm/`, EN `/en/otm/`) quand la page existe.
+- OTM Tracker : produit `otm` du menu, pages `/otm/` et `/en/otm/` avec leur logo (`img/otm/`). Le logo du haut vient de `marque()` : OTM Tracker dans la rubrique OTM ; sur les pages partagées (`data-commun`), `site.js` montre le logo OTM aux visiteurs venus par OTM Tracker.
+- Accueil selon le visiteur : `univers.js` (chargé seulement sur `/` et `/en/`) renvoie vers `/otm/` un visiteur dont l'appareil a gardé le choix « OTM » (stockage local, ni cookie ni traceur) ; un clic sur Referee Tracker remet le choix. Google ne garde rien : il voit toujours la vraie page (aucun effet sur le référencement).
 - Exception voulue : les pages de formulaire (inscription.html, signup.html) gardent un en-tête allégé (logo + Se connecter) pour ne pas distraire.
 
 ## 2. Titres

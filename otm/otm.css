@@ -1,0 +1,34 @@
+/* OTM Tracker sur www.referee-tracker.fr/otm/ : même site, même charte (CHARTE.md), couleur turquoise.
+   Seulement ce qui est propre aux pages OTM : la couleur et l'écran de téléphone dessiné. Le menu et les titres viennent de site.css. */
+:root{--otm:#22D3EE;--otm2:#7FF0FF;--otm3:#0EA5C6}
+
+/* ---------- Couleur d'OTM Tracker (étiquettes, mots en couleur ; boutons jaunes comme partout) ---------- */
+.grad{background-image:linear-gradient(92deg,var(--otm2),var(--otm) 50%,var(--otm3))}
+.eyebrow{color:var(--otm2)}
+.pill{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.32);color:var(--otm2)}
+a.pill:hover{border-color:rgba(34,211,238,.6)}
+.pill img{width:22px;height:auto;border-radius:6px}
+.hero::after{background:radial-gradient(circle,rgba(34,211,238,.45),transparent 65%)}
+.carte .ico{color:var(--otm2)}
+.final{border-color:rgba(34,211,238,.3)}
+
+/* ---------- Écran de téléphone dessiné (données fictives) ---------- */
+.otm-ecran{position:absolute;inset:0;padding:44px 14px 16px;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--text)}
+.otm-ecran .tete{display:flex;align-items:center;gap:8px;padding:0 4px 6px}
+.otm-ecran .tete img{height:26px;width:auto}
+.otm-ecran .tete img.ic{height:24px}
+.otm-ecran .titre{font:800 15px/1.2 var(--font);padding:2px 4px 0}
+.otm-ecran .titre small{display:block;font:600 11px/1.4 var(--font);color:var(--muted)}
+.otm-m{background:#0F1E3F;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:11px 12px;display:grid;gap:5px}
+.otm-m .h{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:space-between;align-items:center;font:700 10.5px/1 var(--font);color:var(--muted);letter-spacing:.04em}
+.otm-m b{font:800 13px/1.25 var(--font)}
+.otm-m .bas{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.otm-m .bas strong{color:#fff;font-size:12.5px}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font:800 9.5px/1 var(--font);letter-spacing:.05em;text-transform:uppercase}
+.badge.otm{background:rgba(34,211,238,.16);color:var(--otm2);border:1px solid rgba(34,211,238,.35)}
+.badge.arb{background:rgba(245,180,0,.14);color:var(--gold2);border:1px solid rgba(245,180,0,.35)}
+.otm-total{margin-top:auto;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(15,30,63,.9));border:1px solid rgba(34,211,238,.3);border-radius:16px;padding:12px 14px}
+.otm-total span{display:block;color:var(--muted);font-size:11px}
+.otm-total b{font:900 20px/1.2 var(--font)}
+.otm-total small{color:var(--muted)}
+.toast.on{opacity:1;transform:none}
