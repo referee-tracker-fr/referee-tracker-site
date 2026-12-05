@@ -18,6 +18,11 @@
   }
   /* Menu téléphone : se referme après un choix */
   $$(".menu-mob a").forEach(function (l) { l.addEventListener("click", function () { var d = l.closest("details"); if (d) d.open = false; }); });
+  /* Menu « Outils » : se referme au clic ailleurs, avec Échap, ou quand on ouvre le menu téléphone */
+  $$(".nav-outils, .menu-mob").forEach(function (d) {
+    document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; var s = d.querySelector("summary"); if (s) s.focus(); } });
+  });
 
   /* Apparition au défilement + compteurs */
   function compter(el) {

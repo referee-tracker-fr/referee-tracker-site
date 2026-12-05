@@ -52,6 +52,23 @@ section{padding:96px 0;position:relative}
 /* Menu du haut : même casse partout, en capitales comme le nom REF CLIPS */
 .nav a.l,.nav .btn-sm,.menu-mob-p a:not(.menu-lang){text-transform:uppercase;letter-spacing:.05em}
 .nav a.l{font-size:13px}.nav .btn-sm{font-size:13px}
+/* ===== Charte commune : menu « Outils » et rubrique en cours (voir CHARTE.md) ===== */
+.nav-outils{position:relative}
+.nav-outils summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;transition:color .2s}
+.nav-outils summary::-webkit-details-marker{display:none}
+.nav-outils summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.nav-outils[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.nav-outils summary:hover,.nav-outils[open] summary{color:#fff}
+.nav-outils-p{position:absolute;top:calc(100% + 18px);left:-20px;width:330px;padding:8px;border-radius:18px;background:#0F1E3F;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.5);display:grid;gap:2px;z-index:60}
+.nav-outils-p a{display:flex;gap:13px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--text);transition:background .2s}
+.nav-outils-p a:hover,.nav-outils-p a.on{background:rgba(255,255,255,.07)}
+.nav-outils-p img{width:34px;height:auto;flex:none;border-radius:9px}
+.nav-outils-p b{display:block;font:800 14px/1.25 var(--font)}
+.nav-outils-p small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.nav a.l.on,.nav-outils summary.on{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:9px}
+.menu-mob-p .menu-titre{padding:8px 14px 2px;font:700 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu-mob-p a.on{color:var(--gold)}
+@media (max-width:900px){.nav .nav-outils{display:none}}
 /* Petits téléphones : le panneau du menu occupe la largeur de l'écran au lieu de déborder à gauche */
 @media (max-width:520px){.nav .menu-mob .menu-mob-p{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 
@@ -207,7 +224,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:6px}
 
 /* ---- pied ---- */
 footer{border-top:1px solid var(--line);padding:60px 0 28px;color:var(--muted);font-size:14px;background:linear-gradient(180deg,rgba(10,22,48,0),rgba(10,22,48,.7))}
-.pied{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.pied{display:grid;grid-template-columns:1.15fr repeat(4,1fr);gap:30px}
 .pied-marque .brand{display:inline-flex}.pied-marque p{margin:16px 0 0;max-width:320px;color:var(--muted);line-height:1.6}
 .pied h3{margin:0 0 16px;color:#fff;font:800 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
 .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
@@ -803,3 +820,10 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 
 /* téléphone : repères de la page Guides sur une ligne */
 .gx-chiffres b{white-space:nowrap}
+
+/* ===== Page introuvable (404), au modèle « page de lecture » ===== */
+.p404{padding:170px 0 110px;text-align:center}
+.p404 h1{text-wrap:balance}
+.p404 .lead{margin:0 auto}
+.p404 .cta{justify-content:center}
+.p404-en{color:var(--muted);font-size:14px}.p404-en a{color:var(--gold2)}

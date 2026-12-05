@@ -6,10 +6,100 @@
 //  - zéro ou plusieurs titres principaux (h1) ;
 //  - une absence du plan du site (ou un plan du site qui cite une page absente ou non publique) ;
 //  - un lien interne cassé (fichier introuvable), une image de partage introuvable ;
-//  - des données structurées (JSON-LD) illisibles.
+//  - des données structurées (JSON-LD) illisibles ;
+//  - un menu du haut différent du menu commun (charte, voir CHARTE.md et menu() ci-dessous) ;
+//  - une feuille de style de rubrique (clips.css, boutique.css…) qui modifie le menu du haut ou met un titre en italique.
 // Page publique = page .html sans « noindex » (404.html exclue). Les règles sont dans regles() pour pouvoir les tester ailleurs.
 
 export const SITE = "https://www.referee-tracker.fr";
+
+// ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
+// Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker s'ajoute à PRODUITS quand /otm/ existe.
+const TEXTES = {
+  fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
+    produits: [
+      { cle: "rt", href: "/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
+      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
+  en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
+    produits: [
+      { cle: "rt", href: "/en/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
+      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
+};
+// Rubrique d'une page : rt (accueil), clips, otm, guides, tarifs, ou "" (compte, pages légales…)
+export function rubrique(chemin) {
+  const c = chemin.replace(/^\/+/, "").replace(/^en\//, "");
+  if (c === "index.html") return "rt";
+  if (c.startsWith("clips/")) return "clips";
+  if (c.startsWith("otm/")) return "otm";
+  if (c.startsWith("guides/")) return "guides";
+  if (/^(tarifs|pricing|panier|cart)\.html$/.test(c)) return "tarifs";
+  return "";
+}
+// Menu du haut d'une page. lienLangue = le lien <a class="menu-lang" …>…</a> propre à la page (vers sa version dans l'autre langue).
+export function menu(chemin, lienLangue = "") {
+  const T = /^\/*en\//.test(chemin) ? TEXTES.en : TEXTES.fr, r = rubrique(chemin), ici = adresse(chemin);
+  const cur = (href) => (href === ici ? ' aria-current="page"' : "");
+  const on = (cle, autres = "") => { const c = [autres, r === cle ? "on" : ""].filter(Boolean).join(" "); return c ? ` class="${c}"` : ""; };
+  const outilsOn = T.produits.some((p) => p.cle === r);
+  const produits = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}"${cur(p.href)}><img src="${p.ico}" alt="" width="${p.l}" height="${p.h}"><span><b>${p.nom}</b><small>${p.sous}</small></span></a>`).join("");
+  const mob = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}">${p.nom}</a>`).join("")
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
+  return [
+    `<nav class="nav" aria-label="${T.aria}">`,
+    `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
+    `      <a${on("guides", "l")} href="${T.guides[0]}"${cur(T.guides[0])}>${T.guides[1]}</a>`,
+    `      <a${on("tarifs", "l")} href="${T.tarifs[0]}"${cur(T.tarifs[0])}>${T.tarifs[1]}</a>`,
+    `      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">${T.connexion}</a>`,
+    `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.outils}</span>${mob}</div></details>`,
+    `      <a class="btn btn-gold btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
+    `    </nav>`].join("\n");
+}
+// ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
+const PIED = {
+  fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"], texte: "L'application de suivi des arbitres de basket : convocations, indemnités, paiements, progression et analyse vidéo.",
+    colonnes: [
+      ["Referee Tracker", [["/#fonctions", "Fonctions"], ["/tarifs.html", "Tarifs"], ["https://app.referee-tracker.fr", "Se connecter"], ["/inscription.html", "Demander un accès"]]],
+      ["REF CLIPS", [["/clips/", "Présentation"], ["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"], ["/clips/guides/seance-video-observateur.html", "Séance vidéo avec l’observateur"], ["/clips/guides/couper-partager-clip.html", "Couper et partager un clip"], ["/clips/guides/auto-evaluation-arbitre.html", "S’auto-évaluer après un match"]]],
+      ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/application-arbitre-basket.html", "Application pour arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/suivi-indemnites-paiements-arbitre.html", "Suivi des indemnités"], ["/guides/organiser-saison-arbitre-basket.html", "Organiser sa saison"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/regles-basket-mal-comprises.html", "Règles mal comprises"], ["/guides/progresser-arbitre-basket.html", "Progresser comme arbitre"], ["/guides/", "Tous les guides"]]],
+      ["Infos", [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "Conditions d'utilisation"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
+    legal: "Projet indépendant d'un arbitre, sans lien avec les instances du basket. Les noms de compétitions et d'organismes cités appartiennent à leurs titulaires. Captures d'écran : données fictives." },
+  en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"], texte: "The tracking app for basketball referees: appointments, match fees, payments, progress and video analysis.",
+    colonnes: [
+      ["Referee Tracker", [["/en/#fonctions", "Features"], ["/en/pricing.html", "Pricing"], ["https://app.referee-tracker.fr", "Log in"], ["/signup.html", "Request access"]]],
+      ["REF CLIPS", [["/en/clips/", "Overview"], ["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"], ["/en/clips/guides/video-session-with-coach.html", "Video session with your coach"], ["/en/clips/guides/cut-share-game-clip.html", "Cut and share a clip"], ["/en/clips/guides/referee-self-evaluation.html", "Self-evaluation after a game"]]],
+      ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-app.html", "Basketball referee app"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/referee-fees-payment-tracking.html", "Match fee tracking"], ["/en/guides/referee-season-planning.html", "Planning your season"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/basketball-rules-misunderstood.html", "Misunderstood rules"], ["/en/guides/improve-as-basketball-referee.html", "Improve as a referee"], ["/en/guides/", "All guides"]]],
+      ["Info", [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms of use (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
+    legal: "Independent project by a referee, not affiliated with any basketball body. Competition and organisation names belong to their owners. Screenshots: made-up data." },
+};
+// Pied de page d'une page. lienLangue = le lien <a class="pied-lang" …>…</a> propre à la page.
+export function pied(chemin, lienLangue = "") {
+  const P = /^\/*en\//.test(chemin) ? PIED.en : PIED.fr;
+  const cols = P.colonnes.map(([titre, liens]) => `    <div><h3>${titre}</h3><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>`).join("\n");
+  return [
+    `<footer>`,
+    `  <div class="wrap">`,
+    `   <nav class="pied" aria-label="${P.aria}">`,
+    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><p>${P.texte}</p></div>`,
+    cols,
+    `   </nav>`,
+    `   <div class="pied-bas">${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,
+    `  </div>`,
+    `</footer>`].join("\n");
+}
+const LIEN_LANGUE = /<a class="menu-lang"[^>]*>[^<]*<\/a>/;
+const LIEN_PIED = /<a class="pied-lang"[^>]*>[^<]*<\/a>/;
+const BLOC_MENU = /<nav class="nav"[\s\S]*?<\/nav>/;
+const BLOC_PIED = /<footer>[\s\S]*?<\/footer>/;
+// Remet le menu et le pied de page communs dans une page (outil de réécriture) ; ne touche pas une page sans la barre du haut standard.
+export function poserMenu(chemin, html) {
+  if (!/<header class="top[\s"]/.test(html)) return html;
+  const nav = BLOC_MENU.exec(html); if (!nav) return html;
+  const lang = (LIEN_LANGUE.exec(nav[0]) || [""])[0];
+  let out = html.replace(BLOC_MENU, () => menu(chemin, lang));
+  const f = BLOC_PIED.exec(out);
+  if (f) out = out.replace(BLOC_PIED, () => pied(chemin, (LIEN_PIED.exec(f[0]) || [""])[0]));
+  return out;
+}
 const MAX_TITRE = 60, MAX_DESC = 155;
 // Adresses servies par le Worker sans fichier (pages produits de la boutique, écrites à la volée).
 const DYNAMIQUES = [/^\/boutique\/[a-z0-9-]+\/$/, /^\/en\/shop\/[a-z0-9-]+\/$/, /^\/boutique\/(produits|flux)[a-z0-9.-]*$/, /^\/en\/shop\/(produits|flux)[a-z0-9.-]*$/];
@@ -77,6 +167,15 @@ export function regles(fichiers, existants) {
         else if (!lienValide(p)) err(chemin, `lien interne cassé : ${v}`);
       }
     }
+    // Menu du haut identique au menu commun (pages avec la barre du haut standard)
+    if (/<header class="top[\s"]/.test(html)) {
+      const nav = BLOC_MENU.exec(html);
+      if (!nav) err(chemin, "menu du haut absent");
+      else if (nav[0].replace(/\s+/g, " ") !== menu(chemin, (LIEN_LANGUE.exec(nav[0]) || [""])[0]).replace(/\s+/g, " ")) err(chemin, "menu du haut différent du menu commun (charte : menu() dans outils/verifier-seo.mjs)");
+      const f = BLOC_PIED.exec(html);
+      if (!f) err(chemin, "pied de page absent");
+      else if (f[0].replace(/\s+/g, " ") !== pied(chemin, (LIEN_PIED.exec(f[0]) || [""])[0]).replace(/\s+/g, " ")) err(chemin, "pied de page différent du pied commun (charte : pied() dans outils/verifier-seo.mjs)");
+    }
     // Données structurées lisibles
     for (const m of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
       try { JSON.parse(m[1]); } catch (e) { err(chemin, `données structurées illisibles : ${e.message}`); }
@@ -114,6 +213,15 @@ export function regles(fichiers, existants) {
     const og = metas.find((b) => attr(b, "property") === "og:image");
     if (og) { const p = cible(chemin, attr(og, "content")); if (p && !p.startsWith("!") && !lienValide(p)) err(chemin, `image de partage introuvable : ${attr(og, "content")}`); }
   }
+  // Feuilles de style de rubrique (clips.css, boutique.css…) : le menu du haut et la forme des titres sont communs (charte)
+  for (const [chemin, contenu] of fichiers) {
+    if (!chemin.endsWith(".css") || /^(site|style)\.css$/.test(chemin) || chemin.startsWith("fonts/")) continue;
+    for (const m of contenu.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const sel = m[1].trim();
+      if (/(^|[\s,>+~])\.(top|nav|menu-mob|nav-outils)\b/.test(sel)) err(chemin, `le menu du haut ne se règle que dans site.css : ${sel}`);
+      if (/(^|[\s,>+~])h[1-3]\b/.test(sel) && /italic/i.test(m[2])) err(chemin, `titre en italique, contraire à la charte : ${sel}`);
+    }
+  }
   // Retour des liens de langue : si A cite B dans une langue, B doit citer A.
   for (const [adr, pg] of pages) {
     if (!pg.publique) continue;
@@ -138,7 +246,7 @@ if (typeof process !== "undefined" && /verifier-seo\.mjs$/.test((process.argv &&
       if (ignorer.has(n)) continue;
       const p = join(d, n), r = relative(racine, p).split(sep).join("/");
       if (statSync(p).isDirectory()) parcourir(p);
-      else { existants.add(r); if (r.endsWith(".html") || r === "sitemap.xml") fichiers.set(r, readFileSync(p, "utf8")); }
+      else { existants.add(r); if (r.endsWith(".html") || r.endsWith(".css") || r === "sitemap.xml") fichiers.set(r, readFileSync(p, "utf8")); }
     }
   })(racine);
   const erreurs = regles(fichiers, existants);
