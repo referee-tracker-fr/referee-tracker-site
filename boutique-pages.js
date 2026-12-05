@@ -39,6 +39,8 @@ export async function lireBoutique(fetchFn) {
 }
 
 export const enVente = (f, v) => v?.actif === true && f.visible !== false && Number(f.drop) > 0 && Number.isInteger(f.prix) && f.prix > 0;   // 05/12 : plus de vagues (drops)
+// 05/12 : « pas en vente » (drop 0) = masqué, comme sur la boutique : ni page produit, ni plan du site.
+const proposee = (f) => Number(f.drop) > 0;
 const commandables = (f) => (f.couleurs || []).filter((c) => !(f.surDemande || []).includes(c.k));
 const marque = (f) => (f.cat === "equip" ? (f.equip?.marques || [])[0] || "Referee Tracker" : "Third Team");
 const propre = (f) => f.cat !== "equip";   // marque propre Third Team : référence maison (mpn), pas de code-barres
@@ -164,7 +166,7 @@ export function planProduits(fiches) {
       '<xhtml:link rel="alternate" hreflang="fr" href="' + xml(urlProduit(f.id, false)) + '"/><xhtml:link rel="alternate" hreflang="en" href="' + xml(urlProduit(f.id, true)) + '"/>' +
       '<xhtml:link rel="alternate" hreflang="x-default" href="' + xml(urlProduit(f.id, false)) + '"/>' + (im ? "<image:image><image:loc>" + xml(im) + "</image:loc></image:image>" : "") + "</url>"; };
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-    fiches.map((f) => u(f, false) + "\n" + u(f, true)).join("\n") + "\n</urlset>\n";
+    fiches.filter(proposee).map((f) => u(f, false) + "\n" + u(f, true)).join("\n") + "\n</urlset>\n";
 }
 
 // ---------- flux Google Merchant Center (fiches gratuites) ----------
@@ -235,7 +237,7 @@ export async function routeBoutique(u, env, fetchFn) {
   const en = m[1] === "en/shop", id = m[2];
   if (!m[3]) return Response.redirect(SITE + "/" + m[1] + "/" + id + "/" + u.search, 301);
   const f = B ? B.fiches.find((x) => x.id === id) : null;
-  if (B && !f) return null;   // produit inconnu ou masqué : page 404 habituelle
+  if (B && (!f || !proposee(f))) return null;   // produit inconnu, masqué ou pas en vente : page 404 habituelle
   const page = await env.ASSETS.fetch(new URL((en ? "/en/shop/" : "/boutique/") + "index.html", u));
   if (!page.ok) return null;
   let html = await page.text();

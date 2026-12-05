@@ -419,14 +419,16 @@
     cnxCreer: "Create an account", cnxOubli: "Forgot your password?", cnxManque: "Enter your email and password.", cnxEnCours: "Signing in…", cnxFaux: "Wrong email or password.",
     cnxConnecte: "Signed in as", cnxChanger: "Use another account", cnxRequis: "Sign in to pay", autreCompte: "This order belongs to another account: sign in with the email address used for the order.",
     savTitre: "Customer service", savIntro: "A question, a size to exchange, a problem with your parcel? Write to us: we answer within 2 business days, usually sooner.",
-    savMotif: "Your request", savMotifs: { question: "Question before buying", suivi: "Where is my order?", echange: "Exchange a size", defaut: "Damaged item or print defect", colis: "Parcel not received or delivery problem", retour: "Return", autre: "Other request" },
-    savRef: "Order reference (in your confirmation email)", savEmail: "Your email address (the one used for the order)", savNom: "First name (optional)", savMessage: "Your message", savEnvoyer: "Send my request",
+    savMotif: "Your request", savMotifs: { question: "Question before buying", suivi: "Where is my order?", echange: "Exchange a size", defaut: "Damaged item or print defect", colis: "Parcel not received or delivery problem", retour: "Return", groupe: "Group order (club, committee, league)", autre: "Other request" },
+    savRef: "Order reference (in your confirmation email)", savEmail: "Your email address (the one used for the order)", savEmailSimple: "Your email address", savNom: "First name (optional)", savMessage: "Your message", savEnvoyer: "Send my request",
     savRetourAide: "To withdraw (14 days after delivery), the withdrawal form is faster: you get the return address right away.", savRetourLien: "Open the withdrawal form",
     savEchangeAide: "One size exchange per order, within 30 days of delivery, item unworn and unwashed: you send it back, we ship the new size at no cost.", savDefautAide: "After sending, reply to our acknowledgement email with a photo of the defect.",
+    savGroupeAide: "Tell us the items, sizes and quantities, your organisation and the date you need them by: we reply with a proposal (prices, lead time, payment).", savGroupeMsg: "Items, sizes and quantities:\nOrganisation:\nDate needed:\n",
     savOk: "Request {n} sent. An acknowledgement is on its way by email; we answer within 2 business days.", savOkSansMail: "Request {n} sent. Our acknowledgement email could not be sent, but we will answer you.",
     savErrMessage: "Write a few words about your request.", savErrRef: "Enter the order reference, for example TT-A1B2C3.", savTrop: "Too many requests today: write directly to boutique@referee-tracker.fr.",
     savQuestion: "A question about this order?", savBoutonSuivi: "Contact customer service", savMail: "Or by email: boutique@referee-tracker.fr",
-    voir: "View", aria: "Open the cart"
+    voir: "View", aria: "Open the cart",
+    sugTitre: "Complete your kit", sugSifflet: "The whistle to go with it", sugRelais: "Free pickup point with it", sugPour: { ext: "For the journey", sport: "For training", acc: "For match day" }, sugChoisir: "Choose", sugAjouter: "Add"
   } : {
     bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
     taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté", choisirTaille: "Choisis ta taille", unique: "Taille unique", indispo: "Pas encore disponible", surDemande: "Coloris sur demande",
@@ -467,14 +469,16 @@
     cnxCreer: "Créer un compte", cnxOubli: "Mot de passe oublié ?", cnxManque: "Indique ton e-mail et ton mot de passe.", cnxEnCours: "Connexion…", cnxFaux: "E-mail ou mot de passe incorrect.",
     cnxConnecte: "Connecté :", cnxChanger: "Changer de compte", cnxRequis: "Connecte-toi pour payer", autreCompte: "Cette commande appartient à un autre compte : connecte-toi avec l'adresse e-mail de la commande.",
     savTitre: "Service client", savIntro: "Une question, une taille à échanger, un souci de colis ? Écris-nous : on te répond sous 2 jours ouvrés, souvent bien avant.",
-    savMotif: "Ta demande", savMotifs: { question: "Question avant d'acheter", suivi: "Où en est ma commande ?", echange: "Échanger une taille", defaut: "Article abîmé ou défaut de flocage", colis: "Colis non reçu ou problème de livraison", retour: "Retour", autre: "Autre demande" },
-    savRef: "Référence de commande (dans ton e-mail de confirmation)", savEmail: "Ton adresse e-mail (celle de la commande)", savNom: "Prénom (facultatif)", savMessage: "Ton message", savEnvoyer: "Envoyer ma demande",
+    savMotif: "Ta demande", savMotifs: { question: "Question avant d'acheter", suivi: "Où en est ma commande ?", echange: "Échanger une taille", defaut: "Article abîmé ou défaut de flocage", colis: "Colis non reçu ou problème de livraison", retour: "Retour", groupe: "Commande de groupe (club, comité, ligue)", autre: "Autre demande" },
+    savRef: "Référence de commande (dans ton e-mail de confirmation)", savEmail: "Ton adresse e-mail (celle de la commande)", savEmailSimple: "Ton adresse e-mail", savNom: "Prénom (facultatif)", savMessage: "Ton message", savEnvoyer: "Envoyer ma demande",
     savRetourAide: "Pour te rétracter (14 jours après réception), le formulaire de rétractation est plus rapide : tu reçois tout de suite l'adresse de retour.", savRetourLien: "Ouvrir le formulaire de rétractation",
     savEchangeAide: "Un échange de taille par commande, dans les 30 jours après réception, article non porté et non lavé : tu le renvoies, on t'expédie la nouvelle taille sans frais.", savDefautAide: "Après l'envoi, réponds à notre accusé de réception avec une photo du défaut.",
+    savGroupeAide: "Indique les articles, les tailles et les quantités, ta structure et la date souhaitée : on te répond avec une proposition (prix, délai, paiement).", savGroupeMsg: "Articles, tailles et quantités :\nStructure (club, comité, ligue) :\nDate souhaitée :\n",
     savOk: "Demande {n} envoyée. Un accusé de réception part par e-mail ; on te répond sous 2 jours ouvrés.", savOkSansMail: "Demande {n} envoyée. Notre accusé de réception n'a pas pu partir, mais on te répondra.",
     savErrMessage: "Écris quelques mots sur ta demande.", savErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.", savTrop: "Trop de demandes aujourd'hui : écris directement à boutique@referee-tracker.fr.",
     savQuestion: "Une question sur cette commande ?", savBoutonSuivi: "Contacter le service client", savMail: "Ou par e-mail : boutique@referee-tracker.fr",
-    voir: "Voir", aria: "Ouvrir le panier"
+    voir: "Voir", aria: "Ouvrir le panier",
+    sugTitre: "Pour compléter", sugSifflet: "Le sifflet qui va avec", sugRelais: "Avec lui, le point relais est offert", sugPour: { ext: "Pour le trajet", sport: "Pour l'entraînement", acc: "Pour le jour de match" }, sugChoisir: "Choisir", sugAjouter: "Ajouter"
   };
 
   // Don solidaire toute l'année (05/12, Clément) : 1 € par sifflet rose ou bleu vendu, quel que soit le mois.
@@ -655,7 +659,7 @@
       guide = el("div", "bq-guide"); guide.hidden = true;
       fT.fs.append(zoneT, infoT, guide); c.append(fT.fs);
       btnGuide.addEventListener("click", function () { guide.hidden = !guide.hidden; btnGuide.setAttribute("aria-expanded", String(!guide.hidden)); btnGuide.textContent = guide.hidden ? T.guide : T.fermerGuide; dessinerGuide(); });
-    } else c.append(el("p", "bq-aide bq-coupe-fixe", T.unique + "."));
+    } else if (a.cat !== "equip") c.append(el("p", "bq-aide bq-coupe-fixe", T.unique + "."));   // « taille unique » sur un sifflet : inutile
     function dessinerTailles() {
       if (!zoneT) return; zoneT.textContent = "";
       taillesDe(a, E.k).forEach(function (t) {
@@ -694,6 +698,12 @@
     var b = el("button", "btn btn-gold bq-plein"); b.type = "button";
     ligneAchat.append(pas, b); c.append(ligneAchat);
     var noteSD = el("p", "bq-aide"); noteSD.hidden = true; c.append(noteSD);
+    // L'essentiel juste sous le bouton (05/12, « trop de texte ») : la date d'expédition et l'avantage qui rassure ; le détail est dans les plis.
+    var st = V.expedition && enVente(a) ? date(V.expedition) : "", promesse = el("ul", "bq-promesse");
+    [st ? (EN ? "Ships by " + st + " at the latest" : "Expédié au plus tard le " + st) : (EN ? "Made to order, ships within 3 weeks" : "Fabriqué à la commande, expédié sous 3 semaines"),
+      a.cat === "equip" ? (EN ? "Sealed original packaging" : "Emballage d'origine scellé") : a.tailles ? (EN ? "Free size exchange" : "Échange de taille offert") : (EN ? "Free pickup point from €59" : "Point relais offert dès 59 €")]
+      .forEach(function (t) { promesse.append(el("li", null, t)); });
+    c.append(promesse);
     function majBouton() {
       var sd = !!a.surDemande && a.surDemande.indexOf(E.c) >= 0;
       if (bloque) { b.disabled = true; b.textContent = T.indispo; }
@@ -711,7 +721,7 @@
     // informations : matière et coupe, entretien, livraison et retours (obligatoires avant l'achat), caractéristiques des sifflets
     var compo = el("p"), listePts = el("ul");
     var contenuMat = [compo, listePts];
-    if (a.cat !== "equip") c.append(pli(T.matiere, contenuMat, true));
+    if (a.cat !== "equip") c.append(pli(T.matiere, contenuMat));
     if (a.soin) c.append(pli(T.entretien, [a.soin[EN ? 1 : 0]]));
     if (a.cat === "equip") {
       var tb2 = el("table", "bq-car"); (a.car || []).forEach(function (r) { var tr = el("tr"); tr.append(el("th", null, r[EN ? 2 : 0]), el("td", null, r[EN ? 3 : 1])); tb2.append(tr); });
@@ -720,14 +730,13 @@
         : (plusM ? "Produits " : "Produit ") + mq + (plusM ? " d'origine, revendus neufs" : " d'origine, revendu neuf") + " dans l'emballage du fabricant par Referee Tracker. Referee Tracker n'a pas de partenariat avec " + mq + "."], true));
       c.append(pli(T.livraisonRetours, [a.delai[EN ? 1 : 0], EN ? "14 days to withdraw after delivery, if the whistle's sealed bag has not been opened (hygiene). 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception, si le sachet scellé du sifflet n'a pas été ouvert (hygiène). Garantie légale de conformité de 2 ans."]));
     } else c.append(pli(T.livraisonRetours, [T.livTxt(V.expedition && enVente(a) ? date(V.expedition) : "")]));
-    c.append(el("p", "bq-mention", a.cat === "equip" ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (EN ? "Manufacturer or retailer photos." : "Photos du fabricant ou du distributeur.")
-      : (EN ? "Images generated by AI from the supplier's garment, RT print added digitally (people included). Not contractual." : "Images générées par IA à partir du vêtement du fournisseur, marquage RT ajouté numériquement (personnes comprises). Non contractuel.")));
-    // Sécurité des produits (UE 2023/988, art. 19) : qui répond du produit, avec adresses postale et électronique, et sa référence.
-    // Vêtements : personnalisés et vendus par Referee Tracker (le vendeur, EI) ; sifflets : marque du fabricant, revendus par Referee Tracker.
+    // Une seule ligne de mentions en bas : origine des images (IA signalée), puis sécurité des produits (UE 2023/988, art. 19) :
+    // qui répond du produit, avec adresses postale et électronique, et sa référence. Vêtements : personnalisés et vendus par
+    // Referee Tracker (le vendeur, EI) ; sifflets : marque du fabricant, revendus par Referee Tracker.
     var vd = "Referee Tracker" + (typeof V.vendeur === "string" && V.vendeur ? " (" + V.vendeur + ")" : "") + ", boutique@referee-tracker.fr";
     c.append(el("p", "bq-mention", a.cat === "equip"
-      ? (EN ? "Manufacturer: " + a.marques.join(", ") + " (details on the packaging). Sold by " : "Fabricant : " + a.marques.join(", ") + " (coordonnées sur l'emballage). Vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."
-      : (EN ? "Customised and sold by " : "Personnalisé et vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."));
+      ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (EN ? "Manufacturer or retailer photos. Manufacturer: " + a.marques.join(", ") + " (details on the packaging). Sold by " : "Photos du fabricant ou du distributeur. Fabricant : " + a.marques.join(", ") + " (coordonnées sur l'emballage). Vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."
+      : (EN ? "AI-generated images (people included), print simulated: not contractual. Customised and sold by " : "Visuels générés par IA (personnes comprises), marquage simulé : non contractuels. Personnalisé et vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."));
     // rendu : tout ce qui dépend du coloris, du design et de la coupe
     function rendre() {
       var V4 = vues(a, E.c, E.d), m = montre(a, E.c);
@@ -750,7 +759,7 @@
         fD.fs.querySelectorAll("label").forEach(function (l) { l.querySelector("img").src = vueDesign(a, E.c, l.querySelector("input").value); });
         descD.textContent = VDESC[a.id] && VDESC[a.id][E.d] ? VDESC[a.id][E.d][EN ? 1 : 0] : "";
       }
-      if (fK) { fK.v.textContent = coupeTxt(E.k); aideK.textContent = AIDE_COUPE[E.k][EN ? 1 : 0]; }
+      if (fK) { fK.v.textContent = coupeTxt(E.k); aideK.textContent = E.k === "F" ? AIDE_COUPE.F[EN ? 1 : 0] : ""; aideK.hidden = E.k !== "F"; }   // « coupe homme, droite » n'apprenait rien
       compo.textContent = (EN ? "Composition: " : "Composition : ") + compoDe(a, E.k);
       listePts.textContent = ""; (a.pts ? a.pts[EN ? 1 : 0] : []).forEach(function (p) { listePts.append(el("li", null, p)); });
       lienPartage(a.id, E.c);
@@ -869,6 +878,7 @@
       var bas = el("div", "bq-ligne-b"); bas.append(q, x); tx.append(bas);
       li.append(im, tx, el("strong", "bq-ligne-p", eur(prixDe(a, l.couleur) * l.qte))); ul.append(li);
     });
+    dessinerSuggestions();
     var st = totalArticles(), haut = st >= GRILLE.seuil ? 1 : 0;
     var zone = $("bq-liv-opts");
     if (!zone.childElementCount) Object.keys(T.L).forEach(function (k) {
@@ -904,6 +914,45 @@
     var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked && connecte && !(liv === "relais" && relaisExige() && !RELAIS);
     pay.disabled = !pret;
     pay.textContent = !V.actif ? T.bientotPay : !connecte ? T.cnxRequis : T.payer + (liv ? " " + eur(st - rem + port) : "");
+  }
+  /* « Pour compléter » (05/12) : deux articles au plus sous les lignes du panier, à l'étape 1.
+     1. un sifflet (le moins cher en vente) s'il n'y en a pas encore dans le panier ;
+     2. l'article le moins cher qui fait passer le seuil du point relais offert ; sinon le moins cher d'une catégorie absente du panier.
+     Rien à régler dans l'admin : les choix suivent le catalogue (prix, mises en vente). */
+  function suggestions() {
+    var dans = {}; P.forEach(function (l) { dans[l.id] = 1; });
+    var px = function (a) { return prixDe(a, a.couleurs[0]); };
+    var dispo = A.filter(function (a) { return a.drop > 0 && !dans[a.id]; }).sort(function (x, y) { return px(x) - px(y); });
+    var cats = {}; P.forEach(function (l) { if (PAR_ID[l.id]) cats[PAR_ID[l.id].cat] = 1; });
+    var out = [], libre = function (a) { return out.every(function (o) { return o.a !== a; }); };
+    if (!cats.equip) { var s = dispo.filter(function (a) { return a.cat === "equip"; })[0]; if (s) out.push({ a: s, t: T.sugSifflet }); }
+    var reste = GRILLE.relais ? GRILLE.seuil - totalArticles() : 0;
+    var cible = reste > 0 ? dispo.filter(function (a) { return a.cat !== "equip" && libre(a) && px(a) >= reste; })[0] : null;
+    if (cible) out.push({ a: cible, t: T.sugRelais });
+    else { var autre = dispo.filter(function (a) { return a.cat !== "equip" && !cats[a.cat] && libre(a); })[0]; if (autre) out.push({ a: autre, t: T.sugPour[autre.cat] || "" }); }
+    return out.slice(0, 2);
+  }
+  function dessinerSuggestions() {
+    var z = $("bq-sug");
+    if (!z) { z = el("div", "bq-sug"); z.id = "bq-sug"; $("bq-lignes").after(z); }
+    var l = P.length ? suggestions() : [];
+    z.hidden = !l.length; z.textContent = ""; if (!l.length) return;
+    var ul = el("ul");
+    l.forEach(function (o) {
+      var a = o.a, c = a.couleurs[0], li = el("li");
+      var im = el("img"); im.src = image(a, c, premierDesign(a)); im.alt = ""; im.width = 56; im.height = 56; im.loading = "lazy";
+      var tx = el("div", "bq-sug-t"); tx.append(el("b", null, nom(a)), el("span", null, o.t));
+      // Sans choix à faire (une couleur, pas de taille ni de design), l'article s'ajoute d'un clic ; sinon la fiche s'ouvre.
+      var direct = !a.tailles && a.couleurs.length === 1 && !VDESIGNS[a.id] && !aCoupes(a);
+      var b = el("button", "btn btn-ghost btn-sm", direct ? T.sugAjouter : T.sugChoisir); b.type = "button";
+      b.setAttribute("aria-label", (direct ? T.sugAjouter : T.sugChoisir) + " " + nom(a));
+      b.addEventListener("click", function () {
+        if (direct) { ajouter(a.id, "", c, 1, premierDesign(a), ""); return; }
+        dlg.close(); ouvrirFiche(a.id, c);
+      });
+      li.append(im, tx, el("strong", null, eur(prixDe(a, c))), b); ul.append(li);
+    });
+    z.append(el("p", "bq-sug-titre", T.sugTitre), ul);
   }
   /* Point relais choisi dans le panier (liste du transporteur, quand la boutique l'a branché : V.relais_choix).
      Sans service, ou s'il ne répond pas : le client indique son point sur la page de paiement, comme avant. */
@@ -1145,6 +1194,7 @@
     f.append(le, ln, lm, piege, ok, info, el("p", "bq-aide", T.savMail)); box.append(f);
     function maj() {
       var k = mo.value; lr.style.display = MOTIFS_CMD.indexOf(k) < 0 ? "none" : ""; aide.textContent = "";   // (display:grid des labels l'emporterait sur hidden)
+      le.firstChild.textContent = MOTIFS_CMD.indexOf(k) < 0 ? T.savEmailSimple : T.savEmail;
       if (k === "retour") {
         var a = el("a", null, T.savRetourLien); a.href = "?retractation";
         a.addEventListener("click", function (e) {
@@ -1155,6 +1205,8 @@
         aide.append(T.savRetourAide + " ", a);
       } else if (k === "echange") aide.textContent = T.savEchangeAide;
       else if (k === "defaut") aide.textContent = T.savDefautAide;
+      else if (k === "groupe") { aide.textContent = T.savGroupeAide; if (!msg.value.trim()) msg.value = T.savGroupeMsg; }   // trame à compléter
+      if (k !== "groupe" && msg.value === T.savGroupeMsg) msg.value = "";
       aide.style.display = aide.textContent ? "" : "none";
     }
     mo.addEventListener("change", maj); maj();
@@ -1206,7 +1258,7 @@
     if (s && /^cs_[A-Za-z0-9_]{2,200}$/.test(s)) ouvrirSuivi(s, 0);
     else if (q0.get("retractation") !== null) ouvrirRetractation();
     else if (q0.get("service-client") !== null || q0.get("support") !== null) ouvrirSav(q0.get("motif"));
-    else if (PAR_ID[q0.get("article") || idChemin]) ouvrirFiche(q0.get("article") || idChemin, q0.get("color"), q0.get("size"));
+    else if (PAR_ID[q0.get("article") || idChemin] && PAR_ID[q0.get("article") || idChemin].drop > 0) ouvrirFiche(q0.get("article") || idChemin, q0.get("color"), q0.get("size"));   // pas en vente : masqué
   });
   // Bouton du résumé produit écrit par le worker : ouvre la fiche sur place.
   document.querySelectorAll(".bq-ssr-choisir").forEach(function (b) {

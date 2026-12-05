@@ -131,7 +131,7 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .bq-couleurs{display:flex;flex-wrap:wrap;gap:8px}
 .bq-couleurs .bq-vign{width:64px;height:64px}
-.bq-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.bq-designs{display:grid;grid-template-columns:repeat(auto-fill,88px);gap:10px}
 .bq-designs label{display:flex;flex-direction:column;gap:6px}
 .bq-designs .bq-vign{aspect-ratio:1}
 .bq-dnom{font-size:.84rem;font-weight:600;line-height:1.3;color:var(--muted)}
@@ -158,17 +158,21 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-guide tr.choisie th,.bq-guide tr.choisie td{background:rgba(245,180,0,.14);color:var(--gold2);font-weight:700}
 .bq-guide p{margin:10px 0 0;font-size:.84rem;line-height:1.5;color:var(--muted)}
 /* quantité et ajout */
-.bq-achat{display:flex;gap:10px;align-items:stretch;margin:26px 0 0}
+/* le bouton d'achat reste au bas de la fenêtre pendant qu'on choisit coloris, design et taille (05/12) */
+.bq-achat{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:2;margin:22px -30px 0 -12px;padding:14px 30px 14px 12px;background:var(--bg2);border-top:1px solid var(--line)}
 .bq-pas{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px}
 .bq-pas button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer;border-radius:999px}
 .bq-pas button:hover:not(:disabled){background:rgba(255,255,255,.08)}
 .bq-pas button:disabled{color:#4B5878;cursor:not-allowed}
 .bq-pas span{min-width:22px;text-align:center;font-weight:700}
 .bq-plein{flex:1;justify-content:center}
+.bq-promesse{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:.86rem;color:#D5DDEC}
+.bq-promesse li{display:flex;align-items:center;gap:7px}
+.bq-promesse li::before{content:"";width:14px;height:8px;margin-top:-4px;border:solid #4ADE80;border-width:0 0 2px 2px;transform:rotate(-45deg);flex:none}
 .bq-t-pied .bq-plein{width:100%;padding:16px 24px}
 /* plis d'informations */
 .bq-pli{border-top:1px solid var(--line)}
-.bq-achat+.bq-aide+.bq-pli,.bq-achat+.bq-pli{margin-top:26px}
+.bq-promesse+.bq-pli{margin-top:22px}
 .bq-pli summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:700;color:#fff;cursor:pointer;list-style:none}
 .bq-pli summary::-webkit-details-marker{display:none}
 .bq-pli summary::after{content:"+";font-size:1.2rem;color:var(--gold2)}.bq-pli[open] summary::after{content:"−"}
@@ -202,6 +206,15 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-ligne .bq-pas button{width:32px;height:32px}
 .bq-retirer{padding:0;border:0;background:none;color:var(--muted);font:500 .84rem var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.bq-retirer:hover{color:#fff}
 .bq-ligne-p{font-weight:700;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* « Pour compléter » (05/12) */
+.bq-sug{margin:16px 0 0}.bq-sug[hidden]{display:none}
+.bq-sug-titre{margin:0 0 8px;font-weight:700;font-size:.92rem;color:#fff}
+.bq-sug ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bq-sug li{display:grid;grid-template-columns:56px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.bq-sug img{width:56px;height:56px;border-radius:10px;object-fit:contain;background:#fff}
+.bq-sug-t{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.9rem}.bq-sug-t b{color:#fff}.bq-sug-t span{color:var(--muted);font-size:.8rem;line-height:1.35}
+.bq-sug strong{color:#fff;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bq-sug .btn{padding:8px 14px}
 .bq-liv{border:0;padding:0;margin:20px 0 0}.bq-liv legend{font-weight:700;margin-bottom:10px;color:#fff}
 .bq-liv label{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:start;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:.92rem}
 .bq-liv label:has(input:checked){border-color:var(--gold2)}
@@ -251,6 +264,7 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
   .bq-hero{padding:104px 0 44px}.bq-hero-g{grid-template-columns:1fr;gap:30px}.bq-hero-p{height:300px;max-width:460px}
   .bq-garanties{grid-template-columns:1fr 1fr;gap:10px}.bq-moments{grid-template-columns:1fr}
   .bq-fiche{grid-template-columns:1fr}.bq-galerie{position:static}.bq-fiche-c{padding:6px 18px 26px}
+  .bq-achat{margin:20px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
   .bq-apropos{margin-top:72px}}
 @media (max-width:700px){
   .bq-grille,.bq-drop{grid-template-columns:1fr 1fr;gap:30px 12px}
@@ -262,10 +276,11 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
   .bq-moments a{grid-template-columns:84px 1fr}
   .bq-nom{font-size:.95rem}.bq-bas{flex-direction:column;align-items:flex-start;gap:8px}
   .bq-feature{grid-template-columns:110px 1fr;gap:16px;padding:16px}
-  .bq-vues{grid-template-columns:repeat(5,1fr)}
-  .bq-designs{grid-template-columns:repeat(2,1fr)}
+  .bq-vues{gap:6px}
+  .bq-designs{grid-template-columns:repeat(3,1fr)}
   .bq-seg span{padding:10px 20px}
-  .bq-achat{flex-direction:column}.bq-pas{align-self:flex-start}}
+  .bq-achat .bq-pas{display:none}   /* la quantité se change dans le panier : tout l'espace pour le bouton */
+  .bq-achat .bq-plein{padding-left:12px;padding-right:12px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.bq *{transition:none!important;animation:none!important}}
 
 /* 03/12 — résumé du produit écrit par le worker en tête des pages produits (/boutique/<id>/) : lisible sans JavaScript et par Google */
@@ -340,6 +355,8 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-fin-q h2{margin:0 0 8px;font:italic 900 1.6rem/1.1 var(--font);text-transform:uppercase;color:#fff}
 .bq-fin-q p{margin:0 0 16px;color:var(--muted)}
 .bq-fin-q .bq-fin-mail{margin:12px 0 0;font-size:.88rem}
+.bq-fin-q .bq-fin-groupe{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:#D5DDEC}
+.bq-fin-groupe a{color:var(--gold2);font-weight:700;text-underline-offset:3px}
 .bq-fin-faq details{border-bottom:1px solid var(--line);padding:13px 0}
 .bq-fin-faq details:first-child{border-top:1px solid var(--line)}
 .bq-fin-faq summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:12px}
