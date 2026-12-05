@@ -57,29 +57,32 @@ export function menu(chemin, lienLangue = "") {
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
 const PIED = {
   fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"], texte: "L'application de suivi des arbitres de basket : convocations, indemnités, paiements, progression et analyse vidéo.",
+    cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
     colonnes: [
-      ["Referee Tracker", [["/#fonctions", "Fonctions"], ["/tarifs.html", "Tarifs"], ["https://app.referee-tracker.fr", "Se connecter"], ["/inscription.html", "Demander un accès"]]],
-      ["REF CLIPS", [["/clips/", "Présentation"], ["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"], ["/clips/guides/seance-video-observateur.html", "Séance vidéo avec l’observateur"], ["/clips/guides/couper-partager-clip.html", "Couper et partager un clip"], ["/clips/guides/auto-evaluation-arbitre.html", "S’auto-évaluer après un match"]]],
+      ["Outils", [["/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
+      ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"], ["/clips/guides/seance-video-observateur.html", "Séance vidéo avec l’observateur"], ["/clips/guides/couper-partager-clip.html", "Couper et partager un clip"], ["/clips/guides/auto-evaluation-arbitre.html", "S’auto-évaluer après un match"]]],
       ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/application-arbitre-basket.html", "Application pour arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/suivi-indemnites-paiements-arbitre.html", "Suivi des indemnités"], ["/guides/organiser-saison-arbitre-basket.html", "Organiser sa saison"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/regles-basket-mal-comprises.html", "Règles mal comprises"], ["/guides/progresser-arbitre-basket.html", "Progresser comme arbitre"], ["/guides/", "Tous les guides"]]],
       ["Infos", [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "Conditions d'utilisation"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
     legal: "Projet indépendant d'un arbitre, sans lien avec les instances du basket. Les noms de compétitions et d'organismes cités appartiennent à leurs titulaires. Captures d'écran : données fictives." },
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"], texte: "The tracking app for basketball referees: appointments, match fees, payments, progress and video analysis.",
+    cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
     colonnes: [
-      ["Referee Tracker", [["/en/#fonctions", "Features"], ["/en/pricing.html", "Pricing"], ["https://app.referee-tracker.fr", "Log in"], ["/signup.html", "Request access"]]],
-      ["REF CLIPS", [["/en/clips/", "Overview"], ["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"], ["/en/clips/guides/video-session-with-coach.html", "Video session with your coach"], ["/en/clips/guides/cut-share-game-clip.html", "Cut and share a clip"], ["/en/clips/guides/referee-self-evaluation.html", "Self-evaluation after a game"]]],
+      ["Tools", [["/en/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
+      ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"], ["/en/clips/guides/video-session-with-coach.html", "Video session with your coach"], ["/en/clips/guides/cut-share-game-clip.html", "Cut and share a clip"], ["/en/clips/guides/referee-self-evaluation.html", "Self-evaluation after a game"]]],
       ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-app.html", "Basketball referee app"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/referee-fees-payment-tracking.html", "Match fee tracking"], ["/en/guides/referee-season-planning.html", "Planning your season"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/basketball-rules-misunderstood.html", "Misunderstood rules"], ["/en/guides/improve-as-basketball-referee.html", "Improve as a referee"], ["/en/guides/", "All guides"]]],
       ["Info", [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms of use (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
     legal: "Independent project by a referee, not affiliated with any basketball body. Competition and organisation names belong to their owners. Screenshots: made-up data." },
 };
 // Pied de page d'une page. lienLangue = le lien <a class="pied-lang" …>…</a> propre à la page.
+// Colonnes en <details open> : tout est dans la page (Google lit et suit tous les liens) ; sur téléphone, site.js les replie.
 export function pied(chemin, lienLangue = "") {
   const P = /^\/*en\//.test(chemin) ? PIED.en : PIED.fr;
-  const cols = P.colonnes.map(([titre, liens]) => `    <div><h3>${titre}</h3><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>`).join("\n");
+  const cols = P.colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
   return [
     `<footer>`,
     `  <div class="wrap">`,
     `   <nav class="pied" aria-label="${P.aria}">`,
-    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><p>${P.texte}</p></div>`,
+    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><p>${P.texte}</p><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${P.cta[0][0]}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
     cols,
     `   </nav>`,
     `   <div class="pied-bas">${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,

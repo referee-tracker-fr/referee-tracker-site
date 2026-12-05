@@ -827,3 +827,22 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .p404 .lead{margin:0 auto}
 .p404 .cta{justify-content:center}
 .p404-en{color:var(--muted);font-size:14px}.p404-en a{color:var(--gold2)}
+
+/* ===== Pied de page (charte) : bouton d'inscription, colonnes repliables sur téléphone =====
+   Les liens restent tous dans la page (Google les lit et les suit) ; seul l'affichage change sur téléphone. */
+.pied-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pied .pied-cta .btn-gold,.pied .pied-cta .btn-gold:hover{color:#111}.pied .pied-cta .btn-ghost,.pied .pied-cta .btn-ghost:hover{color:#fff}
+.pied-col summary{list-style:none;display:block}
+.pied-col summary::-webkit-details-marker{display:none}
+@media (min-width:761px){.pied-col summary{pointer-events:none}}
+@media (max-width:760px){
+  .pied{grid-template-columns:1fr;gap:0}
+  .pied-marque{padding-bottom:22px}
+  .pied-marque p{display:block;font-size:13.5px}
+  .pied-col{border-top:1px solid var(--line)}
+  .pied-col summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:17px 2px}
+  .pied-col summary h3{margin:0}
+  .pied-col summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  .pied-col[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .pied-col ul{padding:0 2px 18px}
+}
