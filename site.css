@@ -854,3 +854,9 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .otm-pont h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:0 0 6px}
 .otm-pont p{margin:0;color:var(--muted)}
 @media (max-width:760px){.otm-pont{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 18px}}
+
+/* Pied de page court : liens légaux sur une seule ligne en bas */
+.pied-legaux{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.pied-legaux a{color:#9AA7C2}.pied-legaux a:hover{color:#fff}
+.pied-bas{align-items:center}
+.pied-bas .legal{flex-basis:100%;max-width:none;margin-top:4px}

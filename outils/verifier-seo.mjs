@@ -72,35 +72,43 @@ const PIED = {
     cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
     colonnes: [
       ["Outils", [["/", "Referee Tracker"], ["/otm/", "OTM Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
-      ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"], ["/clips/guides/seance-video-observateur.html", "Séance vidéo avec l’observateur"], ["/clips/guides/couper-partager-clip.html", "Couper et partager un clip"], ["/clips/guides/auto-evaluation-arbitre.html", "S’auto-évaluer après un match"]]],
-      ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/application-arbitre-basket.html", "Application pour arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/suivi-indemnites-paiements-arbitre.html", "Suivi des indemnités"], ["/guides/organiser-saison-arbitre-basket.html", "Organiser sa saison"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/regles-basket-mal-comprises.html", "Règles mal comprises"], ["/guides/progresser-arbitre-basket.html", "Progresser comme arbitre"], ["/guides/", "Tous les guides"]]],
-      ["Infos", [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "Conditions d'utilisation"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
-    legal: "Projet indépendant d'un arbitre, sans lien avec les instances du basket. Les noms de compétitions et d'organismes cités appartiennent à leurs titulaires. Captures d'écran : données fictives." },
-  en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"], texte: "The tracking app for basketball referees: appointments, match fees, payments, progress and video analysis.",
+      ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"]]],
+      ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/", "Tous les guides"]]]],
+    boutique: [
+      ["Third Team", [["/boutique/#collection", "La collection"], ["/boutique/#equipement", "Sifflets"], ["/boutique/?service-client&motif=groupe", "Commande de groupe"], ["/mon-compte.html", "Mon compte"]]],
+      ["Aide", [["/cgv.html#boutique", "Livraison et retours"], ["/boutique/?retractation", "Me rétracter"], ["/boutique/?service-client", "Service client"]]],
+      ["Outils", [["/", "Referee Tracker"], ["/otm/", "OTM Tracker"], ["/clips/", "REF CLIPS"]]]],
+    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["mailto:contact@referee-tracker.fr", "Contact"]],
+    legal: "Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives." },
+  en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
     cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
     colonnes: [
       ["Tools", [["/en/", "Referee Tracker"], ["/en/otm/", "OTM Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
-      ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"], ["/en/clips/guides/video-session-with-coach.html", "Video session with your coach"], ["/en/clips/guides/cut-share-game-clip.html", "Cut and share a clip"], ["/en/clips/guides/referee-self-evaluation.html", "Self-evaluation after a game"]]],
-      ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-app.html", "Basketball referee app"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/referee-fees-payment-tracking.html", "Match fee tracking"], ["/en/guides/referee-season-planning.html", "Planning your season"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/basketball-rules-misunderstood.html", "Misunderstood rules"], ["/en/guides/improve-as-basketball-referee.html", "Improve as a referee"], ["/en/guides/", "All guides"]]],
-      ["Info", [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms of use (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]]]],
-    legal: "Independent project by a referee, not affiliated with any basketball body. Competition and organisation names belong to their owners. Screenshots: made-up data." },
+      ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"]]],
+      ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/", "All guides"]]]],
+    boutique: [
+      ["Third Team", [["/en/shop/#collection", "The collection"], ["/en/shop/#equipement", "Whistles"], ["/en/shop/?support&motif=groupe", "Group order"], ["/en/my-account.html", "My account"]]],
+      ["Help", [["/en/terms-of-sale.html#shop", "Delivery and returns"], ["/en/shop/?retractation", "Withdraw from a purchase"], ["/en/shop/?support", "Customer service"]]],
+      ["Tools", [["/en/", "Referee Tracker"], ["/en/otm/", "OTM Tracker"], ["/en/clips/", "REF CLIPS"]]]],
+    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]],
+    legal: "Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data." },
 };
 // Pied de page d'une page. lienLangue = le lien <a class="pied-lang" …>…</a> propre à la page.
 // Colonnes en <details open> : tout est dans la page (Google lit et suit tous les liens) ; sur téléphone, site.js les replie.
 export function pied(chemin, lienLangue = "") {
-  const en = /^\/*en\//.test(chemin), P = en ? PIED.en : PIED.fr, otm = rubrique(chemin) === "otm";
-  const cols = P.colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
-  // Rubrique OTM : logo, phrase et inscription d'OTM Tracker
-  const logo = otm
+  const en = /^\/*en\//.test(chemin), P = en ? PIED.en : PIED.fr, r = rubrique(chemin);
+  const colonnes = r === "boutique" ? P.boutique : P.colonnes;
+  // Rubrique OTM : logo et inscription d'OTM Tracker
+  const logo = r === "otm"
     ? `<a class="brand" href="${en ? "/en/otm/" : "/otm/"}" aria-label="OTM Tracker, ${en ? "home" : "accueil"}"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="93" height="34" loading="lazy"></a>`
     : `<a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a>`;
-  const texte = otm ? (en ? "The tracking app for basketball table officials: appointments, your role at the table, match fees, mileage and payments." : "L'application de suivi des officiels de table de basket : convocations, rôle à la table, indemnités, kilomètres et paiements.") : P.texte;
-  const inscr = otm ? P.cta[0][0] + "?profil=otm" : P.cta[0][0];
+  const inscr = r === "otm" ? P.cta[0][0] + "?profil=otm" : P.cta[0][0];
+  const cols = colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
   return [
     `<footer>`,
     `  <div class="wrap">`,
     `   <nav class="pied" aria-label="${P.aria}">`,
-    `    <div class="pied-marque">${logo}<p>${texte}</p><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${inscr}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
+    `    <div class="pied-marque">${logo}<div class="pied-cta"><a class="btn btn-gold btn-sm" href="${inscr}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
     cols,
     `   </nav>`,
     `   <div class="pied-bas"><ul class="pied-legaux">${P.legaux.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,
