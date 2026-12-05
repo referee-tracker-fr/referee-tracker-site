@@ -42,6 +42,7 @@ export function rubrique(chemin) {
   if (c.startsWith("otm/")) return "otm";
   if (c.startsWith("guides/")) return "guides";
   if (/^(tarifs|pricing|panier|cart)\.html$/.test(c)) return "tarifs";
+  if (c.startsWith("boutique/") || c.startsWith("shop/")) return "boutique";
   return "";
 }
 // Menu du haut d'une page. lienLangue = le lien <a class="menu-lang" …>…</a> propre à la page (vers sa version dans l'autre langue).
@@ -64,8 +65,10 @@ export function menu(chemin, lienLangue = "") {
     `    </nav>`].join("\n");
 }
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
+// Court (décision de Clément du 05/12 : « trop long, trop de texte ») : logo + boutons, 3 colonnes, liens légaux sur une ligne.
+// Sous la boutique (boutique/, en/shop/), les colonnes parlent de la boutique.
 const PIED = {
-  fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"], texte: "L'application de suivi des arbitres de basket : convocations, indemnités, paiements, progression et analyse vidéo.",
+  fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"],
     cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
     colonnes: [
       ["Outils", [["/", "Referee Tracker"], ["/otm/", "OTM Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
@@ -100,7 +103,7 @@ export function pied(chemin, lienLangue = "") {
     `    <div class="pied-marque">${logo}<p>${texte}</p><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${inscr}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
     cols,
     `   </nav>`,
-    `   <div class="pied-bas">${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,
+    `   <div class="pied-bas"><ul class="pied-legaux">${P.legaux.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,
     `  </div>`,
     `</footer>`].join("\n");
 }
