@@ -352,7 +352,7 @@ body:has(.bq) .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-fi
 .bq-sifflets-don{padding:10px 14px;border-radius:12px;background:rgba(240,80,126,.12);border:1px solid rgba(240,80,126,.35);color:#fff;font-weight:600;font-size:.92rem}
 .bq-sifflets-cta{align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--gold);color:#0A1F44;font-weight:700;font-size:.92rem}
 /* fin de page : « Besoin d'aide ? » en trois portes (question, ma commande, groupe), questions fréquentes sur deux colonnes, une ligne de liens */
-.bq-fin{margin:96px 0 0;padding:0 0 110px}
+.bq-fin{margin:96px 0 0;padding:0 0 72px}
 .bq-fin-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin:0 0 18px}
 .bq-fin-tete h2{margin:0;font:italic 900 clamp(1.6rem,3vw,2.3rem)/1.08 var(--font);letter-spacing:-.02em;text-transform:uppercase;color:#fff}
 .bq-fin-tete p{margin:0;color:#D5DDEC}
@@ -410,4 +410,17 @@ body:has(dialog[open]) .bq-ouvrir{display:none}
   .bq-fin-faq-l{grid-template-columns:1fr}
   .bq-fin-faq-l>div+div>details:first-child{border-top:0}
   .bq-fin-liens{flex-direction:column;gap:12px}
+}/* Pied de page du site, version boutique (ce fichier n'est chargé que sur /boutique/ et /en/shop/ ; le HTML commun du pied n'est pas touché).
+   Sous la boutique : pas de présentation de l'app, et la colonne Guides réduite à « Tous les guides ».
+   Les liens restent dans la page (Google les voit), et chaque guide reste lié depuis toutes les autres pages du site. */
+footer .pied-marque p{display:none}
+.pied>div:has(a[href$="/guides/"]) li:not(:has(>a[href$="/guides/"])){display:none}
+footer{padding-top:48px}
+.pied-bas{margin-top:36px}
+body:has(#bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier flottant ne cache pas la dernière ligne */
+body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au bouton d'inscription fixe, absent de la boutique */
+@media (max-width:860px){
+  .pied{row-gap:28px}
+  .pied>div:nth-child(2){grid-row:span 2}   /* L'app à gauche ; Guides puis Infos empilés à droite */
 }
+@media (max-width:340px){.pied>div:nth-child(2){grid-row:auto}}
