@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demander un accès — Referee Tracker, application des arbitres de basket</title>
-  <meta name="description" content="Demande ton accès à Referee Tracker : on configure ton compte pour ta zone et ton niveau. Referee Tracker, l'application de suivi des arbitres de basket.">
+  <title>Inscription — Referee Tracker, application des arbitres de basket</title>
+  <meta name="description" content="Inscris-toi à Referee Tracker : on configure ton compte pour ta zone et ton niveau. Referee Tracker, l'application de suivi des arbitres de basket.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0A1F44">
   <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@
   <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/logo-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=b129">
+  <link rel="stylesheet" href="style.css?v=b149">
   <style>/* b76 — même ambiance sombre que l'accueil */
 :root{color-scheme:dark;--bg:#060D1F;--surface:#0F1E3F;--surface-2:#132650;--text:#EEF2FA;--muted:#A3B0CB;--line:rgba(255,255,255,.12);--shadow:0 20px 50px rgba(0,0,0,.45);--shadow-sm:0 2px 8px rgba(0,0,0,.3);--focus:#FFD45C}
 body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 40%),radial-gradient(circle at 100% 100%,rgba(245,180,0,.22),transparent 40%),#060D1F;background-attachment:fixed}
@@ -35,7 +35,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
       <img src="img/logo-icon-sm.png" alt="" width="36" height="33"><img class="wm" src="img/logo-wordmark-sm.png" alt="Referee Tracker" width="85" height="32">
     </a>
     <nav class="nav" aria-label="Navigation principale">
-      <a class="btn btn-outline btn-sm" href="https://app.referee-tracker.fr">Ouvrir l'app</a>
+      <a class="btn btn-outline btn-sm" href="https://app.referee-tracker.fr">Se connecter</a>
     </nav>
   </div>
 </header>
@@ -43,7 +43,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 <main id="contenu" class="page-form">
   <div class="wrap form-shell">
     <div class="form-intro">
-      <h1>Demander un accès</h1>
+      <h1>Je m'inscris</h1>
       <p>Quatre étapes, cinq minutes. On configure ensuite ton compte à la main pour ta zone et ton niveau.</p>
       <p class="formule-choisie" id="formule-choisie" hidden>Formule choisie : <b id="formule-nom"></b> · <a href="panier.html">changer</a></p>
     </div>
@@ -360,14 +360,14 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-prev>Retour</button>
-          <button type="submit" class="btn btn-gold" id="btn-envoyer">Envoyer ma demande</button>
+          <button type="submit" class="btn btn-gold" id="btn-envoyer">Valider mon inscription</button>
         </div>
       </section>
 
       <!-- CONFIRMATION -->
       <section class="step-panel done" data-panel="5" hidden aria-labelledby="h-5">
         <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h2 id="h-5">Demande envoyée !</h2>
+        <h2 id="h-5">Inscription envoyée !</h2>
         <p>Nous configurons ton compte : tu recevras un e-mail avec <strong>ton code de première connexion</strong> dès qu'il sera prêt.</p>
         <p class="muted" id="done-mail"></p>
         <div class="fail" id="done-fail" hidden>
@@ -396,6 +396,6 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b129"></script>
+<script src="script.js?v=b150"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/app/accueil.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="site.css?v=b147">
+  <link rel="stylesheet" href="site.css?v=b153">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":"https://www.referee-tracker.fr/#org","name":"Referee Tracker","url":"https://www.referee-tracker.fr/","logo":"https://www.referee-tracker.fr/img/logo-icon.png","email":"contact@referee-tracker.fr"},
@@ -58,13 +58,12 @@
   <div class="wrap">
     <a class="brand" href="./" aria-label="Referee Tracker, accueil"><img src="img/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34"></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a class="l" href="#fonctions">L'app</a>
-      <a class="l" href="clips/">REF CLIPS</a>
-      <a class="l" href="guides/">Guides</a>
-      <a class="l" href="tarifs.html">Tarifs</a>
+      <details class="nav-outils"><summary class="l on">Outils</summary><div class="nav-outils-p"><a class="on" href="/" aria-current="page"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><span><b>Referee Tracker</b><small>L'app de suivi des arbitres</small></span></a><a href="/clips/"><img src="/img/refclips/logo.svg" alt="" width="34" height="34"><span><b>REF CLIPS</b><small>L'analyse vidéo, sur Mac et Windows</small></span></a></div></details>
+      <a class="l" href="/guides/">Guides</a>
+      <a class="l" href="/tarifs.html">Tarifs</a>
       <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a>
-      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><a href="#fonctions">L'app</a><a href="clips/">REF CLIPS</a><a href="guides/">Guides</a><a href="tarifs.html">Tarifs</a><a href="https://app.referee-tracker.fr">Se connecter</a><a class="menu-lang" href="en/" hreflang="en" lang="en">🌐 English</a></div></details>
-      <a class="btn btn-gold btn-sm" href="mon-compte.html">Mon compte</a>
+      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">Outils</span><a class="on" href="/">Referee Tracker</a><a href="/clips/">REF CLIPS</a><a href="/guides/">Guides</a><a href="/tarifs.html">Tarifs</a><a href="https://app.referee-tracker.fr">Se connecter</a><a class="menu-lang" href="en/" hreflang="en" lang="en">🌐 English</a></div></details>
+      <a class="btn btn-gold btn-sm" href="/mon-compte.html">Mon compte</a>
     </nav>
   </div>
 </header>
@@ -79,7 +78,7 @@
       <h1 id="h1" >L'application de suivi des <span class="grad">arbitres de basket.</span></h1>
       <p class="lead"><strong style="color:#fff">Convocations, kilomètres, indemnités, paiements : tout se fait tout seul.</strong><span class="mob-cache"> Tu transfères tes convocations. Referee Tracker crée chaque match, calcule ton indemnité au centime, suit qui te doit quoi et te prévient au bon moment. Le logiciel de suivi pensé pour les arbitres de basketball. Fini les tableurs : <span class="typed" data-mots='["zéro saisie.","zéro oubli.","zéro relance perdue."]'>zéro saisie.</span></span></p>
       <div class="cta">
-        <a class="btn btn-gold" href="inscription.html">Demander mon accès <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-gold" href="inscription.html">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#visite">Voir l'app en action</a>
       </div>
       <ul class="proof" aria-label="Points clés">
@@ -319,13 +318,13 @@
   </div>
 </section>
 
-<section id="ffbb" aria-labelledby="h-ffbb">
+<section id="niveaux" aria-labelledby="h-niveaux">
   <div class="wrap">
-    <div class="ffbb rv">
+    <div class="niveaux rv">
       <div><span class="eyebrow">Pensé pour le basket français</span>
-        <h2 id="h-ffbb">Du comité au championnat de France.</h2>
+        <h2 id="h-niveaux">Du comité au championnat de France.</h2>
         <p class="muted">Referee Tracker parle ta langue : comités, ligues, championnats de France, tournois 3×3, barèmes et indemnités kilométriques. Il est conçu sur le terrain, saison après saison, avec des arbitres en activité.</p></div>
-      <ul class="ffbb-l">
+      <ul class="niveaux-l">
         <li><b>5×5 et 3×3</b><span>convocations, barèmes et règlements</span></li>
         <li><b>Tous niveaux</b><span>du départemental au championnat de France</span></li>
         <li><b>Tous les payeurs</b><span>comité, ligue, fédération, clubs</span></li>
@@ -404,30 +403,30 @@
   </div>
 </section>
 
-<section aria-label="Demander un accès" style="padding-top:20px">
+<section aria-label="M'inscrire" style="padding-top:20px">
   <div class="wrap">
     <div class="final rv">
-      <span class="eyebrow">Demander un accès</span>
+      <span class="eyebrow">M'inscrire</span>
       <h2>Ta prochaine convocation peut arriver toute seule dans l'app.</h2>
-      <p>Demande ton accès : on configure ton compte pour ta zone et ton niveau, et tu reçois ton code de première connexion par e-mail.</p>
-      <a class="btn btn-gold" href="inscription.html">Demander mon accès</a>
+      <p>Inscris-toi : on configure ton compte pour ta zone et ton niveau, et tu reçois ton code de première connexion par e-mail.</p>
+      <a class="btn btn-gold" href="inscription.html">Je m'inscris</a>
     </div>
   </div>
 </section>
 </main>
-<a class="cta-fixe" href="inscription.html">Demander mon accès <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="cta-fixe" href="inscription.html">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
 <footer>
   <div class="wrap">
    <nav class="pied" aria-label="Liens du site">
-    <div class="pied-marque"><a class="brand" href="./" aria-label="Referee Tracker, accueil"><img src="img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><p>L'application de suivi des arbitres de basket : convocations, indemnités, paiements, progression et analyse vidéo.</p></div>
-    <div><h3>L'app</h3><ul><li><a href="#fonctions">Fonctions</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="clips/">REF CLIPS, l'analyse vidéo</a></li><li><a href="https://app.referee-tracker.fr">Se connecter</a></li><li><a href="inscription.html">Demander un accès</a></li></ul></div>
-    <div><h3>Guides</h3><ul><li><a href="guides/application-arbitre-basket.html">Application pour arbitre</a></li><li><a href="guides/suivi-indemnites-paiements-arbitre.html">Suivi des indemnités</a></li><li><a href="guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="guides/organiser-saison-arbitre-basket.html">Organiser sa saison</a></li><li><a href="guides/analyse-video-arbitre-basket.html">Analyse vidéo d'arbitrage</a></li><li><a href="guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="guides/progresser-arbitre-basket.html">Progresser comme arbitre</a></li><li><a href="guides/agenda-arbitre-basket.html">Agenda d'arbitre</a></li><li><a href="guides/">Tous les guides</a></li></ul></div>
-    <div><h3>Infos</h3><ul><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">Conditions d'utilisation</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul></div>
+    <div class="pied-marque"><a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="/inscription.html">M'inscrire</a><a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a></div></div>
+    <details class="pied-col" open><summary><h3>Outils</h3></summary><ul><li><a href="/">Referee Tracker</a></li><li><a href="/clips/">REF CLIPS</a></li><li><a href="/tarifs.html">Tarifs</a></li><li><a href="/mon-compte.html">Mon compte</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/clips/fonctionnalites.html">Fonctionnalités</a></li><li><a href="/clips/telecharger.html">Télécharger</a></li><li><a href="/clips/guides/analyser-son-match-video.html">Analyser son match en vidéo</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/guides/devenir-arbitre-basket.html">Devenir arbitre</a></li><li><a href="/guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="/guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="/guides/">Tous les guides</a></li></ul></details>
    </nav>
-   <div class="pied-bas"><a class="pied-lang" href="en/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant d'un arbitre, sans lien avec les instances du basket. Les noms de compétitions et d'organismes cités appartiennent à leurs titulaires. Captures d'écran : données fictives.</span></div>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul><a class="pied-lang" href="en/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
   </div>
 </footer>
-<script src="site.js?v=b125" defer></script>
+<script src="site.js?v=b150" defer></script>
 </body>
 </html>

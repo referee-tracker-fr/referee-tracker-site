@@ -49,6 +49,28 @@ section{padding:96px 0;position:relative}
 .nav a.l:hover{color:#fff}
 @media (max-width:900px){.nav a.l,.nav .btn-ghost{display:none}}
 @media (max-width:900px){.nav .btn-ghost.lang{display:inline-flex}}.nav .lang{padding-left:12px;padding-right:12px}
+/* Menu du haut : même casse partout, en capitales comme le nom REF CLIPS */
+.nav a.l,.nav .btn-sm,.menu-mob-p a:not(.menu-lang){text-transform:uppercase;letter-spacing:.05em}
+.nav a.l{font-size:13px}.nav .btn-sm{font-size:13px}
+/* ===== Charte commune : menu « Outils » et rubrique en cours (voir CHARTE.md) ===== */
+.nav-outils{position:relative}
+.nav-outils summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;transition:color .2s}
+.nav-outils summary::-webkit-details-marker{display:none}
+.nav-outils summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.nav-outils[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.nav-outils summary:hover,.nav-outils[open] summary{color:#fff}
+.nav-outils-p{position:absolute;top:calc(100% + 18px);left:-20px;width:330px;padding:8px;border-radius:18px;background:#0F1E3F;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.5);display:grid;gap:2px;z-index:60}
+.nav-outils-p a{display:flex;gap:13px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--text);transition:background .2s}
+.nav-outils-p a:hover,.nav-outils-p a.on{background:rgba(255,255,255,.07)}
+.nav-outils-p img{width:34px;height:auto;flex:none;border-radius:9px}
+.nav-outils-p b{display:block;font:800 14px/1.25 var(--font)}
+.nav-outils-p small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.nav a.l.on,.nav-outils summary.on{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:9px}
+.menu-mob-p .menu-titre{padding:8px 14px 2px;font:700 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu-mob-p a.on{color:var(--gold)}
+@media (max-width:900px){.nav .nav-outils{display:none}}
+/* Petits téléphones : le panneau du menu occupe la largeur de l'écran au lieu de déborder à gauche */
+@media (max-width:520px){.nav .menu-mob .menu-mob-p{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 
 /* ---- héros ---- */
 .hero{padding:150px 0 90px;overflow:hidden;isolation:isolate}
@@ -202,7 +224,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:6px}
 
 /* ---- pied ---- */
 footer{border-top:1px solid var(--line);padding:60px 0 28px;color:var(--muted);font-size:14px;background:linear-gradient(180deg,rgba(10,22,48,0),rgba(10,22,48,.7))}
-.pied{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.pied{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:34px}
 .pied-marque .brand{display:inline-flex}.pied-marque p{margin:16px 0 0;max-width:320px;color:var(--muted);line-height:1.6}
 .pied h3{margin:0 0 16px;color:#fff;font:800 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
 .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
@@ -241,7 +263,7 @@ footer a:hover{color:#fff}
 .ligne b{font-size:1.05rem;white-space:nowrap}.ligne.net b{font-size:1.9rem}.calc form,.calc .res{padding:24px}}
 .court{display:none}@media (max-width:420px){.long{display:none}.court{display:inline}}
 /* b104 — avant / après, atouts, basket français */
-#avant-apres,#atouts,#ffbb{padding:90px 0}
+#avant-apres,#atouts,#niveaux{padding:90px 0}
 .aa{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:34px}
 .aa-c{border-radius:var(--r);padding:26px 26px 22px;border:1px solid var(--line)}
 .aa-av{background:rgba(228,0,43,.06);border-color:rgba(228,0,43,.25)}.aa-ap{background:linear-gradient(150deg,#12285A,#0F1E3F);border-color:rgba(245,180,0,.45);box-shadow:0 20px 60px rgba(245,180,0,.08)}
@@ -259,11 +281,11 @@ footer a:hover{color:#fff}
 .mk-q{font-style:italic;font-size:14.5px!important;color:var(--text)!important;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:14px!important}
 .mk-verd{display:inline-block;padding:7px 14px;border-radius:10px;background:var(--gold);color:#0A1F44!important;font-weight:800;font-size:17px!important;margin-bottom:10px!important}
 .mk-tags{margin-top:12px!important;display:flex;gap:6px}.mk-tags span{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.ffbb{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:40px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,#163A7A 0%,#0A1630 60%);border:1px solid var(--line)}
-.ffbb h2{margin:0 0 12px}.ffbb-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ffbb-l li{padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.ffbb-l b{display:block;color:var(--gold);font-size:17px}.ffbb-l span{font-size:13.5px;color:var(--muted)}
-@media (max-width:860px){.aa{grid-template-columns:1fr}.aa-arrow{transform:rotate(90deg);justify-self:center}.spot{grid-template-columns:1fr;gap:24px;margin-top:44px}.spot-inv .spot-t{order:0}.ffbb{grid-template-columns:1fr;padding:26px}#avant-apres,#atouts,#ffbb{padding:60px 0}}
-@media (max-width:420px){.ffbb-l{grid-template-columns:1fr}}
+.niveaux{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:40px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,#163A7A 0%,#0A1630 60%);border:1px solid var(--line)}
+.niveaux h2{margin:0 0 12px}.niveaux-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.niveaux-l li{padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.niveaux-l b{display:block;color:var(--gold);font-size:17px}.niveaux-l span{font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){.aa{grid-template-columns:1fr}.aa-arrow{transform:rotate(90deg);justify-self:center}.spot{grid-template-columns:1fr;gap:24px;margin-top:44px}.spot-inv .spot-t{order:0}.niveaux{grid-template-columns:1fr;padding:26px}#avant-apres,#atouts,#niveaux{padding:60px 0}}
+@media (max-width:420px){.niveaux-l{grid-template-columns:1fr}}
 .spot .mock .mk-big{font:800 36px/1.2 var(--mono)}.spot .mock .mk-l{font-size:13px}.spot .mock .mk-r{font-size:14.5px}.spot .mock .mk-ok,.spot .mock .mk-q{font-size:14px}.spot .mock .mk-verd{font-size:17px}
 
 /* REF CLIPS : l'app d'analyse vidéo de la famille */
@@ -329,7 +351,7 @@ footer a:hover{color:#fff}
   #fonctions .carte{padding:16px 14px}#fonctions .carte p{display:none}#fonctions .carte h3{font-size:14.5px;margin:10px 0 0}
   #fonctions .ico{width:36px;height:36px}
   /* confiance et basket français, compacts */
-  .ffbb{padding:20px;gap:16px}.ffbb-l{grid-template-columns:1fr 1fr;gap:8px}.ffbb-l li{padding:12px}
+  .niveaux{padding:20px;gap:16px}.niveaux-l{grid-template-columns:1fr 1fr;gap:8px}.niveaux-l li{padding:12px}
   .confiance{grid-template-columns:1fr 1fr;gap:10px}.confiance article{padding:16px}.confiance h3{font-size:15px}.confiance p{font-size:13px}
   /* guides : liste courte */
   #guides .cartes{grid-template-columns:1fr;gap:8px}#guides .carte{padding:14px 16px}#guides .carte p{display:none}#guides .carte h3{margin:0;font-size:15px}
@@ -361,7 +383,7 @@ footer a:hover{color:#fff}
 /* ===== b126 — téléphone : accueil très court, aucun glissement horizontal ===== */
 @media (max-width:760px){
   /* sections longues masquées sur téléphone (leur contenu reste dans la page et sur ordinateur) */
-  #visite,#calculateur,#atouts,#ffbb,#guides{display:none!important}
+  #visite,#calculateur,#atouts,#niveaux,#guides{display:none!important}
   /* 3 étapes : titres seuls */
   #comment .head p,.etape p{display:none}
   .etape{padding:14px 16px 14px 60px}.etape .n{top:12px}.etape h3{margin:6px 0}
@@ -798,3 +820,34 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 
 /* téléphone : repères de la page Guides sur une ligne */
 .gx-chiffres b{white-space:nowrap}
+
+/* ===== Page introuvable (404), au modèle « page de lecture » ===== */
+.p404{padding:170px 0 110px;text-align:center}
+.p404 h1{text-wrap:balance}
+.p404 .lead{margin:0 auto}
+.p404 .cta{justify-content:center}
+.p404-en{color:var(--muted);font-size:14px}.p404-en a{color:var(--gold2)}
+
+/* ===== Pied de page (charte) : bouton d'inscription, colonnes repliables sur téléphone =====
+   Les liens restent tous dans la page (Google les lit et les suit) ; seul l'affichage change sur téléphone. */
+.pied-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pied .pied-cta .btn-gold,.pied .pied-cta .btn-gold:hover{color:#111}.pied .pied-cta .btn-ghost,.pied .pied-cta .btn-ghost:hover{color:#fff}
+.pied-col summary{list-style:none;display:block}
+.pied-col summary::-webkit-details-marker{display:none}
+@media (min-width:761px){.pied-col summary{pointer-events:none}}
+@media (max-width:760px){
+  .pied{grid-template-columns:1fr;gap:0}
+  .pied-marque{padding-bottom:22px}
+  .pied-marque p{display:block;font-size:13.5px}
+  .pied-col{border-top:1px solid var(--line)}
+  .pied-col summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:17px 2px}
+  .pied-col summary h3{margin:0}
+  .pied-col summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  .pied-col[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .pied-col ul{padding:0 2px 18px}
+}
+/* Pied de page court : liens légaux sur une seule ligne en bas */
+.pied-legaux{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.pied-legaux a{color:#9AA7C2}.pied-legaux a:hover{color:#fff}
+.pied-bas{align-items:center}
+.pied-bas .legal{flex-basis:100%;max-width:none;margin-top:4px}

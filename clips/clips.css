@@ -1,17 +1,16 @@
 /* REF CLIPS sur www.referee-tracker.fr/clips/ (déc. 2026), repris du site clips — refonte « table de montage » (nov. 2026). Complète rt.css (base commune avec referee-tracker.fr).
    Identité de l'app : bleu nuit, jaune, et les 4 couleurs de thèmes (violations, fautes, mécanique, gestion). */
-:root{--viol:#3B82F6;--faute:#FF3355;--meca:#22C55E;--gest:#A855F7;--disp:800 italic 1em/1 var(--font)}
+:root{--viol:#3B82F6;--faute:#FF3355;--meca:#22C55E;--gest:#A855F7}
 
-/* En-tête : celui du site (site.css). */
-/* ---------- Héros : texte centré, puis la table de montage ---------- */
-.hero.studio{padding:140px 0 70px;text-align:center;position:relative;overflow:hidden}
+/* En-tête, titres et boutons : ceux du site (site.css), selon la charte commune (CHARTE.md). */
+/* ---------- Héros : modèle « page produit » du site, texte à gauche, la table de montage à droite ---------- */
+.hero.studio{padding:140px 0 70px;position:relative;overflow:hidden}
 .hero.studio .halo{position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;pointer-events:none;
   background:radial-gradient(40% 35% at 20% 30%,rgba(59,130,246,.22),transparent 70%),radial-gradient(35% 30% at 80% 25%,rgba(255,51,85,.16),transparent 70%),radial-gradient(40% 40% at 50% 80%,rgba(245,180,0,.12),transparent 70%)}
-.hero-txt{max-width:820px;margin:0 auto}
-.hero.studio h1{font:800 italic clamp(2.4rem,5.4vw,4.4rem)/1.02 var(--font);letter-spacing:-.01em;margin:18px 0 18px;text-wrap:balance}
-.hero.studio .lead{margin:0 auto;max-width:640px}
-.hero.studio .cta,.hero.studio .proof{justify-content:center}
-.fenetre{position:relative;max-width:1080px;margin:54px auto 0;border-radius:18px;overflow:hidden;background:#0A1630;border:1px solid rgba(255,255,255,.12);
+@media (min-width:961px){.studio-g{grid-template-columns:.9fr 1.1fr;gap:48px}}
+.hero.studio h1{margin:18px 0 18px;text-wrap:balance}
+.hero-vis{min-width:0}
+.fenetre{position:relative;max-width:1080px;margin:0;border-radius:18px;overflow:hidden;background:#0A1630;border:1px solid rgba(255,255,255,.12);
   box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),0 0 80px rgba(59,130,246,.15);transform:perspective(1800px) rotateX(6deg);transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .fenetre:hover{transform:perspective(1800px) rotateX(0)}
 .f-barre{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0D1A36;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -42,7 +41,7 @@
 .theme{position:relative;padding:24px 22px 22px;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#0F1E3F),#0B1630 70%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);overflow:hidden;transition:transform .3s,box-shadow .3s}
 .theme:hover{transform:translateY(-4px);box-shadow:0 20px 50px color-mix(in srgb,var(--c) 25%,transparent)}
 .th-barre{display:block;width:36px;height:4px;border-radius:2px;background:var(--c);margin-bottom:22px}
-.theme h3{font:800 italic clamp(1.4rem,2.2vw,1.9rem)/1 var(--font);text-transform:uppercase;margin:0 0 16px;letter-spacing:.01em}
+.theme h3{font:900 clamp(1.3rem,2vw,1.7rem)/1.1 var(--font);margin:0 0 16px}
 .theme ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .theme li{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#DCE3F2}
 
@@ -89,8 +88,6 @@
 .final .btn-ghost{margin-left:10px}
 @media (max-width:560px){.final .btn-ghost{margin:12px 0 0}}
 
-/* Pied de page : celui du site, avec une colonne REF CLIPS en plus. */
-@media (min-width:861px){.pied{grid-template-columns:1.15fr repeat(4,1fr);gap:30px}}
 
 /* ---------- Téléphone : court et utile (le logiciel s'installe sur ordinateur) ---------- */
 @media (max-width:960px){.themes{grid-template-columns:1fr 1fr}}
@@ -118,31 +115,40 @@
 }
 @media (prefers-reduced-motion:reduce){.f-tete,.f-m,.f-m em,.touches kbd{animation:none}.f-m{opacity:1}.fenetre{transform:none}}
 
-/* ---------- Pages de contenu : Fonctionnalités, Télécharger, guides (déc. 2026) ---------- */
-.page-hero{padding:150px 0 0}
-.fil{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
-.fil a{color:var(--muted);text-decoration:none}.fil a:hover{color:var(--gold2)}
+/* ---------- Pages de contenu : modèle « page de lecture » du site (titre centré, colonne de texte centrée) ---------- */
+.page-hero{padding:150px 0 0;text-align:center}
+.fil{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fil a{color:var(--muted);text-decoration:none}
 .fil span{opacity:.6}
-.page-hero h1{font:800 italic clamp(2rem,4.4vw,3.3rem)/1.06 var(--font);letter-spacing:-.01em;margin:16px 0 18px;text-wrap:balance;max-width:860px}
-.page-hero .lead{max-width:680px}
+.page-hero h1{font-size:clamp(2rem,4.6vw,3.2rem);margin:16px auto 18px;text-wrap:balance;max-width:860px}
+.page-hero .lead{max-width:680px;margin:0 auto;text-wrap:balance}
 .page-article{padding:30px 0 40px}
-.article{max-width:840px}
-.article h2{font:800 italic clamp(1.45rem,2.6vw,1.95rem)/1.15 var(--font);margin:46px 0 14px}
+.article{max-width:840px;margin:0 auto}
+.article h2{font-size:clamp(1.4rem,2.6vw,1.85rem);margin:46px 0 14px}
 .article h3{font:700 1.1rem/1.35 var(--font);margin:30px 0 10px;color:#fff}
 .article p{color:var(--muted);margin:12px 0}
 .article li{color:var(--muted);margin:6px 0}
 .article ul,.article ol{padding-left:24px;margin:14px 0}
 .article strong{color:#fff}
-.article a{color:var(--gold2)}
-.article code{font-family:var(--mono);font-size:.88em;color:var(--gold2)}
-.article .encart{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:14px 22px;margin:26px 0}
+.article a{color:var(--clips2)}
+.article code{font-family:var(--mono);font-size:.88em;color:var(--clips2)}
+.article .encart{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--clips);border-radius:16px;padding:14px 22px;margin:26px 0}
 .article .encart p{margin:8px 0}
 .lire-aussi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0;padding:0;list-style:none}
 .lire-aussi li{margin:0}
 .lire-aussi a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:#fff;font-weight:700;font-size:15px;transition:border-color .2s,transform .2s}
-.lire-aussi a:hover{border-color:rgba(245,180,0,.4);transform:translateY(-2px)}
+.lire-aussi a:hover{border-color:rgba(255,51,85,.45);transform:translateY(-2px)}
 .lire-aussi a span{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-size:13.5px}
 .dl-boutons{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0;padding:0;list-style:none}
 .dl-boutons li{margin:0}
 @media (max-width:700px){.lire-aussi{grid-template-columns:1fr}}
 @media (max-width:760px){.page-hero{padding:102px 0 0}.page-article{padding:10px 0 20px}.dl-boutons li{width:100%}.dl-boutons .btn{width:100%;justify-content:center}}
+
+/* ---------- Couleur de REF CLIPS (charte : une couleur par produit pour l'étiquette, les mots en couleur et le logo ; boutons jaunes partout) ---------- */
+:root{--clips:#FF3355;--clips2:#FF8095}
+.grad{background-image:linear-gradient(92deg,var(--clips2),var(--clips) 55%,#E4002B)}
+.eyebrow{color:var(--clips2)}
+.pill{background:rgba(255,51,85,.1);border-color:rgba(255,51,85,.32);color:var(--clips2)}
+a.pill:hover{border-color:rgba(255,51,85,.6)}
+.pill img{width:20px;height:20px;border-radius:6px}
+.fil a:hover{color:var(--clips2)}
