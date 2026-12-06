@@ -333,7 +333,9 @@
     "chaussettes-court": { A: ["RT sur la face extérieure de chaque chaussette.", "RT on the outer side of each sock."], B: ["RT et « THIRD TEAM » sur la face extérieure.", "RT and “THIRD TEAM” on the outer side."] } };
 
   /* ---------- Table Crew (06/12/2026) : la collection OTM Tracker, pour les officiels de table de marque ----------
-     PDF « Table-Crew-OTM-Tracker » : les 15 mêmes vêtements que Third Team (mêmes références fournisseur), avec les écritures de la table.
+     PDF « Table-Crew-OTM-Tracker » : les mêmes vêtements que Third Team (mêmes références fournisseur), avec les écritures de la table.
+     06/12 soir (Clément) : débardeur et short retirés (un officiel de table ne fait pas d'effort physique), les 2 gourdes ajoutées au logo OTM,
+     et les textes « séance / échauffement » réécrits pour la table de marque (acc = accroche propre, pt = [rang, fr, en] d'un point clé, ty = désignation).
      Tailles, matières, coupes, mesures, prix et mise en vente : repris de la pièce Third Team (base). Changent : le nom, les 2 designs
      au choix (le pantalon n'en a qu'un) et les photos (img/boutique/tc/{id}_{coloris}_{design}_{vue}.jpg).
      coll "tc" : l'article s'affiche sur la page Table Crew (/boutique/table-crew/), jamais sur la page Third Team, et inversement.
@@ -360,37 +362,41 @@
       d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en haut du dos.", "Front: OTM Tracker logo on the chest. Back: “TABLE CREW” across the upper back."],
         B: ["Signature OTM", "Devant : logo OTM et « TABLE CREW » au cœur. Dos : « OTM TRACKER » en haut du dos.", "Front: OTM logo and “TABLE CREW” on the chest. Back: “OTM TRACKER” across the upper back."] } },
     { id: "tc-tee-long-sleeve", base: "tee-long-sleeve", v: V_HAUT,
-      acc: ["Les manches longues de l'échauffement et des salles fraîches. Léger, il sèche vite. Logo OTM Tracker au cœur, dos au choix.", "Long sleeves for warm-ups and cold gyms. Light and quick-drying. OTM Tracker logo on the chest, choice of back."],
-      pt4: ["Logo OTM Tracker au cœur, dos au choix parmi 2 designs", "OTM Tracker logo on the chest, back from 2 designs"],
+      acc: ["Les manches longues des salles fraîches et des matchs d'hiver. Léger, il sèche vite. Logo OTM Tracker au cœur, dos au choix.", "Long sleeves for cold gyms and winter games. Light and quick-drying. OTM Tracker logo on the chest, choice of back."],
+      pt: [3, "Logo OTM Tracker au cœur, dos au choix parmi 2 designs", "OTM Tracker logo on the chest, back from 2 designs"],
       d: { A: ["Tableside Film", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW », dessin de la table de marque et « KEEP SCORE, KEEP TIME ».", "Front: OTM Tracker logo on the chest. Back: “TABLE CREW”, a drawing of the scorer's table and “KEEP SCORE, KEEP TIME”."],
         B: ["Track the Score", "Devant : logo OTM Tracker au cœur. Dos : « TRACK THE SCORE » en grand et « every point counts » au marqueur.", "Front: OTM Tracker logo on the chest. Back: large “TRACK THE SCORE” and “every point counts” in marker."] } },
-    { id: "tc-tee-session", base: "tee-session", v: V_HAUT,
+    { id: "tc-tee-session", base: "tee-session", v: V_HAUT, ty: ["T-shirt technique", "Technical T-shirt"],
+      acc: ["Le tee léger des salles où il fait chaud. Manches raglan pour rester à l'aise assis à la table, il sèche vite.", "The light tee for warm gyms. Raglan sleeves to stay comfortable sitting at the table, quick-drying."],
       d: { A: ["Track the Score", "Devant : petit logo OTM Tracker au cœur. Dos : « TRACK THE SCORE » en grand et « every point counts ».", "Front: small OTM Tracker logo on the chest. Back: large “TRACK THE SCORE” and “every point counts”."],
         B: ["Table Crew / Table Signature", "Devant : « TABLE CREW » en grand. Dos : signature « Table Crew » et lignes de terrain.", "Front: large “TABLE CREW”. Back: “Table Crew” signature and court lines."] } },
-    { id: "tc-debardeur-game-ready", base: "debardeur-session", v: V_HAUT,
-      d: { A: ["Every Second Counts", "Devant : logo OTM au cœur. Dos : « EVERY SECOND COUNTS » en grand.", "Front: OTM logo on the chest. Back: large “EVERY SECOND COUNTS”."],
-        B: ["Table Crew / Table Signature", "Devant : « TABLE CREW » en grand. Dos : signature « Table Crew » et lignes de terrain.", "Front: large “TABLE CREW”. Back: “Table Crew” signature and court lines."] } },
-    { id: "tc-short-training", base: "short-session", v: vBas(["porte-trois-quarts-droit", "Porté — trois-quarts droit"]),
-      d: { A: ["OTM essentiel", "Logo OTM sur la cuisse.", "OTM logo on the thigh."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la cuisse.", "OTM logo and “TABLE CREW” on the thigh."] } },
     { id: "tc-haut-warmup", base: "haut-warmup",
+      acc: ["La polaire à garder sur le dos quand la salle est froide. Col montant, quart de zip, épaisse et chaude.", "The fleece to keep on when the gym is cold. High collar, quarter zip, thick and warm."],
       v: [["face", "Face"], ["detail-logo", "Détail du logo"], ["detail-zip", "Détail col et zip"], ["detail-matiere", "Détail polaire"], ["porte-face", "Porté — face"], ["porte-dos", "Porté — dos"]],
       d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en grand.", "Front: OTM Tracker logo on the chest. Back: large “TABLE CREW”."],
         B: ["Table Signature", "Devant : logo OTM au cœur. Dos : signature « Table Crew » et lignes de terrain.", "Front: OTM logo on the chest. Back: “Table Crew” signature and court lines."] } },
-    { id: "tc-pantalon-warmup", base: "pantalon-warmup", v: V_HAUT, d: null },   // un seul marquage : logo OTM sur la cuisse
+    { id: "tc-pantalon-warmup", base: "pantalon-warmup", v: V_HAUT, d: null,
+      acc: ["Le pantalon des déplacements et des longues journées de tournoi. Tissu extensible, bas resserrés, poche zippée.", "The pants for travel and long tournament days. Stretch fabric, tapered hems, zipped pocket."] },   // un seul marquage : logo OTM sur la cuisse
     { id: "tc-veste-run-shell", base: "veste-run-shell", v: V_HAUT,
       d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en grand.", "Front: OTM Tracker logo on the chest. Back: large “TABLE CREW”."],
         B: ["Table Signature", "Devant : logo OTM au cœur. Dos : signature « Table Crew » et lignes de terrain.", "Front: OTM logo on the chest. Back: “Table Crew” signature and court lines."] } },
     { id: "tc-serviette-bench", base: "serviette-courtside",
+      acc: ["La serviette à garder sous la table. Microfibre légère qui sèche vite, elle se roule et se glisse dans le sac.", "The towel to keep under the table. Light quick-dry microfibre that rolls up into your bag."],
       v: [["face", "Face"], ["dos", "Dos"], ["detail", "Détail du transfert"], ["detail-matiere", "Détail microfibre"], ["porte-face", "Porté — face"], ["porte-trois-quarts", "Porté — trois-quarts"]],
       d: { A: ["One Table One Team", "« ONE TABLE ONE TEAM » en bas de la serviette.", "“ONE TABLE ONE TEAM” at the bottom of the towel."], B: ["Table Signature", "Signature « Table Crew » et lignes de terrain, en bas de la serviette.", "“Table Crew” signature and court lines at the bottom of the towel."] } },
     { id: "tc-chaussettes", base: "chaussettes-court", n: ["Chaussettes OTM", "OTM socks"],
       v: [["profil", "Profil"], ["paire", "La paire"], ["detail-logo", "Détail du logo"], ["detail-maille", "Détail de la maille"], ["porte-face", "Porté — face"], ["porte-trois-quarts-dos", "Porté — trois-quarts dos"]],
-      d: { A: ["OTM essentiel", "Logo OTM sur la face extérieure de chaque chaussette.", "OTM logo on the outer side of each sock."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la face extérieure.", "OTM logo and “TABLE CREW” on the outer side."] } }];
+      d: { A: ["OTM essentiel", "Logo OTM sur la face extérieure de chaque chaussette.", "OTM logo on the outer side of each sock."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la face extérieure.", "OTM logo and “TABLE CREW” on the outer side."] } },
+    { id: "tc-gourde-sport", base: "gourde-rt", n: ["Bidon 750 ml", "750 ml bottle"], ty: ["Gourde souple", "Squeeze bottle"], v: [["face", "Face"], ["detail-bouchon", "Détail du bouchon", "gourde-rt_noir_detail-bouchon"]], d: null,
+      acc: ["Le bidon souple et léger à garder sous la table de marque. 750 ml.", "The light squeeze bottle to keep under the scorer's table. 750 ml."],
+      pt: [2, "Logo OTM au milieu du corps", "OTM logo in the middle"] },
+    { id: "tc-gourde-inox", base: "gourde-inox", v: [["face", "Face"]], d: null,
+      pt: [2, "Logo OTM Tracker gravé au laser", "Laser-engraved OTM Tracker logo"] }];
   TC.forEach(function (t) {
     var b = PAR_ID[t.base], a = JSON.parse(JSON.stringify(b));
     a.id = t.id; a.coll = "tc"; a.fr = [t.n ? t.n[0] : b.fr[0], t.acc ? t.acc[0] : b.fr[1]]; a.en = [t.n ? t.n[1] : b.en[0], t.acc ? t.acc[1] : b.en[1]];   // même nom que la pièce Third Team, sauf le tee oversize et les chaussettes
-    if (t.pt4) { a.pts[0][3] = t.pt4[0]; a.pts[1][3] = t.pt4[1]; }
-    A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = TYPE[t.base];
+    if (t.pt) { a.pts[0][t.pt[0]] = t.pt[1]; a.pts[1][t.pt[0]] = t.pt[2]; }
+    A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = t.ty || TYPE[t.base];
     if (COUPES[t.base]) COUPES[a.id] = COUPES[t.base];
     if (MES[t.base]) MES[a.id] = MES[t.base];
     if (MESF[t.base]) MESF[a.id] = MESF[t.base];
@@ -399,7 +405,7 @@
       Object.keys(t.d).forEach(function (k) { VDESIGNS[a.id][k] = t.d[k][0]; VDESC[a.id][k] = [t.d[k][1], t.d[k][2]]; });
       a.couleurs.forEach(function (c) { VGAL[a.id][c] = {}; Object.keys(t.d).forEach(function (k) { VGAL[a.id][c][k] = t.v.map(function (x) { return [TC_SRC + a.id + "_" + c + "_" + k + "_" + x[0] + ".jpg", x[1]]; }); }); });
     } else {
-      GAL[a.id] = {}; a.couleurs.forEach(function (c) { GAL[a.id][c] = t.v.map(function (x) { return [x[0], x[1], "tc/" + a.id + "_" + c + "_" + x[0]]; }); });
+      GAL[a.id] = {}; a.couleurs.forEach(function (c) { GAL[a.id][c] = t.v.map(function (x) { return [x[0], x[1], x[2] || "tc/" + a.id + "_" + c + "_" + x[0]]; }); });   // x[2] : photo reprise telle quelle (vue sans logo)
     }
   });
   Object.assign(VUE_EN, { "Porté — profil droit": "Worn — right side", "Porté — trois-quarts droit": "Worn — right three-quarter", "Porté — trois-quarts": "Worn — three-quarter",
@@ -527,7 +533,7 @@
     savErrMessage: "Write a few words about your request.", savErrRef: "Enter the order reference, for example TT-A1B2C3.", savTrop: "Too many requests today: write directly to boutique@referee-tracker.fr.",
     savQuestion: "A question about this order?", savBoutonSuivi: "Contact customer service", savMail: "Or by email: boutique@referee-tracker.fr",
     voir: "View", aria: "Open the cart",
-    sugTitre: "Complete your kit", sugSifflet: "The whistle to go with it", sugCordon: "Your whistle comes without a lanyard", sugRelais: "Free pickup point with it", sugPour: { ext: "For the journey", sport: "For training", acc: "For match day" }, sugChoisir: "Choose", sugAjouter: "Add"
+    sugTitre: "Complete your kit", sugSifflet: "The whistle to go with it", sugCordon: "Your whistle comes without a lanyard", sugRelais: "Free pickup point with it", sugPour: { ext: "For the journey", sport: "For training", acc: "For match day" }, sugPourTc: { ext: "For the journey", sport: "For match day", acc: "For the scorer's table" }, sugChoisir: "Choose", sugAjouter: "Add"
   } : {
     bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
     taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté", choisirTaille: "Choisis ta taille", unique: "Taille unique", indispo: "Pas encore disponible", surDemande: "Coloris sur demande",
@@ -588,7 +594,7 @@
     savErrMessage: "Écris quelques mots sur ta demande.", savErrRef: "Indique la référence de commande, par exemple TT-A1B2C3.", savTrop: "Trop de demandes aujourd'hui : écris directement à boutique@referee-tracker.fr.",
     savQuestion: "Une question sur cette commande ?", savBoutonSuivi: "Contacter le service client", savMail: "Ou par e-mail : boutique@referee-tracker.fr",
     voir: "Voir", aria: "Ouvrir le panier",
-    sugTitre: "Pour compléter", sugSifflet: "Le sifflet qui va avec", sugCordon: "Ton sifflet est livré sans cordon", sugRelais: "Avec lui, le point relais est offert", sugPour: { ext: "Pour le trajet", sport: "Pour l'entraînement", acc: "Pour le jour de match" }, sugChoisir: "Choisir", sugAjouter: "Ajouter"
+    sugTitre: "Pour compléter", sugSifflet: "Le sifflet qui va avec", sugCordon: "Ton sifflet est livré sans cordon", sugRelais: "Avec lui, le point relais est offert", sugPour: { ext: "Pour le trajet", sport: "Pour l'entraînement", acc: "Pour le jour de match" }, sugPourTc: { ext: "Pour le trajet", sport: "Pour le jour de match", acc: "Pour la table de marque" }, sugChoisir: "Choisir", sugAjouter: "Ajouter"
   };
 
   // Don solidaire toute l'année (05/12, Clément) : 1 € par sifflet rose ou bleu vendu, quel que soit le mois.
@@ -1127,7 +1133,7 @@
     var reste = GRILLE.relais ? GRILLE.seuil - totalArticles() : 0;
     var cible = reste > 0 ? dispo.filter(function (a) { return a.cat !== "equip" && libre(a) && px(a) >= reste; })[0] : null;
     if (cible) out.push({ a: cible, t: T.sugRelais });
-    else { var autre = dispo.filter(function (a) { return a.cat !== "equip" && !cats[a.cat] && libre(a); })[0]; if (autre) out.push({ a: autre, t: T.sugPour[autre.cat] || "" }); }
+    else { var autre = dispo.filter(function (a) { return a.cat !== "equip" && !cats[a.cat] && libre(a); })[0]; if (autre) out.push({ a: autre, t: (COLL_PAGE === "tc" ? T.sugPourTc : T.sugPour)[autre.cat] || "" }); }
     return out.slice(0, 2);
   }
   function dessinerSuggestions() {
