@@ -16,6 +16,14 @@ export default {
       u.hostname = "www.referee-tracker.fr";
       return Response.redirect(u.toString(), 301);
     }
+    // Fiche de référencement lue par l'admin (app.referee-tracker.fr) : jamais indexée, jamais gardée en cache.
+    if (u.pathname === "/seo-etat.json") {
+      const f = await env.ASSETS.fetch(new URL("/seo-etat.json", u));
+      const h = new Headers(ENTETES);
+      h.set("Content-Type", "application/json; charset=utf-8"); h.set("Access-Control-Allow-Origin", "https://app.referee-tracker.fr");
+      h.set("Vary", "Origin"); h.set("Cache-Control", "no-cache"); h.set("X-Robots-Tag", "noindex");
+      return new Response(f.ok ? f.body : JSON.stringify({ erreur: "absente" }), { status: f.ok ? 200 : 404, headers: h });
+    }
     // /index.html, /en/index.html… : une seule adresse par page pour Google, celle du dossier (paramètres gardés).
     if (u.pathname.endsWith("/index.html")) {
       u.pathname = u.pathname.slice(0, -"index.html".length);

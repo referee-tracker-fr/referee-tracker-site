@@ -50,3 +50,9 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 ## 6. Mots
 
 - On dit **« M'inscrire »** (bouton), **« Je m'inscris »** (appel principal), **« Valider mon inscription »** (fin du formulaire). En anglais : **Sign up**. Jamais « demander un accès ».
+
+## 7. Fiche de référencement
+
+- `seo-etat.json` (à la racine, publié à `/seo-etat.json`) donne l'état de chaque page à l'admin (rubrique Référencement). Il est fabriqué par `node outils/verifier-seo.mjs --etat seo-etat.json`.
+- Après tout changement de page, refaire la fiche : le contrôle automatique bloque la PR si elle n'est plus à jour.
+- Le Worker la sert sans indexation, sans cache, lisible seulement depuis app.referee-tracker.fr.

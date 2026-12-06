@@ -19,3 +19,5 @@ jobs:
           node-version: 20
       - name: Vérifier les pages publiques
         run: node outils/verifier-seo.mjs
+      - name: Vérifier que la fiche de référencement (seo-etat.json, lue par l'admin) est à jour
+        run: node outils/verifier-seo.mjs --verifier-etat seo-etat.json

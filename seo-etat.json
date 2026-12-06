@@ -1,0 +1,602 @@
+{
+ "format": 1,
+ "controle": "2026-12-06T10:32:05Z",
+ "site": "https://www.referee-tracker.fr",
+ "resume": {
+  "pages": 52,
+  "problemes": 0
+ },
+ "pages": [
+  {
+   "url": "/",
+   "langue": "fr",
+   "titre": "Application arbitre de basket : suivi | Referee Tracker",
+   "description": "Découvre Referee Tracker, l'app de suivi des arbitres de basket : convocations lues seules, indemnités, paiements, agenda, QCM et vidéo.",
+   "canonique": "https://www.referee-tracker.fr/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/404.html",
+   "langue": "fr",
+   "titre": "Page introuvable — Referee Tracker",
+   "description": "",
+   "canonique": "",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/clips/",
+   "langue": "fr",
+   "titre": "REF CLIPS, logiciel d’analyse vidéo d’arbitre de basket",
+   "description": "REF CLIPS, le logiciel d’analyse vidéo des arbitres de basket : décisions en une touche, clips exacts, dessin sur l’image, rapport PDF. Mac et Windows.",
+   "canonique": "https://www.referee-tracker.fr/clips/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/fonctionnalites.html",
+   "langue": "fr",
+   "titre": "Fonctionnalités de REF CLIPS : codes, clips, rapport PDF",
+   "description": "Tout ce que fait REF CLIPS : 83 codes d’arbitrage en 4 thèmes, clips coupés à la seconde, dessin sur l’image, rapport PDF, mode 2 écrans. Mac et Windows.",
+   "canonique": "https://www.referee-tracker.fr/clips/fonctionnalites.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/guides/analyser-son-match-video.html",
+   "langue": "fr",
+   "titre": "Analyser son match en vidéo : la méthode de l’arbitre",
+   "description": "La méthode complète pour analyser ton match en vidéo quand tu es arbitre de basket : obtenir la vidéo, marquer tes décisions, revoir les clips, progresser.",
+   "canonique": "https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/guides/auto-evaluation-arbitre.html",
+   "langue": "fr",
+   "titre": "Arbitre de basket : s’auto-évaluer après un match",
+   "description": "Une méthode d’auto-évaluation pour arbitre de basket : revoir son match en vidéo, se noter thème par thème et mesurer ses progrès sur la saison.",
+   "canonique": "https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/guides/couper-partager-clip.html",
+   "langue": "fr",
+   "titre": "Couper et partager un clip vidéo de match de basket",
+   "description": "Comment couper un clip propre dans la vidéo de ton match de basket et le partager à un collègue arbitre ou un formateur : durée, format, poids.",
+   "canonique": "https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/guides/seance-video-observateur.html",
+   "langue": "fr",
+   "titre": "Arbitre : préparer une séance vidéo avec son observateur",
+   "description": "Préparer une séance vidéo efficace avec ton observateur ou ton formateur d’arbitres : choisir 8 à 12 clips, structurer l’échange, repartir avec un plan.",
+   "canonique": "https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/clips/telecharger.html",
+   "langue": "fr",
+   "titre": "Télécharger REF CLIPS pour Mac et Windows",
+   "description": "Télécharge REF CLIPS, le logiciel d’analyse vidéo des arbitres de basket : configuration requise, installation pas à pas sur Mac et Windows, premiers pas.",
+   "canonique": "https://www.referee-tracker.fr/clips/telecharger.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/",
+   "langue": "en",
+   "titre": "Basketball referee tracking app | Referee Tracker",
+   "description": "Discover Referee Tracker, the tracking app for basketball referees: appointments read for you, match fees, payments, calendar and video.",
+   "canonique": "https://www.referee-tracker.fr/en/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/cart.html",
+   "langue": "en",
+   "titre": "Your cart | Referee Tracker",
+   "description": "Choose your Referee Tracker plan, monthly or per season.",
+   "canonique": "https://www.referee-tracker.fr/en/cart.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/",
+   "langue": "en",
+   "titre": "REF CLIPS: video analysis software for basketball referees",
+   "description": "REF CLIPS, video analysis software for basketball referees: tag calls in one keystroke, exact clips, drawing on the frame, PDF report. Mac and Windows.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/download.html",
+   "langue": "en",
+   "titre": "Download REF CLIPS for Mac and Windows",
+   "description": "Download REF CLIPS, video analysis software for basketball referees: system requirements, step-by-step installation on Mac and Windows, first steps.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/download.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/features.html",
+   "langue": "en",
+   "titre": "REF CLIPS features: calls, clips, drawing, PDF report",
+   "description": "Everything REF CLIPS does: 83 refereeing calls in 4 themes, clips cut to the second, drawing on the frame, PDF report, two-screen mode. On Mac and Windows.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/features.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/guides/analyze-your-game-video.html",
+   "langue": "en",
+   "titre": "How to analyze your game on video as a referee",
+   "description": "The complete method for basketball referees to analyze a game on video: get the footage, tag your calls, review the clips, and turn them into progress.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/guides/cut-share-game-clip.html",
+   "langue": "en",
+   "titre": "Cutting and sharing a basketball game clip",
+   "description": "How to cut a clean clip from your basketball game video and share it with a fellow referee or a coach: length, format, file size and precautions.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/guides/referee-self-evaluation.html",
+   "langue": "en",
+   "titre": "Basketball referee self-evaluation after a game",
+   "description": "A self-evaluation method for basketball referees: review your game on video, grade yourself theme by theme and measure your progress over the season.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/clips/guides/video-session-with-coach.html",
+   "langue": "en",
+   "titre": "Preparing a video session with your referee coach",
+   "description": "How to prepare an effective video session with your referee coach or observer: pick 8 to 12 clips, structure the exchange, leave with a plan.",
+   "canonique": "https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/",
+   "langue": "en",
+   "titre": "Basketball referee guides: match fees, season, video",
+   "description": "Guides for basketball referees: getting started, signals, rules, 3x3, uniform, match fees, payments, season planning and video analysis.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-app.html",
+   "langue": "en",
+   "titre": "Basketball referee app and tracking software",
+   "description": "Which app for a basketball referee? Referee Tracker reads your appointments, works out mileage and match fees and tracks your payments.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-app.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-calendar.html",
+   "langue": "en",
+   "titre": "Basketball referee calendar: never miss a game",
+   "description": "Organising a basketball referee's calendar: games, changes, cancellations, availability and reminders, without forgetting or copying anything.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-calendar.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-fees.html",
+   "langue": "en",
+   "titre": "Basketball referee match fees: how they work",
+   "description": "How a basketball referee's match fee is worked out: fixed fee, mileage allowance, payers and payment timelines. Calculator included.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-game-checklist.html",
+   "langue": "en",
+   "titre": "Basketball referee pre-game checklist",
+   "description": "The basketball referee's pre-game checklist: kit bag, travel, arriving at the venue, pre-game talk with your partner and after the game.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-signals.html",
+   "langue": "en",
+   "titre": "Basketball referee signals: the ones to know",
+   "description": "Basketball referee signals explained: game clock, points scored, violations, fouls and reporting to the scorer's table, with the right habits.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-signals.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-uniform.html",
+   "langue": "en",
+   "titre": "Basketball referee uniform: the kit you need",
+   "description": "The basketball referee's uniform: shirt, trousers, shoes, whistle and the bag to pack. What to buy, what is provided and how to look after it.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-referee-video-analysis.html",
+   "langue": "en",
+   "titre": "Basketball referee video analysis | REF CLIPS",
+   "description": "Review your refereeing on video: tag calls from the keyboard, cut clips, draw on the picture and get a PDF report with REF CLIPS (Mac, Windows).",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-video-analysis.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-rules-misunderstood.html",
+   "langue": "en",
+   "titre": "The most misunderstood basketball rules",
+   "description": "Travelling, backcourt, 24 seconds, unsportsmanlike foul, the cylinder: the basketball rules players and fans often get wrong, explained simply.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/how-to-become-basketball-referee.html",
+   "langue": "en",
+   "titre": "How to become a basketball referee: getting started",
+   "description": "How to become a basketball referee: who to contact, the training, the assessment, your first games and how you move up the levels.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/how-to-become-basketball-referee.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/improve-as-basketball-referee.html",
+   "langue": "en",
+   "titre": "Basketball referee: 7 habits to improve",
+   "description": "7 simple habits to improve as a basketball referee: review your games on video, revise the rules, work on fitness and track your goals.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/improve-as-basketball-referee.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/mileage-allowance-scale-referee.html",
+   "langue": "en",
+   "titre": "The French mileage scale explained for referees",
+   "description": "The French 2026 mileage scale (2025 income) explained: table, fiscal horsepower, worked examples and how it differs from the travel allowance you are paid.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/mileage-allowance-scale-referee.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/referee-fees-payment-tracking.html",
+   "langue": "en",
+   "titre": "Referee match fee and payment tracking",
+   "description": "Track your basketball referee match fees and payments: payers, due dates, grouped transfers, late payments. A simple method and an automatic tool.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/referee-fees-payment-tracking.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/referee-fees-tax-return.html",
+   "langue": "en",
+   "titre": "Referee match fees and your French tax return",
+   "description": "Referee fees and French tax: the 14.5% social security ceiling threshold, the calendar year, records to keep, and the 2025 and 2026 figures explained.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/referee-fees-tax-return.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/referee-pre-season-checklist.html",
+   "langue": "en",
+   "titre": "Basketball referee pre-season checklist",
+   "description": "Getting ready for a basketball refereeing season: paperwork, kit, fitness and the start-of-season calendar. The list to follow before your first game.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/referee-pre-season-checklist.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/referee-season-planning.html",
+   "langue": "en",
+   "titre": "Basketball referee: planning your season",
+   "description": "A simple method to plan a basketball referee's season: appointments, travel, payment tracking, progress and end-of-season review.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/referee-season-planning.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/refereeing-3x3-basketball.html",
+   "langue": "en",
+   "titre": "Refereeing 3x3 basketball: what changes from 5x5",
+   "description": "Refereeing a 3x3 basketball game: 12 seconds to shoot, 21 points or 10 minutes, clearing the ball, team fouls, substitutions and positioning.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/my-account.html",
+   "langue": "en",
+   "titre": "My account | Referee Tracker",
+   "description": "Your Referee Tracker account: your plan, its status, change plan, cancel, invoices and card.",
+   "canonique": "https://www.referee-tracker.fr/en/my-account.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/en/pricing.html",
+   "langue": "en",
+   "titre": "Referee Tracker pricing: monthly or per season",
+   "description": "Plans and prices for Referee Tracker, the tracking app for basketball referees, are being finalised. Request your access to the app in the meantime.",
+   "canonique": "https://www.referee-tracker.fr/en/pricing.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/",
+   "langue": "fr",
+   "titre": "Guides pour arbitres de basket : indemnités, saison, vidéo",
+   "description": "Guides pour arbitres de basket : devenir arbitre, gestes, règles, 3x3, tenue, indemnités, paiements, saison et analyse vidéo.",
+   "canonique": "https://www.referee-tracker.fr/guides/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/agenda-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Agenda d'arbitre de basket : ne rater aucun match",
+   "description": "Organiser l'agenda d'un arbitre de basket : matchs, modifications, annulations, disponibilités et rappels, sans rien oublier ni rien recopier.",
+   "canonique": "https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/analyse-video-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Analyse vidéo pour arbitre de basket | REF CLIPS",
+   "description": "Analyser ses matchs d'arbitre en vidéo : décisions marquées au clavier, clips, dessin sur l'image et rapport PDF avec REF CLIPS (Mac, Windows).",
+   "canonique": "https://www.referee-tracker.fr/guides/analyse-video-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/application-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Application et logiciel pour arbitre de basket",
+   "description": "Quelle application pour un arbitre de basket ? Découvre Referee Tracker : convocations lues, kilomètres, indemnités et paiements suivis.",
+   "canonique": "https://www.referee-tracker.fr/guides/application-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/arbitrer-3x3-basket.html",
+   "langue": "fr",
+   "titre": "Arbitrer en 3x3 : ce qui change par rapport au 5x5",
+   "description": "Arbitrer un match de basket 3x3 : 12 secondes pour tirer, 21 points ou 10 minutes, ballon à ressortir, fautes d'équipe, remplacements et placement.",
+   "canonique": "https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/bareme-kilometrique-arbitre.html",
+   "langue": "fr",
+   "titre": "Le barème kilométrique expliqué aux arbitres",
+   "description": "Le barème kilométrique 2026 (revenus 2025) expliqué : tableau, puissance fiscale, exemples et différence avec l'indemnité de déplacement.",
+   "canonique": "https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/declarer-indemnites-arbitre.html",
+   "langue": "fr",
+   "titre": "Arbitre : déclarer ses indemnités aux impôts",
+   "description": "Arbitre et impôts : le seuil de 14,5 % du plafond de la Sécurité sociale, l'année civile, les justificatifs et les chiffres 2025 et 2026.",
+   "canonique": "https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/devenir-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Devenir arbitre de basket : les étapes pour commencer",
+   "description": "Comment devenir arbitre de basket : à qui s'adresser, la formation, l'évaluation, les premiers matchs et la progression par niveaux.",
+   "canonique": "https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/gestes-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Gestes de l'arbitre de basket : les signaux à connaître",
+   "description": "Les gestes de l'arbitre de basket expliqués : chronomètre, points marqués, violations, fautes et annonce à la table de marque, avec les bons réflexes.",
+   "canonique": "https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/indemnites-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Indemnités d'arbitre de basket : le calcul",
+   "description": "Comment est calculée l'indemnité d'un arbitre de basket : part fixe, kilomètres, payeurs et délais de paiement. Calculateur inclus.",
+   "canonique": "https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/organiser-saison-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Arbitre de basket : organiser sa saison",
+   "description": "Méthode simple pour organiser une saison d'arbitre de basket : convocations, déplacements, suivi des paiements, progression et bilan.",
+   "canonique": "https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/preparer-match-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Arbitre de basket : la checklist avant un match",
+   "description": "La checklist de l'arbitre de basket avant un match : sac, tenue, trajet, arrivée à la salle, échange avec le collègue et après-match.",
+   "canonique": "https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/preparer-saison-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Préparer sa saison d'arbitre : papiers et matériel",
+   "description": "Préparer sa saison d'arbitre de basket : papiers, matériel, reprise physique et calendrier de rentrée. La liste à suivre avant le premier match.",
+   "canonique": "https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/progresser-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Arbitre de basket : 7 habitudes pour progresser",
+   "description": "7 habitudes simples pour progresser comme arbitre de basket : revoir ses matchs en vidéo, réviser le règlement, travailler son physique.",
+   "canonique": "https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/regles-basket-mal-comprises.html",
+   "langue": "fr",
+   "titre": "Les règles du basket les plus mal comprises",
+   "description": "Marcher, retour en zone, 24 secondes, faute antisportive, cylindre : les règles du basket que joueurs et public comprennent mal, expliquées simplement.",
+   "canonique": "https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/suivi-indemnites-paiements-arbitre.html",
+   "langue": "fr",
+   "titre": "Suivi des indemnités et paiements d'arbitre",
+   "description": "Suivre ses indemnités d'arbitre de basket et ses paiements : payeurs, échéances, virements groupés, retards. Méthode simple et outil automatique.",
+   "canonique": "https://www.referee-tracker.fr/guides/suivi-indemnites-paiements-arbitre.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/tenue-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Tenue de l'arbitre de basket : le matériel à avoir",
+   "description": "La tenue de l'arbitre de basket : maillot, pantalon, chaussures, sifflet et sac à préparer. Ce qu'on achète, ce qui est fourni, comment l'entretenir.",
+   "canonique": "https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/inscription.html",
+   "langue": "fr",
+   "titre": "Inscription — Referee Tracker, application des arbitres de basket",
+   "description": "Inscris-toi à Referee Tracker : on configure ton compte pour ta zone et ton niveau. Referee Tracker, l'application de suivi des arbitres de basket.",
+   "canonique": "https://www.referee-tracker.fr/inscription.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/mon-compte.html",
+   "langue": "fr",
+   "titre": "Mon compte | Referee Tracker",
+   "description": "Ton compte Referee Tracker : ta formule, son état, changer de formule, résilier, factures et carte.",
+   "canonique": "https://www.referee-tracker.fr/mon-compte.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/panier.html",
+   "langue": "fr",
+   "titre": "Ton panier | Referee Tracker",
+   "description": "Choisis ta formule Referee Tracker, au mois ou à la saison.",
+   "canonique": "https://www.referee-tracker.fr/panier.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/signup.html",
+   "langue": "en",
+   "titre": "Sign up — Referee Tracker, the app for basketball referees",
+   "description": "Sign up for Referee Tracker, the tracking app for basketball referees: we set up your account for your area and your level.",
+   "canonique": "https://www.referee-tracker.fr/signup.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/tarifs.html",
+   "langue": "fr",
+   "titre": "Tarifs de Referee Tracker : au mois ou à la saison",
+   "description": "Les formules et tarifs de Referee Tracker, l'application de suivi des arbitres de basket, sont en préparation. Inscris-toi à l'app en attendant.",
+   "canonique": "https://www.referee-tracker.fr/tarifs.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  }
+ ],
+ "problemes_site": []
+}
