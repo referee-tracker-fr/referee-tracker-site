@@ -42,8 +42,10 @@ export const enVente = (f, v) => v?.actif === true && f.visible !== false && Num
 // 05/12 : « pas en vente » (drop 0) = masqué, comme sur la boutique : ni page produit, ni plan du site.
 const proposee = (f) => Number(f.drop) > 0;
 const commandables = (f) => (f.couleurs || []).filter((c) => !(f.surDemande || []).includes(c.k));
-const marque = (f) => (f.cat === "equip" ? (f.equip?.marques || [])[0] || "Referee Tracker" : "Third Team");
-const propre = (f) => f.cat !== "equip";   // marque propre Third Team : référence maison (mpn), pas de code-barres
+// 06/12 : deux collections de vêtements. « tc » = Table Crew (officiels de table de marque, page /boutique/table-crew/) ; sinon Third Team.
+const tc = (f) => f.collection === "tc" && f.cat !== "equip";
+const marque = (f) => (f.cat === "equip" ? (f.equip?.marques || [])[0] || "Referee Tracker" : tc(f) ? "Table Crew" : "Third Team");
+const propre = (f) => f.cat !== "equip";   // marque propre (Third Team, Table Crew) : référence maison (mpn), pas de code-barres
 // Catégorie de la classification Google, d'après la désignation (numéros vérifiés le 03/12/2026 dans taxonomy-with-ids).
 const CATEGORIES = [[/sifflet|whistle|pack/i, "6730"], [/gourde|bidon|bottle/i, "3809"], [/sac à dos|backpack/i, "100"], [/sac|bag/i, "103"], [/chaussette|sock/i, "209"],
   [/\bcasquette\b|\bcap\b|\btrucker\b/i, "173"], [/short/i, "207"], [/veste|jacket|coupe-vent/i, "5598"], [/t-shirt|tee|polo|débardeur|sweat|hoodie|zip|haut/i, "212"]];
@@ -67,6 +69,7 @@ function description(f, en) {
 function titre(f, en) {
   const nom = T(f.nom, en), type = T(f.type, en);
   if (f.cat === "equip") return nom + (en ? " – " + type + " for basketball referees | Third Team" : " – " + type + " d'arbitre | Third Team");
+  if (tc(f)) return nom + (en ? " – " + type + " for basketball table officials | Table Crew" : " – " + type + " officiel de table de marque | Table Crew");
   return nom + (en ? " – " + type + " for basketball referees | Third Team" : " – " + type + " arbitre de basket | Third Team");
 }
 
@@ -109,7 +112,8 @@ function filAriane(f, en) {
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: en ? "Home" : "Accueil", item: SITE + (en ? "/en/" : "/") },
     { "@type": "ListItem", position: 2, name: en ? "Shop" : "Boutique", item: SITE + (en ? "/en/shop/" : "/boutique/") },
-    { "@type": "ListItem", position: 3, name: T(f.nom, en), item: urlProduit(f.id, en) }] };
+    ...(tc(f) ? [{ "@type": "ListItem", position: 3, name: "Table Crew", item: SITE + (en ? "/en/shop/table-crew/" : "/boutique/table-crew/") }] : []),
+    { "@type": "ListItem", position: tc(f) ? 4 : 3, name: T(f.nom, en), item: urlProduit(f.id, en) }] };
 }
 const ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>";
 
@@ -126,10 +130,10 @@ export function pageProduit(html, f, v, en) {
       bientot: "Coming soon", livr: "Made to order, shipped within 3 weeks · Relay point delivery in France · 14-day returns" }
     : { fil: "Boutique", couleurs: "Coloris", tailles: "Tailles", femme: "Modèle homme et femme", compo: "Composition", choisir: "Choisir ma taille et commander", voir: "Voir le produit",
       bientot: "Bientôt disponible", livr: "Fabriqué à la commande, expédié sous 3 semaines · Livraison en point relais partout en France · Retour sous 14 jours" };
-  const racine = en ? "/en/shop/" : "/boutique/";
+  const racine = (en ? "/en/shop/" : "/boutique/") + (tc(f) ? "table-crew/" : "");   // le fil d'Ariane ramène à la collection de la pièce
   const bloc = '<section class="bq-ssr" aria-labelledby="bq-ssr-t"><div class="wrap bq-ssr-g">' +
     '<div class="bq-ssr-i"><img src="' + esc(img.startsWith(SITE + "/") ? img.slice(SITE.length) : img) + '" alt="' + esc(nom + ", " + type + (cols[0] ? " " + T([cols[0].fr, cols[0].en], en).toLowerCase() : "")) + '" width="600" height="600" fetchpriority="high"></div>' +
-    '<div class="bq-ssr-t"><nav class="bq-ssr-fil" aria-label="' + (en ? "Breadcrumb" : "Fil d'Ariane") + '"><a href="' + racine + '">' + L.fil + "</a> › <span>" + esc(nom) + "</span></nav>" +
+    '<div class="bq-ssr-t"><nav class="bq-ssr-fil" aria-label="' + (en ? "Breadcrumb" : "Fil d'Ariane") + '"><a href="' + racine + '">' + (tc(f) ? "Table Crew" : L.fil) + "</a> › <span>" + esc(nom) + "</span></nav>" +
     '<h1 id="bq-ssr-t">' + esc(nom) + '</h1><p class="bq-ssr-type">' + esc(type) + "</p>" +
     '<p class="bq-ssr-prix">' + esc(prixTxt(f.prix, en)) + (vend ? "" : ' <span class="bq-ssr-bientot">' + L.bientot + "</span>") + "</p>" +
     (T(f.accroche, en) ? "<p>" + esc(T(f.accroche, en)) + "</p>" : "") + (pts.length ? "<ul>" + pts.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
@@ -145,7 +149,7 @@ export function pageProduit(html, f, v, en) {
   r(/<link rel="alternate" hreflang="fr" href="[^"]*">/, '<link rel="alternate" hreflang="fr" href="' + urlFr + '">');
   r(/<link rel="alternate" hreflang="en" href="[^"]*">/, '<link rel="alternate" hreflang="en" href="' + urlEn + '">');
   r(/<link rel="alternate" hreflang="x-default" href="[^"]*">/, '<link rel="alternate" hreflang="x-default" href="' + urlFr + '">');
-  r(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(nom + " | Third Team") + '">');
+  r(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(nom + " | " + (tc(f) ? "Table Crew" : "Third Team")) + '">');
   r(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(desc) + '">');
   r(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">');
   r(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + esc(img) + '">');
@@ -238,7 +242,8 @@ export async function routeBoutique(u, env, fetchFn) {
   if (!m[3]) return Response.redirect(SITE + "/" + m[1] + "/" + id + "/" + u.search, 301);
   const f = B ? B.fiches.find((x) => x.id === id) : null;
   if (B && (!f || !proposee(f))) return null;   // produit inconnu, masqué ou pas en vente : page 404 habituelle
-  const page = await env.ASSETS.fetch(new URL((en ? "/en/shop/" : "/boutique/") + "index.html", u));
+  // Une pièce Table Crew s'affiche dans la page Table Crew (son catalogue, sa couleur), les autres dans la page Third Team.
+  const page = await env.ASSETS.fetch(new URL((en ? "/en/shop/" : "/boutique/") + (f && tc(f) ? "table-crew/" : "") + "index.html", u));
   if (!page.ok) return null;
   let html = await page.text();
   // Base injoignable : la page boutique ouvre la fiche toute seule (catalogue de secours), mais n'est pas indexée sous cette adresse.

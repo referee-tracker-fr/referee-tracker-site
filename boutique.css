@@ -427,3 +427,28 @@ body:has(dialog[open]) .bq-ouvrir{display:none}
 }/* Bas de page : le pied commun du site (pied() de la charte) s'affiche tel quel ; ici, seulement deux réglages propres à la boutique. */
 body:has(#bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier flottant ne cache pas la dernière ligne */
 body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au bouton d'inscription fixe, absent de la boutique */
+
+/* ---------- Deux collections (06/12/2026) : Third Team (arbitres) et Table Crew (officiels de table de marque) ----------
+   Bascule en haut de page : boutique.js la montre dès que l'autre collection a un article en vente. */
+.bq-colls:not([hidden]){display:flex;justify-content:center;gap:8px;padding:96px 16px 0}
+.bq-colls a{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:160px;padding:11px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s}
+.bq-colls a b{font:italic 900 15px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;color:#fff}   /* noms de marque : italique et capitales (charte) */
+.bq-colls a span{font:600 12.5px/1 var(--font)}
+.bq-colls a:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.bq-colls a[aria-current]{border-color:var(--gold2);color:var(--gold2)}
+.bq-colls a[aria-current] b{color:var(--gold2)}
+.bq-colls:not([hidden])+.bq-hero{padding-top:36px}
+.bq-colls:not([hidden])+.bq-ssr{padding-top:32px}
+@media (max-width:760px){
+  .bq-colls:not([hidden]){padding-top:88px}
+  .bq-colls a{min-width:0;flex:1;padding:10px 12px}
+  .bq-colls:not([hidden])+.bq-hero{padding-top:28px}
+  .bq-colls:not([hidden])+.bq-ssr{padding-top:24px}
+}
+/* Table Crew : turquoise OTM Tracker (charte : une couleur par produit) pour le nom de marque, le titre et la bascule ; les boutons restent jaunes. */
+.bq[data-collection="tc"]{--tc:#22D3EE;--tc2:#7DE8F7}
+.bq[data-collection="tc"] .bq-marque{color:var(--tc)}
+.bq[data-collection="tc"] .grad{background:linear-gradient(92deg,var(--tc2),var(--tc) 55%,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bq[data-collection="tc"] .bq-hero::after{background:radial-gradient(closest-side,rgba(34,211,238,.16),transparent)}
+.bq[data-collection="tc"] .bq-colls a[aria-current]{border-color:var(--tc);color:var(--tc)}
+.bq[data-collection="tc"] .bq-colls a[aria-current] b{color:var(--tc)}

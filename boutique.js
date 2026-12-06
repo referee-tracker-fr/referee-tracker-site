@@ -332,6 +332,81 @@
     "serviette-courtside": { A: ["« THREE TEAMS ONE GAME » en bas de la serviette.", "“THREE TEAMS ONE GAME” at the bottom of the towel."], B: ["Graphisme Third Team aux lignes de terrain, en bas de la serviette.", "Third Team court-line graphic at the bottom of the towel."] },
     "chaussettes-court": { A: ["RT sur la face extérieure de chaque chaussette.", "RT on the outer side of each sock."], B: ["RT et « THIRD TEAM » sur la face extérieure.", "RT and “THIRD TEAM” on the outer side."] } };
 
+  /* ---------- Table Crew (06/12/2026) : la collection OTM Tracker, pour les officiels de table de marque ----------
+     PDF « Table-Crew-OTM-Tracker » : les 15 mêmes vêtements que Third Team (mêmes références fournisseur), avec les écritures de la table.
+     Tailles, matières, coupes, mesures, prix et mise en vente : repris de la pièce Third Team (base). Changent : le nom, les 2 designs
+     au choix (le pantalon n'en a qu'un) et les photos (img/boutique/tc/{id}_{coloris}_{design}_{vue}.jpg).
+     coll "tc" : l'article s'affiche sur la page Table Crew (/boutique/table-crew/), jamais sur la page Third Team, et inversement.
+     Le design A « Wave » du PDF est nommé « One Table One Team » : « Wave » est déjà un design Third Team (l'atelier ne doit pas les confondre). */
+  var TC_SRC = "/img/boutique/tc/";
+  var V_HAUT = [["face", "Face"], ["dos", "Dos"], ["profil", "Profil"], ["detail", "Détail du transfert"], ["porte-face", "Porté — face"], ["porte-dos", "Porté — dos"]];
+  function vBas(der) { return V_HAUT.slice(0, 5).concat([der]); }
+  var TC = [
+    { id: "tc-hoodie-arch", base: "hoodie-arch", v: V_HAUT,
+      d: { A: ["One Table One Team", "Devant : petit logo OTM Tracker au cœur. Dos : « ONE TABLE ONE TEAM » en grand.", "Front: small OTM Tracker logo on the chest. Back: large “ONE TABLE ONE TEAM”."],
+        B: ["Table Crew / Tableside Film", "Devant : « TABLE CREW » en grand. Dos : « TABLE CREW », dessin de la table de marque et « KEEP SCORE, KEEP TIME ».", "Front: large “TABLE CREW”. Back: “TABLE CREW”, a drawing of the scorer's table and “KEEP SCORE, KEEP TIME”."] } },
+    { id: "tc-crewneck-varsity", base: "crewneck-varsity", v: V_HAUT,
+      d: { A: ["One Table One Team", "Devant : « ONE TABLE ONE TEAM » en grand. Dos : « OTM TRACKER » sous la nuque.", "Front: large “ONE TABLE ONE TEAM”. Back: “OTM TRACKER” below the collar."],
+        B: ["Table Signature / Table Crew", "Devant : signature « Table Crew » et lignes de terrain. Dos : « TABLE CREW » en haut du dos.", "Front: “Table Crew” signature and court lines. Back: “TABLE CREW” across the upper back."] } },
+    { id: "tc-tee-oversize", base: "tee-whistle", n: ["Tee Table Crew oversize", "Table Crew oversize tee"], v: V_HAUT,
+      d: { A: ["Table Crew / Tableside Film", "Devant : « TABLE CREW » au cœur. Dos : « TABLE CREW », dessin de la table de marque et « KEEP SCORE, KEEP TIME ».", "Front: “TABLE CREW” on the chest. Back: “TABLE CREW”, a drawing of the scorer's table and “KEEP SCORE, KEEP TIME”."],
+        B: ["Every Second Counts", "Devant : logo OTM au cœur. Dos : « EVERY SECOND COUNTS » en grand, en lettres manuscrites.", "Front: OTM logo on the chest. Back: large hand-lettered “EVERY SECOND COUNTS”."] } },
+    { id: "tc-jogger-travel", base: "jogger-travel", v: vBas(["porte-profil-droit", "Porté — profil droit"]),
+      d: { A: ["OTM essentiel", "Logo OTM sur la cuisse.", "OTM logo on the thigh."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la cuisse.", "OTM logo and “TABLE CREW” on the thigh."] } },
+    { id: "tc-tee-everyday", base: "tee-everyday", v: V_HAUT,
+      d: { A: ["One Table One Team", "Devant : « ONE TABLE ONE TEAM » en grand. Dos : « OTM TRACKER » sous la nuque.", "Front: large “ONE TABLE ONE TEAM”. Back: “OTM TRACKER” below the collar."],
+        B: ["Table Signature", "Devant : petit logo OTM Tracker au cœur. Dos : signature « Table Crew » et lignes de terrain.", "Front: small OTM Tracker logo on the chest. Back: “Table Crew” signature and court lines."] } },
+    { id: "tc-polo-arrival", base: "polo-arrival", v: V_HAUT,
+      d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en haut du dos.", "Front: OTM Tracker logo on the chest. Back: “TABLE CREW” across the upper back."],
+        B: ["Signature OTM", "Devant : logo OTM et « TABLE CREW » au cœur. Dos : « OTM TRACKER » en haut du dos.", "Front: OTM logo and “TABLE CREW” on the chest. Back: “OTM TRACKER” across the upper back."] } },
+    { id: "tc-tee-long-sleeve", base: "tee-long-sleeve", v: V_HAUT,
+      acc: ["Les manches longues de l'échauffement et des salles fraîches. Léger, il sèche vite. Logo OTM Tracker au cœur, dos au choix.", "Long sleeves for warm-ups and cold gyms. Light and quick-drying. OTM Tracker logo on the chest, choice of back."],
+      pt4: ["Logo OTM Tracker au cœur, dos au choix parmi 2 designs", "OTM Tracker logo on the chest, back from 2 designs"],
+      d: { A: ["Tableside Film", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW », dessin de la table de marque et « KEEP SCORE, KEEP TIME ».", "Front: OTM Tracker logo on the chest. Back: “TABLE CREW”, a drawing of the scorer's table and “KEEP SCORE, KEEP TIME”."],
+        B: ["Track the Score", "Devant : logo OTM Tracker au cœur. Dos : « TRACK THE SCORE » en grand et « every point counts » au marqueur.", "Front: OTM Tracker logo on the chest. Back: large “TRACK THE SCORE” and “every point counts” in marker."] } },
+    { id: "tc-tee-session", base: "tee-session", v: V_HAUT,
+      d: { A: ["Track the Score", "Devant : petit logo OTM Tracker au cœur. Dos : « TRACK THE SCORE » en grand et « every point counts ».", "Front: small OTM Tracker logo on the chest. Back: large “TRACK THE SCORE” and “every point counts”."],
+        B: ["Table Crew / Table Signature", "Devant : « TABLE CREW » en grand. Dos : signature « Table Crew » et lignes de terrain.", "Front: large “TABLE CREW”. Back: “Table Crew” signature and court lines."] } },
+    { id: "tc-debardeur-game-ready", base: "debardeur-session", v: V_HAUT,
+      d: { A: ["Every Second Counts", "Devant : logo OTM au cœur. Dos : « EVERY SECOND COUNTS » en grand.", "Front: OTM logo on the chest. Back: large “EVERY SECOND COUNTS”."],
+        B: ["Table Crew / Table Signature", "Devant : « TABLE CREW » en grand. Dos : signature « Table Crew » et lignes de terrain.", "Front: large “TABLE CREW”. Back: “Table Crew” signature and court lines."] } },
+    { id: "tc-short-training", base: "short-session", v: vBas(["porte-trois-quarts-droit", "Porté — trois-quarts droit"]),
+      d: { A: ["OTM essentiel", "Logo OTM sur la cuisse.", "OTM logo on the thigh."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la cuisse.", "OTM logo and “TABLE CREW” on the thigh."] } },
+    { id: "tc-haut-warmup", base: "haut-warmup",
+      v: [["face", "Face"], ["detail-logo", "Détail du logo"], ["detail-zip", "Détail col et zip"], ["detail-matiere", "Détail polaire"], ["porte-face", "Porté — face"], ["porte-dos", "Porté — dos"]],
+      d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en grand.", "Front: OTM Tracker logo on the chest. Back: large “TABLE CREW”."],
+        B: ["Table Signature", "Devant : logo OTM au cœur. Dos : signature « Table Crew » et lignes de terrain.", "Front: OTM logo on the chest. Back: “Table Crew” signature and court lines."] } },
+    { id: "tc-pantalon-warmup", base: "pantalon-warmup", v: V_HAUT, d: null },   // un seul marquage : logo OTM sur la cuisse
+    { id: "tc-veste-run-shell", base: "veste-run-shell", v: V_HAUT,
+      d: { A: ["Table Crew", "Devant : logo OTM Tracker au cœur. Dos : « TABLE CREW » en grand.", "Front: OTM Tracker logo on the chest. Back: large “TABLE CREW”."],
+        B: ["Table Signature", "Devant : logo OTM au cœur. Dos : signature « Table Crew » et lignes de terrain.", "Front: OTM logo on the chest. Back: “Table Crew” signature and court lines."] } },
+    { id: "tc-serviette-bench", base: "serviette-courtside",
+      v: [["face", "Face"], ["dos", "Dos"], ["detail", "Détail du transfert"], ["detail-matiere", "Détail microfibre"], ["porte-face", "Porté — face"], ["porte-trois-quarts", "Porté — trois-quarts"]],
+      d: { A: ["One Table One Team", "« ONE TABLE ONE TEAM » en bas de la serviette.", "“ONE TABLE ONE TEAM” at the bottom of the towel."], B: ["Table Signature", "Signature « Table Crew » et lignes de terrain, en bas de la serviette.", "“Table Crew” signature and court lines at the bottom of the towel."] } },
+    { id: "tc-chaussettes", base: "chaussettes-court", n: ["Chaussettes OTM", "OTM socks"],
+      v: [["profil", "Profil"], ["paire", "La paire"], ["detail-logo", "Détail du logo"], ["detail-maille", "Détail de la maille"], ["porte-face", "Porté — face"], ["porte-trois-quarts-dos", "Porté — trois-quarts dos"]],
+      d: { A: ["OTM essentiel", "Logo OTM sur la face extérieure de chaque chaussette.", "OTM logo on the outer side of each sock."], B: ["OTM / Table Crew", "Logo OTM et « TABLE CREW » sur la face extérieure.", "OTM logo and “TABLE CREW” on the outer side."] } }];
+  TC.forEach(function (t) {
+    var b = PAR_ID[t.base], a = JSON.parse(JSON.stringify(b));
+    a.id = t.id; a.coll = "tc"; a.fr = [t.n ? t.n[0] : b.fr[0], t.acc ? t.acc[0] : b.fr[1]]; a.en = [t.n ? t.n[1] : b.en[0], t.acc ? t.acc[1] : b.en[1]];   // même nom que la pièce Third Team, sauf le tee oversize et les chaussettes
+    if (t.pt4) { a.pts[0][3] = t.pt4[0]; a.pts[1][3] = t.pt4[1]; }
+    A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = TYPE[t.base];
+    if (COUPES[t.base]) COUPES[a.id] = COUPES[t.base];
+    if (MES[t.base]) MES[a.id] = MES[t.base];
+    if (MESF[t.base]) MESF[a.id] = MESF[t.base];
+    if (t.d) {
+      VDESIGNS[a.id] = {}; VDESC[a.id] = {}; VGAL[a.id] = {};
+      Object.keys(t.d).forEach(function (k) { VDESIGNS[a.id][k] = t.d[k][0]; VDESC[a.id][k] = [t.d[k][1], t.d[k][2]]; });
+      a.couleurs.forEach(function (c) { VGAL[a.id][c] = {}; Object.keys(t.d).forEach(function (k) { VGAL[a.id][c][k] = t.v.map(function (x) { return [TC_SRC + a.id + "_" + c + "_" + k + "_" + x[0] + ".jpg", x[1]]; }); }); });
+    } else {
+      GAL[a.id] = {}; a.couleurs.forEach(function (c) { GAL[a.id][c] = t.v.map(function (x) { return [x[0], x[1], "tc/" + a.id + "_" + c + "_" + x[0]]; }); });
+    }
+  });
+  Object.assign(VUE_EN, { "Porté — profil droit": "Worn — right side", "Porté — trois-quarts droit": "Worn — right three-quarter", "Porté — trois-quarts": "Worn — three-quarter",
+    "Détail col et zip": "Collar and zip detail", "Détail polaire": "Fleece detail", "Détail microfibre": "Microfibre detail" });
+  var COLL_PAGE = page.dataset.collection === "tc" ? "tc" : "tt";   // collection de la page : Third Team (défaut) ou Table Crew
+  function collDe(a) { return a.coll === "tc" ? "tc" : "tt"; }
+
   /* ---------- Catalogue : fiches (même format que la table boutique_produits, gérée dans REFEREE ADMIN) ----------
      Les données écrites plus haut sont le catalogue de départ : elles deviennent des fiches (FICHES_LOCALES), qui servent
      d'import initial de la base et de secours si la base ne répond pas. Dès que la base renvoie ses fiches, ce sont elles
@@ -340,7 +415,7 @@
   function imagesLocales(a) {
     var out = {};
     a.couleurs.forEach(function (k) {
-      if (VGAL[a.id]) { if (VGAL[a.id][k]) { out[k] = {}; Object.keys(VGAL[a.id][k]).forEach(function (d) { out[k][d] = VGAL[a.id][k][d].map(function (v) { return [VSRC + v[0], v[1], VUE_EN[v[1]] || v[1]]; }); }); } }
+      if (VGAL[a.id]) { if (VGAL[a.id][k]) { out[k] = {}; Object.keys(VGAL[a.id][k]).forEach(function (d) { out[k][d] = VGAL[a.id][k][d].map(function (v) { return [(v[0].charAt(0) === "/" ? "" : VSRC) + v[0], v[1], VUE_EN[v[1]] || v[1]]; }); }); } }
       else if (GAL[a.id] && GAL[a.id][k]) out[k] = { _: GAL[a.id][k].map(function (v) { return [IMG + (v[2] || a.id + "_" + k + "_" + v[0]) + ".jpg", v[1], VUE_EN[v[1]] || v[1]]; }) };
     });
     return out;
@@ -354,6 +429,7 @@
         femme: COUPES[a.id] ? { tailles: COUPES[a.id].F.tailles, compo: COUPES[a.id].F.compo || null, mesures: MESF[a.id] || null } : null,
         mesures: MES[a.id] || null, images: imagesLocales(a), fabrique: a.cat !== "equip",
         equip: a.cat === "equip" ? { marques: a.marques || [], delai: a.delai || ["", ""], note: a.note || null, car: a.car || [] } : null };
+      if (a.coll) f.collection = a.coll;
       return JSON.parse(JSON.stringify(f));
     });
   }
@@ -366,7 +442,7 @@
       var acc = f.accroche || ["", ""], nomF = f.nom || [f.id, f.id];
       var a = { id: f.id, cat: f.cat, prix: f.prix, drop: f.drop, tailles: f.tailles && f.tailles.length ? f.tailles : null, couleurs: f.couleurs.map(function (c) { return c.k; }),
         compo: f.compo && f.compo[0] ? f.compo : null, fr: [nomF[0], acc[0] || ""], en: [nomF[1] || nomF[0], acc[1] || acc[0] || ""],
-        pts: f.points || [[], []], soin: f.soin && f.soin[0] ? f.soin : null, coupe: f.coupe || null, surDemande: f.surDemande || [] };
+        pts: f.points || [[], []], soin: f.soin && f.soin[0] ? f.soin : null, coupe: f.coupe || null, surDemande: f.surDemande || [], coll: f.collection === "tc" ? "tc" : "" };
       if (f.equip) { a.marques = f.equip.marques || []; a.car = f.equip.car || []; a.delai = f.equip.delai || ["", ""]; if (f.equip.note) a.note = f.equip.note; }
       A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = f.type || [a.fr[0], a.en[0]];
       if (f.femme && f.femme.tailles && f.femme.tailles.length) { COUPES[a.id] = { F: { tailles: f.femme.tailles, compo: f.femme.compo || null } }; if (f.femme.mesures) MESF[a.id] = f.femme.mesures; }
@@ -576,7 +652,7 @@
   function lignesServeur() { return P.map(function (l) { return { id: l.id, taille: l.taille, couleur: l.couleur, qte: l.qte, design: l.design || "", coupe: l.coupe || "" }; }); }
   function detailLigne(l) {
     var a = PAR_ID[l.id];
-    return [coul(l.couleur), l.design && VDESIGNS[l.id] ? (EN ? "design " : "design ") + VDESIGNS[l.id][l.design] : "", l.coupe && aCoupes(a) ? (EN ? coupeTxt(l.coupe).toLowerCase() + "'s fit" : "coupe " + coupeTxt(l.coupe).toLowerCase()) : "",
+    return [a && a.coll === "tc" ? "Table Crew" : "", coul(l.couleur), l.design && VDESIGNS[l.id] ? (EN ? "design " : "design ") + VDESIGNS[l.id][l.design] : "", l.coupe && aCoupes(a) ? (EN ? coupeTxt(l.coupe).toLowerCase() + "'s fit" : "coupe " + coupeTxt(l.coupe).toLowerCase()) : "",
       l.taille ? (EN ? "size " : "taille ") + l.taille : ""].filter(Boolean).join(" · ");
   }
 
@@ -621,8 +697,17 @@
   function dessinerGrille() {
     [["ext", "bq-ext"], ["sport", "bq-sport"], ["acc", "bq-acc"], ["equip", "bq-equip"]].forEach(function (z) {
       var zone = $(z[1]); if (!zone) return; zone.textContent = "";
-      A.filter(function (a) { return a.cat === z[0] && a.drop > 0; }).forEach(function (a) { zone.append(carte(a)); });   // pas en vente : pas montré
+      A.filter(function (a) { return a.cat === z[0] && a.drop > 0 && collDe(a) === COLL_PAGE; }).forEach(function (a) { zone.append(carte(a)); });   // pas en vente : pas montré
     });
+    // Bascule entre les deux collections : montrée dès que l'autre collection a un article en vente (Table Crew fermée : rien ne change ici).
+    var bc = $("bq-colls"); if (bc) bc.hidden = !A.some(function (a) { return a.drop > 0 && collDe(a) !== COLL_PAGE; });
+    // Page Table Crew quand la collection est masquée dans l'admin : pas de rayons vides, un mot d'attente à la place.
+    if (COLL_PAGE === "tc") {
+      var vide = !A.some(function (a) { return a.drop > 0 && collDe(a) === "tc"; }), mot = $("bq-tc-vide");
+      document.querySelectorAll(".bq-cats, .bq-sec").forEach(function (s) { s.hidden = vide; });
+      if (vide && !mot) { mot = el("p", "bq-etat", EN ? "The Table Crew collection is coming soon." : "La collection Table Crew arrive bientôt."); mot.id = "bq-tc-vide"; var ou = document.querySelector(".bq-cats"); if (ou) ou.before(mot); }
+      if (mot) mot.hidden = !vide;
+    }
     // Les sifflets à l'honneur en haut de page : les prix réels du catalogue
     var ps = $("bq-sifflets-prix"), pmin = A.filter(function (a) { return a.cat === "equip" && a.drop > 0; }).map(function (a) { return a.prix; }).sort(function (x, y) { return x - y; })[0];
     if (ps && pmin) ps.textContent = (EN ? "From " : "Dès ") + eur(pmin);
@@ -1032,7 +1117,8 @@
   function suggestions() {
     var dans = {}; P.forEach(function (l) { dans[l.id] = 1; });
     var px = function (a) { return prixDe(a, a.couleurs[0]); };
-    var dispo = A.filter(function (a) { return a.drop > 0 && !dans[a.id]; }).sort(function (x, y) { return px(x) - px(y); });
+    // Vêtements proposés : ceux de la collection de la page (pas de Third Team sur la page Table Crew, et inversement) ; sifflets : page Third Team.
+    var dispo = A.filter(function (a) { return a.drop > 0 && !dans[a.id] && (a.cat === "equip" ? COLL_PAGE === "tt" : collDe(a) === COLL_PAGE); }).sort(function (x, y) { return px(x) - px(y); });
     var cats = {}; P.forEach(function (l) { if (PAR_ID[l.id]) cats[PAR_ID[l.id].cat] = 1; });
     var out = [], libre = function (a) { return out.every(function (o) { return o.a !== a; }); };
     var sansCordon = P.some(function (l) { return l.id === "fox40-classic" || l.id === "sonik-blast"; }) && !P.some(function (l) { return /cordon|pack-/.test(l.id); });
