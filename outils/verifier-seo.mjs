@@ -249,11 +249,38 @@ export function regles(fichiers, existants) {
   return erreurs;
 }
 
+// ---------- Fiche de référencement publiée sur le site (/seo-etat.json), lue par l'admin ----------
+// Une ligne par page HTML : adresse, langue, titre, description, canonique, présence au plan du site, indexable, problèmes.
+export function etat(fichiers, existants, quand = new Date().toISOString().replace(/\.\d+Z$/, "Z")) {
+  const erreurs = regles(fichiers, existants);
+  const plan = fichiers.get("sitemap.xml") || "";
+  const locs = new Set([...plan.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]));
+  const pages = [];
+  for (const chemin of [...fichiers.keys()].filter((c) => c.endsWith(".html")).sort((a, b) => (adresse(a) < adresse(b) ? -1 : adresse(a) > adresse(b) ? 1 : 0))) {
+    const html = sansCommentaires(fichiers.get(chemin)), metas = balises(html, "meta"), liens = balises(html, "link");
+    const robots = metas.find((b) => (attr(b, "name") || "").toLowerCase() === "robots");
+    const indexable = !/noindex/i.test(robots ? attr(robots, "content") || "" : "") && !/(^|\/)404\.html$/.test(chemin);
+    const t = /<title>([\s\S]*?)<\/title>/i.exec(html), d = metas.find((b) => (attr(b, "name") || "").toLowerCase() === "description");
+    const can = liens.find((b) => (attr(b, "rel") || "").toLowerCase() === "canonical"), lang = /<html\b[^>]*\slang="([^"]+)"/i.exec(html);
+    const url = adresse(chemin);
+    pages.push({ url, langue: lang ? lang[1] : "", titre: t ? decoder(t[1]).trim() : "", description: d ? decoder(attr(d, "content") || "").trim() : "",
+      canonique: can ? attr(can, "href") || "" : "", dans_plan: locs.has(SITE + url), indexable, problemes: erreurs.filter((e) => e.page === chemin).map((e) => e.message) });
+  }
+  return { format: 1, controle: quand, site: SITE, resume: { pages: pages.filter((p) => p.indexable).length, problemes: erreurs.length }, pages,
+    problemes_site: erreurs.filter((e) => !e.page.endsWith(".html")).map((e) => `${e.page} : ${e.message}`) };
+}
+// Texte du fichier (même mise en forme partout, pour que le contrôle de fraîcheur compare à l'identique)
+export const texteEtat = (e) => JSON.stringify(e, null, 1) + "\n";
+
 // ---------- Lancement en ligne de commande (Node) ----------
+//   node outils/verifier-seo.mjs                          contrôle (échoue s'il y a un problème)
+//   node outils/verifier-seo.mjs --etat seo-etat.json     écrit la fiche de référencement
+//   node outils/verifier-seo.mjs --verifier-etat seo-etat.json   échoue si la fiche n'est plus à jour (la date du contrôle n'est pas comparée)
 if (typeof process !== "undefined" && /verifier-seo\.mjs$/.test((process.argv && process.argv[1]) || "")) {
-  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const { readdirSync, readFileSync, statSync, writeFileSync, existsSync } = await import("node:fs");
   const { join, relative, sep } = await import("node:path");
-  const racine = process.argv[2] || process.cwd();
+  const args = process.argv.slice(2), opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+  const racine = args.find((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--"))) || process.cwd();
   const ignorer = new Set([".git", ".github", ".claude", "node_modules", "graphify-out", "outils"]);
   const existants = new Set(), fichiers = new Map();
   (function parcourir(d) {
@@ -264,6 +291,14 @@ if (typeof process !== "undefined" && /verifier-seo\.mjs$/.test((process.argv &&
       else { existants.add(r); if (r.endsWith(".html") || r.endsWith(".css") || r === "sitemap.xml") fichiers.set(r, readFileSync(p, "utf8")); }
     }
   })(racine);
+  if (opt("--etat")) { const e = etat(fichiers, existants); writeFileSync(join(racine, opt("--etat")), texteEtat(e)); console.log(`Fiche de référencement écrite : ${e.resume.pages} pages, ${e.resume.problemes} problème(s).`); process.exit(0); }
+  if (opt("--verifier-etat")) {
+    const f = join(racine, opt("--verifier-etat"));
+    if (!existsSync(f)) { console.log(`Fiche de référencement absente : ${opt("--verifier-etat")}`); process.exit(1); }
+    const publie = JSON.parse(readFileSync(f, "utf8")), attendu = etat(fichiers, existants, publie.controle);
+    if (texteEtat(publie) !== texteEtat(attendu)) { console.log(`Fiche de référencement plus à jour : la refaire (node outils/verifier-seo.mjs --etat ${opt("--verifier-etat")}).`); process.exit(1); }
+    console.log("Fiche de référencement à jour."); process.exit(0);
+  }
   const erreurs = regles(fichiers, existants);
   const publiques = [...fichiers.keys()].filter((k) => k.endsWith(".html")).length;
   if (!erreurs.length) { console.log(`Référencement : OK (${publiques} pages HTML vérifiées).`); process.exit(0); }
