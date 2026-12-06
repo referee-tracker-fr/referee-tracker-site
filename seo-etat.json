@@ -1,9 +1,9 @@
 {
  "format": 1,
- "controle": "2026-12-06T10:32:05Z",
+ "controle": "2026-12-06T10:32:44Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 52,
+  "pages": 54,
   "problemes": 0
  },
  "pages": [
@@ -368,6 +368,16 @@
    "problemes": []
   },
   {
+   "url": "/en/otm/",
+   "langue": "en",
+   "titre": "OTM Tracker: the tracking app for table officials",
+   "description": "OTM Tracker, the tracking app for basketball table officials: appointments, your role at the table, match fees, mileage and payments in one place.",
+   "canonique": "https://www.referee-tracker.fr/en/otm/",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/en/pricing.html",
    "langue": "en",
    "titre": "Referee Tracker pricing: monthly or per season",
@@ -565,6 +575,16 @@
    "canonique": "https://www.referee-tracker.fr/mon-compte.html",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/otm/",
+   "langue": "fr",
+   "titre": "OTM Tracker : l'app de suivi des officiels de table",
+   "description": "OTM Tracker, l'application de suivi des officiels de table de basket : convocations, rôle à la table, indemnités, kilomètres et paiements au même endroit.",
+   "canonique": "https://www.referee-tracker.fr/otm/",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
