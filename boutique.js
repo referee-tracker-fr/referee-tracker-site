@@ -284,13 +284,17 @@
     gris: ["#A4A7AB", "Gris chiné", "Heather grey"], graphite: ["#45484D", "Graphite", "Graphite"], inox: ["#C8CBD0", "Inox", "Steel"] };
   function coul(k) { return COUL[k][EN ? 2 : 1]; }
   // Galerie : pour chaque article et chaque coloris, les vues livrées (fichier img/boutique/{article}_{coloris}_{vue}.jpg, intitulé).
-  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"ivoire":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"jogger-travel":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-everyday":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]],"blanc":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"debardeur-session":{"navy":[["face","Face"],["profil","Profil"]],"noir":[["face","Face"],["profil","Profil"]]},"short-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"haut-warmup":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-zip","Détail du zip"]]},"pantalon-warmup":{"noir":[["face","Face"],["detail-cuisse","Détail de la cuisse"],["dos","Dos"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"sac-matchday":{"noir":[["trois-quarts","Trois-quarts"],["detail-logo","Détail du logo"],["detail-rangement","Détail du rangement"]]},"sac-a-dos":{"noir":[["trois-quarts","Trois-quarts"],["detail-face","Détail de la face"],["detail-logo","Détail du logo"]]},"casquette-rt":{"navy":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]],"noir":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]]},"serviette-courtside":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["dos","Dos"]]},"chaussettes-court":{"navy":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"noir":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"blanc":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]]},"gourde-rt":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-bouchon","Détail du bouchon"]]},"gourde-inox":{"inox":[["face","Face"],["detail-gravure","Détail de la gravure"]]},"fox40-classic":{"noir":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]],"bleu":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]],"rose":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["trois-quarts","Trois-quarts"]],"grisclair":[["profil","Profil"],["trois-quarts","Trois-quarts"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"cordon-breakaway":{"noir":[["ensemble","Le cordon"],["monte","Monté sur un sifflet (sifflet non fourni)"]]},"mini-cordon":{"noir":[["ensemble","Le mini cordon"]]},"pack-match":{"noir":[["contenu","Le contenu du pack","pack-match_noir_contenu"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_noir_trois-quarts"]],"grisclair":[["contenu","Le contenu du pack","pack-match_grisclair_contenu"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-maillot":{"noir":[["contenu","Le contenu du pack","pack-maillot_noir_contenu"],["cordon","Cordon","mini-cordon_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_noir_trois-quarts"]],"grisclair":[["contenu","Le contenu du pack","pack-maillot_grisclair_contenu"],["cordon","Cordon","mini-cordon_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-pts":{"noir":[["contenu","Le sifflet du pack","pack-pts_noir_contenu"],["trois-quarts","Trois-quarts","dolfin-b_noir_trois-quarts"],["profil","Profil","dolfin-b_noir_profil"]],"grisclair":[["contenu","Le sifflet du pack","pack-pts_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]}};
+  var GAL = {"hoodie-arch":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"crewneck-varsity":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-whistle":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"ivoire":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"jogger-travel":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"gris":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-everyday":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-long-sleeve":{"navy":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]],"blanc":[["face","Face"],["dos-motif-03","Dos motif 03"],["dos-motif-05","Dos motif 05"]]},"polo-arrival":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"tee-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"blanc":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"debardeur-session":{"navy":[["face","Face"],["profil","Profil"]],"noir":[["face","Face"],["profil","Profil"]]},"short-session":{"navy":[["face","Face"],["dos","Dos"],["profil","Profil"]],"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"haut-warmup":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-zip","Détail du zip"]]},"pantalon-warmup":{"noir":[["face","Face"],["detail-cuisse","Détail de la cuisse"],["dos","Dos"]]},"veste-run-shell":{"noir":[["face","Face"],["dos","Dos"],["profil","Profil"]]},"sac-matchday":{"noir":[["trois-quarts","Trois-quarts"],["detail-logo","Détail du logo"],["detail-rangement","Détail du rangement"]]},"sac-a-dos":{"noir":[["trois-quarts","Trois-quarts"],["detail-face","Détail de la face"],["detail-logo","Détail du logo"]]},"casquette-rt":{"navy":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]],"noir":[["face","Face"],["trois-quarts","Trois-quarts"],["dos","Dos"]]},"serviette-courtside":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["dos","Dos"]]},"chaussettes-court":{"navy":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"noir":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]],"blanc":[["paire","La paire"],["detail-logo","Détail du logo"],["profil","Profil"]]},"gourde-rt":{"noir":[["face","Face"],["detail-logo","Détail du logo"],["detail-bouchon","Détail du bouchon"]]},"gourde-inox":{"inox":[["face","Face"],["detail-gravure","Détail de la gravure"]]},"fox40-classic":{"noir":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]],"bleu":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]],"rose":[["logo-rt","Avec le logo RT"],["trois-quarts","Trois-quarts"],["dessus","Dessus"]]},"sonik-blast":{"noir":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"bleu":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]],"rose":[["trois-quarts","Trois-quarts"],["profil","Profil"],["dessus","Dessus"]]},"dolfin-b":{"noir":[["trois-quarts","Trois-quarts"],["arriere","Vue arrière"],["profil","Profil"],["cordon","Avec son cordon"]],"grisclair":[["trois-quarts","Trois-quarts"],["profil","Profil"],["cordon","Avec son cordon"]]},"blazza":{"noir":[["trois-quarts","Trois-quarts"],["dessus","Dessus"],["cordon","Avec son cordon"]]},"cordon-breakaway":{"noir":[["ensemble","Le cordon"],["monte","Monté sur un sifflet (sifflet non fourni)"]]},"mini-cordon":{"noir":[["ensemble","Le mini cordon"]]},"pack-match":{"noir":[["contenu","Le contenu du pack","pack-match_noir_contenu"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_noir_trois-quarts"]],"grisclair":[["contenu","Le contenu du pack","pack-match_grisclair_contenu"],["cordon","Cordon","cordon-breakaway_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-maillot":{"noir":[["contenu","Le contenu du pack","pack-maillot_noir_contenu"],["cordon","Cordon","mini-cordon_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_noir_trois-quarts"]],"grisclair":[["contenu","Le contenu du pack","pack-maillot_grisclair_contenu"],["cordon","Cordon","mini-cordon_noir_ensemble"],["sifflet","Le sifflet Dolfin B","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]},"pack-pts":{"noir":[["contenu","Le sifflet du pack","pack-pts_noir_contenu"],["trois-quarts","Trois-quarts","dolfin-b_noir_trois-quarts"],["profil","Profil","dolfin-b_noir_profil"]],"grisclair":[["contenu","Le sifflet du pack","pack-pts_grisclair_contenu"],["trois-quarts","Trois-quarts","dolfin-b_grisclair_trois-quarts"],["profil","Profil","dolfin-b_grisclair_profil"]]}};
   var VUE_EN = { "Face": "Front", "Dos": "Back", "Trois-quarts": "Three-quarter", "Porté": "Worn", "Porté de dos": "Worn, back", "Détail du marquage": "Print detail",
     "Pliée de face": "Folded", "Déployée": "Unfolded", "Détail de la bande": "Band detail", "Paire de face": "Pair, front", "Arrière et talons": "Back and heels",
     "Détail de la tige": "Leg detail", "Portées aux chevilles": "Worn", "Bouchon ouvert": "Cap open", "Profil": "Side", "Dessus": "Top", "Emballage": "Packaging", "Avec son cordon": "With its lanyard", "Cordon": "Lanyard", "Détail du logo": "Logo detail",
     "Ensemble": "Full view", "Monté sur un sifflet": "Fitted on a whistle", "Attache au col": "Collar clip", "Attache au sifflet": "Whistle clip", "Trois-quarts, logo RT": "Three-quarter, RT logo", "Le contenu du pack": "What is in the pack", "Le sifflet du pack": "The whistle in the pack", "Profil, logo RT": "Side, RT logo",
     "Dos motif 03": "Back, print 03", "Dos motif 05": "Back, print 05", "Détail du zip": "Zip detail", "Détail de la cuisse": "Thigh detail", "Détail du rangement": "Storage detail", "Détail de la face": "Front detail", "La paire": "The pair", "Portées": "Worn", "Portée": "Worn", "Détail du bouchon": "Cap detail", "Détail de la gravure": "Engraving detail",
     "Détail du transfert": "Transfer detail", "Détail de la maille": "Knit detail", "Porté — face": "Worn — front", "Porté — dos": "Worn — back", "Porté — trois-quarts dos": "Worn — back three-quarter" };
+  VUE_EN["Vue arrière"] = "Rear view"; VUE_EN["Le cordon"] = "The lanyard"; VUE_EN["Le mini cordon"] = "The mini lanyard"; VUE_EN["Monté sur un sifflet (sifflet non fourni)"] = "Fitted on a whistle (whistle not included)";
+  // Rotation de la fiche : pièces dont la vue de profil est unie, donc reprise en miroir pour l'autre côté. Pas les chaussettes ni le
+  // pantalon warm-up (marquage sur le côté : en miroir il serait à l'envers) ; une pièce inconnue tourne sur 3 vues, sans miroir.
+  var MIROIR = /^(tc-)?(hoodie|crewneck|tee|polo|veste|haut|debardeur|short|jogger)-/;
   // Variations : 2 designs au choix par pièce (ZIP du 02/12), Long Sleeve en 3 designs (PDF). Images dans img/boutique/v/.
   var VSRC = "/img/boutique/v/";
   var VDESIGNS = {"debardeur-session":{"A":"Make the Call","B":"Third Team / Signals"},"crewneck-varsity":{"A":"Wave","B":"Signals / Third Team"},"hoodie-arch":{"A":"Wave","B":"Third Team / Courtside Film"},"tee-whistle":{"A":"Third Team / Courtside Film","B":"Make the Call"},"tee-everyday":{"A":"Wave","B":"Signals"},"short-session":{"A":"Third Team","B":"Signals"},"polo-arrival":{"A":"Third Team","B":"Signature RT"},"veste-run-shell":{"A":"Third Team","B":"Signals"},"serviette-courtside":{"A":"Wave","B":"Signals"},"haut-warmup":{"A":"Third Team","B":"Signals"},"tee-session":{"A":"Read the Play","B":"Third Team / Signals"},"pantalon-warmup":{"A":"Third Team","B":"Make the Call"},"jogger-travel":{"A":"Third Team","B":"Signals"},"chaussettes-court":{"A":"RT essentiel","B":"RT / Third Team"}};
@@ -736,12 +740,88 @@
     // Taille présélectionnée par l'adresse (?size=M, liens Google Shopping) ; une taille du seul modèle femme bascule sur la coupe femme.
     if (taille) { if (taillesDe(a, E.k).indexOf(taille) >= 0) E.t = taille; else if (aCoupes(a) && taillesDe(a, "F").indexOf(taille) >= 0) { E.k = "F"; E.t = taille; } }
     var bloque = a.drop === 0;
-    // galerie : la pièce sur sa vitrine claire, vignettes dessous
-    var gal = el("div", "bq-galerie"), scene = el("div", "bq-scene"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
-    im.width = 600; im.height = 600; scene.append(im); gal.append(scene, mini, note);
+    // Galerie (10/12, Clément : « améliorer le design de la fiche », « faire tourner à 360 ») : la vitrine claire occupe toute la moitié
+    // gauche, vignettes en colonne, intitulé de la vue écrit sur la photo (« sifflet non fourni » se lit enfin), flèches, zoom au clic.
+    // Rotation sans rien charger de plus : les vues face, profil et dos déjà affichées en vignettes s'enchaînent avec une bascule
+    // (le profil est repris en miroir pour le 4e quart de tour, sauf sur les pièces marquées sur le côté).
+    var gal = el("div", "bq-galerie"), scene = el("div", "bq-scene"), plateau = el("div", "bq-plateau"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
+    im.width = 600; im.height = 600; im.draggable = false; plateau.append(im);
+    var legende = el("p", "bq-legende"), prec = el("button", "bq-fl bq-fl-p"), suiv = el("button", "bq-fl bq-fl-s"), btnTour = el("button", "bq-tour");
+    prec.type = suiv.type = btnTour.type = "button"; legende.setAttribute("aria-live", "polite");
+    prec.setAttribute("aria-label", EN ? "Previous view" : "Vue précédente"); suiv.setAttribute("aria-label", EN ? "Next view" : "Vue suivante");
+    scene.append(plateau, prec, suiv, legende, btnTour); gal.append(scene, mini, note);
     gal.classList.toggle("equip", a.cat === "equip");
+    var G = { v: [], seq: [], pos: 0, tour: 0, occupe: false, zoom: false, file: null };
+    var REDUIT = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+    // La suite des vues : d'abord le tour de la pièce (face, trois-quarts, profil, dos, profil en miroir), puis les autres vues (détail, porté).
+    function sequence(V4) {
+      var par = {}, t = []; V4.forEach(function (v, i) { if (par[v.a] == null) par[v.a] = i; });
+      if (a.cat !== "equip" && par.Face != null && par.Dos != null) {
+        t.push({ i: par.Face, t: 1 });
+        if (par["Trois-quarts"] != null) t.push({ i: par["Trois-quarts"], t: 1 });
+        if (par.Profil != null) t.push({ i: par.Profil, t: 1 });
+        t.push({ i: par.Dos, t: 1 });
+        if (par.Profil != null && MIROIR.test(a.id)) t.push({ i: par.Profil, t: 1, m: 1 });
+      }
+      var pris = {}; t.forEach(function (c) { pris[c.i] = 1; }); G.tour = t.length;
+      return t.concat(V4.map(function (v, i) { return { i: i }; }).filter(function (c) { return !pris[c.i]; }));
+    }
+    function poser(k) {   // affiche la vue k de la suite, sans animation
+      var c = G.seq[k]; G.pos = k; if (!c) { im.src = SANS_PHOTO; im.alt = nom(a); legende.hidden = true; return; }
+      var v = G.v[c.i]; im.src = v.src; im.alt = nom(a) + ", " + coul(E.c) + " : " + v.t; im.classList.toggle("miroir", !!c.m);
+      // « Monté sur un sifflet (sifflet non fourni) » : la précision entre parenthèses ressort dans sa propre pastille
+      var pr = /^(.*?)\s*\((.+)\)$/.exec(v.t); legende.textContent = pr ? pr[1] : v.t; legende.hidden = false;
+      if (pr) legende.append(el("b", null, pr[2].charAt(0).toUpperCase() + pr[2].slice(1)));
+      mini.querySelectorAll("button").forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === c.r)); });
+    }
+    function dezoomer() { if (!G.zoom) return; G.zoom = false; plateau.style.transform = ""; scene.classList.remove("zoom"); }
+    function origineZoom(e) { var r = scene.getBoundingClientRect(); plateau.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + "% " + ((e.clientY - r.top) / r.height * 100) + "%"; }
+    function zoomer(e) {
+      if (G.occupe) return; if (G.zoom) { dezoomer(); return; }
+      G.zoom = true; origineZoom(e); plateau.style.transition = REDUIT ? "none" : "transform .2s ease-out"; plateau.style.transform = "scale(2.2)"; scene.classList.add("zoom");
+    }
+    function aller(k, sens) {   // sens : 1 = vers la suite (la pièce tourne vers la gauche), -1 = retour
+      var n = G.seq.length; if (G.occupe || n < 2) return; k = ((k % n) + n) % n; if (k === G.pos) return;
+      dezoomer(); plateau.style.transformOrigin = "";
+      var tourne = G.seq[G.pos].t && G.seq[k].t, quart = function (s) { return "perspective(1100px) rotateY(" + (s * 88) + "deg)"; };
+      if (REDUIT) { poser(k); var f0 = G.file; G.file = null; if (f0) f0(); return; }
+      G.occupe = true;
+      plateau.style.transition = "transform .15s ease-in, opacity .15s ease-in";
+      if (tourne) plateau.style.transform = quart(-sens); else plateau.style.opacity = "0";
+      setTimeout(function () {
+        poser(k);
+        plateau.style.transition = "none"; if (tourne) plateau.style.transform = quart(sens);
+        void plateau.offsetWidth;
+        plateau.style.transition = "transform .18s ease-out, opacity .18s ease-out"; plateau.style.transform = ""; plateau.style.opacity = "";
+        setTimeout(function () { G.occupe = false; var f = G.file; G.file = null; if (f) f(); }, 190);
+      }, 150);
+    }
+    prec.addEventListener("click", function () { aller(G.pos - 1, -1); });
+    suiv.addEventListener("click", function () { aller(G.pos + 1, 1); });
+    function pasTour() { aller(G.seq[G.pos] && G.seq[G.pos].t ? (G.pos + 1) % G.tour : 0, 1); }
+    btnTour.addEventListener("click", function () {   // un tour complet, quart de tour par quart de tour
+      if (G.occupe || G.tour < 2) return;
+      var reste = REDUIT || G.tour === 2 ? 1 : G.tour;
+      G.file = function suite() { if (--reste > 0) { G.file = suite; pasTour(); } }; pasTour();
+    });
+    // glisser sur la photo (souris ou doigt) : on passe d'une vue à l'autre tous les 56 px ; un clic sans bouger zoome (souris)
+    var D = null;
+    scene.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; D = { x: e.clientX, x0: e.clientX, bouge: false, souris: e.pointerType === "mouse" }; });
+    scene.addEventListener("pointermove", function (e) {
+      if (G.zoom) { origineZoom(e); return; }
+      if (!D) return; var dx = e.clientX - D.x;
+      if (Math.abs(e.clientX - D.x0) > 8) D.bouge = true;
+      if (Math.abs(dx) >= 56) { D.x = e.clientX; G.file = null; aller(G.pos + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    });
+    scene.addEventListener("pointerup", function (e) { var d = D; D = null; if (d && !d.bouge && d.souris && e.button === 0) zoomer(e); });
+    scene.addEventListener("pointercancel", function () { D = null; });
+    scene.addEventListener("pointerleave", function () { D = null; dezoomer(); });
+    gal.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); aller(G.pos + 1, 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); aller(G.pos - 1, -1); }
+    });
     var c = el("div", "bq-fiche-c");
-    c.append(el("p", "bq-fiche-type", type(a)), el("h2", "bq-fiche-nom", nom(a)));
+    var etq = el("p", "bq-fiche-type"); if (a.cat !== "equip") etq.append(el("b", null, a.coll === "tc" ? "Table Crew" : "Third Team"), " "); etq.append(type(a));
+    c.append(etq, el("h2", "bq-fiche-nom", nom(a)));
     var px = el("p", "bq-fiche-prix", eur(prixDe(a, E.c))); c.append(px, el("p", "bq-accroche", (EN ? a.en : a.fr)[1]));
     var ligneDon = el("p", "bq-don"); ligneDon.hidden = true; c.append(ligneDon);
     // coloris
@@ -859,6 +939,21 @@
       var cordon = /cordon/.test(a.id);   // un cordon seul n'est pas concerné par l'exception d'hygiène des sifflets
       c.append(pli(T.livraisonRetours, [a.delai[EN ? 1 : 0], cordon ? (EN ? "14 days to withdraw after delivery. 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception. Garantie légale de conformité de 2 ans.") : EN ? "14 days to withdraw after delivery, if the whistle's sealed bag has not been opened (hygiene). 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception, si le sachet scellé du sifflet n'a pas été ouvert (hygiène). Garantie légale de conformité de 2 ans."]));
     } else c.append(pli(T.livraisonRetours, [T.livTxt(V.expedition && enVente(a) ? date(V.expedition) : "")]));
+    // « Va bien avec » : 3 pièces en vente de la même page (même rayon d'abord, autre désignation), en images, un clic ouvre leur fiche.
+    var memePage = function (x) { return x !== a && x.drop > 0 && (x.cat === "equip" ? COLL_PAGE === "tt" && a.cat === "equip" : a.cat !== "equip" && collDe(x) === collDe(a)); };
+    var autres = A.filter(memePage).sort(function (x, y) {
+      var rg = function (o) { return (o.cat === a.cat ? 0 : 3) + (TYPE[o.id][0] === TYPE[a.id][0] ? 1 : 0) + (/^pack-/.test(o.id) ? 1 : 0); };   // les packs (qui contiennent déjà un sifflet) passent après
+      return rg(x) - rg(y);
+    }).slice(0, 3);
+    if (autres.length) {
+      var aussi = el("div", "bq-aussi"), la = el("div", "bq-aussi-l"); aussi.append(el("h3", null, EN ? "Goes well with" : "Va bien avec"), la);
+      autres.forEach(function (x) {
+        var bx = el("button"), sw = el("span", "bq-vign"), ix = el("img"); bx.type = "button"; ix.src = image(x, null, premierDesign(x)); ix.alt = ""; ix.width = 160; ix.height = 160; ix.loading = "lazy"; sw.append(ix);
+        bx.append(sw, el("b", null, nom(x)), el("span", "bq-aussi-p", eur(prixDe(x, x.couleurs[0])))); bx.addEventListener("click", function () { ouvrirFiche(x.id); });
+        la.append(bx);
+      });
+      c.append(aussi);
+    }
     // Une seule ligne de mentions en bas : origine des images (IA signalée), puis sécurité des produits (UE 2023/988, art. 19) :
     // qui répond du produit, avec adresses postale et électronique, et sa référence. Vêtements : personnalisés et vendus par
     // Referee Tracker (le vendeur, EI) ; sifflets : marque du fabricant, revendus par Referee Tracker.
@@ -868,15 +963,23 @@
       : (EN ? "AI-generated images (people included), print simulated: not contractual. Customised and sold by " : "Visuels générés par IA (personnes comprises), marquage simulé : non contractuels. Personnalisé et vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."));
     // rendu : tout ce qui dépend du coloris, du design et de la coupe
     function rendre() {
-      var V4 = vues(a, E.c, E.d), m = montre(a, E.c);
-      function vue(v) { im.src = v.src; im.alt = nom(a) + ", " + coul(E.c) + " : " + v.t; }
-      vue(V4[0]); mini.textContent = "";
-      V4.forEach(function (v, i) {
-        var bb = el("button", "bq-vue"); bb.type = "button"; bb.setAttribute("aria-label", v.t); bb.setAttribute("aria-pressed", String(i === 0));
+      var V4 = vues(a, E.c, E.d), m = montre(a, E.c), avant = G.seq[G.pos];
+      G.v = V4; G.seq = sequence(V4); G.occupe = false; G.file = null; dezoomer(); plateau.style.cssText = ""; mini.textContent = "";
+      var rang = 0, parVue = {};
+      G.seq.forEach(function (c) {   // une vignette par vue, dans l'ordre de la suite (le profil en miroir n'a pas la sienne)
+        if (c.m) { c.r = parVue[c.i]; return; }
+        c.r = parVue[c.i] = rang++; var v = V4[c.i];
+        var bb = el("button", "bq-vue"); bb.type = "button"; bb.setAttribute("aria-label", v.t); bb.title = v.t;
         var t = el("img"); t.src = v.src; t.alt = ""; t.width = 72; t.height = 72; bb.append(t);   // pas de « lazy » : dans la fenêtre, les vignettes restaient blanches un moment
-        bb.addEventListener("click", function () { vue(v); mini.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === bb)); }); });
+        bb.addEventListener("click", function () { aller(G.seq.indexOf(c), 1); });
         mini.append(bb);
       });
+      // on garde la vue regardée quand on change de coloris ou de design (ex. le dos), sinon retour à la première
+      var garde = avant ? G.seq.map(function (c) { return c.i + "|" + (c.m || 0); }).indexOf(avant.i + "|" + (avant.m || 0)) : 0;
+      poser(garde > 0 ? garde : 0);
+      mini.hidden = rang < 2; prec.hidden = suiv.hidden = rang < 2;
+      btnTour.hidden = G.tour < 2; btnTour.textContent = G.tour > 2 ? (EN ? "Spin" : "Faire tourner") : (EN ? "Turn over" : "Retourner");
+      scene.classList.toggle("tour", G.tour >= 2);
       var msgs = [];
       if (m !== E.c) msgs.push(EN ? "Image shown in " + coul(m) + ": the " + coul(E.c) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(E.c).toLowerCase() + " arrive bientôt.");
       if (E.k === "F") msgs.push(T.photoHomme);
@@ -898,7 +1001,8 @@
     }
     z.append(gal, c);
     dessinerTailles(); rendre();
-    fiche.showModal(); z.scrollTop = 0; fiche.scrollTop = 0;
+    if (!fiche.open) fiche.showModal();   // « Va bien avec » ouvre une autre fiche dans la même fenêtre
+    z.scrollTop = 0; fiche.scrollTop = 0; c.scrollTop = 0;
   }
   // Lien partageable. En ligne (www) : l'adresse propre du produit, /boutique/hoodie-arch/?color=noir, servie par le worker
   // avec une page complète pour Google ; ailleurs (essais en local, secours GitHub Pages) : ?article=hoodie-arch&color=noir.

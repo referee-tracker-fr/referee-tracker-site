@@ -102,18 +102,46 @@
 .bq .btn-gold:disabled,.bq-dlg .btn-gold:disabled{background:#1C2A4A;color:var(--muet);box-shadow:none;cursor:not-allowed;transform:none}
 
 /* fiche article */
-.bq-fiche{display:grid;grid-template-columns:1.12fr 1fr}
-.bq-galerie{display:flex;flex-direction:column;gap:10px;padding:18px;position:sticky;top:0;align-self:start}
-.bq-scene{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;overflow:hidden}
-.bq-fiche-img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
-.bq-vues{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.bq-vue{padding:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;cursor:pointer;aspect-ratio:1;overflow:hidden;transition:box-shadow .2s}
-.bq-vue img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.bq-vue[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2)}
-.bq-note-c{margin:0;padding:9px 12px;border-radius:10px;font-size:.84rem;line-height:1.5;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+/* 10/12 : la vitrine claire occupe toute la moitié gauche de la fenêtre (bord à bord), les vignettes sont en colonne sur la vitrine,
+   l'intitulé de la vue est écrit sur la photo, et la colonne de droite défile seule : la pièce reste sous les yeux pendant qu'on choisit.
+   Sur la vitrine blanche, tout ce qui se touche est en marine (l'or ne se lit pas sur du blanc). */
+.bq-fiche{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.bq-galerie{--encre:#0A1F44;--filet:#DCE2EE;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"vues scene" "note note";background:var(--vitrine);color:var(--encre);min-width:0;min-height:0}
+.bq-galerie :focus-visible{outline:3px solid var(--encre);outline-offset:2px}
+.bq-scene{grid-area:scene;position:relative;display:grid;place-items:center;overflow:hidden;min-height:0;cursor:zoom-in;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bq-scene.zoom{cursor:zoom-out}
+.bq-plateau{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.bq-fiche-img{width:88%;height:88%;object-fit:contain;pointer-events:none}
+.bq-fiche-img.miroir{transform:scaleX(-1)}
+.bq-vues{grid-area:vues;display:flex;flex-direction:column;gap:8px;padding:18px 0 18px 18px;overflow-y:auto;scrollbar-width:none}
+.bq-vues::-webkit-scrollbar{display:none}
+.bq-vues[hidden]{display:none}
+.bq-vue{flex:none;width:64px;height:64px;padding:0;border:1px solid var(--filet);border-radius:12px;cursor:pointer;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.bq-vue img{display:block;width:100%;height:100%;object-fit:contain}
+.bq-vue:hover{border-color:#9AA6BF}
+.bq-vue[aria-pressed="true"]{border-color:var(--encre);box-shadow:0 0 0 1.5px var(--encre)}
+.bq-legende{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);margin:0;padding:7px 13px;border-radius:999px;background:#EEF1F7;color:var(--encre);font-size:.8rem;font-weight:600;line-height:1.3;pointer-events:none}
+.bq-legende b{display:inline-block;margin:-2px -7px -2px 8px;padding:3px 10px;border-radius:999px;background:var(--encre);color:#fff;font-weight:600}
+.bq-scene.tour .bq-legende{max-width:calc(100% - 196px)}
+.bq-legende[hidden],.bq-tour[hidden],.bq-fl[hidden]{display:none}
+.bq-tour{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;border:0;border-radius:999px;background:var(--encre);color:#fff;font:600 .82rem/1.2 var(--font);cursor:pointer;transition:background .15s}
+.bq-tour:hover{background:#16306A}
+.bq-tour::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.bq-fl{position:absolute;top:50%;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;padding:0;border:1px solid var(--filet);border-radius:999px;background:#fff;color:var(--encre);cursor:pointer;box-shadow:0 4px 14px rgba(10,31,68,.12);opacity:0;transition:opacity .15s}
+.bq-fl::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:-4px}
+.bq-fl-p{left:12px}.bq-fl-s{right:12px}
+.bq-fl-p::before{transform:rotate(-135deg);margin-left:4px}
+.bq-scene:hover .bq-fl,.bq-fl:focus-visible{opacity:1}
+@media (hover:none){.bq-fl{display:none}}
+.bq-note-c{grid-area:note;margin:0 14px 14px;padding:9px 12px;border-radius:10px;font-size:.84rem;line-height:1.5;color:#3D4A66;background:#EEF1F7}
 .bq-note-c[hidden]{display:none}
-.bq-fiche-c{padding:40px 30px 30px 12px;min-width:0}
+.bq-fiche-c{padding:38px 34px 30px 32px;min-width:0}
 .bq-fiche-type{margin:0;font:700 12px/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}   /* étiquette (charte : .eyebrow) */
+.bq-fiche-type b{margin-right:8px;padding-right:10px;border-right:1px solid var(--line);font-weight:700;color:#fff}
+@media (min-width:901px){
+  #bq-fiche{height:min(800px,calc(100% - 24px));overflow:hidden}
+  #bq-fiche .bq-fiche{height:100%;grid-template-rows:minmax(0,1fr)}
+  #bq-fiche .bq-fiche-c{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}}
 .bq-fiche-nom{margin:8px 50px 8px 0;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:#fff}
 .bq-fiche-prix{margin:0 0 16px;font:800 1.55rem var(--font);color:#fff;font-variant-numeric:tabular-nums}
 .bq-accroche{margin:0;padding-bottom:20px;border-bottom:1px solid var(--line);color:#D5DDEC;line-height:1.65;font-size:1rem}
@@ -159,7 +187,7 @@
 .bq-guide p{margin:10px 0 0;font-size:.84rem;line-height:1.5;color:var(--muted)}
 /* quantité et ajout */
 /* le bouton d'achat reste au bas de la fenêtre pendant qu'on choisit coloris, design et taille (05/12) */
-.bq-achat{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:2;margin:22px -30px 0 -12px;padding:14px 30px 14px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+.bq-achat{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:2;margin:22px -34px 0 -32px;padding:14px 34px 14px 32px;background:var(--bg2);border-top:1px solid var(--line)}
 .bq-achat .bq-plein{min-height:54px;font-size:1rem;justify-content:center}
 .bq-pas{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px}
 .bq-pas button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer;border-radius:999px}
@@ -181,6 +209,14 @@
 .bq-pli-c p{margin:0 0 8px}.bq-pli-c ul{margin:4px 0 0;padding-left:18px}.bq-pli-c li{margin:3px 0}
 .bq-car{width:100%;border-collapse:collapse;font-size:.88rem;margin:0 0 10px}
 .bq-car th{text-align:left;vertical-align:top;white-space:nowrap;padding:6px 14px 6px 0;color:var(--muted);font-weight:500}.bq-car td{padding:6px 0}
+.bq-aussi{padding:18px 0 6px;border-top:1px solid var(--line)}
+.bq-aussi h3{margin:0 0 12px;font-size:.92rem;font-weight:700;color:#fff}
+.bq-aussi-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bq-aussi-l button{display:flex;flex-direction:column;gap:3px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bq-aussi-l .bq-vign{aspect-ratio:1;margin-bottom:5px}
+.bq-aussi-l button:hover .bq-vign{border-color:rgba(255,255,255,.5)}
+.bq-aussi-l b{font-size:.84rem;font-weight:600;line-height:1.3;color:#fff}
+.bq-aussi-p{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .bq-mention{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.5;color:var(--muet)}
 
 /* panier en tiroir */
@@ -264,7 +300,11 @@
 @media (max-width:900px){
   .bq-hero{padding:104px 0 44px}.bq-hero-g{grid-template-columns:1fr;gap:30px}.bq-hero-p{height:300px;max-width:460px}
   .bq-garanties{grid-template-columns:1fr 1fr;gap:10px}.bq-moments{grid-template-columns:1fr}
-  .bq-fiche{grid-template-columns:1fr}.bq-galerie{position:static}.bq-fiche-c{padding:6px 18px 26px}
+  .bq-fiche{grid-template-columns:1fr}.bq-fiche-c{padding:22px 18px 26px}
+  .bq-galerie{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"scene" "vues" "note"}
+  .bq-scene{aspect-ratio:1}
+  .bq-vues{flex-direction:row;padding:0 14px 14px;overflow:auto hidden}
+  #bq-fiche .bq-fermer{position:fixed;top:22px;right:22px}
   .bq-achat{margin:20px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
   .bq-apropos{margin-top:72px}}
 @media (max-width:700px){
@@ -285,17 +325,10 @@
 @media (max-width:700px){
   #bq-fiche{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0}
   #bq-fiche .bq-fermer{position:fixed;top:10px;right:10px}
-  #bq-fiche .bq-galerie{padding:0 0 4px}
-  #bq-fiche .bq-scene{display:none}
-  #bq-fiche .bq-vues{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 0 6px;scrollbar-width:none}
-  #bq-fiche .bq-vues::-webkit-scrollbar{display:none}
-  #bq-fiche .bq-vue{flex:0 0 88%;border:0;border-radius:0;scroll-snap-align:center;cursor:default}
-  #bq-fiche .bq-vue[aria-pressed="true"]{box-shadow:none}
-  #bq-fiche .bq-vue img{object-fit:contain;padding:6%}
-  #bq-fiche .bq-note-c{margin:0 18px}
-  .bq-fiche-c{padding:14px 18px 26px}
+  #bq-fiche .bq-vue{width:56px;height:56px}   /* 10/12 : même vitrine que sur ordinateur, on glisse le doigt sur la photo pour passer d'une vue à l'autre */
+  .bq-fiche-c{padding:20px 18px 26px}
 }
-@media (prefers-reduced-motion:reduce){.bq *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.bq *,.bq-dlg *{transition:none!important;animation:none!important}}
 
 /* 03/12 — résumé du produit écrit par le worker en tête des pages produits (/boutique/<id>/) : lisible sans JavaScript et par Google */
 .bq-ssr{padding:120px 0 40px}
