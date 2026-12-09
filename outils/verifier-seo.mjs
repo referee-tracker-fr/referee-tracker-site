@@ -16,11 +16,11 @@ export const SITE = "https://www.referee-tracker.fr";
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
 // Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker s'ajoute à PRODUITS quand /otm/ existe.
 const TEXTES = {
-  fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
+  fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
       { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
-  en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
+  en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
       { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
@@ -44,12 +44,13 @@ export function menu(chemin, lienLangue = "") {
   const outilsOn = T.produits.some((p) => p.cle === r);
   const produits = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}"${cur(p.href)}><img src="${p.ico}" alt="" width="${p.l}" height="${p.h}"><span><b>${p.nom}</b><small>${p.sous}</small></span></a>`).join("");
   const mob = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}">${p.nom}</a>`).join("")
-    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
   return [
     `<nav class="nav" aria-label="${T.aria}">`,
     `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
     `      <a${on("guides", "l")} href="${T.guides[0]}"${cur(T.guides[0])}>${T.guides[1]}</a>`,
     `      <a${on("tarifs", "l")} href="${T.tarifs[0]}"${cur(T.tarifs[0])}>${T.tarifs[1]}</a>`,
+    `      <a${on("boutique", "l")} href="${T.boutique[0]}"${cur(T.boutique[0])}>${T.boutique[1]}</a>`,
     `      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">${T.connexion}</a>`,
     `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.outils}</span>${mob}</div></details>`,
     `      <a class="btn btn-gold btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
@@ -57,7 +58,10 @@ export function menu(chemin, lienLangue = "") {
 }
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
 // Court (décision de Clément du 05/12 : « trop long, trop de texte ») : logo + boutons, 3 colonnes, liens légaux sur une ligne.
-// Sous la boutique (boutique/, en/shop/), les colonnes parlent de la boutique.
+// Sous la boutique (boutique/, en/shop/), les colonnes parlent de la boutique, mais seulement une fois la boutique ouverte.
+// Boutique en préparation (décision de Clément du 09/12) : « Boutique » est dans le menu, la page affiche « La boutique arrive bientôt ».
+// Tant que BOUTIQUE_OUVERTE est faux, ses pages gardent le pied de page commun (les liens du pied boutique mènent à des pages pas encore en ligne).
+export const BOUTIQUE_OUVERTE = false;
 const PIED = {
   fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"],
     cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
@@ -88,7 +92,7 @@ const PIED = {
 // Colonnes en <details open> : tout est dans la page (Google lit et suit tous les liens) ; sur téléphone, site.js les replie.
 export function pied(chemin, lienLangue = "") {
   const P = /^\/*en\//.test(chemin) ? PIED.en : PIED.fr;
-  const colonnes = rubrique(chemin) === "boutique" ? P.boutique : P.colonnes;
+  const colonnes = BOUTIQUE_OUVERTE && rubrique(chemin) === "boutique" ? P.boutique : P.colonnes;
   const cols = colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
   return [
     `<footer>`,

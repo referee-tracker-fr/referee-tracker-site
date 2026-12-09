@@ -1,9 +1,9 @@
 {
  "format": 1,
- "controle": "2026-12-06T10:32:05Z",
+ "controle": "2026-12-09",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 52,
+  "pages": 54,
   "problemes": 0
  },
  "pages": [
@@ -25,6 +25,16 @@
    "canonique": "",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/boutique/",
+   "langue": "fr",
+   "titre": "Boutique Third Team : vêtements pour arbitres de basket",
+   "description": "Third Team, la collection Referee Tracker pour les arbitres de basket : sweats, tee-shirts, sacs et sifflets. La boutique ouvre bientôt.",
+   "canonique": "https://www.referee-tracker.fr/boutique/",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
@@ -373,6 +383,16 @@
    "titre": "Referee Tracker pricing: monthly or per season",
    "description": "Plans and prices for Referee Tracker, the tracking app for basketball referees, are being finalised. Request your access to the app in the meantime.",
    "canonique": "https://www.referee-tracker.fr/en/pricing.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/shop/",
+   "langue": "en",
+   "titre": "Third Team shop: clothing made for basketball referees",
+   "description": "Third Team, the Referee Tracker collection for basketball referees: sweatshirts, tees, bags and whistles. The shop opens soon.",
+   "canonique": "https://www.referee-tracker.fr/en/shop/",
    "dans_plan": true,
    "indexable": true,
    "problemes": []

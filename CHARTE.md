@@ -67,3 +67,12 @@ Le site doit rester fluide sur un ordinateur modeste. Le contrôle automatique r
 - Carrousels et textes animés s'arrêtent quand ils sortent de l'écran.
 - Dans `<head>`, `garde.js` vient après les feuilles de style : il se charge en même temps qu'elles au lieu de retarder l'affichage.
 - Mémoire du navigateur (réglée dans `worker.js`) : polices un an, styles et scripts une heure, images un jour. Monter le `?v=` d'un style ou d'un script à chaque changement, sinon les visiteurs gardent l'ancien pendant une heure. Une image ou une police modifiée change de nom de fichier.
+
+## 9. Boutique en préparation
+
+Décision de Clément du 09/12 : la boutique est dans le site (entrée « Boutique » du menu), mais fermée, comme la page Tarifs.
+
+- `boutique/index.html` et `en/shop/index.html` affichent « La boutique arrive bientôt ». Rien de la vraie boutique n'y est : ni prix, ni produits, ni script de vente.
+- Le fond est une image déjà floutée de la collection (`img/boutique-apercu.webp`, `img/boutique-apercu-v.webp`), pas un flou CSS.
+- Tant que `BOUTIQUE_OUVERTE` est faux dans `outils/verifier-seo.mjs`, ces pages gardent le pied de page commun.
+- Le jour de l'ouverture : la branche `boutique` remplace ces deux pages par les siennes, `BOUTIQUE_OUVERTE` passe à `true`, on relance `poserMenu()` puis la fiche de référencement.
