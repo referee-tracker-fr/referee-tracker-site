@@ -37,8 +37,18 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 
 ## 4. Deux modèles de page, pas plus
 
-- **Page produit** (accueil Referee Tracker, /clips/, /otm/, /boutique/) : `<div class="wrap hero-g">`, texte à gauche (pill, h1, lead, deux boutons, preuves), visuel à droite (téléphone, logiciel, photos).
+- **Page produit** (/application/ pour l'app Referee Tracker, /clips/, /otm/, /boutique/) : `<div class="wrap hero-g">`, texte à gauche (pill, h1, lead, deux boutons, preuves), visuel à droite (téléphone, logiciel, photos).
 - **Page de lecture** (guides, tarifs, aide, pages légales, 404) : étiquette + titre centré + chapeau, puis une colonne de texte centrée.
+
+### Accueil carrefour (/, /en/)
+
+Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la page de l'app est à `/application/` (EN `/en/app/`).
+
+- Même haut qu'une page produit (texte à gauche, visuel à droite : REF CLIPS sur ordinateur + l'app sur téléphone), puis : les outils (cartes `.ac-prod`, une par produit, OTM Tracker marqué « Bientôt » tant que /otm/ n'existe pas), « Par où commencer » (quatre profils, panneaux de la page Guides), confiance, FAQ, inscription.
+- Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
+- Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
+- Avis d'arbitres : un bloc s'ajoutera seulement avec de vrais avis et l'accord écrit de chaque personne (§ 10), en disant qu'elle a eu l'accès gratuit.
+- Quand OTM Tracker aura sa page : remplacer la carte « Bientôt » par la vraie carte et ajouter le produit au menu (§ 1).
 
 ## 5. Feuilles de style
 

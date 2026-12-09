@@ -18,17 +18,17 @@ export const SITE = "https://www.referee-tracker.fr";
 const TEXTES = {
   fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
-      { cle: "rt", href: "/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
+      { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
       { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
   en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
     produits: [
-      { cle: "rt", href: "/en/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
+      { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
       { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
 };
-// Rubrique d'une page : rt (accueil), clips, otm, guides, tarifs, boutique, ou "" (compte, pages légales…)
+// Rubrique d'une page : rt (page de l'app : /application/, /en/app/ ; l'accueil / est un carrefour sans rubrique), clips, otm, guides, tarifs, boutique, ou "" (compte, pages légales…)
 export function rubrique(chemin) {
   const c = chemin.replace(/^\/+/, "").replace(/^en\//, "");
-  if (c === "index.html") return "rt";
+  if (c === "application/index.html" || c === "app/index.html") return "rt";
   if (c.startsWith("clips/")) return "clips";
   if (c.startsWith("otm/")) return "otm";
   if (c.startsWith("guides/")) return "guides";
@@ -66,25 +66,25 @@ const PIED = {
   fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"],
     cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
     colonnes: [
-      ["Outils", [["/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
+      ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
       ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"]]],
       ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/", "Tous les guides"]]]],
     boutique: [
       ["Third Team", [["/boutique/#collection", "La collection"], ["/boutique/#equipement", "Sifflets"], ["/boutique/?service-client&motif=groupe", "Commande de groupe"], ["/mon-compte.html", "Mon compte"]]],
       ["Aide", [["/cgv.html#boutique", "Livraison et retours"], ["/boutique/?retractation", "Me rétracter"], ["/boutique/?service-client", "Service client"]]],
-      ["Outils", [["/", "Referee Tracker"], ["/clips/", "REF CLIPS"]]]],
+      ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"]]]],
     legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["mailto:contact@referee-tracker.fr", "Contact"]],
     legal: "Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives." },
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
     cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
     colonnes: [
-      ["Tools", [["/en/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
+      ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
       ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"]]],
       ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/", "All guides"]]]],
     boutique: [
       ["Third Team", [["/en/shop/#collection", "The collection"], ["/en/shop/#equipement", "Whistles"], ["/en/shop/?support&motif=groupe", "Group order"], ["/en/my-account.html", "My account"]]],
       ["Help", [["/en/terms-of-sale.html#shop", "Delivery and returns"], ["/en/shop/?retractation", "Withdraw from a purchase"], ["/en/shop/?support", "Customer service"]]],
-      ["Tools", [["/en/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"]]]],
+      ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"]]]],
     legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]],
     legal: "Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data." },
 };

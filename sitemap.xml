@@ -1,18 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://www.referee-tracker.fr/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority>
+  <url><loc>https://www.referee-tracker.fr/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/refclips/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/refclips/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/application/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/application/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/application/"/>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/paiements.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/stats.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/pc-accueil.webp</image:loc></image:image>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+  <url><loc>https://www.referee-tracker.fr/en/app/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/application/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/application/"/>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/paiements.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/stats.webp</image:loc></image:image>
@@ -96,12 +110,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/guides/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+  <url><loc>https://www.referee-tracker.fr/guides/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/guides/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+  <url><loc>https://www.referee-tracker.fr/en/guides/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/"/>
