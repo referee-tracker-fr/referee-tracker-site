@@ -8,15 +8,10 @@
   var calme = reduit;                                                                                    // … ou appareil qui peine
 
   /* Mode léger : si l'appareil n'arrive pas à suivre (peu de mémoire, 2 cœurs ou moins, ou moins de 25 images par seconde),
-     on coupe toutes les animations (classe « leger » sur <html>, voir site.css). Le choix est gardé le temps de la visite
-     dans sessionStorage : rien de personnel, rien d'envoyé. */
-  function leger() {
-    calme = true; doc.classList.add("leger");
-    try { sessionStorage.setItem("rt-leger", "1"); } catch (e) {}
-  }
-  var dejaLeger = false;
-  try { dejaLeger = sessionStorage.getItem("rt-leger") === "1"; } catch (e) {}
-  if (!calme && (dejaLeger || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2)) leger();
+     on coupe toutes les animations (classe « leger » sur <html>, voir site.css). Rien n'est gardé sur l'appareil :
+     la mesure est refaite à chaque page (la politique de confidentialité dit que le site vitrine ne dépose rien). */
+  function leger() { calme = true; doc.classList.add("leger"); }
+  if (!calme && (navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2)) leger();
   else if (!calme && window.requestAnimationFrame) {
     var mesurer = function () {
       setTimeout(function () {
@@ -193,6 +188,17 @@
     form.addEventListener("input", calc); calc();
     form.addEventListener("submit", function (e) { e.preventDefault(); });   // remplace onsubmit, bloqué par la CSP
   }
+
+  /* Partager un guide : « Copier le lien » (le bouton n'apparaît que si le navigateur sait copier) */
+  $$(".partage button[data-lien]").forEach(function (b) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var texte = b.textContent; b.hidden = false;
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.lien).then(function () {
+        b.textContent = b.dataset.ok; setTimeout(function () { b.textContent = texte; }, 2200);
+      }, function () {});
+    });
+  });
 
   /* Année du pied de page */
   var an = $("#annee"); if (an) an.textContent = new Date().getFullYear();

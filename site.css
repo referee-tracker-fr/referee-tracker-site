@@ -934,3 +934,11 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
    Plus aucune animation ni transition : tout s'affiche tout de suite. ===== */
 .leger *,.leger *::before,.leger *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .leger .rv,.leger .toast{opacity:1;transform:none}
+
+/* ===== Partager un guide : trois liens simples (WhatsApp, e-mail, copier le lien), sans script d'un tiers ni traceur ===== */
+.partage{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:44px 0 0;font-size:.92rem;color:var(--muted)}
+.partage>span{font-weight:700;color:#fff;margin-right:4px}
+.partage a,.partage button{display:inline-flex;align-items:center;font:600 .88rem/1 var(--font);padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s}
+.guide article .partage a{color:#fff}
+.partage a:hover,.partage button:hover{border-color:rgba(245,180,0,.6);background:rgba(245,180,0,.08)}
+.partage+.essai-discret{margin-top:24px}

@@ -344,10 +344,14 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <p class="err" id="err-consent_donnees"></p>
         <fieldset class="check-opt">
           <legend>Nouveautés et offres</legend>
-          <p class="hint" style="margin:2px 0 8px;font-size:13px;color:var(--muted)">Tu recevras les nouveautés et offres de Referee Tracker (au plus 2 par mois), par e-mail et par WhatsApp si tu as indiqué ton numéro. Tu peux t'y opposer ici, puis à tout moment dans Mon profil ou par le lien présent dans chaque message.</p>
+          <p class="hint" style="margin:2px 0 8px;font-size:13px;color:var(--muted)">Au plus 2 messages par mois. Tu peux retirer ton accord à tout moment dans Mon profil ou par le lien présent dans chaque message.</p>
           <label class="check">
-            <input type="checkbox" id="comm_refus" name="comm_refus">
-            <span>Je ne souhaite pas les recevoir.</span>
+            <input type="checkbox" id="comm_mail" name="comm_mail">
+            <span>J'accepte de recevoir les nouveautés et offres de Referee Tracker par e-mail.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="comm_whatsapp" name="comm_whatsapp">
+            <span>J'accepte de les recevoir aussi par WhatsApp, au numéro indiqué.</span>
           </label>
         </fieldset>
 
@@ -396,6 +400,6 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b150"></script>
+<script src="script.js?v=b156"></script>
 </body>
 </html>

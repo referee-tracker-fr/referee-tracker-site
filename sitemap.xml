@@ -96,16 +96,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/tarifs.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/pricing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/tarifs.html"/>
-  </url>
-  <url><loc>https://www.referee-tracker.fr/en/pricing.html</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/pricing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/tarifs.html"/>
-  </url>
   <url><loc>https://www.referee-tracker.fr/guides/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/"/>
