@@ -76,3 +76,15 @@ Décision de Clément du 09/12 : la boutique est dans le site (entrée « Boutiq
 - Le fond est une image déjà floutée de la collection (`img/boutique-apercu.webp`, `img/boutique-apercu-v.webp`), pas un flou CSS.
 - Tant que `BOUTIQUE_OUVERTE` est faux dans `outils/verifier-seo.mjs`, ces pages gardent le pied de page commun.
 - Le jour de l'ouverture : la branche `boutique` remplace ces deux pages par les siennes, `BOUTIQUE_OUVERTE` passe à `true`, on relance `poserMenu()` puis la fiche de référencement.
+
+## 10. Loi et promesses
+
+Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le site autre chose que ce que disent les textes légaux.
+
+- Pages fermées (Tarifs, Panier, Boutique) : aucun prix, aucune offre, aucune FAQ de vente dans la page, même cachés. Elles sont en `noindex` et hors du plan du site tant qu'elles sont fermées. Le vrai contenu de Tarifs et du Panier est dans l'historique (commit 8d6f221) et dans les branches `boutique` et `ouverture-publique`.
+- Tant que les CGU disent « service gratuit, en accès anticipé » : écrire « Inscris-toi gratuitement, sans carte bancaire », jamais « un mois d'essai ».
+- Données : écrire « base de données hébergée dans l'Union européenne » (vérifié : région eu-central-1), jamais « tes données restent en Europe » (certains prestataires sont aux États-Unis, la politique de confidentialité le dit). Jamais « visibles uniquement par toi » : l'éditeur y accède pour le support.
+- Nouveautés et offres : accord explicite, cases décochées, une par canal (e-mail, WhatsApp).
+- Le site vitrine ne garde rien sur l'appareil du visiteur, en dehors de la session de la page Mon compte. Avant d'ajouter un stockage ou un outil de mesure : mettre à jour la politique de confidentialité d'abord.
+- Une FAQ en données structurées dit mot pour mot ce que dit la FAQ visible.
+- Aucun avis ni témoignage sans accord écrit de la personne.

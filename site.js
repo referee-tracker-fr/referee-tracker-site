@@ -189,6 +189,17 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); });   // remplace onsubmit, bloqué par la CSP
   }
 
+  /* Partager un guide : « Copier le lien » (le bouton n'apparaît que si le navigateur sait copier) */
+  $$(".partage button[data-lien]").forEach(function (b) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var texte = b.textContent; b.hidden = false;
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.lien).then(function () {
+        b.textContent = b.dataset.ok; setTimeout(function () { b.textContent = texte; }, 2200);
+      }, function () {});
+    });
+  });
+
   /* Année du pied de page */
   var an = $("#annee"); if (an) an.textContent = new Date().getFullYear();
 })();

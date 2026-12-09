@@ -177,9 +177,10 @@ export function regles(fichiers, existants) {
     const { chemin, html, publique } = pg, url = SITE + adr;
     // Liens internes (toutes les pages, publiques ou non)
     for (const b of html.match(/<(a|link|img|script|source|iframe)\b[^>]*>/gi) || []) {
-      for (const nom of ["href", "src"]) {
+      // data-src : images chargées plus tard par un script (onglets, carrousels) : un chemin faux ne se voit qu'au clic
+      for (const nom of ["href", "src", "data-src", "poster"]) {
         const v = attr(b, nom); if (v == null) continue;
-        if (nom === "src" && /^<(a|link)\b/i.test(b)) continue;
+        if (nom !== "href" && /^<(a|link)\b/i.test(b)) continue;
         const p = cible(chemin, v.trim());
         if (p == null) continue;
         if (p.startsWith("!")) err(chemin, `lien illisible : ${v}`);
