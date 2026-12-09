@@ -3,53 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
+  <title>OTM Tracker : l'app de suivi des officiels de table</title>
+  <meta name="description" content="OTM Tracker, l'application de suivi des officiels de table de basket : convocations, rôle à la table, indemnités, kilomètres et paiements au même endroit.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#060D1F">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="/img/logo-icon.png">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Referee Tracker">
-  <meta property="og:image" content="https://www.referee-tracker.fr/img/og/otm-tracker.jpg">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=b157">
   <script src="/garde.js?v=b157"></script>
-  <title>OTM Tracker : l'app des officiels de table de basket</title>
-  <meta name="description" content="OTM Tracker, l'application de suivi des officiels de table de marque au basket : marqueur, chronométreur, 24 secondes. Arrive bientôt.">
+  <link rel="icon" href="/img/otm/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/img/otm/logo-icon.png">
   <link rel="canonical" href="https://www.referee-tracker.fr/otm/">
   <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/">
   <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/">
   <link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/">
-  <meta property="og:title" content="OTM Tracker : l'app des officiels de table de basket">
-  <meta property="og:description" content="OTM Tracker, l'application de suivi des officiels de table de marque au basket : marqueur, chronométreur, 24 secondes. Arrive bientôt.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Referee Tracker">
+  <meta property="og:title" content="OTM Tracker : l'application des officiels de table de basket">
+  <meta property="og:description" content="Marqueur, chrono, 24 secondes : tu transfères tes convocations, l'app crée tes matchs avec ton rôle et suit tes indemnités jusqu'au paiement.">
+  <meta property="og:image" content="https://www.referee-tracker.fr/img/og/otm-tracker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OTM Tracker, l'application de suivi des officiels de table de basket">
   <meta property="og:url" content="https://www.referee-tracker.fr/otm/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.referee-tracker.fr/"},{"@type":"ListItem","position":2,"name":"OTM Tracker","item":"https://www.referee-tracker.fr/otm/"}]}]}</script>
-  <style>
-    /* OTM Tracker en préparation (décision de Clément du 09/12) : la vraie page est prête dans la branche otm-ouverture, rien d'elle n'est ici.
-       Le fond est une image déjà floutée (img/otm-apercu*.webp), pas un flou CSS (charte, § 8). Couleur d'OTM Tracker : turquoise (charte, § 3).
-       Le jour de l'ouverture : cette page est remplacée par celle de la branche otm-ouverture, puis on l'ajoute au plan du site. */
-    .otm-prep{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#060D1F url("/img/otm-apercu.webp") center/cover no-repeat}
-    @media (orientation:portrait){.otm-prep{background-image:url("/img/otm-apercu-v.webp")}}
-    .prep{position:absolute;inset:72px 0 0;z-index:5;display:grid;place-items:center;padding:24px 20px}
-    .prep-c{width:100%;max-width:500px;text-align:center;padding:30px 28px;border-radius:24px;background:rgba(10,31,68,.88);border:1px solid rgba(34,211,238,.28);box-shadow:0 30px 80px rgba(2,6,18,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-    .prep-logo{display:block;margin:0 auto 14px;width:120px;height:auto}
-    .prep-b{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:#7FF0FF;font-size:.86rem;font-weight:700}
-    .prep-b::before{content:"";width:7px;height:7px;border-radius:50%;background:#22D3EE}
-    .prep-c h1{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
-    .prep-c p{margin:0 auto 22px;max-width:400px;color:#D5DDEC;line-height:1.6}
-    .prep-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-    @media (max-width:480px){.prep-cta .btn{flex:1 1 100%;justify-content:center}}
-  </style>
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css?v=b157">
+  <link rel="stylesheet" href="/otm/otm.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.referee-tracker.fr/"},{"@type":"ListItem","position":2,"name":"OTM Tracker","item":"https://www.referee-tracker.fr/otm/"}]},{"@type":"SoftwareApplication","name":"OTM Tracker","url":"https://www.referee-tracker.fr/otm/","applicationCategory":"SportsApplication","operatingSystem":"Web, iOS, Android","inLanguage":"fr","alternateName":["Application pour officiel de table de basket","Logiciel de suivi pour OTM"],"description":"L'application de suivi des officiels de table de basket : convocations, rôle à la table, indemnités, kilomètres et paiements.","publisher":{"@type":"Organization","name":"Referee Tracker","url":"https://www.referee-tracker.fr/"},"image":"https://www.referee-tracker.fr/img/otm/logo-icon.png"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qu'est-ce qu'un OTM au basket ?","acceptedAnswer":{"@type":"Answer","text":"Un officiel de table de marque : marqueur, chronométreur, opérateur des 24 secondes ou aide-marqueur. Il tient la feuille de match et le temps de jeu, à côté des arbitres."}},{"@type":"Question","name":"Quelle application pour suivre ses matchs d'officiel de table ?","acceptedAnswer":{"@type":"Answer","text":"OTM Tracker lit tes convocations, crée tes matchs avec ton rôle à la table, calcule tes kilomètres et suit tes indemnités et tes paiements."}},{"@type":"Question","name":"Je suis arbitre et OTM : faut-il deux comptes ?","acceptedAnswer":{"@type":"Answer","text":"Non. Un seul compte : chaque match porte ton rôle, arbitre ou officiel de table, et tes totaux réunissent tout, avec un filtre pour voir l'un ou l'autre. Côté arbitre, tout est expliqué sur Referee Tracker."}},{"@type":"Question","name":"OTM Tracker est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"L'inscription est gratuite, sans carte bancaire, pendant l'accès anticipé. Le rôle d'officiel de table est inclus, sans supplément."}},{"@type":"Question","name":"Est-ce un outil officiel ?","acceptedAnswer":{"@type":"Answer","text":"Non. OTM Tracker est un projet indépendant, sans lien avec les instances du basket."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top solid">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34"></a>
+    <a class="brand" href="/otm/" aria-label="OTM Tracker, accueil"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="83" height="34"></a>
     <nav class="nav" aria-label="Navigation principale">
       <details class="nav-outils"><summary class="l on">Outils</summary><div class="nav-outils-p"><a href="/application/"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><span><b>Referee Tracker</b><small>L'app de suivi des arbitres</small></span></a><a href="/clips/"><img src="/img/refclips/logo.svg" alt="" width="34" height="34"><span><b>REF CLIPS</b><small>L'analyse vidéo, sur Mac et Windows</small></span></a><a class="on" href="/otm/" aria-current="page"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35"><span><b>OTM Tracker</b><small>Les officiels de table · bientôt</small></span></a></div></details>
       <a class="l" href="/guides/">Guides</a>
@@ -61,10 +49,111 @@
     </nav>
   </div>
 </header>
+<main id="contenu">
+<section class="hero" aria-labelledby="h1">
+  <div class="grille" aria-hidden="true"></div>
+  <div class="wrap hero-g">
+    <div>
+      <span class="pill"><img src="/img/otm/logo-icon-sm.png" alt="" width="22" height="20">Pour les officiels de table de marque</span>
+      <h1 id="h1">L'application de suivi des <span class="grad">officiels de table.</span></h1>
+      <p class="lead"><strong style="color:#fff">Marqueur, chrono, 24 secondes, aide-marqueur.</strong> Tu transfères tes convocations, OTM Tracker crée tes matchs avec ton rôle à la table, calcule tes kilomètres et suit tes indemnités jusqu'au paiement. Arbitre aussi ? Tout est dans le même compte.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="/inscription.html?profil=otm">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#fonctions">Voir ce que fait l'app</a>
+      </div>
+      <ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ton rôle sur chaque match</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Indemnités et kilomètres</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Arbitre et OTM, un seul compte</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Téléphone et ordinateur</li></ul>
+    </div>
+    <div class="scene">
+      <div class="phone">
+        <div class="ecran">
+          <div class="otm-ecran" role="img" aria-label="Écran d'OTM Tracker : trois matchs à venir avec le rôle à la table et l'indemnité (données fictives)">
+            <div class="tete"><img class="ic" src="/img/otm/logo-icon-sm.png" alt="" width="26" height="24"><img src="/img/otm/logo-wordmark-sm.png" alt="" width="63" height="26"></div>
+            <div class="titre">Bonsoir Julie<small>3 matchs à venir · 1 paiement attendu</small></div>
+            <div class="otm-m"><div class="h"><span>SAM. 13 DÉC · 20:00</span><span class="badge otm">OTM · Marqueur</span></div><b>Régionale 1 masculine</b><div class="bas"><span>Salle Jean-Moulin · 24 km</span><strong>38,00 €</strong></div></div>
+            <div class="otm-m"><div class="h"><span>DIM. 14 DÉC · 15:30</span><span class="badge otm">OTM · Chrono</span></div><b>U18 féminines</b><div class="bas"><span>Gymnase du Parc · 12 km</span><strong>30,00 €</strong></div></div>
+            <div class="otm-m"><div class="h"><span>SAM. 20 DÉC · 18:00</span><span class="badge arb">Arbitre</span></div><b>U15 masculins</b><div class="bas"><span>Salle des Sports · 31 km</span><strong>44,00 €</strong></div></div>
+            <div class="otm-total"><span>À recevoir ce mois-ci</span><b>112,00 €</b> <small>dont OTM 68,00 €</small></div>
+          </div>
+          <div class="reflet" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="toast t1 on" aria-hidden="true"><div class="ic">✉</div><div><b>Nouvelle convocation</b><span>Sam. 20 h · Marqueur · 38,00 €</span></div></div>
+      <div class="toast t2 on" aria-hidden="true"><div class="ic">€</div><div><b>Paiement reçu</b><span>Comité · 4 matchs · 152,00 €</span></div></div>
+    </div>
+  </div>
+</section>
 
-<main id="contenu" class="otm-prep">
-<div class="prep" role="region" aria-labelledby="prep-h"><div class="prep-c"><img class="prep-logo" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="232" height="95"><span class="prep-b">En préparation</span><h1 id="prep-h">OTM Tracker arrive bientôt</h1><p>L'application des officiels de table de marque : marqueur, chronométreur, 24 secondes. Ta convocation lue, ton rôle à la table, tes indemnités suivies jusqu'au paiement. En attendant, nos guides de la table.</p><div class="prep-cta"><a class="btn btn-gold" href="/guides/officiel-table-de-marque-basket.html">Le guide de l'OTM</a><a class="btn btn-ghost" href="/guides/feuille-de-marque-basket.html">La feuille de marque</a></div></div></div>
+<section id="comment" aria-labelledby="h-comment">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Zéro saisie</span>
+      <h2 id="h-comment">Ta convocation arrive, l'app fait le reste.</h2>
+      <p>Tu continues à recevoir tes convocations comme aujourd'hui. Un réglage au départ, puis plus rien à taper de la saison.</p>
+    </div>
+    <div class="etapes">
+      <article class="etape rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Tu transfères tes convocations</h3><p>Une règle de transfert dans ta messagerie envoie chaque convocation vers ton adresse personnelle. Deux minutes, une fois pour toutes.</p></article>
+      <article class="etape rv d1"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></div><h3>L'app lit ton rôle à la table</h3><p>Date, salle, équipes, niveau et ta fonction : marqueur, chronométreur, opérateur des 24 secondes ou aide-marqueur. Les modifications mettent le match à jour toutes seules.</p></article>
+      <article class="etape rv d2"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg></div><h3>Tu suis, tu encaisses</h3><p>Kilomètres depuis chez toi, indemnité lue sur la convocation, date de paiement prévue et alerte si un paiement tarde.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="fonctions" aria-labelledby="h-fonctions">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Fonctions</span>
+      <h2 id="h-fonctions">Tout ce qu'un officiel de table gère à côté du match.</h2>
+    </div>
+    <div class="cartes">
+      <article class="carte rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h3M14 9h3"/></svg></div><h3>Ton rôle sur chaque match</h3><p>Marqueur, chrono, 24 secondes ou aide-marqueur : ta fonction s'affiche sur chaque match, d'une couleur à part.</p></article>
+      <article class="carte rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div><h3>Indemnités et kilomètres</h3><p>Le montant de ta convocation et tes kilomètres aller-retour depuis ton adresse, au même endroit.</p></article>
+      <article class="carte rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Qui te doit quoi</h3><p>Chaque payeur, sa date de paiement prévue, ses retards. Un paiement reçu se marque en un geste.</p></article>
+      <article class="carte rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></div><h3>Agenda synchronisé</h3><p>Tes matchs dans Calendrier, Google Agenda ou Outlook, à jour tout seuls.</p></article>
+      <article class="carte rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/><path d="M11 11l2 2"/></svg></div><h3>Arbitre et OTM, un seul compte</h3><p>Chaque match porte ton rôle. Tes totaux réunissent tout, avec un filtre Arbitre / OTM et la part OTM affichée à part.</p></article>
+      <article class="carte rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg></div><h3>Récapitulatif de l'année</h3><p>Tes indemnités et tes kilomètres de l'année réunis, pour préparer ta déclaration sans rien recompter.</p></article>
+      <article class="carte rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><h3>Notifications</h3><p>Nouveau match, annulation, heure de départ, paiement en retard.</p></article>
+      <article class="carte rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Tes données à l'abri</h3><p>Base de données hébergée dans l'Union européenne, connexions chiffrées. Tu peux tout exporter ou tout supprimer.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs-otm" aria-labelledby="h-tarifs">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Accès anticipé</span>
+      <h2 id="h-tarifs">Gratuit pendant l'accès anticipé.</h2>
+      <p>Inscris-toi gratuitement, sans carte bancaire. Le rôle d'officiel de table est inclus, sans supplément. Tu es arbitre et OTM ? Un seul compte couvre les deux.</p>
+      <p><a class="btn btn-gold" href="/inscription.html?profil=otm">Je m'inscris</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head c rv"><span class="eyebrow">Questions fréquentes</span><h2 id="h-faq">Ce qu'on nous demande souvent.</h2></div>
+    <div class="faq rv">
+      <details><summary>Qu'est-ce qu'un OTM au basket ?</summary><p>Un officiel de table de marque : marqueur, chronométreur, opérateur des 24 secondes ou aide-marqueur. Il tient la feuille de match et le temps de jeu, à côté des arbitres.</p></details>
+      <details><summary>Quelle application pour suivre ses matchs d'officiel de table ?</summary><p>OTM Tracker lit tes convocations, crée tes matchs avec ton rôle à la table, calcule tes kilomètres et suit tes indemnités et tes paiements.</p></details>
+      <details><summary>Je suis arbitre et OTM : faut-il deux comptes ?</summary><p>Non. Un seul compte : chaque match porte ton rôle, arbitre ou officiel de table, et tes totaux réunissent tout, avec un filtre pour voir l'un ou l'autre. Côté arbitre, tout est expliqué sur <a href="/application/">Referee Tracker</a>.</p></details>
+      <details><summary>OTM Tracker est-il gratuit ?</summary><p>L'inscription est gratuite, sans carte bancaire, pendant l'accès anticipé. Le rôle d'officiel de table est inclus, sans supplément.</p></details>
+      <details><summary>Est-ce un outil officiel ?</summary><p>Non. OTM Tracker est un projet indépendant, sans lien avec les instances du basket.</p></details>
+    </div>
+  </div>
+</section>
+
+<section aria-label="M'inscrire" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv">
+      <span class="eyebrow">M'inscrire</span>
+      <h2>Ta prochaine convocation de table peut arriver toute seule dans l'app.</h2>
+      <p>Inscris-toi : on configure ton compte pour ta zone et ton niveau, et tu reçois ton code de première connexion par e-mail.</p>
+      <a class="btn btn-gold" href="/inscription.html?profil=otm">Je m'inscris</a>
+    </div>
+  </div>
+</section>
 </main>
+<a class="cta-fixe" href="/inscription.html?profil=otm">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
 <footer>
   <div class="wrap">
    <nav class="pied" aria-label="Liens du site">
@@ -76,6 +165,6 @@
    <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul><a class="pied-lang" href="/en/otm/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
   </div>
 </footer>
-<script src="/site.js?v=b156" defer></script>
+<script src="/site.js?v=b152" defer></script>
 </body>
 </html>

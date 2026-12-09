@@ -32,6 +32,18 @@
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/stats.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/pc-accueil.webp</image:loc></image:image>
   </url>
+  <url><loc>https://www.referee-tracker.fr/otm/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/og/otm-tracker.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/otm/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/og/otm-tracker-en.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://www.referee-tracker.fr/clips/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/"/>
