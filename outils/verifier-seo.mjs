@@ -16,16 +16,16 @@ export const SITE = "https://www.referee-tracker.fr";
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
 // Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker : page /otm/ en préparation (fermée comme la boutique, décision de Clément du 09/12).
 const TEXTES = {
-  fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
+  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
-      { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
-      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
-      { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Les officiels de table · bientôt", ico: "/img/otm/logo-icon-sm.png", l: 38, h: 35 }] },
-  en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
+      { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "Matchs, kilomètres et indemnités des arbitres", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
+      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Pour les officiels de table de marque", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35, bientot: true }] },
+  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
     produits: [
-      { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
-      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
-      { cle: "otm", href: "/en/otm/", nom: "OTM Tracker", sous: "Table officials · coming soon", ico: "/img/otm/logo-icon-sm.png", l: 38, h: 35 }] },
+      { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "Games, mileage and fees for referees", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
+      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "otm", href: "/en/otm/", nom: "OTM Tracker", sous: "For scorer's table officials", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35, bientot: true }] },
 };
 // Rubrique d'une page : rt (page de l'app : /application/, /en/app/ ; l'accueil / est un carrefour sans rubrique), clips, otm, guides, tarifs, boutique, ou "" (compte, pages légales…)
 export function rubrique(chemin) {
@@ -44,9 +44,12 @@ export function menu(chemin, lienLangue = "") {
   const cur = (href) => (href === ici ? ' aria-current="page"' : "");
   const on = (cle, autres = "") => { const c = [autres, r === cle ? "on" : ""].filter(Boolean).join(" "); return c ? ` class="${c}"` : ""; };
   const outilsOn = T.produits.some((p) => p.cle === r);
-  const produits = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}"${cur(p.href)}><img src="${p.ico}" alt="" width="${p.l}" height="${p.h}"><span><b>${p.nom}</b><small>${p.sous}</small></span></a>`).join("");
-  const mob = T.produits.map((p) => `<a${on(p.cle)} href="${p.href}">${p.nom}</a>`).join("")
-    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
+  // Un outil = son logo, son nom, une ligne qui dit à quoi il sert ; la couleur du produit apparaît au survol (charte § 3).
+  const produit = (p) => `<a${on(p.cle, "p p-" + p.cle)} href="${p.href}"${cur(p.href)}><img src="${p.ico}" alt="" width="${p.l}" height="${p.h}"><span><b>${p.nom}${p.bientot ? ` <em class="bientot">${T.bientot}</em>` : ""}</b><small>${p.sous}</small></span></a>`;
+  const produits = T.produits.map(produit).join("");
+  // Téléphone : d'abord les outils (avec leur logo), puis les pages, puis « Se connecter » en bouton, puis la langue.
+  const mob = T.produits.map(produit).join("") + `<span class="menu-sep" aria-hidden="true"></span>`
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
   return [
     `<nav class="nav" aria-label="${T.aria}">`,
     `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
@@ -54,7 +57,7 @@ export function menu(chemin, lienLangue = "") {
     `      <a${on("tarifs", "l")} href="${T.tarifs[0]}"${cur(T.tarifs[0])}>${T.tarifs[1]}</a>`,
     `      <a${on("boutique", "l")} href="${T.boutique[0]}"${cur(T.boutique[0])}>${T.boutique[1]}</a>`,
     `      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">${T.connexion}</a>`,
-    `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.outils}</span>${mob}</div></details>`,
+    `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.nosOutils}</span>${mob}</div></details>`,
     `      <a class="btn btn-gold btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
     `    </nav>`].join("\n");
 }
@@ -100,7 +103,7 @@ export function pied(chemin, lienLangue = "") {
     `<footer>`,
     `  <div class="wrap">`,
     `   <nav class="pied" aria-label="${P.aria}">`,
-    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${P.cta[0][0]}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
+    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${P.cta[0][0]}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
     cols,
     `   </nav>`,
     `   <div class="pied-bas"><ul class="pied-legaux">${P.legaux.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,

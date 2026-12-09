@@ -7,7 +7,9 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 ## 1. Menu du haut et pied de page : une seule source
 
 - Le menu et le pied de page de toutes les pages sont fabriqués par `menu()` et `pied()` dans `outils/verifier-seo.mjs`. On ne les modifie jamais à la main dans une page.
-- Menu : **OUTILS ▾** (Referee Tracker, REF CLIPS, puis OTM Tracker) · **GUIDES** · **TARIFS** · **BOUTIQUE** (ajoutée quand la boutique passe en ligne) · Se connecter · Mon compte.
+- Menu : Outils ▾ (Referee Tracker, REF CLIPS, OTM Tracker) · Guides · Tarifs · Boutique · Se connecter · Mon compte. En minuscules depuis le 10/12 (Clément : « le menu est moche »).
+  - Dans « Outils », chaque outil a son logo, son nom et une ligne qui dit à quoi il sert. Sa couleur apparaît au survol. OTM Tracker porte l'étiquette « Bientôt ».
+  - Sur téléphone, l'ordre est : « Nos outils » avec les trois outils et leurs logos, un trait, Guides, Tarifs, Boutique, puis le bouton « Se connecter » et la langue.
 - La rubrique en cours est soulignée en jaune (classe `on`), la page exacte porte `aria-current="page"`.
 - Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Se connecter », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
@@ -85,7 +87,9 @@ Le site doit rester fluide sur un ordinateur modeste. Le contrôle automatique r
 
 - Pas de flou dans les feuilles de style : ni `filter: blur()`, ni `backdrop-filter`. Les halos se font avec des dégradés. Seule exception : le masque de la page Tarifs en préparation, écrit dans la page.
 - Animer seulement `transform` et `opacity`. Jamais `left`, `width`, `box-shadow` ou une couleur en boucle.
-- Le contenu est visible dès le premier affichage, sans attendre de script. `site.js` pose la classe `anime` sur `<html>` et masque seulement les blocs `.rv` encore hors écran.
+- Le contenu est visible dès le premier affichage, sans attendre de script. Depuis le 10/12, plus aucune apparition en fondu au défilement : les blocs `.rv` restent visibles. Ce fondu coûtait sur les PC lents et faisait « site généré ».
+- Animations en boucle : interdites sur l'accueil. Ailleurs (frise de REF CLIPS, bandeau qui défile), elles s'arrêtent hors de l'écran (classe `hors` posée par `site.js`). Le point qui clignote et le curseur du mot tapé s'arrêtent d'eux-mêmes après quelques secondes.
+- Logos du menu et du pied de page en WebP à la taille d'affichage (`img/logo-icon-sm.webp` 4 Ko, `img/logo-wordmark-sm.webp` 7 Ko, idem `img/otm/`). Les anciens PNG restent pour les e-mails et les liens externes.
 - Mode léger : `site.js` pose la classe `leger` sur `<html>` si l'appareil peine (peu de mémoire, 2 cœurs ou moins, moins de 25 images par seconde). Toute animation s'arrête. Toute nouvelle animation doit rester lisible quand elle est coupée.
 - Carrousels et textes animés s'arrêtent quand ils sortent de l'écran.
 - Dans `<head>`, `garde.js` vient après les feuilles de style : il se charge en même temps qu'elles au lieu de retarder l'affichage.

@@ -50,11 +50,11 @@ section{padding:96px 0;position:relative}
 @media (max-width:900px){.nav a.l,.nav .btn-ghost{display:none}}
 @media (max-width:900px){.nav .btn-ghost.lang{display:inline-flex}}.nav .lang{padding-left:12px;padding-right:12px}
 /* Menu du haut : même casse partout, en capitales comme le nom REF CLIPS */
-.nav a.l,.nav .btn-sm,.menu-mob-p a:not(.menu-lang){text-transform:uppercase;letter-spacing:.05em}
-.nav a.l{font-size:13px}.nav .btn-sm{font-size:13px}
+.nav .btn-sm{letter-spacing:.01em}
+.nav a.l{font-size:14.5px}.nav .btn-sm{font-size:14px}
 /* ===== Charte commune : menu « Outils » et rubrique en cours (voir CHARTE.md) ===== */
 .nav-outils{position:relative}
-.nav-outils summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;transition:color .2s}
+.nav-outils summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:14.5px;transition:color .2s}
 .nav-outils summary::-webkit-details-marker{display:none}
 .nav-outils summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .nav-outils[open] summary::after{transform:translateY(1px) rotate(-135deg)}
@@ -66,7 +66,7 @@ section{padding:96px 0;position:relative}
 .nav-outils-p b{display:block;font:800 14px/1.25 var(--font)}
 .nav-outils-p small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
 .nav a.l.on,.nav-outils summary.on{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:9px}
-.menu-mob-p .menu-titre{padding:8px 14px 2px;font:700 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu-mob-p .menu-titre{padding:8px 12px 4px;font:600 12.5px/1 var(--font);color:var(--muted)}
 .menu-mob-p a.on{color:var(--gold)}
 @media (max-width:900px){.nav .nav-outils{display:none}}
 /* Petits téléphones : le panneau du menu occupe la largeur de l'écran au lieu de déborder à gauche */
@@ -83,11 +83,11 @@ section{padding:96px 0;position:relative}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(245,180,0,.1);border:1px solid rgba(245,180,0,.3);color:var(--gold2);font-weight:700;font-size:13px;margin-bottom:24px}
 a.pill{text-decoration:none}a.pill:hover{border-color:rgba(245,180,0,.6)}
 .pill i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.pill i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:.7;animation:pulse 2s infinite}
+.pill i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:.7;animation:pulse 2s 3}
 @keyframes pulse{70%,100%{transform:scale(3.5);opacity:0}}
 .lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:560px}
 @media (max-width:960px){.lead{margin-inline:auto}}
-.typed{color:#fff;border-right:3px solid var(--gold);padding-right:4px;white-space:nowrap;animation:curseur 1s step-end infinite}
+.typed{color:#fff;border-right:3px solid var(--gold);padding-right:4px;white-space:nowrap;animation:curseur 1s step-end 12}
 @keyframes curseur{50%{border-color:transparent}}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
 .proof{display:flex;gap:22px;flex-wrap:wrap;list-style:none;padding:0;margin:0;color:var(--muted);font-size:14px;font-weight:600}
@@ -254,8 +254,6 @@ footer a:hover{color:#fff}
 /* ---- apparition au défilement ---- */
 /* Apparition au défilement : le contenu est visible dès le premier affichage. site.js pose « anime » sur <html>
    et seuls les blocs encore hors écran sont alors masqués, puis révélés à leur arrivée. */
-:where(.anime) .rv{opacity:0;transform:translateY(16px);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
-:where(.anime) .rv.vu{opacity:1;transform:none}
 .rv.d1{transition-delay:.05s}.rv.d2{transition-delay:.1s}.rv.d3{transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.toast{opacity:1;transform:none}}
 .cartes.deux{grid-template-columns:repeat(2,1fr)}
@@ -998,3 +996,21 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-outil-b .btn{justify-content:center}
 .ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
 @media (max-width:860px){.ac-comp{grid-template-columns:1fr;max-width:560px;margin:0 auto}.ac-outil{grid-template-rows:auto;grid-row:auto}.ac-outil+.ac-outil{border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
+
+/* ---------- Menu (Clément, 10/12 : « le menu est moche ») : en minuscules, chaque outil avec son logo et sa couleur ---------- */
+.nav-outils-p{width:360px}
+.nav-outils-p a.p,.menu-mob-p a.p{position:relative;--c:#F5B400}
+.p-clips{--c:#FF3355!important}.p-otm{--c:#22D3EE!important}
+.nav-outils-p a.p::before,.menu-mob-p a.p::before{content:"";position:absolute;left:3px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--c);opacity:0;transition:opacity .2s}
+.nav-outils-p a.p:hover::before,.nav-outils-p a.p.on::before,.menu-mob-p a.p.on::before{opacity:1}
+.bientot{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;border:1px solid rgba(34,211,238,.5);font:700 10.5px/1 var(--font);font-style:normal;color:#7FF0FF;vertical-align:2px}
+.menu-mob-p{min-width:280px}
+.menu-mob-p a.p{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.menu-mob-p a.p img{flex:none;width:32px;height:auto;border-radius:8px}
+.menu-mob-p a.p b{display:block;font:800 15px/1.25 var(--font)}
+.menu-mob-p a.p small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--muted)}
+.menu-sep{height:1px;margin:6px 8px;background:rgba(255,255,255,.1)}
+.menu-mob-p a.menu-cx{margin-top:6px;border:1px solid rgba(255,255,255,.22);text-align:center}
+/* Vitesse (Clément, 09/12 : « le site ne doit pas être trop gourmand ») : plus d'apparition en fondu au défilement ;
+   les animations en boucle (frise de REF CLIPS, bandeau qui défile) s'arrêtent hors de l'écran (classe « hors », site.js). */
+.hors,.hors *{animation-play-state:paused!important}
