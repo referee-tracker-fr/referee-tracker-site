@@ -750,9 +750,10 @@ footer a:hover{color:#fff}
 /* les parties des guides et des tarifs n'héritent pas du grand espacement des sections de l'accueil */
 .g2-sec,.gx-groupe,.rc,.pn-etape{padding:0}
 
-/* fond : les lignes d'un terrain de basket, très discrètes, fixes derrière la page */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/img/terrain.svg") center/min(1400px,94vw) auto no-repeat;opacity:.12}
-@media (orientation:portrait){body::before{background-image:url("/img/terrain-v.svg");background-size:auto min(1400px,88vh)}}
+/* fond : les lignes d'un terrain de basket, très discrètes et floues, fixes derrière la page.
+   Le flou est dans l'image (terrain-flou*.webp, tirées de terrain*.svg) : un flou en CSS sur tout l'écran ralentit les ordinateurs modestes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/img/terrain-flou.webp") center/min(1400px,94vw) auto no-repeat;opacity:.14}
+@media (orientation:portrait){body::before{background-image:url("/img/terrain-flou-v.webp");background-size:auto min(1400px,88vh)}}
 
 /* ---- pages CGV et résiliation ---- */
 mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border-radius:6px;font-weight:700}
