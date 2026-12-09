@@ -3,7 +3,7 @@
  "controle": "2026-12-10",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 60,
+  "pages": 64,
   "problemes": 0
  },
  "pages": [
@@ -311,7 +311,7 @@
    "url": "/en/guides/basketball-rules-misunderstood.html",
    "langue": "en",
    "titre": "Basketball rules: travelling, backcourt, shot clock",
-   "description": "Travelling, backcourt, 24 seconds, unsportsmanlike foul, the cylinder: the basketball rules players and fans often get wrong, explained simply.",
+   "description": "Travelling, backcourt, 24 seconds, disruptive and flagrant fouls, the cylinder: the basketball rules players and fans often get wrong, explained.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html",
    "dans_plan": true,
    "indexable": true,
@@ -333,6 +333,16 @@
    "titre": "Basketball table officials: scorer, timer, shot clock",
    "description": "Basketball table officials explained: the scorer and the scoresheet, the timer, the shot clock operator, working with referees and how to become one.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-table-officials.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/fiba-rule-changes-2026.html",
+   "langue": "en",
+   "titre": "FIBA rule changes 2026: what referees need to know",
+   "description": "2026 FIBA rules, in force since 1 October 2026: disruptive and flagrant fouls, technical fouls in 2 categories, time-out after a basket.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/fiba-rule-changes-2026.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -418,10 +428,20 @@
    "problemes": []
   },
   {
+   "url": "/en/guides/technical-foul-basketball.html",
+   "langue": "en",
+   "titre": "Technical foul in basketball: penalty and 2026 categories",
+   "description": "Technical foul in basketball: what triggers it, the penalty (1 free throw), the 2026 FIBA categories 1 and 2, and when it leads to disqualification.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/technical-foul-basketball.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/en/guides/unsportsmanlike-foul-basketball.html",
    "langue": "en",
-   "titre": "Unsportsmanlike foul in basketball: criteria and penalty",
-   "description": "Unsportsmanlike foul in basketball: the 4 criteria, the referee's signal, the penalty (free throws and possession) and when it leads to disqualification.",
+   "titre": "Unsportsmanlike foul: what replaces it in 2026 FIBA rules",
+   "description": "Since 1 October 2026, the FIBA unsportsmanlike foul is replaced by the disruptive foul and the flagrant foul: criteria, penalty and disqualification.",
    "canonique": "https://www.referee-tracker.fr/en/guides/unsportsmanlike-foul-basketball.html",
    "dans_plan": true,
    "indexable": true,
@@ -550,9 +570,19 @@
   {
    "url": "/guides/faute-antisportive-basket.html",
    "langue": "fr",
-   "titre": "Faute antisportive au basket : critères et sanction",
-   "description": "Faute antisportive au basket : les 4 critères, le geste de l'arbitre, la sanction (lancers francs et possession) et quand elle mène à l'exclusion.",
+   "titre": "Faute antisportive au basket : ce qui change en 2026",
+   "description": "Depuis le 1er octobre 2026, la faute antisportive est remplacée par la faute disruptive et la faute flagrante : critères, sanction et exclusion.",
    "canonique": "https://www.referee-tracker.fr/guides/faute-antisportive-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/faute-technique-basket.html",
+   "langue": "fr",
+   "titre": "Faute technique au basket : sanction et catégories 2026",
+   "description": "Faute technique au basket : ce qui la déclenche, la sanction (1 lancer franc), les catégories 1 et 2 du règlement 2026 et quand elle mène à l'exclusion.",
+   "canonique": "https://www.referee-tracker.fr/guides/faute-technique-basket.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -583,6 +613,16 @@
    "titre": "Combien gagne un arbitre de basket ? Indemnités et calcul",
    "description": "Combien gagne un arbitre de basket : part fixe, kilomètres, niveaux et payeurs. Comment se calcule l'indemnité d'un match, avec un calculateur.",
    "canonique": "https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/nouvelles-regles-basket-2026.html",
+   "langue": "fr",
+   "titre": "Nouvelles règles du basket 2026 : ce qui change",
+   "description": "Règlement FIBA 2026, en vigueur depuis le 1er octobre 2026 : faute disruptive et flagrante, techniques en 2 catégories, temps-mort après panier.",
+   "canonique": "https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -650,8 +690,8 @@
   {
    "url": "/guides/regles-basket-mal-comprises.html",
    "langue": "fr",
-   "titre": "Règles du basket : marcher, 24 secondes, antisportive",
-   "description": "Marcher, retour en zone, 24 secondes, faute antisportive, cylindre : les règles du basket que joueurs et public comprennent mal, expliquées simplement.",
+   "titre": "Règles du basket : marcher, 24 secondes, retour en zone",
+   "description": "Marcher, retour en zone, 24 secondes, fautes disruptive et flagrante, cylindre : les règles du basket mal comprises, expliquées simplement.",
    "canonique": "https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html",
    "dans_plan": true,
    "indexable": true,
