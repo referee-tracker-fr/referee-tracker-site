@@ -3,7 +3,7 @@
  "controle": "2026-12-09",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 50,
+  "pages": 52,
   "problemes": 0
  },
  "pages": [
@@ -230,8 +230,8 @@
   {
    "url": "/en/guides/basketball-referee-fees.html",
    "langue": "en",
-   "titre": "Basketball referee match fees: how they work",
-   "description": "How a basketball referee's match fee is worked out: fixed fee, mileage allowance, payers and payment timelines. Calculator included.",
+   "titre": "Basketball referee pay: how match fees are worked out",
+   "description": "Basketball referee pay explained: fixed fee, mileage allowance, levels and payers. How a match fee is worked out, with a calculator.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html",
    "dans_plan": true,
    "indexable": true,
@@ -250,8 +250,8 @@
   {
    "url": "/en/guides/basketball-referee-signals.html",
    "langue": "en",
-   "titre": "Basketball referee signals: the ones to know",
-   "description": "Basketball referee signals explained: game clock, points scored, violations, fouls and reporting to the scorer's table, with the right habits.",
+   "titre": "Basketball referee signals and their meanings",
+   "description": "Basketball referee signals and their meanings: game clock, points scored, travelling, illegal dribble, fouls, technical foul and reporting to the table.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-signals.html",
    "dans_plan": true,
    "indexable": true,
@@ -260,7 +260,7 @@
   {
    "url": "/en/guides/basketball-referee-uniform.html",
    "langue": "en",
-   "titre": "Basketball referee uniform: the kit you need",
+   "titre": "Basketball referee uniform: shirt, pants, shoes, whistle",
    "description": "The basketball referee's uniform: shirt, trousers, shoes, whistle and the bag to pack. What to buy, what is provided and how to look after it.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html",
    "dans_plan": true,
@@ -280,7 +280,7 @@
   {
    "url": "/en/guides/basketball-rules-misunderstood.html",
    "langue": "en",
-   "titre": "The most misunderstood basketball rules",
+   "titre": "Basketball rules: travelling, backcourt, shot clock",
    "description": "Travelling, backcourt, 24 seconds, unsportsmanlike foul, the cylinder: the basketball rules players and fans often get wrong, explained simply.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html",
    "dans_plan": true,
@@ -288,10 +288,20 @@
    "problemes": []
   },
   {
+   "url": "/en/guides/basketball-table-officials.html",
+   "langue": "en",
+   "titre": "Basketball table officials: scorer, timer, shot clock",
+   "description": "Basketball table officials explained: the scorer and the scoresheet, the timer, the shot clock operator, working with referees and how to become one.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-table-officials.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/en/guides/how-to-become-basketball-referee.html",
    "langue": "en",
-   "titre": "How to become a basketball referee: getting started",
-   "description": "How to become a basketball referee: who to contact, the training, the assessment, your first games and how you move up the levels.",
+   "titre": "How to become a basketball referee: training and exam",
+   "description": "How to become a basketball referee: who to contact, the training course, the exam, your first games and how you move up the levels.",
    "canonique": "https://www.referee-tracker.fr/en/guides/how-to-become-basketball-referee.html",
    "dans_plan": true,
    "indexable": true,
@@ -360,7 +370,7 @@
   {
    "url": "/en/guides/refereeing-3x3-basketball.html",
    "langue": "en",
-   "titre": "Refereeing 3x3 basketball: what changes from 5x5",
+   "titre": "3x3 basketball rules for referees: what changes",
    "description": "Refereeing a 3x3 basketball game: 12 seconds to shoot, 21 points or 10 minutes, clearing the ball, team fouls, substitutions and positioning.",
    "canonique": "https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html",
    "dans_plan": true,
@@ -440,7 +450,7 @@
   {
    "url": "/guides/arbitrer-3x3-basket.html",
    "langue": "fr",
-   "titre": "Arbitrer en 3x3 : ce qui change par rapport au 5x5",
+   "titre": "Arbitrage 3x3 : règles du basket 3x3 et ce qui change",
    "description": "Arbitrer un match de basket 3x3 : 12 secondes pour tirer, 21 points ou 10 minutes, ballon à ressortir, fautes d'équipe, remplacements et placement.",
    "canonique": "https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html",
    "dans_plan": true,
@@ -470,8 +480,8 @@
   {
    "url": "/guides/devenir-arbitre-basket.html",
    "langue": "fr",
-   "titre": "Devenir arbitre de basket : les étapes pour commencer",
-   "description": "Comment devenir arbitre de basket : à qui s'adresser, la formation, l'évaluation, les premiers matchs et la progression par niveaux.",
+   "titre": "Devenir arbitre de basket : formation, examen, niveaux",
+   "description": "Comment devenir arbitre de basket : à qui s'adresser, la formation, l'examen, les premiers matchs et la progression par niveaux.",
    "canonique": "https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html",
    "dans_plan": true,
    "indexable": true,
@@ -480,8 +490,8 @@
   {
    "url": "/guides/gestes-arbitre-basket.html",
    "langue": "fr",
-   "titre": "Gestes de l'arbitre de basket : les signaux à connaître",
-   "description": "Les gestes de l'arbitre de basket expliqués : chronomètre, points marqués, violations, fautes et annonce à la table de marque, avec les bons réflexes.",
+   "titre": "Gestes et signes de l'arbitre de basket : la liste",
+   "description": "Gestes et signes de l'arbitre de basket : chronomètre, points marqués, marcher, reprise de dribble, fautes, faute technique et annonce à la table.",
    "canonique": "https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html",
    "dans_plan": true,
    "indexable": true,
@@ -490,9 +500,19 @@
   {
    "url": "/guides/indemnites-arbitre-basket.html",
    "langue": "fr",
-   "titre": "Indemnités d'arbitre de basket : le calcul",
-   "description": "Comment est calculée l'indemnité d'un arbitre de basket : part fixe, kilomètres, payeurs et délais de paiement. Calculateur inclus.",
+   "titre": "Combien gagne un arbitre de basket ? Indemnités et calcul",
+   "description": "Combien gagne un arbitre de basket : part fixe, kilomètres, niveaux et payeurs. Comment se calcule l'indemnité d'un match, avec un calculateur.",
    "canonique": "https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/officiel-table-de-marque-basket.html",
+   "langue": "fr",
+   "titre": "OTM au basket : le rôle de l'officiel de table de marque",
+   "description": "Officiel de table de marque (OTM) au basket : marqueur, chronométreur, 24 secondes. Leur rôle, la feuille de marque et comment devenir OTM.",
+   "canonique": "https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -540,7 +560,7 @@
   {
    "url": "/guides/regles-basket-mal-comprises.html",
    "langue": "fr",
-   "titre": "Les règles du basket les plus mal comprises",
+   "titre": "Règles du basket : marcher, 24 secondes, antisportive",
    "description": "Marcher, retour en zone, 24 secondes, faute antisportive, cylindre : les règles du basket que joueurs et public comprennent mal, expliquées simplement.",
    "canonique": "https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html",
    "dans_plan": true,
@@ -560,7 +580,7 @@
   {
    "url": "/guides/tenue-arbitre-basket.html",
    "langue": "fr",
-   "titre": "Tenue de l'arbitre de basket : le matériel à avoir",
+   "titre": "Tenue d'arbitre de basket : maillot, chaussures, sifflet",
    "description": "La tenue de l'arbitre de basket : maillot, pantalon, chaussures, sifflet et sac à préparer. Ce qu'on achète, ce qui est fourni, comment l'entretenir.",
    "canonique": "https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html",
    "dans_plan": true,
