@@ -44,12 +44,15 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 
 Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la page de l'app est à `/application/` (EN `/en/app/`).
 
-- Clément, 09/12 : « ça doit donner envie ». Haut de page produit qui parle d'abord du bénéfice (« Arbitre de basket : ta saison sans paperasse »), bouton principal « Je m'inscris gratuitement », téléphone animé de l'app (site.js), et une annonce turquoise « Officiel de table ? OTM Tracker arrive bientôt » pour qu'un OTM se sache attendu dès la première seconde. Puis : les 3 étapes, les outils (cartes `.ac-prod` avec une image, OTM Tracker « Arrive bientôt »), « Par où commencer » (quatre profils), confiance, FAQ, inscription.
+- Clément, 09/12 : « on a 3 outils », « ça doit donner envie », « il doit nous permettre de vendre ». Les trois outils ont le même poids ; rien de propre à l'arbitrage seul en haut de page (les 3 étapes et l'avant/après restent sur /application/).
+- Principe des experts suivi (Nielsen Norman Group) : en un coup d'œil, qui on est, ce qu'on fait, et un point d'entrée pour chaque besoin principal ; entrée par le rôle du visiteur, comme les sites à plusieurs produits (Hudl).
+- Haut de page : « Les outils des officiels de basket », « Un seul compte, trois outils », bouton « Je m'inscris gratuitement ». Le visuel est un terrain vu du dessus (SVG dans la page) où chaque outil est placé là où il sert : les arbitres sur le terrain (Referee Tracker, jaune), la caméra (REF CLIPS, rouge), la table de marque (OTM Tracker, turquoise). Les trois étiquettes sont de vrais liens ; sur téléphone elles passent en liste sous le terrain. Un seul mouvement : une onde par outil au chargement, coupée en mode léger et si le visiteur réduit les animations.
+- Puis « Trois outils, un seul compte » : trois bandeaux `.ac-bande` de même plan (nom, phrase, 3 points, boutons, visuel), alternés gauche/droite, chacun dans sa couleur. Ensuite : guides par rôle, confiance, FAQ (dont « Faut-il un compte par outil ? »), inscription.
 - Titre pour Google : « Referee Tracker : outils pour arbitres et OTM de basket » (les deux publics dès le résultat de recherche).
 - Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
 - Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
 - Avis d'arbitres : un bloc s'ajoutera seulement avec de vrais avis et l'accord écrit de chaque personne (§ 10), en disant qu'elle a eu l'accès gratuit.
-- Le jour où OTM Tracker ouvre : la carte « Arrive bientôt » devient une carte normale (« Je m'inscris », « Découvrir »), l'annonce du haut devient « Nouveau ».
+- Le jour où OTM Tracker ouvre : dans le bandeau OTM, retirer « Arrive bientôt », mettre « Je m'inscris » (bouton jaune) avant « Découvrir OTM Tracker », passer les verbes au présent (« lit ta convocation ») ; étiquette du terrain « La table de marque » ; l'annonce du haut devient « Nouveau : OTM Tracker ». La branche `otm-ouverture` date d'avant ce bandeau : refaire ces changements sur l'accueil actuelle au moment de l'ouverture.
 
 ## 5. Feuilles de style
 
