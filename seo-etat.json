@@ -3,7 +3,7 @@
  "controle": "2026-12-09",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 52,
+  "pages": 58,
   "problemes": 0
  },
  "pages": [
@@ -248,6 +248,16 @@
    "problemes": []
   },
   {
+   "url": "/en/guides/basketball-referee-positioning.html",
+   "langue": "en",
+   "titre": "Basketball referee positioning: lead and trail",
+   "description": "Basketball referee positioning with two officials: the lead, the trail, what each one watches, switching on a fast break and refereeing alone.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-referee-positioning.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/en/guides/basketball-referee-signals.html",
    "langue": "en",
    "titre": "Basketball referee signals and their meanings",
@@ -283,6 +293,16 @@
    "titre": "Basketball rules: travelling, backcourt, shot clock",
    "description": "Travelling, backcourt, 24 seconds, unsportsmanlike foul, the cylinder: the basketball rules players and fans often get wrong, explained simply.",
    "canonique": "https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/basketball-scoresheet.html",
+   "langue": "en",
+   "titre": "Basketball scoresheet: how to fill it in",
+   "description": "How to fill in a basketball scoresheet: before the game, running score, fouls, team fouls, time-outs, end of each period and signatures.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/basketball-scoresheet.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -373,6 +393,16 @@
    "titre": "3x3 basketball rules for referees: what changes",
    "description": "Refereeing a 3x3 basketball game: 12 seconds to shoot, 21 points or 10 minutes, clearing the ball, team fouls, substitutions and positioning.",
    "canonique": "https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/guides/unsportsmanlike-foul-basketball.html",
+   "langue": "en",
+   "titre": "Unsportsmanlike foul in basketball: criteria and penalty",
+   "description": "Unsportsmanlike foul in basketball: the 4 criteria, the referee's signal, the penalty (free throws and possession) and when it leads to disqualification.",
+   "canonique": "https://www.referee-tracker.fr/en/guides/unsportsmanlike-foul-basketball.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -488,6 +518,26 @@
    "problemes": []
   },
   {
+   "url": "/guides/faute-antisportive-basket.html",
+   "langue": "fr",
+   "titre": "Faute antisportive au basket : critères et sanction",
+   "description": "Faute antisportive au basket : les 4 critères, le geste de l'arbitre, la sanction (lancers francs et possession) et quand elle mène à l'exclusion.",
+   "canonique": "https://www.referee-tracker.fr/guides/faute-antisportive-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/feuille-de-marque-basket.html",
+   "langue": "fr",
+   "titre": "Feuille de marque basket : comment la remplir",
+   "description": "Remplir la feuille de marque au basket : avant le match, score cumulé, fautes, fautes d'équipe, temps-morts, fin de période et signatures.",
+   "canonique": "https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/guides/gestes-arbitre-basket.html",
    "langue": "fr",
    "titre": "Gestes et signes de l'arbitre de basket : la liste",
@@ -523,6 +573,16 @@
    "titre": "Arbitre de basket : organiser sa saison",
    "description": "Méthode simple pour organiser une saison d'arbitre de basket : convocations, déplacements, suivi des paiements, progression et bilan.",
    "canonique": "https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/guides/placement-arbitre-basket.html",
+   "langue": "fr",
+   "titre": "Placement de l'arbitre de basket : tête et queue",
+   "description": "Placement de l'arbitre de basket à deux : arbitre de tête, arbitre de queue, ce que chacun surveille, la contre-attaque et arbitrer seul.",
+   "canonique": "https://www.referee-tracker.fr/guides/placement-arbitre-basket.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
