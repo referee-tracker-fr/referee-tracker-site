@@ -22,11 +22,12 @@
 .f-qt{display:grid;grid-template-columns:repeat(4,1fr);font:700 10.5px var(--mono);color:var(--muted)}
 .f-qt span{border-left:1px solid rgba(255,255,255,.14);padding:0 0 6px 6px}
 .f-piste{position:relative;height:30px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px),rgba(255,255,255,.04)}
-.f-tete{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--gold);box-shadow:0 0 12px var(--gold);left:0;animation:tete 12s linear infinite}
+.f-tete{position:absolute;top:-6px;bottom:-6px;left:0;right:0;pointer-events:none;animation:tete 12s linear infinite}
+.f-tete::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .f-tete::before{content:"";position:absolute;top:-4px;left:-5px;border:6px solid transparent;border-top-color:var(--gold)}
 .f-m{position:absolute;left:var(--x);top:4px;bottom:4px;width:5px;margin-left:-2px;border-radius:3px;background:var(--c);box-shadow:0 0 10px var(--c);opacity:0;animation:clip 12s infinite;animation-delay:var(--d)}
 .f-m em{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font:700 10px var(--mono);font-style:normal;color:#fff;background:var(--c);padding:3px 6px;border-radius:5px;white-space:nowrap;opacity:0;animation:etiq 12s infinite;animation-delay:var(--d)}
-@keyframes tete{from{left:0}to{left:100%}}
+@keyframes tete{to{transform:translateX(100%)}}
 @keyframes clip{0%{opacity:0;transform:scaleY(.2)}3%{opacity:1;transform:scaleY(1.25)}6%,92%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes etiq{0%{opacity:0;transform:translate(-50%,6px)}3%,14%{opacity:1;transform:translate(-50%,0)}20%,100%{opacity:0}}
 /* touches du clavier : le geste de l'arbitre */
@@ -152,3 +153,6 @@
 a.pill:hover{border-color:rgba(255,51,85,.6)}
 .pill img{width:20px;height:20px;border-radius:6px}
 .fil a:hover{color:var(--clips2)}
+
+/* Mode léger (posé par site.js quand l'appareil peine) : la ligne de temps reste visible, sans mouvement */
+.leger .f-m{opacity:1}.leger .fenetre{transform:none}

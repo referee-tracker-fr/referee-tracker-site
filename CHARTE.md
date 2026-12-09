@@ -55,3 +55,15 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - `seo-etat.json` (à la racine, publié à `/seo-etat.json`) donne l'état de chaque page à l'admin (rubrique Référencement). Il est fabriqué par `node outils/verifier-seo.mjs --etat seo-etat.json`.
 - Après tout changement de page, refaire la fiche : le contrôle automatique bloque la PR si elle n'est plus à jour.
 - Le Worker la sert sans indexation, sans cache, lisible seulement depuis app.referee-tracker.fr.
+
+## 8. Vitesse
+
+Le site doit rester fluide sur un ordinateur modeste. Le contrôle automatique refuse les deux premiers points.
+
+- Pas de flou dans les feuilles de style : ni `filter: blur()`, ni `backdrop-filter`. Les halos se font avec des dégradés. Seule exception : le masque de la page Tarifs en préparation, écrit dans la page.
+- Animer seulement `transform` et `opacity`. Jamais `left`, `width`, `box-shadow` ou une couleur en boucle.
+- Le contenu est visible dès le premier affichage, sans attendre de script. `site.js` pose la classe `anime` sur `<html>` et masque seulement les blocs `.rv` encore hors écran.
+- Mode léger : `site.js` pose la classe `leger` sur `<html>` si l'appareil peine (peu de mémoire, 2 cœurs ou moins, moins de 25 images par seconde). Toute animation s'arrête. Toute nouvelle animation doit rester lisible quand elle est coupée.
+- Carrousels et textes animés s'arrêtent quand ils sortent de l'écran.
+- Dans `<head>`, `garde.js` vient après les feuilles de style : il se charge en même temps qu'elles au lieu de retarder l'affichage.
+- Mémoire du navigateur (réglée dans `worker.js`) : polices un an, styles et scripts une heure, images un jour. Monter le `?v=` d'un style ou d'un script à chaque changement, sinon les visiteurs gardent l'ancien pendant une heure. Une image ou une police modifiée change de nom de fichier.

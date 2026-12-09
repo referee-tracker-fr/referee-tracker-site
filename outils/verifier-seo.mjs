@@ -228,6 +228,13 @@ export function regles(fichiers, existants) {
     const og = metas.find((b) => attr(b, "property") === "og:image");
     if (og) { const p = cible(chemin, attr(og, "content")); if (p && !p.startsWith("!") && !lienValide(p)) err(chemin, `image de partage introuvable : ${attr(og, "content")}`); }
   }
+  // Vitesse (charte, § 8) : pas d'effet de flou dans les feuilles de style, il fige les ordinateurs modestes.
+  for (const [chemin, contenu] of fichiers) {
+    if (!chemin.endsWith(".css")) continue;
+    const css = contenu.replace(/\/\*[\s\S]*?\*\//g, "");
+    if (/backdrop-filter\s*:/i.test(css)) err(chemin, "fond dépoli (backdrop-filter) interdit : il ralentit les ordinateurs modestes");
+    if (/filter\s*:[^;}]*blur\(/i.test(css)) err(chemin, "flou (filter: blur) interdit : il ralentit les ordinateurs modestes");
+  }
   // Feuilles de style de rubrique (clips.css, boutique.css…) : le menu du haut et la forme des titres sont communs (charte)
   for (const [chemin, contenu] of fichiers) {
     if (!chemin.endsWith(".css") || /^(site|style)\.css$/.test(chemin) || chemin.startsWith("fonts/")) continue;
