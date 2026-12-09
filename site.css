@@ -978,11 +978,10 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-qui p{color:var(--muted);font-size:1.05rem;line-height:1.7;margin:0 0 14px}
 .ac-qui p:first-of-type{color:var(--text)}
 .ac-qui a{color:var(--gold2)}
-/* « Quel outil pour toi ? » : une seule fiche comparative (comme une feuille de marque), une colonne par outil.
+/* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (Clément, 10/12 : « les blocs sont collés »), une par outil.
    Les lignes s'alignent d'une colonne à l'autre (subgrid) ; sur téléphone, chaque outil passe l'un sous l'autre. */
-.ac-comp{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 6;margin:0}
-.ac-outil+.ac-outil{border-left:1px solid rgba(255,255,255,.1)}
+.ac-comp{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;row-gap:0}
+.ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 6;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ac-outil.clips{--c:#FF3355;--c2:#FF8095}
 .ac-outil.otm{--c:#22D3EE;--c2:#7FF0FF}
 .ac-outil-t{display:flex;align-items:center;gap:12px;padding:20px 22px;border-top:3px solid var(--c);background:#08122A;color:var(--text);text-decoration:none}
@@ -995,7 +994,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-outil-b{display:flex;flex-direction:column;gap:10px;align-self:end;padding:18px 22px 22px;border-top:1px solid rgba(255,255,255,.08)}
 .ac-outil-b .btn{justify-content:center}
 .ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
-@media (max-width:860px){.ac-comp{grid-template-columns:1fr;max-width:560px;margin:0 auto}.ac-outil{grid-template-rows:auto;grid-row:auto}.ac-outil+.ac-outil{border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
+@media (max-width:860px){.ac-comp{grid-template-columns:1fr;row-gap:18px;max-width:560px;margin:0 auto}.ac-outil{grid-template-rows:auto;grid-row:auto}}
 
 /* ---------- Menu (Clément, 10/12 : « le menu est moche ») : en minuscules, chaque outil avec son logo et sa couleur ---------- */
 .nav-outils-p{width:360px}
