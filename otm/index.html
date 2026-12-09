@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060D1F">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/img/logo-icon.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Referee Tracker">
+  <meta property="og:image" content="https://www.referee-tracker.fr/img/og/otm-tracker.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css?v=b157">
+  <script src="/garde.js?v=b157"></script>
+  <title>OTM Tracker : l'app des officiels de table de basket</title>
+  <meta name="description" content="OTM Tracker, l'application de suivi des officiels de table de marque au basket : marqueur, chronométreur, 24 secondes. Arrive bientôt.">
+  <link rel="canonical" href="https://www.referee-tracker.fr/otm/">
+  <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/">
+  <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/">
+  <link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/">
+  <meta property="og:title" content="OTM Tracker : l'app des officiels de table de basket">
+  <meta property="og:description" content="OTM Tracker, l'application de suivi des officiels de table de marque au basket : marqueur, chronométreur, 24 secondes. Arrive bientôt.">
+  <meta property="og:url" content="https://www.referee-tracker.fr/otm/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.referee-tracker.fr/"},{"@type":"ListItem","position":2,"name":"OTM Tracker","item":"https://www.referee-tracker.fr/otm/"}]}]}</script>
+  <style>
+    /* OTM Tracker en préparation (décision de Clément du 09/12) : la vraie page est prête dans la branche otm-ouverture, rien d'elle n'est ici.
+       Le fond est une image déjà floutée (img/otm-apercu*.webp), pas un flou CSS (charte, § 8). Couleur d'OTM Tracker : turquoise (charte, § 3).
+       Le jour de l'ouverture : cette page est remplacée par celle de la branche otm-ouverture, puis on l'ajoute au plan du site. */
+    .otm-prep{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#060D1F url("/img/otm-apercu.webp") center/cover no-repeat}
+    @media (orientation:portrait){.otm-prep{background-image:url("/img/otm-apercu-v.webp")}}
+    .prep{position:absolute;inset:72px 0 0;z-index:5;display:grid;place-items:center;padding:24px 20px}
+    .prep-c{width:100%;max-width:500px;text-align:center;padding:30px 28px;border-radius:24px;background:rgba(10,31,68,.88);border:1px solid rgba(34,211,238,.28);box-shadow:0 30px 80px rgba(2,6,18,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+    .prep-logo{display:block;margin:0 auto 14px;width:120px;height:auto}
+    .prep-b{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:#7FF0FF;font-size:.86rem;font-weight:700}
+    .prep-b::before{content:"";width:7px;height:7px;border-radius:50%;background:#22D3EE}
+    .prep-c h1{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
+    .prep-c p{margin:0 auto 22px;max-width:400px;color:#D5DDEC;line-height:1.6}
+    .prep-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    @media (max-width:480px){.prep-cta .btn{flex:1 1 100%;justify-content:center}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top solid">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <details class="nav-outils"><summary class="l on">Outils</summary><div class="nav-outils-p"><a href="/application/"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35"><span><b>Referee Tracker</b><small>L'app de suivi des arbitres</small></span></a><a href="/clips/"><img src="/img/refclips/logo.svg" alt="" width="34" height="34"><span><b>REF CLIPS</b><small>L'analyse vidéo, sur Mac et Windows</small></span></a><a class="on" href="/otm/" aria-current="page"><img src="/img/otm/logo-icon-sm.png" alt="" width="38" height="35"><span><b>OTM Tracker</b><small>Les officiels de table · bientôt</small></span></a></div></details>
+      <a class="l" href="/guides/">Guides</a>
+      <a class="l" href="/tarifs.html">Tarifs</a>
+      <a class="l" href="/boutique/">Boutique</a>
+      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a>
+      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">Outils</span><a href="/application/">Referee Tracker</a><a href="/clips/">REF CLIPS</a><a class="on" href="/otm/">OTM Tracker</a><a href="/guides/">Guides</a><a href="/tarifs.html">Tarifs</a><a href="/boutique/">Boutique</a><a href="https://app.referee-tracker.fr">Se connecter</a><a class="menu-lang" href="/en/otm/" hreflang="en" lang="en">🌐 English</a></div></details>
+      <a class="btn btn-gold btn-sm" href="/mon-compte.html">Mon compte</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="otm-prep">
+<div class="prep" role="region" aria-labelledby="prep-h"><div class="prep-c"><img class="prep-logo" src="/img/otm/logo-wordmark-sm.png" alt="OTM Tracker" width="232" height="95"><span class="prep-b">En préparation</span><h1 id="prep-h">OTM Tracker arrive bientôt</h1><p>L'application des officiels de table de marque : marqueur, chronométreur, 24 secondes. Ta convocation lue, ton rôle à la table, tes indemnités suivies jusqu'au paiement. En attendant, nos guides de la table.</p><div class="prep-cta"><a class="btn btn-gold" href="/guides/officiel-table-de-marque-basket.html">Le guide de l'OTM</a><a class="btn btn-ghost" href="/guides/feuille-de-marque-basket.html">La feuille de marque</a></div></div></div>
+</main>
+<footer>
+  <div class="wrap">
+   <nav class="pied" aria-label="Liens du site">
+    <div class="pied-marque"><a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.png" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.png" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="/inscription.html">M'inscrire</a><a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a></div></div>
+    <details class="pied-col" open><summary><h3>Outils</h3></summary><ul><li><a href="/application/">Referee Tracker</a></li><li><a href="/clips/">REF CLIPS</a></li><li><a href="/otm/">OTM Tracker</a></li><li><a href="/tarifs.html">Tarifs</a></li><li><a href="/mon-compte.html">Mon compte</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/clips/fonctionnalites.html">Fonctionnalités</a></li><li><a href="/clips/telecharger.html">Télécharger</a></li><li><a href="/clips/guides/analyser-son-match-video.html">Analyser son match en vidéo</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/guides/devenir-arbitre-basket.html">Devenir arbitre</a></li><li><a href="/guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="/guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="/guides/">Tous les guides</a></li></ul></details>
+   </nav>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul><a class="pied-lang" href="/en/otm/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
+  </div>
+</footer>
+<script src="/site.js?v=b156" defer></script>
+</body>
+</html>

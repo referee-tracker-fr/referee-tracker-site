@@ -12,7 +12,7 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Se connecter », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
 - Ajouter la boutique : une entrée `["/boutique/", "Boutique"]` (EN `["/en/shop/", "Shop"]`) après Tarifs dans `menu()`, et la rubrique `boutique` dans `rubrique()` pour `boutique/` et `en/shop/`.
-- Ajouter OTM Tracker : un produit `otm` dans `produits` (lien `/otm/`, EN `/en/otm/`) quand la page existe.
+- OTM Tracker est dans le menu (produit `otm`, lien `/otm/`, EN `/en/otm/`) depuis le 09/12, avec la mention « bientôt » ; sa page est fermée comme la boutique (§ 9 bis).
 - Exception voulue : les pages de formulaire (inscription.html, signup.html) gardent un en-tête allégé (logo + Se connecter) pour ne pas distraire.
 
 ## 2. Titres
@@ -44,11 +44,12 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 
 Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la page de l'app est à `/application/` (EN `/en/app/`).
 
-- Même haut qu'une page produit (texte à gauche, visuel à droite : REF CLIPS sur ordinateur + l'app sur téléphone), puis : les outils (cartes `.ac-prod`, une par produit, OTM Tracker marqué « Bientôt » tant que /otm/ n'existe pas), « Par où commencer » (quatre profils, panneaux de la page Guides), confiance, FAQ, inscription.
+- Clément, 09/12 : « ça doit donner envie ». Haut de page produit qui parle d'abord du bénéfice (« Arbitre de basket : ta saison sans paperasse »), bouton principal « Je m'inscris gratuitement », téléphone animé de l'app (site.js), et une annonce turquoise « Officiel de table ? OTM Tracker arrive bientôt » pour qu'un OTM se sache attendu dès la première seconde. Puis : les 3 étapes, les outils (cartes `.ac-prod` avec une image, OTM Tracker « Arrive bientôt »), « Par où commencer » (quatre profils), confiance, FAQ, inscription.
+- Titre pour Google : « Referee Tracker : outils pour arbitres et OTM de basket » (les deux publics dès le résultat de recherche).
 - Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
 - Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
 - Avis d'arbitres : un bloc s'ajoutera seulement avec de vrais avis et l'accord écrit de chaque personne (§ 10), en disant qu'elle a eu l'accès gratuit.
-- Quand OTM Tracker aura sa page : remplacer la carte « Bientôt » par la vraie carte et ajouter le produit au menu (§ 1).
+- Le jour où OTM Tracker ouvre : la carte « Arrive bientôt » devient une carte normale (« Je m'inscris », « Découvrir »), l'annonce du haut devient « Nouveau ».
 
 ## 5. Feuilles de style
 
@@ -86,6 +87,14 @@ Décision de Clément du 09/12 : la boutique est dans le site (entrée « Boutiq
 - Le fond est une image déjà floutée de la collection (`img/boutique-apercu.webp`, `img/boutique-apercu-v.webp`), pas un flou CSS.
 - Tant que `BOUTIQUE_OUVERTE` est faux dans `outils/verifier-seo.mjs`, ces pages gardent le pied de page commun.
 - Le jour de l'ouverture : la branche `boutique` remplace ces deux pages par les siennes, `BOUTIQUE_OUVERTE` passe à `true`, on relance `poserMenu()` puis la fiche de référencement.
+
+## 9 bis. OTM Tracker en préparation
+
+Décision de Clément du 09/12 : OTM Tracker est entièrement codé, mais fermé comme la boutique ; l'accueil l'annonce « arrive bientôt » et le menu Outils le montre.
+
+- `otm/index.html` et `en/otm/index.html` affichent « OTM Tracker arrive bientôt » sur une image déjà floutée (`img/otm-apercu.webp`, `img/otm-apercu-v.webp`), avec deux liens vers les guides de la table. `noindex`, hors du plan du site.
+- La vraie page est prête dans la branche `otm-ouverture` (pages FR + EN, `otm/otm.css`). Le jour de l'ouverture : la fusionner, retirer `noindex`, ajouter les deux pages au plan du site, puis fiche de référencement et demande d'indexation.
+- Les guides de la table (officiel de table de marque, feuille de marque, FR + EN) finissent par un mot sur OTM Tracker, pas sur l'app des arbitres.
 
 ## 10. Loi et promesses
 

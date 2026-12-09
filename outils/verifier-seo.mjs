@@ -14,16 +14,18 @@
 export const SITE = "https://www.referee-tracker.fr";
 
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
-// Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker s'ajoute à PRODUITS quand /otm/ existe.
+// Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker : page /otm/ en préparation (fermée comme la boutique, décision de Clément du 09/12).
 const TEXTES = {
   fr: { aria: "Navigation principale", outils: "Outils", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "L'app de suivi des arbitres", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
-      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
+      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo, sur Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Les officiels de table · bientôt", ico: "/img/otm/logo-icon-sm.png", l: 38, h: 35 }] },
   en: { aria: "Main navigation", outils: "Tools", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "The tracking app for referees", ico: "/img/logo-icon-sm.png", l: 38, h: 35 },
-      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 }] },
+      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis, on Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "otm", href: "/en/otm/", nom: "OTM Tracker", sous: "Table officials · coming soon", ico: "/img/otm/logo-icon-sm.png", l: 38, h: 35 }] },
 };
 // Rubrique d'une page : rt (page de l'app : /application/, /en/app/ ; l'accueil / est un carrefour sans rubrique), clips, otm, guides, tarifs, boutique, ou "" (compte, pages légales…)
 export function rubrique(chemin) {
@@ -66,7 +68,7 @@ const PIED = {
   fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"],
     cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
     colonnes: [
-      ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
+      ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/otm/", "OTM Tracker"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
       ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"]]],
       ["Guides", [["/guides/devenir-arbitre-basket.html", "Devenir arbitre"], ["/guides/indemnites-arbitre-basket.html", "Calcul des indemnités"], ["/guides/preparer-match-arbitre-basket.html", "Checklist avant un match"], ["/guides/", "Tous les guides"]]]],
     boutique: [
@@ -78,7 +80,7 @@ const PIED = {
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
     cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
     colonnes: [
-      ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
+      ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/otm/", "OTM Tracker"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
       ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"]]],
       ["Guides", [["/en/guides/how-to-become-basketball-referee.html", "Becoming a referee"], ["/en/guides/basketball-referee-fees.html", "How fees are calculated"], ["/en/guides/basketball-referee-game-checklist.html", "Pre-game checklist"], ["/en/guides/", "All guides"]]]],
     boutique: [
