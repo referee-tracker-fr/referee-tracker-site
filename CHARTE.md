@@ -88,3 +88,12 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 - Le site vitrine ne garde rien sur l'appareil du visiteur, en dehors de la session de la page Mon compte. Avant d'ajouter un stockage ou un outil de mesure : mettre à jour la politique de confidentialité d'abord.
 - Une FAQ en données structurées dit mot pour mot ce que dit la FAQ visible.
 - Aucun avis ni témoignage sans accord écrit de la personne.
+
+## 11. Moteurs de recherche
+
+- Mots-clés : partir des recherches réelles (Search Console, suggestions de Google), pas d'une intuition. Relevé du 09/12 : « combien gagne un arbitre de basket » et « salaire arbitre basket », « formation / devenir arbitre basket », « gestes et signes », les règles (24 secondes, antisportive, retour en zone), « OTM », « feuille de marque ».
+- Le titre commence par les mots que les gens tapent ; 60 caractères au plus, description 155 au plus (contrôle automatique).
+- Toute question déclarée en FAQ dans les données structurées est affichée telle quelle sur la page.
+- Icônes : `favicon.ico` à la racine et `img/favicon-96.png` (carré, multiple de 48 px, exigé par Google) sur chaque page.
+- IndexNow : à chaque mise en ligne, l'action « Prévenir les moteurs » envoie les adresses du plan du site à Bing, Yandex, Seznam et Naver (et aux moteurs qui s'appuient sur Bing). La clé est publique (`129d609d14a14bfa93ee628b2cfe1c56.txt` à la racine) : ne pas supprimer ce fichier.
+- Nouveau guide : générateur `generer.ps1` (fichier de contenu FICHIER/TITRE/DESC/H1…), image de partage, plan du site, page Guides (bon thème, compteurs), un lien depuis un guide voisin, bouton « Partager ».

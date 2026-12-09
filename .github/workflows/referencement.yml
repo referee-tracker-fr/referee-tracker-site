@@ -21,3 +21,23 @@ jobs:
         run: node outils/verifier-seo.mjs
       - name: Vérifier que la fiche de référencement (seo-etat.json, lue par l'admin) est à jour
         run: node outils/verifier-seo.mjs --verifier-etat seo-etat.json
+  # IndexNow : à chaque mise en ligne (fusion dans main), on prévient Bing, Yandex, Seznam, Naver et les moteurs qui
+  # s'appuient sur Bing (DuckDuckGo, Ecosia, Qwant…) que les pages du plan du site ont changé. Gratuit, sans compte.
+  # La clé n'est pas un secret : le protocole la publie à la racine du site (129d609d14a14bfa93ee628b2cfe1c56.txt).
+  indexnow:
+    name: Prévenir les moteurs (IndexNow)
+    if: github.event_name == 'push'
+    needs: seo
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attendre la publication par Cloudflare
+        run: sleep 180
+      - name: Envoyer les adresses du plan du site
+        env:
+          CLE: 129d609d14a14bfa93ee628b2cfe1c56
+        run: |
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          echo "$(echo "$URLS" | jq length) adresses"
+          curl -s -o /dev/null -w 'IndexNow : %{http_code}\n' -X POST https://api.indexnow.org/indexnow             -H 'Content-Type: application/json; charset=utf-8'             -d "{\"host\":\"www.referee-tracker.fr\",\"key\":\"$CLE\",\"keyLocation\":\"https://www.referee-tracker.fr/$CLE.txt\",\"urlList\":$URLS}"
