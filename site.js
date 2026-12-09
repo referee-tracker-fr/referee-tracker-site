@@ -1,9 +1,38 @@
-/* Referee Tracker — site vitrine b76 : animations et démonstrations (vanilla JS, aucune dépendance, aucun traceur). */
+/* Referee Tracker — site vitrine b154 : animations et démonstrations (vanilla JS, aucune dépendance, aucun traceur). */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var doc = document.documentElement;
+  var reduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);   // réglage du visiteur
+  var calme = reduit;                                                                                    // … ou appareil qui peine
+
+  /* Mode léger : si l'appareil n'arrive pas à suivre (peu de mémoire, 2 cœurs ou moins, ou moins de 25 images par seconde),
+     on coupe toutes les animations (classe « leger » sur <html>, voir site.css). Le choix est gardé le temps de la visite
+     dans sessionStorage : rien de personnel, rien d'envoyé. */
+  function leger() {
+    calme = true; doc.classList.add("leger");
+    try { sessionStorage.setItem("rt-leger", "1"); } catch (e) {}
+  }
+  var dejaLeger = false;
+  try { dejaLeger = sessionStorage.getItem("rt-leger") === "1"; } catch (e) {}
+  if (!calme && (dejaLeger || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2)) leger();
+  else if (!calme && window.requestAnimationFrame) {
+    var mesurer = function () {
+      setTimeout(function () {
+        if (document.visibilityState !== "visible") return;   // onglet caché : la mesure ne vaudrait rien
+        var ecarts = [], debut = 0, avant = 0;
+        requestAnimationFrame(function image(t) {
+          if (debut) { if (t - avant > 1000) return; ecarts.push(t - avant); } else debut = t;   // trou d'une seconde = onglet quitté : on abandonne
+          avant = t;
+          if (t - debut < 1500) { requestAnimationFrame(image); return; }
+          ecarts.sort(function (a, b) { return a - b; });
+          if (ecarts[ecarts.length >> 1] > 40) leger();        // image médiane à plus de 40 ms = moins de 25 images par seconde
+        });
+      }, 800);
+    };
+    if (document.readyState === "complete") mesurer(); else window.addEventListener("load", mesurer);
+  }
 
   /* Barre du haut opaque après le héros */
   var top = $(".top");
@@ -40,6 +69,13 @@
     requestAnimationFrame(pas);
   }
   if ("IntersectionObserver" in window) {
+    /* Le contenu est visible dès le premier affichage, sans attendre ce script. Ici on marque « vu » ce qui est déjà à l'écran,
+       puis « anime » masque seulement les blocs encore plus bas, révélés à leur arrivée. */
+    if (!calme) {
+      var hFen = window.innerHeight || doc.clientHeight;
+      $$(".rv").forEach(function (el) { if (el.getBoundingClientRect().top < hFen) el.classList.add("vu"); });
+      doc.classList.add("anime");
+    }
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -55,20 +91,27 @@
   /* Mot qui s'écrit dans le titre */
   var typed = $(".typed");
   if (typed && !calme) {
-    var mots = JSON.parse(typed.dataset.mots), i = 0, j = 0, efface = false;
-    (function tape() {
+    var mots = JSON.parse(typed.dataset.mots), i = 0, j = 0, efface = false, enVue = true, enPause = false;
+    var tape = function () {
+      if (calme) { typed.textContent = mots[0]; return; }   // mode léger déclenché en cours de visite : le mot reste entier
+      if (!enVue) { enPause = true; return; }                // titre hors de l'écran : on arrête d'écrire
       var m = mots[i];
       typed.textContent = m.slice(0, j);
       if (!efface && j < m.length) { j++; setTimeout(tape, 65); }
       else if (!efface) { efface = true; setTimeout(tape, 2100); }
       else if (j > 0) { j--; setTimeout(tape, 30); }
       else { efface = false; i = (i + 1) % mots.length; setTimeout(tape, 250); }
-    })();
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+      enVue = e[e.length - 1].isIntersecting;
+      if (enVue && enPause) { enPause = false; tape(); }
+    }).observe(typed);
+    tape();
   }
 
-  /* Carrousel d'écrans dans un téléphone */
+  /* Carrousel d'écrans dans un téléphone : il ne tourne (et ne charge ses images) que lorsqu'il est à l'écran */
   function carrousel(racine, duree, auChangement) {
-    var imgs = $$("img", racine), n = imgs.length, k = 0, minuteur = null;
+    var imgs = $$("img", racine), n = imgs.length, k = 0, minuteur = null, aLEcran = !("IntersectionObserver" in window);
     if (!n) return null;
     function va(x) {
       imgs[k].classList.remove("on"); k = (x + n) % n; imgs[k].classList.add("on");
@@ -76,8 +119,13 @@
       if (auChangement) auChangement(k);
       relance();
     }
-    function relance() { clearTimeout(minuteur); if (!calme) minuteur = setTimeout(function () { va(k + 1); }, duree); }
-    relance();
+    function relance() { clearTimeout(minuteur); if (!reduit && aLEcran) minuteur = setTimeout(function () { va(k + 1); }, duree); }
+    if (aLEcran) relance();
+    else new IntersectionObserver(function (e) {
+      var vu = e[e.length - 1].isIntersecting;
+      if (vu && !aLEcran && auChangement) auChangement(k);   // retour à l'écran : l'onglet actif repart de zéro
+      aLEcran = vu; relance();
+    }).observe(racine);
     return { va: va, pos: function () { return k; } };
   }
 
@@ -89,9 +137,15 @@
   }
   var toasts = $$(".hero .toast"), tk = 0;
   if (toasts.length) {
-    if (calme) toasts.forEach(function (t) { t.classList.add("on"); });
-    else setInterval(function () { toasts.forEach(function (t, x) { t.classList.toggle("on", x === tk || x === (tk + 1) % toasts.length); }); tk = (tk + 1) % toasts.length; }, 2600);
-    if (!calme) setTimeout(function () { toasts[0].classList.add("on"); }, 900);
+    var tousLesToasts = function () { toasts.forEach(function (t) { t.classList.add("on"); }); };
+    if (calme) tousLesToasts();
+    else {
+      var tic = setInterval(function () {
+        if (calme) { clearInterval(tic); tousLesToasts(); return; }   // mode léger déclenché en cours de visite
+        toasts.forEach(function (t, x) { t.classList.toggle("on", x === tk || x === (tk + 1) % toasts.length); }); tk = (tk + 1) % toasts.length;
+      }, 2600);
+      setTimeout(function () { toasts[0].classList.add("on"); }, 900);
+    }
   }
 
   /* Visite guidée : onglets synchronisés avec le téléphone */
@@ -114,7 +168,7 @@
 
   /* Halo qui suit la souris sur les cartes */
   $$(".carte").forEach(function (c) {
-    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); });
+    c.addEventListener("pointermove", function (e) { if (calme) return; var r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); });
   });
 
   /* Calculateur d'indemnité */

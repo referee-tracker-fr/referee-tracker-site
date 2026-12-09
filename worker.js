@@ -8,6 +8,16 @@ const ENTETES = {
   "Strict-Transport-Security": "max-age=31536000",
 };
 
+// Durée de garde par le navigateur. Les pages elles-mêmes sont revérifiées à chaque visite : une mise en ligne se voit tout de suite.
+// Polices : un an (une police modifiée change de nom de fichier). Styles et scripts : une heure, et tout de suite quand le ?v= change.
+// Images : un jour. Au-delà, le navigateur affiche sa copie et la rafraîchit en arrière-plan.
+function dureeCache(chemin) {
+  if (/\.woff2$/.test(chemin)) return "public, max-age=31536000, immutable";
+  if (/\.(css|js)$/.test(chemin)) return "public, max-age=3600, stale-while-revalidate=86400";
+  if (/\.(webp|png|jpe?g|svg|gif|ico)$/.test(chemin)) return "public, max-age=86400, stale-while-revalidate=604800";
+  return "";
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -47,6 +57,8 @@ export default {
     }
     const h = new Headers(r.headers);
     for (const [k, v] of Object.entries(ENTETES)) h.set(k, v);
+    const cache = statut === 404 ? "" : dureeCache(u.pathname);
+    if (cache) h.set("Cache-Control", cache);
     return new Response(r.body, { status: statut, headers: h });
   },
 };
