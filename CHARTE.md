@@ -48,7 +48,15 @@ Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la pa
 - Principe des experts suivi (Nielsen Norman Group) : en un coup d'œil, qui on est, ce qu'on fait, et un point d'entrée pour chaque besoin principal ; entrée par le rôle du visiteur, comme les sites à plusieurs produits (Hudl).
 - Clément, 09/12 : « encore trop faible et trop IA ». À éviter sur l'accueil : slogans creux, pastilles, listes à coches, mots en dégradé dans le grand titre, grilles de 4 promesses génériques. À préférer : du concret tiré d'un vrai match (heures, montants, rôles), des phrases simples qui disent ce que fait l'outil.
 - Haut de page : petite ligne « Pour les arbitres et les officiels de table de basket », grand titre « Ton match, de la convocation au virement. », une phrase par outil, bouton « Je m'inscris gratuitement », une ligne d'infos (gratuit, sans carte bancaire, partout en France). Le visuel est une **feuille de match** (`.ac-feuille`) : un vrai match heure par heure (convocation reçue → table de marque → débrief vidéo → virement reçu), horaires en chiffres de tableau d'affichage, chaque ligne dans la couleur de l'outil qui sert à ce moment-là et menant à sa page. Un seul mouvement : les lignes arrivent l'une après l'autre au chargement (coupé en mode léger et si le visiteur réduit les animations).
-- Puis « Les trois outils en détail » : trois bandeaux `.ac-bande` de même plan (nom, phrase, 3 points, boutons, visuel), alternés gauche/droite, chacun dans sa couleur. Ensuite : guides par rôle, « Qui fait Referee Tracker ? » (un texte, pas une grille), FAQ (dont « Faut-il un compte par outil ? »), inscription.
+- Clément, 09/12 : « l'objectif est de vendre, pas de noyer l'utilisateur ». Cours, diapo 112 : l'accueil aiguille, ce sont les pages produit qui font s'inscrire. Donc une accueil courte, cinq blocs seulement :
+  1. la feuille de match ;
+  2. « Quel outil pour toi ? » : une seule fiche comparative (`.ac-comp`, une colonne par outil : pour qui, ce que ça fait, sur quoi, disponible, puis l'action). OTM Tracker y a une vraie action, « Être prévenu de l'ouverture » (e-mail prérempli vers contact@), comme sur /otm/ ;
+  3. « Qui fait Referee Tracker ? » (un texte, pas une grille) ;
+  4. FAQ de 5 questions (les hésitations avant de s'inscrire) ;
+  5. inscription.
+
+  Les guides ne sont plus sur l'accueil (menu, pied de page, bouton « Voir les guides »). Les visuels détaillés (téléphone, REF CLIPS) sont sur les pages produit.
+- Avis : la place prévue est juste sous la fiche comparative (cours, diapo 92 : les avis rassurent au moment de choisir). Seulement de vrais avis, avec accord écrit (§ 10).
 - Titre pour Google : « Referee Tracker : outils pour arbitres et OTM de basket » (les deux publics dès le résultat de recherche).
 - Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
 - Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
