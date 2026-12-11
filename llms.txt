@@ -1,0 +1,34 @@
+# Referee Tracker
+
+> Referee Tracker (aussi appelé « Ref Tracker ») réunit des outils pour les officiels de basket en France : une application de suivi pour les arbitres (convocations, kilomètres, indemnités, paiements), REF CLIPS pour analyser ses matchs en vidéo (Mac et Windows), et bientôt OTM Tracker pour les officiels de table de marque. Projet indépendant, conçu par un arbitre de basket, sans lien avec les instances du basket. Inscription gratuite pendant l'accès anticipé, sans carte bancaire.
+
+Le site publie aussi 22 guides gratuits, en français et en anglais, pour les arbitres et les officiels de table de marque (indemnités, impôts, règles, gestes, placement, feuille de marque, 3x3).
+
+## Outils
+
+- [Referee Tracker, l'application de suivi des arbitres](https://www.referee-tracker.fr/application/) : l'arbitre transfère sa convocation par e-mail ; l'application crée le match, calcule les kilomètres et l'indemnité, et suit le paiement. Fonctionne sur téléphone et ordinateur, pour le basket en France.
+- [REF CLIPS, l'analyse vidéo des arbitres](https://www.referee-tracker.fr/clips/) : logiciel pour Mac et Windows ; l'arbitre tape le code d'une décision pendant la vidéo, le logiciel crée le clip, permet de dessiner sur l'image et prépare un rapport PDF. Les vidéos restent sur l'ordinateur.
+- [OTM Tracker](https://www.referee-tracker.fr/otm/) : application pour les marqueurs, chronométreurs et opérateurs des 24 secondes, en préparation.
+
+## Guides les plus utiles
+
+- [Combien gagne un arbitre de basket : indemnités et calcul](https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html)
+- [Indemnités d'arbitre : imposables ? Comment les déclarer](https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html)
+- [Barème kilométrique 2026 pour les arbitres](https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html)
+- [Devenir arbitre de basket](https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html)
+- [Les gestes de l'arbitre de basket](https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html)
+- [Les règles de basket mal comprises](https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html)
+- [Faute antisportive au basket](https://www.referee-tracker.fr/guides/faute-antisportive-basket.html)
+- [L'officiel de table de marque (OTM)](https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html)
+- [Remplir la feuille de marque](https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html)
+- [Tous les guides](https://www.referee-tracker.fr/guides/)
+
+## English
+
+- [Referee Tracker in English](https://www.referee-tracker.fr/en/) : the same tools, described in English. The app is built for basketball in France.
+- [Guides for basketball referees and table officials](https://www.referee-tracker.fr/en/guides/), including the [basketball referee pregame checklist](https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html).
+
+## Contact
+
+- E-mail : contact@referee-tracker.fr
+- Mentions légales et confidentialité : https://app.referee-tracker.fr/mentions-legales.html, https://app.referee-tracker.fr/confidentialite.html

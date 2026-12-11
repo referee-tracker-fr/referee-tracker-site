@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application arbitre de basket : suivi | Referee Tracker</title>
+  <meta name="description" content="Découvre Referee Tracker, l&#x27;app de suivi des arbitres de basket : convocations lues seules, indemnités, paiements, agenda, QCM et vidéo.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060D1F">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/img/logo-icon.png">
+  <link rel="canonical" href="https://www.referee-tracker.fr/application/">
+  <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/application/">
+  <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/app/">
+  <link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/application/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Referee Tracker">
+  <meta property="og:title" content="Referee Tracker — l'application des arbitres de basket">
+  <meta property="og:description" content="Transfère tes convocations, l'app fait le reste : matchs, kilomètres, indemnités, paiements, agenda, QCM et règlement.">
+  <meta property="og:image" content="https://www.referee-tracker.fr/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aperçu de l'application Referee Tracker sur téléphone">
+  <meta property="og:url" content="https://www.referee-tracker.fr/application/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Referee Tracker — l'application des arbitres de basket">
+  <meta name="twitter:description" content="L'app de suivi des arbitres de basket : convocations lues automatiquement, kilomètres, indemnités, paiements, agenda, QCM et analyse vidéo.">
+  <meta name="twitter:image" content="https://www.referee-tracker.fr/img/og.jpg">
+  <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/img/app/accueil.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css?v=b161">
+  <script src="/garde.js?v=b125"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.referee-tracker.fr/#org","name":"Referee Tracker","url":"https://www.referee-tracker.fr/","logo":"https://www.referee-tracker.fr/img/logo-icon.png","email":"contact@referee-tracker.fr","alternateName":["Ref Tracker","RefTracker"]},{"@type":"SoftwareApplication","name":"Referee Tracker","url":"https://www.referee-tracker.fr/application/","applicationCategory":"SportsApplication","alternateName":["Referee Tracker, application pour arbitre de basket","Logiciel de suivi pour arbitre de basketball"],"keywords":"application arbitre basket, logiciel arbitre basketball, suivi des matchs arbitre, indemnités arbitre, suivi paiements arbitre, analyse vidéo arbitre","operatingSystem":"Web, iOS, Android","inLanguage":"fr","publisher":{"@id":"https://www.referee-tracker.fr/#org"},"image":"https://www.referee-tracker.fr/img/og.jpg","screenshot":["https://www.referee-tracker.fr/img/app/accueil.webp","https://www.referee-tracker.fr/img/app/paiements.webp","https://www.referee-tracker.fr/img/app/stats.webp"],"description":"Application pour les arbitres de basket : lecture automatique des convocations, kilomètres, indemnités, suivi des paiements, agenda, QCM et règlement.","featureList":["Lecture automatique des convocations 5x5 et 3x3 (simple transfert du mail)","Kilomètres et indemnités calculés","Suivi des paiements par payeur et échéances","Agenda synchronisé","Notifications","Règlement : analyse de situations de match","QCM d'entraînement et d'examen","Rapports officiels pré-remplis","Classements des équipes","Analyse vidéo des matchs avec REF CLIPS"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Referee Tracker accède-t-il à ma boîte mail ?","acceptedAnswer":{"@type":"Answer","text":"Non, jamais. Tu transfères toi-même tes convocations (ou tu crées une règle de transfert automatique) vers ton adresse Referee Tracker. L'app ne voit que ce que tu lui envoies."}},{"@type":"Question","name":"Et les tournois 3x3 ?","acceptedAnswer":{"@type":"Answer","text":"Ils fonctionnent aussi. Les convocations 3x3 viennent souvent d'un organisateur ou du comité : transfère simplement le mail de convocation vers ton adresse Referee Tracker. L'app lit l'événement, le lieu, ton créneau (demi-journée ou journée) et l'indemnité, puis calcule tes kilomètres. Tes tournois apparaissent avec tes matchs 5x5, dans les paiements et dans l'analyse."}},{"@type":"Question","name":"Quelle application pour suivre ses matchs d'arbitre de basket ?","acceptedAnswer":{"@type":"Answer","text":"Referee Tracker est une application de suivi pensée pour les arbitres de basket : elle lit tes convocations, crée tes matchs, calcule tes kilomètres et tes indemnités, suit tes paiements et t'aide à progresser (règlement, QCM, analyse vidéo avec REF CLIPS)."}},{"@type":"Question","name":"Où sont stockées mes données ?","acceptedAnswer":{"@type":"Answer","text":"Ta base de données est hébergée dans l'Union européenne et les connexions sont chiffrées. Aucun autre arbitre ne voit tes données. Détails dans la politique de confidentialité."}},{"@type":"Question","name":"Les montants sont-ils officiels ?","acceptedAnswer":{"@type":"Answer","text":"Ce sont des calculs faits à partir des barèmes de ton comité, de ta ligue et de ta fédération, et de tes kilomètres réels. La convocation officielle reste la référence. Comment l'indemnité est calculée."}},{"@type":"Question","name":"Faut-il installer quelque chose ?","acceptedAnswer":{"@type":"Answer","text":"Non : l'app fonctionne dans le navigateur de ton téléphone ou de ton ordinateur et s'ajoute à l'écran d'accueil comme une application, avec ses notifications."}},{"@type":"Question","name":"C'est quoi REF CLIPS ?","acceptedAnswer":{"@type":"Answer","text":"L'app d'analyse vidéo de la famille Referee Tracker, pour Mac et Windows. Tu marques tes décisions pendant que tu regardes ton match, l'app en fait des clips et un rapport. Elle s'ouvre avec ton compte Referee Tracker. Tout savoir sur REF CLIPS."}},{"@type":"Question","name":"Est-ce un outil officiel ?","acceptedAnswer":{"@type":"Answer","text":"Non. Referee Tracker est un projet indépendant, créé par un arbitre, sans lien avec les instances du basket."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.referee-tracker.fr/"},{"@type":"ListItem","position":2,"name":"Application","item":"https://www.referee-tracker.fr/application/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <details class="nav-outils"><summary class="l on">Outils</summary><div class="nav-outils-p"><a class="p p-rt on" href="/application/" aria-current="page"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35"><span><b>Referee Tracker</b><small>Matchs, kilomètres et indemnités des arbitres</small></span></a><a class="p p-clips" href="/clips/"><img src="/img/refclips/logo.svg" alt="" width="34" height="34"><span><b>REF CLIPS</b><small>L'analyse vidéo de tes matchs, Mac et Windows</small></span></a><a class="p p-otm" href="/otm/"><img src="/img/otm/logo-icon-sm.webp" alt="" width="38" height="35"><span><b>OTM Tracker <em class="bientot">Bientôt</em></b><small>Pour les officiels de table de marque</small></span></a></div></details>
+      <a class="l" href="/guides/">Guides</a>
+      <a class="l" href="/tarifs.html">Tarifs</a>
+      <a class="l" href="/boutique/">Boutique</a>
+      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a>
+      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">Nos outils</span><a class="p p-rt on" href="/application/" aria-current="page"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35"><span><b>Referee Tracker</b><small>Matchs, kilomètres et indemnités des arbitres</small></span></a><a class="p p-clips" href="/clips/"><img src="/img/refclips/logo.svg" alt="" width="34" height="34"><span><b>REF CLIPS</b><small>L'analyse vidéo de tes matchs, Mac et Windows</small></span></a><a class="p p-otm" href="/otm/"><img src="/img/otm/logo-icon-sm.webp" alt="" width="38" height="35"><span><b>OTM Tracker <em class="bientot">Bientôt</em></b><small>Pour les officiels de table de marque</small></span></a><span class="menu-sep" aria-hidden="true"></span><a href="/guides/">Guides</a><a href="/tarifs.html">Tarifs</a><a href="/boutique/">Boutique</a><a class="menu-cx" href="https://app.referee-tracker.fr">Se connecter</a><a class="menu-lang" href="/en/app/" hreflang="en" lang="en">🌐 English</a></div></details>
+      <a class="btn btn-gold btn-sm" href="/mon-compte.html">Mon compte</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<!-- HÉROS -->
+<section class="hero" aria-labelledby="h1">
+  <div class="grille" aria-hidden="true"></div>
+  <div class="wrap hero-g">
+    <div>
+      <a class="pill" href="/clips/"><i aria-hidden="true"></i>Nouveau : REF CLIPS, l'analyse vidéo de tes matchs →</a>
+      <h1 id="h1" >L'application de suivi des <span class="grad">arbitres de basket.</span></h1>
+      <p class="lead"><strong style="color:#fff">Convocations, kilomètres, indemnités, paiements : tout se fait tout seul.</strong><span class="mob-cache"> Tu transfères tes convocations. Referee Tracker crée chaque match, calcule ton indemnité au centime, suit qui te doit quoi et te prévient au bon moment. Le logiciel de suivi pensé pour les arbitres de basketball. Fini les tableurs : <span class="typed" data-mots='["zéro saisie.","zéro oubli.","zéro relance perdue."]'>zéro saisie.</span></span></p>
+      <div class="cta">
+        <a class="btn btn-gold" href="/inscription.html">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#visite">Voir l'app en action</a>
+      </div>
+      <ul class="proof" aria-label="Points clés">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit, sans carte bancaire</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aucun accès à ta boîte mail</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Partout en France</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conçu par un arbitre</li>
+      </ul>
+    </div>
+
+    <div >
+      <div class="scene">
+        <div class="phone">
+          <div class="ecran" id="heroEcran">
+            <img class="on" src="/img/app/accueil.webp" width="585" height="1266" alt="Écran d'accueil de Referee Tracker : prochain match, paiements reçus et en attente">
+            <img data-src="/img/app/matchs.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Liste des matchs à venir avec indemnité et statut de paiement">
+            <img data-src="/img/app/paiements.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Paiements : reçu, à venir et en retard">
+            <img data-src="/img/app/stats.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Analyse : bilan financier de la saison">
+            <div class="reflet" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="toast t1" aria-hidden="true"><div class="ic">✉</div><div><b>Nouvelle convocation</b><span>Sam. 20 h · 1er arbitre · 103,20 €</span></div></div>
+        <div class="toast t2" aria-hidden="true"><div class="ic">€</div><div><b>Paiement reçu</b><span>Comité · 6 matchs · 291,60 €</span></div></div>
+        <div class="toast t3" aria-hidden="true"><div class="ic">⏱</div><div><b>Pars à 18 h 45</b><span>Rendez-vous 19 h 15 · 36 min de route</span></div></div>
+      </div>
+      <div class="points" aria-label="Choisir un écran">
+        <button class="on" aria-label="Accueil"></button><button aria-label="Matchs"></button><button aria-label="Paiements"></button><button aria-label="Analyse"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="defile" aria-hidden="true">
+  <ul>
+    <li>Convocations lues automatiquement</li><li>Indemnités au centime</li><li>Qui te doit quoi</li><li>Agenda synchronisé</li><li>Rappels avant le match</li><li>Règlement : analyse de situation</li><li>QCM d'entraînement</li><li>Rapports pré-remplis</li><li>Classements des équipes</li><li>Hôtels et frais réels</li>
+    <li>Convocations lues automatiquement</li><li>Indemnités au centime</li><li>Qui te doit quoi</li><li>Agenda synchronisé</li><li>Rappels avant le match</li><li>Règlement : analyse de situation</li><li>QCM d'entraînement</li><li>Rapports pré-remplis</li><li>Classements des équipes</li><li>Hôtels et frais réels</li>
+  </ul>
+</div>
+
+<!-- COMMENT ÇA MARCHE -->
+<section id="comment" aria-labelledby="h-comment">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Zéro saisie</span>
+      <h2 id="h-comment">Ta convocation arrive, l'app fait le reste.</h2>
+      <p>Tu continues à recevoir tes convocations comme aujourd'hui. Un réglage au départ, puis plus rien à taper de la saison.</p>
+    </div>
+    <div class="etapes">
+      <article class="etape rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Tu crées une règle de transfert</h3><p>Dans Gmail, Outlook ou Orange, une règle envoie chaque convocation vers ton adresse <code>prenom@referee-tracker.fr</code>. Deux minutes, une fois pour toutes. Une convocation 3x3 arrive d'un organisateur ? Transfère simplement le mail, c'est tout.</p></article>
+      <article class="etape rv d1"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></div><h3>L'app lit chaque convocation</h3><p>Date, heure de rendez-vous, salle, équipes, niveau, ton rôle, ton collègue. Les modifications et annulations mettent le match à jour tout seul.</p></article>
+      <article class="etape rv d2"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg></div><h3>Tu suis, tu encaisses</h3><p>Kilomètres depuis chez toi, indemnité selon le barème, date de paiement prévue, rappel la veille et alerte si un paiement tarde.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- VISITE -->
+<section id="visite" aria-labelledby="h-visite">
+  <div class="wrap visite">
+    <div>
+      <div class="head rv">
+        <span class="eyebrow">Visite de l'app</span>
+        <h2 id="h-visite">Tout ton arbitrage, dans ta poche.</h2>
+        <p>Les vrais écrans de l'application (données fictives). Touche un onglet ou laisse défiler.</p>
+      </div>
+      <div class="onglets rv d1" role="tablist" aria-label="Écrans de l'application">
+        <button class="onglet on" role="tab" aria-selected="true"><h3><em>01</em>Accueil</h3><p>Ton prochain match, l'heure à laquelle partir, ce que tu as touché et ce qu'on te doit encore. Tout en un coup d'œil.</p><span class="barre"></span></button>
+        <button class="onglet" role="tab" aria-selected="false"><h3><em>02</em>Matchs</h3><p>Chaque convocation devient une fiche : rendez-vous, salle, collègue, indemnité, statut du paiement. Annulations et reports mis à jour seuls.</p><span class="barre"></span></button>
+        <button class="onglet" role="tab" aria-selected="false"><h3><em>03</em>Argent</h3><p>Reçu, à venir, en retard. La date de paiement est prévue selon l'échéancier de chaque payeur, et tu marques un paiement reçu en un geste.</p><span class="barre"></span></button>
+        <button class="onglet" role="tab" aria-selected="false"><h3><em>04</em>Analyse</h3><p>Ton revenu réel une fois le carburant déduit, ta trésorerie à 30, 60 et 90 jours, ta projection de fin de saison.</p><span class="barre"></span></button>
+        <button class="onglet" role="tab" aria-selected="false"><h3><em>05</em>Règlement</h3><p>Raconte une action de match : l'app te dit ce qu'il fallait siffler, ce qui allait bien, ce qui n'allait pas, articles à l'appui.</p><span class="barre"></span></button>
+        <button class="onglet" role="tab" aria-selected="false"><h3><em>06</em>QCM</h3><p>Entraînement corrigé question par question, examen chronométré, et un plan de révision construit à partir de tes erreurs.</p><span class="barre"></span></button>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="scene">
+        <div class="phone">
+          <div class="ecran" id="visiteEcran">
+            <img class="on" loading="lazy" src="/img/app/accueil.webp" width="585" height="1266" alt="Accueil de l'application Referee Tracker">
+            <img loading="lazy" data-src="/img/app/matchs.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Matchs à venir">
+            <img loading="lazy" data-src="/img/app/paiements.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Suivi des paiements de l'arbitre">
+            <img loading="lazy" data-src="/img/app/stats.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Analyse financière de la saison">
+            <img loading="lazy" data-src="/img/app/reglement.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="Analyse d'une situation de match par l'assistant règlement">
+            <img loading="lazy" data-src="/img/app/qcm.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="585" height="1266" alt="QCM d'arbitrage : entraînement et examen">
+            <div class="reflet" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atouts" aria-labelledby="h-atouts">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Ce qu'aucun tableur ne fait</span>
+      <h2 id="h-atouts">Trois fonctions qu'on ne trouve nulle part ailleurs.</h2>
+    </div>
+    <div class="spots">
+    <div class="spot rv">
+      <div class="spot-t"><span class="spot-n">01</span><h3>Le virement retrouvé au centime</h3>
+        <p>Le comité t'envoie un virement groupé, sans détail. Tu indiques qui t'a payé et combien : Referee Tracker cherche la combinaison exacte de matchs. Si un montant de kilomètres a été arrondi par le payeur, l'app l'explique et le retient pour la suite.</p></div>
+      <div class="spot-v" aria-hidden="true"><div class="mock">
+        <p class="mk-l">Virement reçu · Comité départemental</p><p class="mk-big">201,00 €</p>
+        <p class="mk-r"><span>✓ 04/10 · DFU15</span><b>69,60 €</b></p><p class="mk-r"><span>✓ 18/10 · RM2</span><b>80,20 €</b></p><p class="mk-r"><span>✓ 01/11 · DM2</span><b>51,20 €</b></p>
+        <p class="mk-ok">Total exact · 3 matchs soldés</p></div></div>
+    </div>
+    <div class="spot spot-inv rv">
+      <div class="spot-t"><span class="spot-n">02</span><h3>Un formateur règlement dans ta poche</h3>
+        <p>Raconte la situation comme tu l'as vécue. L'assistant reconstitue les faits, donne la décision en quelques mots, puis la règle et les articles. Il s'appuie uniquement sur les textes officiels du 5×5 et du 3×3. S'il manque un détail, il te pose la question au lieu d'inventer.</p></div>
+      <div class="spot-v" aria-hidden="true"><div class="mock">
+        <p class="mk-q">« Contre-attaque, le défenseur ceinture l'attaquant par derrière, sans jouer le ballon. J'ai sifflé une faute simple. »</p>
+        <p class="mk-verd">Faute antisportive</p>
+        <p class="mk-l">Contact illégal par derrière, sans tentative de jouer le ballon, sur une contre-attaque.</p>
+        <p class="mk-tags"><span>Art. 37.1</span><span>Interprétations</span></p></div></div>
+    </div>
+    <div class="spot rv">
+      <div class="spot-t"><span class="spot-n">03</span><h3>Tes déplacements, pensés pour toi</h3>
+        <p>Deux matchs dans la même salle ? Un seul aller-retour. Covoiturage ou train ? L'app adapte le calcul. Un match loin, tard le soir ? Elle te propose un hôtel. Et en fin d'année, elle suit la franchise fiscale des arbitres pour que tu ne sois pas surpris.</p></div>
+      <div class="spot-v" aria-hidden="true"><div class="mock">
+        <p class="mk-l">Samedi · NF3 à 212 km</p><p class="mk-r"><span>Aller-retour</span><b>424 km</b></p><p class="mk-r"><span>Carburant réel</span><b>41,30 €</b></p><p class="mk-r"><span>Fin du match</span><b>22 h 15</b></p>
+        <p class="mk-ok">Hôtel conseillé : retour après minuit</p></div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- REF CLIPS : l'app d'analyse vidéo de la famille Referee Tracker -->
+<section id="refclips" aria-labelledby="h-rc">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Nouveau · sur Mac et Windows</span>
+      <h2 id="h-rc">REF CLIPS : revois tes matchs comme un formateur.</h2>
+      <p>Ton match est filmé ? REF CLIPS t'aide à le décortiquer. Tu regardes la vidéo, tu tapes le code de la décision au clavier, et le passage est marqué en une seconde. À la fin, l'app découpe chaque action en clip, prête à revoir ou à envoyer à ton formateur.</p>
+    </div>
+    <div class="rc rv">
+      <div class="rc-t">
+        <ul class="rc-l">
+          <li><b>Marquage au clavier</b><span>tape « marcher » ou « antisportive », Entrée : c'est noté, avec le bon quart-temps.</span></li>
+          <li><b>Dessin sur l'image</b><span>une flèche, un cercle sur ton placement : la vidéo se fige 3 secondes sur ton dessin.</span></li>
+          <li><b>Clips exacts et rapport PDF</b><span>chaque décision devient un clip, jusqu'à la 4K, avec un rapport clair de ton match.</span></li>
+          <li><b>Vidéo par lien</b><span>le club t'envoie un lien Drive, Dropbox ou WeTransfer : l'app récupère la vidéo.</span></li>
+          <li><b>Ton compte Referee Tracker</b><span>pas de nouveau compte : tes matchs de Referee Tracker apparaissent directement.</span></li>
+        </ul>
+        <div class="rc-cta">
+          <a class="btn btn-gold" href="/clips/">Découvrir REF CLIPS</a>
+        </div>
+      </div>
+      <div class="rc-v">
+        <div class="pc-tabs rc-tabs"><button class="on">Marquage</button><button>Dessin</button><button>Rapport</button></div>
+        <div class="pc">
+          <div class="cadre" id="rcCadre">
+            <img class="on" loading="lazy" src="/img/refclips/codes.webp" width="1512" height="917" alt="REF CLIPS : choix du code de la décision pendant la vidéo">
+            <img loading="lazy" src="/img/refclips/dessin.webp" width="1512" height="917" alt="REF CLIPS : flèche et cercle dessinés sur l'image du match">
+            <img loading="lazy" src="/img/refclips/rapport.webp" width="1512" height="917" alt="REF CLIPS : rapport PDF du match">
+          </div>
+          <div class="pied" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATEUR -->
+<section id="calculateur" aria-labelledby="h-calc">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Essaie maintenant</span>
+      <h2 id="h-calc">Combien te rapporte vraiment ce match ?</h2>
+      <p>Bouge les curseurs. L'app fait ce calcul pour chaque match, avec ton barème, tes kilomètres réels et ton véhicule.</p>
+    </div>
+    <div class="calc rv">
+      <form id="calc" method="post" action="#" aria-label="Calculateur d'indemnité">
+        <div class="champ"><label for="fixe">Part fixe du match <output id="oFixe"></output></label><input type="range" id="fixe" name="fixe" min="15" max="120" step="1" value="32"></div>
+        <div class="champ"><label for="km">Distance aller <output id="oKm"></output></label><input type="range" id="km" name="km" min="2" max="250" step="1" value="22"></div>
+        <div class="champ"><label for="taux">Indemnité kilométrique <output id="oTaux"></output></label><input type="range" id="taux" name="taux" min="20" max="60" step="1" value="40"></div>
+        <div class="champ"><label for="conso">Consommation <output id="oConso"></output></label><input type="range" id="conso" name="conso" min="30" max="110" step="1" value="60"></div>
+        <div class="champ"><label for="prix">Prix du carburant <output id="oPrix"></output></label><input type="range" id="prix" name="prix" min="120" max="230" step="1" value="180"></div>
+      </form>
+      <div class="res" aria-live="polite">
+        <div class="ligne"><span>Indemnité totale</span><b id="rInd">0,00 €</b></div>
+        <div class="ligne"><span>dont kilomètres (<span id="rAr">44 km aller-retour</span>)</span><b id="rKm">0,00 €</b></div>
+        <div class="ligne"><span>Carburant réellement dépensé</span><b id="rCarb">0,00 €</b></div>
+        <div class="ligne net"><span>Il te reste</span><b id="rNet">0,00 €</b></div>
+        <p class="note">Exemple indicatif : la part fixe et le taux kilométrique dépendent de ton comité, de ta ligue et du niveau du match. <a href="/guides/indemnites-arbitre-basket.html" style="color:var(--gold2)">Comprendre le calcul</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONS -->
+<section id="fonctions" aria-labelledby="h-fonctions">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Fonctions</span>
+      <h2 id="h-fonctions">Tout ce qu'un arbitre gère à côté du terrain.</h2>
+    </div>
+    <div class="cartes">
+      <article class="carte rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg></div><h3>Convocations 5x5 et 3x3</h3><p>Lues automatiquement, y compris modifications, reports et annulations. En 3x3, transfère simplement le mail de convocation du tournoi : l'app trouve le lieu, ton créneau et ton indemnité.</p></article>
+      <article class="carte rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div><h3>Indemnités au centime</h3><p>Part fixe et kilomètres aller-retour depuis ton adresse, selon ton barème.</p></article>
+      <article class="carte rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Qui te doit quoi</h3><p>Chaque payeur, sa date de paiement prévue, ses retards. Un paiement reçu se marque en un geste.</p></article>
+      <article class="carte rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></div><h3>Agenda synchronisé</h3><p>Tes matchs dans Calendrier, Google Agenda ou Outlook, à jour tout seuls.</p></article>
+      <article class="carte rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><h3>Notifications</h3><p>Nouveau match, annulation, heure de départ, paiement en retard.</p></article>
+      <article class="carte rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Règlement et QCM</h3><p>Analyse de tes situations de match et entraînement adapté à tes erreurs.</p></article>
+      <article class="carte rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg></div><h3>Rapports pré-remplis</h3><p>Match, équipes et numéro repris de la convocation. Tu écris, l'app met en forme.</p></article>
+      <article class="carte rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><h3>Progression</h3><p>Observations, axes de travail et classements des équipes que tu arbitres.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ORDINATEUR -->
+<section id="avant-apres" class="mob-off" aria-labelledby="h-aa">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Avant / Après</span>
+      <h2 id="h-aa">Ton dimanche soir, <span class="grad">sans le tableur.</span></h2>
+      <p class="muted">Ce que tu fais aujourd'hui à la main, Referee Tracker le fait pendant que tu arbitres.</p>
+    </div>
+    <div class="aa rv">
+      <div class="aa-c aa-av"><p class="aa-k">Sans Referee Tracker</p><ul>
+        <li><b>Recopier</b> chaque convocation dans un tableur ou un carnet</li>
+        <li><b>Calculer</b> les kilomètres sur une carte, aller et retour</li>
+        <li><b>Retrouver</b> le barème du comité ou de la ligue</li>
+        <li><b>Deviner</b> quels matchs couvre un virement de 487,20 €</li>
+        <li><b>Oublier</b> qu'un club ne t'a jamais payé</li>
+        <li><b>Chercher</b> l'article du règlement après un match tendu</li></ul>
+        <p class="aa-t">≈ 2 h par mois</p></div>
+      <div class="aa-arrow" aria-hidden="true">→</div>
+      <div class="aa-c aa-ap"><p class="aa-k">Avec Referee Tracker</p><ul>
+        <li>Tu <b>transfères</b> la convocation : le match se crée tout seul</li>
+        <li>Les km partent <b>de chez toi</b>, avec ton véhicule et le prix du carburant</li>
+        <li>L'indemnité suit <b>ton barème</b> (comité, ligue, fédération, 3×3)</li>
+        <li>Tu tapes le montant du virement : l'app <b>coche les bons matchs</b></li>
+        <li>Un paiement en retard ? <b>Alerte</b> et relance du club en un geste</li>
+        <li>Tu poses ta question : <b>réponse sourcée</b> sur le règlement officiel</li></ul>
+        <p class="aa-t">0 saisie</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="niveaux" aria-labelledby="h-niveaux">
+  <div class="wrap">
+    <div class="niveaux rv">
+      <div><span class="eyebrow">Pensé pour le basket français</span>
+        <h2 id="h-niveaux">Du comité au championnat de France.</h2>
+        <p class="muted">Referee Tracker parle ta langue : comités, ligues, championnats de France, tournois 3×3, barèmes et indemnités kilométriques. Il est conçu sur le terrain, saison après saison, avec des arbitres en activité.</p></div>
+      <ul class="niveaux-l">
+        <li><b>5×5 et 3×3</b><span>convocations, barèmes et règlements</span></li>
+        <li><b>Tous niveaux</b><span>du départemental au championnat de France</span></li>
+        <li><b>Tous les payeurs</b><span>comité, ligue, fédération, clubs</span></li>
+        <li><b>REF CLIPS</b><span>l'analyse vidéo de tes matchs</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SÉCURITÉ -->
+<section id="securite" aria-labelledby="h-secu">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Tes données</span>
+      <h2 id="h-secu">Sérieux sur la sécurité, dès le premier jour.</h2>
+    </div>
+    <div class="confiance">
+      <article class="rv"><h3>On ne lit pas ta boîte</h3><p>Aucune connexion à ta messagerie : seuls les e-mails que tu transfères arrivent dans l'app.</p></article>
+      <article class="rv d1"><h3>Ton espace, à toi seul</h3><p>Données cloisonnées par arbitre, mot de passe de 12 caractères minimum.</p></article>
+      <article class="rv d2"><h3>Hébergé en Europe</h3><p>Base de données dans l'Union européenne, connexions chiffrées, sauvegarde chaque nuit.</p></article>
+      <article class="rv d3"><h3>Tu décides</h3><p>Aucune donnée bancaire. Export ou suppression sur demande : <a href="mailto:rgpd@referee-tracker.fr">rgpd@referee-tracker.fr</a>.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="mob-off" aria-labelledby="h-pc">
+  <div class="wrap">
+    <div class="head c rv">
+      <span class="eyebrow">Aussi sur ordinateur et tablette</span>
+      <h2 id="h-pc">Le grand écran pour faire tes comptes.</h2>
+      <p>Même compte, mêmes données : analyse détaillée, export annuel, rapports.</p>
+    </div>
+    <div class="pc-tabs rv"><button class="on">Accueil</button><button>Analyse</button><button>Paiements</button></div>
+    <div class="pc rv">
+      <div class="cadre" id="pcCadre">
+        <img class="on" loading="lazy" src="/img/app/pc-accueil.webp" width="1440" height="900" alt="Referee Tracker sur ordinateur : accueil">
+        <img loading="lazy" data-src="/img/app/pc-stats.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1440" height="900" alt="Referee Tracker sur ordinateur : analyse financière">
+        <img loading="lazy" data-src="/img/app/pc-paiements.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1440" height="900" alt="Referee Tracker sur ordinateur : paiements">
+      </div>
+      <div class="pied" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head c rv"><span class="eyebrow">Questions fréquentes</span><h2 id="h-faq">Ce qu'on nous demande souvent.</h2></div>
+    <div class="faq rv">
+      <details><summary>Referee Tracker accède-t-il à ma boîte mail ?</summary><p>Non, jamais. Tu transfères toi-même tes convocations (ou tu crées une règle de transfert automatique) vers ton adresse Referee Tracker. L'app ne voit que ce que tu lui envoies.</p></details>
+      <details><summary>Et les tournois 3x3 ?</summary><p>Ils fonctionnent aussi. Les convocations 3x3 viennent souvent d'un organisateur ou du comité : transfère simplement le mail de convocation vers ton adresse Referee Tracker. L'app lit l'événement, le lieu, ton créneau (demi-journée ou journée) et l'indemnité, puis calcule tes kilomètres. Tes tournois apparaissent avec tes matchs 5x5, dans les paiements et dans l'analyse.</p></details>
+      <details><summary>Quelle application pour suivre ses matchs d'arbitre de basket ?</summary><p>Referee Tracker est une application de suivi pensée pour les arbitres de basket : elle lit tes convocations, crée tes matchs, calcule tes kilomètres et tes indemnités, suit tes paiements et t'aide à progresser (règlement, QCM, analyse vidéo avec <a href="/clips/">REF CLIPS</a>).</p></details>
+      <details><summary>Où sont stockées mes données ?</summary><p>Ta base de données est hébergée dans l'Union européenne et les connexions sont chiffrées. Aucun autre arbitre ne voit tes données. Détails dans la <a href="https://app.referee-tracker.fr/confidentialite.html">politique de confidentialité</a>.</p></details>
+      <details><summary>Les montants sont-ils officiels ?</summary><p>Ce sont des calculs faits à partir des barèmes de ton comité, de ta ligue et de ta fédération, et de tes kilomètres réels. La convocation officielle reste la référence. <a href="/guides/indemnites-arbitre-basket.html">Comment l'indemnité est calculée</a>.</p></details>
+      <details><summary>Faut-il installer quelque chose ?</summary><p>Non : l'app fonctionne dans le navigateur de ton téléphone ou de ton ordinateur et s'ajoute à l'écran d'accueil comme une application, avec ses notifications.</p></details>
+      <details><summary>C'est quoi REF CLIPS ?</summary><p>L'app d'analyse vidéo de la famille Referee Tracker, pour Mac et Windows. Tu marques tes décisions pendant que tu regardes ton match, l'app en fait des clips et un rapport. Elle s'ouvre avec ton compte Referee Tracker. <a href="/clips/">Tout savoir sur REF CLIPS</a>.</p></details>
+      <details><summary>Est-ce un outil officiel ?</summary><p>Non. Referee Tracker est un projet indépendant, créé par un arbitre, sans lien avec les instances du basket.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- POUR ALLER PLUS LOIN (liens internes, référencement) -->
+<section id="guides" aria-labelledby="h-guides">
+  <div class="wrap">
+    <div class="head c rv"><span class="eyebrow">Pour aller plus loin</span><h2 id="h-guides">Tout savoir sur le suivi d'un arbitre de basket.</h2></div>
+    <div class="cartes rv">
+      <a class="carte" href="/guides/application-arbitre-basket.html" style="text-decoration:none"><h3>Application et logiciel pour arbitre</h3><p>Ce qu'un outil de suivi fait pour un arbitre de basket, en 5x5 comme en 3x3.</p></a>
+      <a class="carte" href="/guides/suivi-indemnites-paiements-arbitre.html" style="text-decoration:none"><h3>Suivi des indemnités et paiements</h3><p>Payeurs, échéances, virements groupés et retards : savoir qui te doit quoi.</p></a>
+      <a class="carte" href="/guides/indemnites-arbitre-basket.html" style="text-decoration:none"><h3>Calcul des indemnités</h3><p>Part fixe, kilomètres aller-retour et coût réel du trajet, avec un calculateur.</p></a>
+      <a class="carte" href="/guides/analyse-video-arbitre-basket.html" style="text-decoration:none"><h3>Analyse vidéo d'arbitrage</h3><p>Revoir ses matchs, couper des clips et préparer un rapport avec REF CLIPS.</p></a>
+      <a class="carte" href="/guides/declarer-indemnites-arbitre.html" style="text-decoration:none"><h3>Déclarer ses indemnités</h3><p>Le seuil d'exonération, l'année civile et les justificatifs à garder.</p></a>
+      <a class="carte" href="/guides/bareme-kilometrique-arbitre.html" style="text-decoration:none"><h3>Le barème kilométrique</h3><p>Le tableau 2026, des exemples et le vrai coût de tes déplacements.</p></a>
+      <a class="carte" href="/guides/preparer-saison-arbitre-basket.html" style="text-decoration:none"><h3>Préparer sa saison</h3><p>Papiers, matériel, reprise physique et dates de rentrée à bloquer.</p></a>
+      <a class="carte" href="/guides/preparer-match-arbitre-basket.html" style="text-decoration:none"><h3>Checklist avant un match</h3><p>Le sac, le trajet, l'arrivée à la salle et l'après-match.</p></a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="M'inscrire" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv">
+      <span class="eyebrow">M'inscrire</span>
+      <h2>Ta prochaine convocation peut arriver toute seule dans l'app.</h2>
+      <p>Inscris-toi : on configure ton compte pour ta zone et ton niveau, et tu reçois ton code de première connexion par e-mail.</p>
+      <a class="btn btn-gold" href="/inscription.html">Je m'inscris</a>
+    </div>
+  </div>
+</section>
+</main>
+<a class="cta-fixe" href="/inscription.html">Je m'inscris <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+<footer>
+  <div class="wrap">
+   <nav class="pied" aria-label="Liens du site">
+    <div class="pied-marque"><a class="brand" href="/" aria-label="Referee Tracker, accueil"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="/inscription.html">M'inscrire</a><a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Se connecter</a></div></div>
+    <details class="pied-col" open><summary><h3>Outils</h3></summary><ul><li><a href="/application/">Referee Tracker</a></li><li><a href="/clips/">REF CLIPS</a></li><li><a href="/otm/">OTM Tracker</a></li><li><a href="/tarifs.html">Tarifs</a></li><li><a href="/mon-compte.html">Mon compte</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/clips/fonctionnalites.html">Fonctionnalités</a></li><li><a href="/clips/telecharger.html">Télécharger</a></li><li><a href="/clips/guides/analyser-son-match-video.html">Analyser son match en vidéo</a></li></ul></details>
+    <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/guides/devenir-arbitre-basket.html">Devenir arbitre</a></li><li><a href="/guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="/guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="/guides/">Tous les guides</a></li></ul></details>
+   </nav>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="/supprimer-mon-compte.html">Supprimer mon compte</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul><a class="pied-lang" href="/en/app/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
+  </div>
+</footer>
+<script src="/site.js?v=b158" defer></script>
+</body>
+</html>

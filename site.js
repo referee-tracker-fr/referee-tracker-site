@@ -1,4 +1,4 @@
-/* Referee Tracker — site vitrine b154 : animations et démonstrations (vanilla JS, aucune dépendance, aucun traceur). */
+/* Referee Tracker — site vitrine b158 : animations et démonstrations (vanilla JS, aucune dépendance, aucun traceur). */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -198,6 +198,11 @@
         b.textContent = b.dataset.ok; setTimeout(function () { b.textContent = texte; }, 2200);
       }, function () {});
     });
+  });
+
+  /* Animations en boucle (frise de REF CLIPS, bandeau qui défile) : arrêtées dès qu'elles sortent de l'écran (classe « hors », site.css) */
+  if ("IntersectionObserver" in window) $$(".fenetre, .defile").forEach(function (el) {
+    new IntersectionObserver(function (e) { el.classList.toggle("hors", !e[e.length - 1].isIntersecting); }).observe(el);
   });
 
   /* Année du pied de page */
