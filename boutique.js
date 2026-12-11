@@ -718,8 +718,8 @@
       if (vide && !mot) { mot = el("p", "bq-etat", EN ? "The Table Crew collection is coming soon." : "La collection Table Crew arrive bientôt."); mot.id = "bq-tc-vide"; var ou = document.querySelector(".bq-cats"); if (ou) ou.before(mot); }
       if (mot) mot.hidden = !vide;
     }
-    // Les sifflets à l'honneur en haut de page : les prix réels du catalogue
-    var ps = $("bq-sifflets-prix"), pmin = A.filter(function (a) { return a.cat === "equip" && a.drop > 0; }).map(function (a) { return a.prix; }).sort(function (x, y) { return x - y; })[0];
+    // Les sifflets à l'honneur en haut de page : le prix du sifflet le moins cher (pas d'un cordon vendu seul, ce serait trompeur)
+    var ps = $("bq-sifflets-prix"), pmin = A.filter(function (a) { return a.cat === "equip" && a.drop > 0 && !/cordon/.test(a.id); }).map(function (a) { return a.prix; }).sort(function (x, y) { return x - y; })[0];
     if (ps && pmin) ps.textContent = (EN ? "From " : "Dès ") + eur(pmin);
   }
   document.querySelectorAll("[data-bq-voir]").forEach(function (b) { b.addEventListener("click", function () { ouvrirFiche(b.dataset.bqVoir); }); });
