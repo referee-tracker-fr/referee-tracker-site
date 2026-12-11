@@ -311,6 +311,7 @@
   .bq-grille,.bq-drop{grid-template-columns:1fr 1fr;gap:30px 12px}
   .bq-cats{position:static;justify-content:flex-start}
   .bq-sec{margin-top:60px}}
+@media (min-width:701px) and (max-width:900px){.bq-scene{aspect-ratio:auto;height:46vh}.bq-scene,.bq-plateau{grid-template-rows:100%}}   /* tablette : coloris et design visibles sans défiler */
 @media (max-width:560px){
   .bq-hero-cta .btn{flex:1;justify-content:center}
   .bq-garanties{padding:0 14px}.bq-garanties li{flex-direction:column;gap:8px;padding:13px 12px}.bq-garanties b{font-size:.86rem}.bq-garanties span{font-size:.78rem}

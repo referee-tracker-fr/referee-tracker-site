@@ -66,11 +66,12 @@ function description(f, en) {
   const pts = ((f.points || [])[en ? 1 : 0] || (f.points || [])[0] || []).join(". ");
   return [T(f.accroche, en), pts ? pts + "." : "", f.compo && T(f.compo, en) ? (en ? "Composition: " : "Composition : ") + T(f.compo, en) : ""].filter(Boolean).join(" ").replace(/\.\./g, ".");
 }
+// Google coupe les titres vers 60 signes : la première forme assez courte gagne (la désignation saute en premier, jamais le public visé).
 function titre(f, en) {
-  const nom = T(f.nom, en), type = T(f.type, en);
-  if (f.cat === "equip") return nom + (en ? " – " + type + " for basketball referees | Third Team" : " – " + type + " d'arbitre | Third Team");
-  if (tc(f)) return nom + (en ? " – " + type + " for basketball table officials | Table Crew" : " – " + type + " officiel de table de marque | Table Crew");
-  return nom + (en ? " – " + type + " for basketball referees | Third Team" : " – " + type + " arbitre de basket | Third Team");
+  const nom = T(f.nom, en), type = T(f.type, en), m = " | " + (tc(f) ? "Table Crew" : "Third Team");
+  const pour = en ? (tc(f) ? " for table officials" : " for basketball referees") : f.cat === "equip" ? " d'arbitre" : tc(f) ? " OTM basket" : " arbitre de basket";
+  const long = type.toLowerCase() === nom.toLowerCase() ? nom : nom + " – " + type;
+  return [long + pour + m, long + pour, nom + pour + m].find((t) => t.length <= 60) || nom + m;
 }
 
 // ---------- données structurées (Google : « fiches marchand » et « extraits de produit ») ----------
