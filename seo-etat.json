@@ -1,9 +1,9 @@
 {
  "format": 1,
- "controle": "2026-12-11T13:39:27Z",
+ "controle": "2026-12-11T23:41:10Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 66,
+  "pages": 68,
   "problemes": 0
  },
  "pages": [
@@ -43,6 +43,16 @@
    "titre": "Boutique Third Team : vêtements pour arbitres de basket",
    "description": "Third Team, la collection Referee Tracker pour les arbitres de basket : sweats, tee-shirts, sacs et sifflets. La boutique ouvre bientôt.",
    "canonique": "https://www.referee-tracker.fr/boutique/",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/cgv.html",
+   "langue": "fr",
+   "titre": "Conditions générales de vente",
+   "description": "Conditions générales de vente des abonnements Referee Tracker et REF CLIPS : prix, paiement, essai, résiliation, rétractation.",
+   "canonique": "https://www.referee-tracker.fr/cgv.html",
    "dans_plan": false,
    "indexable": false,
    "problemes": []
@@ -138,11 +148,21 @@
    "problemes": []
   },
   {
+   "url": "/en/cancel-subscription.html",
+   "langue": "en",
+   "titre": "Cancel my subscription",
+   "description": "Cancel your Referee Tracker subscription online, in two clicks, from the My account page of the website: what happens next.",
+   "canonique": "https://www.referee-tracker.fr/en/cancel-subscription.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
    "url": "/en/cart.html",
    "langue": "en",
-   "titre": "Cart — Referee Tracker",
-   "description": "",
-   "canonique": "https://www.referee-tracker.fr/en/pricing.html",
+   "titre": "Your cart | Referee Tracker",
+   "description": "Choose your Referee Tracker plan, monthly or per season.",
+   "canonique": "https://www.referee-tracker.fr/en/cart.html",
    "dans_plan": false,
    "indexable": false,
    "problemes": []
@@ -481,10 +501,10 @@
    "url": "/en/pricing.html",
    "langue": "en",
    "titre": "Referee Tracker pricing: monthly or per season",
-   "description": "Plans and prices for Referee Tracker, the tracking app for basketball referees, are being finalised. Sign up for the app in the meantime.",
+   "description": "Referee Tracker: from €2.49 a month, September to June, nothing in summer. 1-month free trial with no card, -20% per season, no commitment.",
    "canonique": "https://www.referee-tracker.fr/en/pricing.html",
-   "dans_plan": false,
-   "indexable": false,
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
@@ -493,6 +513,16 @@
    "titre": "Third Team shop: clothing made for basketball referees",
    "description": "Third Team, the Referee Tracker collection for basketball referees: sweatshirts, tees, bags and whistles. The shop opens soon.",
    "canonique": "https://www.referee-tracker.fr/en/shop/",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/en/terms-of-sale.html",
+   "langue": "en",
+   "titre": "Terms of sale",
+   "description": "Terms of sale for Referee Tracker and REF CLIPS subscriptions: prices, payment, trial, cancellation, withdrawal.",
+   "canonique": "https://www.referee-tracker.fr/en/terms-of-sale.html",
    "dans_plan": false,
    "indexable": false,
    "problemes": []
@@ -760,9 +790,19 @@
   {
    "url": "/panier.html",
    "langue": "fr",
-   "titre": "Panier — Referee Tracker",
-   "description": "",
-   "canonique": "https://www.referee-tracker.fr/tarifs.html",
+   "titre": "Ton panier | Referee Tracker",
+   "description": "Choisis ta formule Referee Tracker, au mois ou à la saison.",
+   "canonique": "https://www.referee-tracker.fr/panier.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/resiliation.html",
+   "langue": "fr",
+   "titre": "Résilier mon abonnement",
+   "description": "Résilier ton abonnement Referee Tracker en ligne, en deux clics, depuis la page Mon compte du site : ce qui se passe ensuite.",
+   "canonique": "https://www.referee-tracker.fr/resiliation.html",
    "dans_plan": false,
    "indexable": false,
    "problemes": []
@@ -791,10 +831,10 @@
    "url": "/tarifs.html",
    "langue": "fr",
    "titre": "Tarifs de Referee Tracker : au mois ou à la saison",
-   "description": "Les formules et tarifs de Referee Tracker, l'application de suivi des arbitres de basket, sont en préparation. Inscris-toi à l'app en attendant.",
+   "description": "Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 1 mois d'essai sans carte bancaire, -20 % à la saison, sans engagement.",
    "canonique": "https://www.referee-tracker.fr/tarifs.html",
-   "dans_plan": false,
-   "indexable": false,
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   }
  ],
