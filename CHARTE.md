@@ -126,6 +126,7 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 ## 11. Moteurs de recherche
 
 - Mots-clés : partir des recherches réelles (Search Console, suggestions de Google), pas d'une intuition. Relevé du 09/12 : « combien gagne un arbitre de basket » et « salaire arbitre basket », « formation / devenir arbitre basket », « gestes et signes », les règles (24 secondes, antisportive, retour en zone), « OTM », « feuille de marque ».
+- Règlement 2026, selon le niveau (rappelé par Clément le 04/12) : en France, saison 2026-2027, les fautes disruptive et flagrante et les techniques en catégories ne valent qu'au haut niveau (Betclic Élite, Élite 2, Espoirs, LBWL, LF2, NM1). Ailleurs, la faute antisportive et les techniques sans catégorie restent en vigueur. Tout guide qui parle de ces fautes dit à quel niveau. À revoir à chaque saison.
 - Le titre commence par les mots que les gens tapent ; 60 caractères au plus, description 155 au plus (contrôle automatique).
 - Toute question déclarée en FAQ dans les données structurées est affichée telle quelle sur la page.
 - Icônes : `favicon.ico` à la racine et `img/favicon-96.png` (carré, multiple de 48 px, exigé par Google) sur chaque page.

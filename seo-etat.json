@@ -1,6 +1,6 @@
 {
  "format": 1,
- "controle": "2026-12-10",
+ "controle": "2026-12-11T13:28:32Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 64,
@@ -570,8 +570,8 @@
   {
    "url": "/guides/faute-antisportive-basket.html",
    "langue": "fr",
-   "titre": "Faute antisportive au basket : ce qui change en 2026",
-   "description": "Depuis le 1er octobre 2026, la faute antisportive est remplacée par la faute disruptive et la faute flagrante : critères, sanction et exclusion.",
+   "titre": "Faute antisportive au basket : critères et sanction",
+   "description": "Faute antisportive au basket : les 4 critères, le geste de l'arbitre, la sanction (lancers francs et possession) et quand elle mène à l'exclusion.",
    "canonique": "https://www.referee-tracker.fr/guides/faute-antisportive-basket.html",
    "dans_plan": true,
    "indexable": true,
@@ -581,7 +581,7 @@
    "url": "/guides/faute-technique-basket.html",
    "langue": "fr",
    "titre": "Faute technique au basket : sanction et catégories 2026",
-   "description": "Faute technique au basket : ce qui la déclenche, la sanction (1 lancer franc), les catégories 1 et 2 du règlement 2026 et quand elle mène à l'exclusion.",
+   "description": "Faute technique au basket : ce qui la déclenche, la sanction (1 lancer franc), les catégories du haut niveau et quand elle mène à l'exclusion.",
    "canonique": "https://www.referee-tracker.fr/guides/faute-technique-basket.html",
    "dans_plan": true,
    "indexable": true,
@@ -621,7 +621,7 @@
    "url": "/guides/nouvelles-regles-basket-2026.html",
    "langue": "fr",
    "titre": "Nouvelles règles du basket 2026 : ce qui change",
-   "description": "Règlement FIBA 2026, en vigueur depuis le 1er octobre 2026 : faute disruptive et flagrante, techniques en 2 catégories, temps-mort après panier.",
+   "description": "Règlement FIBA 2026, en vigueur depuis le 1er octobre 2026 : fautes du haut niveau, temps-mort après panier, et à quel niveau ça s'applique.",
    "canonique": "https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html",
    "dans_plan": true,
    "indexable": true,
@@ -690,8 +690,8 @@
   {
    "url": "/guides/regles-basket-mal-comprises.html",
    "langue": "fr",
-   "titre": "Règles du basket : marcher, 24 secondes, retour en zone",
-   "description": "Marcher, retour en zone, 24 secondes, fautes disruptive et flagrante, cylindre : les règles du basket mal comprises, expliquées simplement.",
+   "titre": "Règles du basket : marcher, 24 secondes, antisportive",
+   "description": "Marcher, retour en zone, 24 secondes, faute antisportive, cylindre : les règles du basket que joueurs et public comprennent mal, expliquées simplement.",
    "canonique": "https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html",
    "dans_plan": true,
    "indexable": true,

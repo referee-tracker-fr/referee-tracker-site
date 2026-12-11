@@ -89,7 +89,6 @@
       else test("nom_ffbb", nom.split(/\s+/).filter(Boolean).length >= 2, t("Indique ton NOM puis ton prénom, comme sur les convocations (ex. MARTIN JULIE).", "Enter your LAST NAME then your first name, as on your appointments (e.g. MARTIN JULIE)."));
       test("email_connexion", RE_EMAIL.test(val("email_connexion")), t("Adresse e-mail invalide.", "Invalid e-mail address."));
       const tel = val("telephone").replace(/[.\-]/g, "");
-      { const em = val("emarque_v2").replace(/\s+/g, ""); test("emarque_v2", !em || /^[A-Za-z0-9]{6,40}$/.test(em), t("Clé e-Marque : lettres et chiffres uniquement (6 à 40).", "e-Marque key: letters and numbers only (6 to 40).")); }
       test("telephone", !!tel && RE_TEL.test(tel), tel ? t("Numéro de téléphone invalide (ex. 06 12 34 56 78).", "Invalid phone number (e.g. 06 12 34 56 78).") : t("Indique ton numéro de téléphone.", "Enter your phone number."));
     }
     if (n === 2) {
@@ -289,7 +288,6 @@
       email_connexion: val("email_connexion").toLowerCase(),
       telephone: val("telephone"),
       numero_licence: val("numero_licence"),
-      emarque_v2: val("emarque_v2").replace(/\s+/g, "").toUpperCase(),   // b103 — facultatif, rangé à part côté serveur
       email_ffbb: val("email_ffbb").toLowerCase(),
       fournisseur_mail: val("fournisseur_mail"),
       niveau: val("niveau"),
