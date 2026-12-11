@@ -101,6 +101,8 @@
       test("ligue", !!val("ligue"), t("Choisis ta ligue.", "Choose your regional league."));
     }
     if (n === 3) {
+      // 11/12 : licence obligatoire (un seul essai par licence). Même nettoyage que le serveur.
+      { const lic = val("numero_licence").toUpperCase().replace(/[^A-Z0-9]/g, ""); test("numero_licence", lic.length >= 5, t("Indique ton numéro de licence (il est sur ta carte de licence).", "Enter your licence number (it is on your licence card).")); }
       test("adresse", val("adresse").length >= 3, t("Indique ton adresse de départ.", "Enter your starting address."));
       if (val("adresse").length >= 3 && ADR.service && ADR.proposee && !ADR.choisie) test("adresse", false, t("Clique sur ton adresse dans la liste juste en dessous du champ.", "Click your address in the list just below the field."));
       test("code_postal", /^\d{5}$/.test(val("code_postal")), t("Code postal à 5 chiffres.", "5-digit postcode."));
@@ -265,6 +267,7 @@
       [t("Comité", "Committee"), val("cd") === "AUTRE" && val("cd_autre") ? val("cd_autre") : libelle("cd")],
       [t("Ligue", "Regional league"), libelle("ligue")],
       [t("Championnat de France", "National championships"), enCF() ? t("Oui (d'après ton niveau)", "Yes (based on your level)") : t("Non", "No")],
+      [t("N° de licence", "Licence number"), val("numero_licence").toUpperCase()],
       [t("Départ", "Starting point"), val("adresse") + ", " + val("code_postal") + " " + val("ville")],
       [t("Convocations passées", "Past appointments"), fichiers.length ? fichiers.length + " PDF" : t("aucune", "none")],
     ];
