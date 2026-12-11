@@ -1,6 +1,6 @@
 # Referee Tracker
 
-> Referee Tracker (aussi appelé « Ref Tracker ») réunit des outils pour les officiels de basket en France : une application de suivi pour les arbitres (convocations, kilomètres, indemnités, paiements), REF CLIPS pour analyser ses matchs en vidéo (Mac et Windows), et bientôt OTM Tracker pour les officiels de table de marque. Projet indépendant, conçu par un arbitre de basket, sans lien avec les instances du basket. Inscription gratuite pendant l'accès anticipé, sans carte bancaire.
+> Referee Tracker (aussi appelé « Ref Tracker ») réunit des outils pour les officiels de basket en France : une application de suivi pour les arbitres (convocations, kilomètres, indemnités, paiements), REF CLIPS pour analyser ses matchs en vidéo (Mac et Windows), et OTM Tracker pour les officiels de table de marque. Projet indépendant, conçu par un arbitre de basket, sans lien avec les instances du basket. Inscription gratuite pendant l'accès anticipé, sans carte bancaire.
 
 Le site publie aussi 22 guides gratuits, en français et en anglais, pour les arbitres et les officiels de table de marque (indemnités, impôts, règles, gestes, placement, feuille de marque, 3x3).
 
@@ -8,7 +8,7 @@ Le site publie aussi 22 guides gratuits, en français et en anglais, pour les ar
 
 - [Referee Tracker, l'application de suivi des arbitres](https://www.referee-tracker.fr/application/) : l'arbitre transfère sa convocation par e-mail ; l'application crée le match, calcule les kilomètres et l'indemnité, et suit le paiement. Fonctionne sur téléphone et ordinateur, pour le basket en France.
 - [REF CLIPS, l'analyse vidéo des arbitres](https://www.referee-tracker.fr/clips/) : logiciel pour Mac et Windows ; l'arbitre tape le code d'une décision pendant la vidéo, le logiciel crée le clip, permet de dessiner sur l'image et prépare un rapport PDF. Les vidéos restent sur l'ordinateur.
-- [OTM Tracker](https://www.referee-tracker.fr/otm/) : application pour les marqueurs, chronométreurs et opérateurs des 24 secondes, en préparation.
+- [OTM Tracker](https://www.referee-tracker.fr/otm/) : application pour les marqueurs, chronométreurs et opérateurs des 24 secondes ; le rôle d'officiel de table est inclus dans le même compte.
 
 ## Guides les plus utiles
 
