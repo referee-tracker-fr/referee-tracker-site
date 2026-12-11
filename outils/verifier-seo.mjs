@@ -78,7 +78,7 @@ const PIED = {
       ["Third Team", [["/boutique/#collection", "La collection"], ["/boutique/#equipement", "Sifflets"], ["/boutique/?service-client&motif=groupe", "Commande de groupe"], ["/mon-compte.html", "Mon compte"]]],
       ["Aide", [["/cgv.html#boutique", "Livraison et retours"], ["/boutique/?retractation", "Me rétracter"], ["/boutique/?service-client", "Service client"]]],
       ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"]]]],
-    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["mailto:contact@referee-tracker.fr", "Contact"]],
+    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["/supprimer-mon-compte.html", "Supprimer mon compte"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["mailto:contact@referee-tracker.fr", "Contact"]],
     legal: "Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives." },
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
     cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
@@ -90,7 +90,7 @@ const PIED = {
       ["Third Team", [["/en/shop/#collection", "The collection"], ["/en/shop/#equipement", "Whistles"], ["/en/shop/?support&motif=groupe", "Group order"], ["/en/my-account.html", "My account"]]],
       ["Help", [["/en/terms-of-sale.html#shop", "Delivery and returns"], ["/en/shop/?retractation", "Withdraw from a purchase"], ["/en/shop/?support", "Customer service"]]],
       ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"]]]],
-    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["https://app.referee-tracker.fr/cgu.html", "Terms (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]],
+    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["/en/delete-account.html", "Delete my account"], ["https://app.referee-tracker.fr/cgu.html", "Terms (FR)"], ["mailto:contact@referee-tracker.fr", "Contact"]],
     legal: "Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data." },
 };
 // Pied de page d'une page. lienLangue = le lien <a class="pied-lang" …>…</a> propre à la page.
