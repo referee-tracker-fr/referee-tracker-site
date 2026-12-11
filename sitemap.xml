@@ -276,4 +276,14 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-table-officials.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html"/>
 </url>
+  <url><loc>https://www.referee-tracker.fr/supprimer-mon-compte.html</loc><lastmod>2026-12-11</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/delete-account.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+  </url>
 </urlset>

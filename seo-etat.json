@@ -1,9 +1,9 @@
 {
  "format": 1,
- "controle": "2026-12-09",
+ "controle": "2026-12-11T00:41:55Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 52,
+  "pages": 54,
   "problemes": 0
  },
  "pages": [
@@ -193,6 +193,16 @@
    "titre": "Preparing a video session with your referee coach",
    "description": "How to prepare an effective video session with your referee coach or observer: pick 8 to 12 clips, structure the exchange, leave with a plan.",
    "canonique": "https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/delete-account.html",
+   "langue": "en",
+   "titre": "Delete your Referee Tracker account and data",
+   "description": "Delete your Referee Tracker account and all your data: in the app in a few taps, or by e-mail without the app. What is deleted, and when.",
+   "canonique": "https://www.referee-tracker.fr/en/delete-account.html",
    "dans_plan": true,
    "indexable": true,
    "problemes": []
@@ -625,6 +635,16 @@
    "canonique": "https://www.referee-tracker.fr/signup.html",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/supprimer-mon-compte.html",
+   "langue": "fr",
+   "titre": "Supprimer mon compte Referee Tracker et mes données",
+   "description": "Supprimer ton compte Referee Tracker et toutes tes données : dans l'app en quelques secondes, ou par e-mail sans l'app. Ce qui est effacé, et quand.",
+   "canonique": "https://www.referee-tracker.fr/supprimer-mon-compte.html",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
