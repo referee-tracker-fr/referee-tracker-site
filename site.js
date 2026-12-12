@@ -205,6 +205,18 @@
     new IntersectionObserver(function (e) { el.classList.toggle("hors", !e[e.length - 1].isIntersecting); }).observe(el);
   });
 
+
+  /* État du service (etat.json : ok | perturbe | maintenance). Bandeau en haut des pages si ce n'est pas « ok » ; texte complet sur /etat.html */
+  fetch("/etat.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
+    if (!e) return;
+    var en = document.documentElement.lang === "en", msg = (en ? e.message_en : e.message_fr) || "";
+    var nom = { ok: en ? "All services are running normally." : "Tout fonctionne normalement.", perturbe: en ? "Service disrupted." : "Service perturbé.", maintenance: en ? "Maintenance in progress." : "Maintenance en cours." }[e.etat] || "";
+    var zone = $("#etat-service [data-etat]"); if (zone) { zone.textContent = nom + (msg ? " " + msg : ""); $("#etat-service").dataset.etat = e.etat; }
+    if (e.etat === "ok" || zone) return;
+    var b = document.createElement("a"); b.className = "bandeau-etat"; b.href = en ? "/en/status.html" : "/etat.html";
+    b.textContent = nom + (msg ? " " + msg : ""); document.body.insertBefore(b, document.body.firstChild);
+  }).catch(function () {});
+
   /* Année du pied de page */
   var an = $("#annee"); if (an) an.textContent = new Date().getFullYear();
 })();
