@@ -1,9 +1,9 @@
 {
  "format": 1,
- "controle": "2026-12-11T23:36:22Z",
+ "controle": "2026-12-12T12:52:39Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 66,
+  "pages": 72,
   "problemes": 0
  },
  "pages": [
@@ -25,6 +25,16 @@
    "canonique": "",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/aide.html",
+   "langue": "fr",
+   "titre": "Aide et contact Referee Tracker : support et FAQ",
+   "description": "Contacter Referee Tracker, délai de réponse, questions fréquentes : code de connexion, transfert des convocations, installation, suppression du compte.",
+   "canonique": "https://www.referee-tracker.fr/aide.html",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
@@ -458,6 +468,26 @@
    "problemes": []
   },
   {
+   "url": "/en/help.html",
+   "langue": "en",
+   "titre": "Referee Tracker help and contact: support and FAQ",
+   "description": "Contact Referee Tracker, response time, frequently asked questions: login code, forwarding appointments, installing the app, deleting your account.",
+   "canonique": "https://www.referee-tracker.fr/en/help.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/en/install-app.html",
+   "langue": "en",
+   "titre": "Install the Referee Tracker app on iPhone and Android",
+   "description": "Install the Referee Tracker app on iPhone, Android or a computer, from the browser and without an app store: step by step.",
+   "canonique": "https://www.referee-tracker.fr/en/install-app.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
    "url": "/en/my-account.html",
    "langue": "en",
    "titre": "My account | Referee Tracker",
@@ -495,6 +525,26 @@
    "canonique": "https://www.referee-tracker.fr/en/shop/",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/en/status.html",
+   "langue": "en",
+   "titre": "Referee Tracker service status: outage or maintenance",
+   "description": "Is the Referee Tracker app working? Outages, planned maintenance and appointment reading: the service status, updated by the team.",
+   "canonique": "https://www.referee-tracker.fr/en/status.html",
+   "dans_plan": true,
+   "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/etat.html",
+   "langue": "fr",
+   "titre": "État du service Referee Tracker : panne ou maintenance",
+   "description": "L'app Referee Tracker fonctionne-t-elle ? Pannes, maintenances prévues et lecture des convocations : l'état du service, mis à jour par l'équipe.",
+   "canonique": "https://www.referee-tracker.fr/etat.html",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {
@@ -735,6 +785,16 @@
    "canonique": "https://www.referee-tracker.fr/inscription.html",
    "dans_plan": false,
    "indexable": false,
+   "problemes": []
+  },
+  {
+   "url": "/installer-app.html",
+   "langue": "fr",
+   "titre": "Installer l'app Referee Tracker sur iPhone et Android",
+   "description": "Installer l'app Referee Tracker sur iPhone, Android ou ordinateur, depuis le navigateur et sans magasin d'applications : la marche à suivre.",
+   "canonique": "https://www.referee-tracker.fr/installer-app.html",
+   "dans_plan": true,
+   "indexable": true,
    "problemes": []
   },
   {

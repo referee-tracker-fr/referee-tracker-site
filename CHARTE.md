@@ -134,3 +134,11 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 - Nouveau guide : générateur `generer.ps1` (fichier de contenu FICHIER/TITRE/DESC/H1…), image de partage, plan du site, page Guides (bon thème, compteurs), un lien depuis un guide voisin, bouton « Partager ».
 - Moteurs des IA (ChatGPT, Claude, Perplexity, Copilot) : le site leur est ouvert (vérifié le 10/12, `robots.txt` ouvert à tous, réponse 200 à GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot). Ne pas activer le blocage des robots d'IA dans Cloudflare. `llms.txt` à la racine présente le site, les trois outils et les guides principaux en texte simple : à tenir à jour quand un outil ouvre ou qu'un guide important arrive.
 - Données structurées de l'organisation sur l'accueil : nom, autres noms (« Ref Tracker »), description, pays (France), sujets (`knowsAbout`), slogan. À compléter avec `sameAs` quand les pages Instagram et Facebook existeront.
+
+## 12. Aide, état du service, installation (12/12)
+
+- `/aide.html` (EN `/en/help.html`) : contacts, délai de réponse affiché (sous 2 jours ouvrés, choisi le 12/12), questions fréquentes du support.
+- `/etat.html` (EN `/en/status.html`) lit `etat.json` à la racine : `etat` vaut `ok`, `perturbe` ou `maintenance`, avec `message_fr` et `message_en`. Si ce n'est pas `ok`, `site.js` affiche un bandeau jaune en bas de toutes les pages, qui mène à la page d'état. Pour annoncer une panne : modifier `etat.json`, puis le publier (« mets en ligne »).
+- `/installer-app.html` (EN `/en/install-app.html`) : installation depuis le navigateur (décision D13). Ne jamais écrire « disponible sur l'App Store ou Google Play » tant que l'app n'y est pas.
+- Pied de page : « Aide et contact » et « État du service » remplacent le lien « Contact ».
+
