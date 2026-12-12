@@ -164,7 +164,7 @@
       en: ["Molten Dolfin B", "Designed for basketball: a sharp sound on two frequencies that cuts through a full gym. Bite-resistant mouthpiece, lanyard included."],
       delai: ["Expédié sous 48 h s'il est en stock, sinon sous 1 à 2 semaines.", "Shipped within 48 hours if in stock, otherwise within 1 to 2 weeks."],
       car: [["Type", "Sans bille, son direct", "Type", "Pealess, direct sound"], ["Puissance", "Plus de 124 dB", "Loudness", "Over 124 dB"], ["Fréquences", "4,10 et 3,74 kHz", "Frequencies", "4.10 and 3.74 kHz"], ["Dimensions", "53 × 17,5 × 25,5 mm", "Size", "53 × 17.5 × 25.5 mm"], ["Poids", "8 g", "Weight", "8 g"], ["Cordon", "fourni", "Lanyard", "included"], ["Origine", "Japon", "Made in", "Japan"]] },
-    { id: "sonik-blast", cat: "equip", prix: 1190, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Fox 40"],
+    { id: "sonik-blast", cat: "equip", prix: 1530, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Fox 40"],
       fr: ["Fox 40 Sonik Blast CMG", "120 dB pour passer au-dessus du bruit des tribunes. L'embout souple CMG protège les dents et tient bien en bouche. Plus tu souffles fort, plus il sonne. Chambres auto-drainantes, aucune pièce mobile. Livré sans cordon."],
       en: ["Fox 40 Sonik Blast CMG", "120 dB to cut through crowd noise. The soft CMG mouth grip protects your teeth and sits well in the mouth. The harder you blow, the louder it gets. Self-draining chambers, no moving parts. Supplied without lanyard."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
@@ -501,7 +501,7 @@
     annTitre: "Cancel my order", annIntro: "Nothing has been made yet: you can cancel and get a full refund to your card.", annBouton: "Cancel my order",
     annEmail: "Email address used for the order", annConfirmer: "Confirm cancellation", annOk: "Your order is cancelled. You are refunded {m} to your card, within 5 to 10 business days depending on your bank.",
     annTard: "Production has started: cancellation is no longer possible, but you can still withdraw after delivery.", annInconnue: "This email address does not match the order.",
-    rembourse: "This order has been refunded.", rembPartiel: "Partial refund: {m} returned to your card.", conteste: "A payment dispute is open on this order.", garderLien: "You also find it in My account. Direct link (sign-in required):",
+    rembourse: "This order has been refunded.", rembPartiel: "Partial refund: {m} returned to your card.", conteste: "A payment dispute is open on this order.", garderLien: "You also find it in My account. Direct link (sign-in required):", garderLienSans: "Keep this link: it lets you follow your order without an account.",
     livAuPlusTard: "Delivered by {d} at the latest.", reference: "Order reference:",
     relaisTitre: "Your pickup point", relaisCp: "Postcode", relaisVoir: "Show pickup points", relaisChoisis: "Choose your pickup point to be able to pay.",
     relaisAucun: "No pickup point found around this postcode.", relaisChanger: "Change pickup point", relaisRecherche: "Looking for pickup points…",
@@ -515,7 +515,7 @@
     retPasMail: "Our email could not be sent: keep this page and write to boutique@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
     retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to boutique@referee-tracker.fr.",
     commander: "Checkout", livEtape: "chosen at the next step", livOfferte: "free (pickup point)",
-    cnxTitre: "Sign in to order", cnxIntro: "Your order is linked to your Referee Tracker account: you follow it there, step by step.", cnxEmail: "Email", cnxMdp: "Password", cnxBouton: "Sign in",
+    cnxTitre: "Sign in", cnxSans: "No account needed", cnxOuvrir: "I have an account: sign in", cnxIntro: "You give your email at checkout and follow your order with the link we send you. Signed in, it also appears in My account.", cnxEmail: "Email", cnxMdp: "Password", cnxBouton: "Sign in",
     cnxCreer: "Create an account", cnxOubli: "Forgot your password?", cnxManque: "Enter your email and password.", cnxEnCours: "Signing in…", cnxFaux: "Wrong email or password.",
     cpCreerTitre: "Create your account", cpCreerIntro: "An email and a password are all you need. We send you a code to check your address.",
     cpMdpTitre: "New password", cpMdpIntro: "Enter your email: we send you a code to choose a new password.", cpPrenom: "First name (optional)",
@@ -526,7 +526,7 @@
     cpErrEmail: "Enter a valid email address.", cpTrop: "Too many requests: try again in an hour.", cpMail: "The email could not be sent: try again in a few minutes.",
     cpCode: "Wrong code ({n} tries left).", cpCodeFormat: "The code has 6 digits.", cpExpire: "This code is no longer valid: ask for a new one.", cpBloque: "Too many tries: ask for a new code.",
     cpMdpCourt: "Password too short: at least 10 characters.", cpDeja: "This address already has an account: sign in.", cpPret: "Your account is ready: sign in with your new password.",
-    cnxConnecte: "Signed in as", cnxChanger: "Use another account", cnxRequis: "Sign in to pay", autreCompte: "This order belongs to another account: sign in with the email address used for the order.",
+    cnxConnecte: "Signed in as", cnxChanger: "Use another account", cnxRequis: "Your session has expired: sign in again or continue without an account.", autreCompte: "This order belongs to another account: sign in with the email address used for the order.",
     savTitre: "Customer service", savIntro: "A question, a size to exchange, a problem with your parcel? Write to us: we answer within 2 business days, usually sooner.",
     savMotif: "Your request", savMotifs: { question: "Question before buying", suivi: "Where is my order?", echange: "Exchange a size", defaut: "Damaged item or print defect", colis: "Parcel not received or delivery problem", retour: "Return", groupe: "Group order (club, committee, league)", autre: "Other request" },
     savRef: "Order reference (in your confirmation email)", savEmail: "Your email address (the one used for the order)", savEmailSimple: "Your email address", savNom: "First name (optional)", savMessage: "Your message", savEnvoyer: "Send my request",
@@ -562,7 +562,7 @@
     annTitre: "Annuler ma commande", annIntro: "Rien n'est encore fabriqué : tu peux annuler et être remboursé intégralement sur ta carte.", annBouton: "Annuler ma commande",
     annEmail: "Adresse e-mail de la commande", annConfirmer: "Confirmer l'annulation", annOk: "Ta commande est annulée. Tu es remboursé de {m} sur ta carte, sous 5 à 10 jours ouvrés selon ta banque.",
     annTard: "La fabrication a commencé : l'annulation n'est plus possible, mais tu pourras te rétracter après la réception.", annInconnue: "Cette adresse e-mail ne correspond pas à la commande.",
-    rembourse: "Cette commande a été remboursée.", rembPartiel: "Remboursement partiel : {m} rendus sur ta carte.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Tu la retrouves aussi dans Mon compte. Lien direct (connexion demandée) :",
+    rembourse: "Cette commande a été remboursée.", rembPartiel: "Remboursement partiel : {m} rendus sur ta carte.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Tu la retrouves aussi dans Mon compte. Lien direct (connexion demandée) :", garderLienSans: "Garde ce lien : il te permet de suivre ta commande sans compte.",
     livAuPlusTard: "Livraison au plus tard le {d}.", reference: "Référence de commande :",
     relaisTitre: "Ton point relais", relaisCp: "Code postal", relaisVoir: "Voir les points relais", relaisChoisis: "Choisis ton point relais pour pouvoir payer.",
     relaisAucun: "Aucun point relais trouvé autour de ce code postal.", relaisChanger: "Changer de point relais", relaisRecherche: "Recherche des points relais…",
@@ -576,7 +576,7 @@
     retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à boutique@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
     retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à boutique@referee-tracker.fr.",
     commander: "Commander", livEtape: "choisie à l'étape suivante", livOfferte: "offerte (point relais)",
-    cnxTitre: "Connecte-toi pour commander", cnxIntro: "Ta commande est rattachée à ton compte Referee Tracker : tu la suis là, étape par étape.", cnxEmail: "E-mail", cnxMdp: "Mot de passe", cnxBouton: "Me connecter",
+    cnxTitre: "Me connecter", cnxSans: "Pas besoin de compte", cnxOuvrir: "J'ai un compte : me connecter", cnxIntro: "Tu donnes ton e-mail au paiement et tu suis ta commande avec le lien reçu. Connecté, elle s'ajoute aussi à « Mon compte ».", cnxEmail: "E-mail", cnxMdp: "Mot de passe", cnxBouton: "Me connecter",
     cnxCreer: "Créer un compte", cnxOubli: "Mot de passe oublié ?", cnxManque: "Indique ton e-mail et ton mot de passe.", cnxEnCours: "Connexion…", cnxFaux: "E-mail ou mot de passe incorrect.",
     cpCreerTitre: "Crée ton compte", cpCreerIntro: "Un e-mail et un mot de passe suffisent. On t'envoie un code pour vérifier ton adresse.",
     cpMdpTitre: "Nouveau mot de passe", cpMdpIntro: "Indique ton e-mail : on t'envoie un code pour choisir un nouveau mot de passe.", cpPrenom: "Prénom (facultatif)",
@@ -587,7 +587,7 @@
     cpErrEmail: "Indique une adresse e-mail valide.", cpTrop: "Trop de demandes : réessaie dans une heure.", cpMail: "L'e-mail n'a pas pu partir : réessaie dans quelques minutes.",
     cpCode: "Code incorrect ({n} essais restants).", cpCodeFormat: "Le code a 6 chiffres.", cpExpire: "Ce code n'est plus valable : demande un nouveau code.", cpBloque: "Trop d'essais : demande un nouveau code.",
     cpMdpCourt: "Mot de passe trop court : 10 caractères minimum.", cpDeja: "Cette adresse a déjà un compte : connecte-toi.", cpPret: "Ton compte est prêt : connecte-toi avec ton nouveau mot de passe.",
-    cnxConnecte: "Connecté :", cnxChanger: "Changer de compte", cnxRequis: "Connecte-toi pour payer", autreCompte: "Cette commande appartient à un autre compte : connecte-toi avec l'adresse e-mail de la commande.",
+    cnxConnecte: "Connecté :", cnxChanger: "Changer de compte", cnxRequis: "Ta session a expiré : reconnecte-toi ou continue sans compte.", autreCompte: "Cette commande appartient à un autre compte : connecte-toi avec l'adresse e-mail de la commande.",
     savTitre: "Service client", savIntro: "Une question, une taille à échanger, un souci de colis ? Écris-nous : on te répond sous 2 jours ouvrés, souvent bien avant.",
     savMotif: "Ta demande", savMotifs: { question: "Question avant d'acheter", suivi: "Où en est ma commande ?", echange: "Échanger une taille", defaut: "Article abîmé ou défaut de flocage", colis: "Colis non reçu ou problème de livraison", retour: "Retour", groupe: "Commande de groupe (club, comité, ligue)", autre: "Autre demande" },
     savRef: "Référence de commande (dans ton e-mail de confirmation)", savEmail: "Ton adresse e-mail (celle de la commande)", savEmailSimple: "Ton adresse e-mail", savNom: "Prénom (facultatif)", savMessage: "Ton message", savEnvoyer: "Envoyer ma demande",
@@ -1019,7 +1019,9 @@
 
   /* ---------- Compte (05/12, Clément : on se connecte pour commander et pour suivre) ----------
      Même session que « Mon compte » (sessionStorage rt_compte_session, fermée avec l'onglet). La commande est rattachée au compte :
-     elle apparaît dans Mon compte, et sa page de suivi demande d'être connecté avec ce compte. */
+     elle apparaît dans Mon compte, et sa page de suivi demande d'être connecté avec ce compte. 
+     12/12 (Clément) : le compte devient FACULTATIF. Sans compte, Stripe demande l'e-mail et la commande se suit par le lien du mail ;
+     elle apparaît aussi dans Mon compte si le client crée plus tard un compte avec la même adresse. */
   var SESSION_CLE = "rt_compte_session";
   function sessionLue() { try { var s = JSON.parse(sessionStorage.getItem(SESSION_CLE) || "null"); return s && s.access_token ? s : null; } catch (e) { return null; } }
   function sessionGardee(j, email) {
@@ -1063,7 +1065,7 @@
     function vueCnx(email0, msg0) {
       box.textContent = "";
       var f = el("form", "bq-retract-f"); f.noValidate = true;
-      box.append(el("p", "bq-compte-t", T.cnxTitre), el("p", "bq-aide", T.cnxIntro));
+      box.append(el("p", "bq-compte-t", T.cnxTitre));
       var m = champ2(T.cnxEmail, "email", "username", 200), p = champ2(T.cnxMdp, "password", "current-password", 200); m.i.value = email0 || "";
       var ok = el("button", "btn btn-gold", T.cnxBouton); ok.type = "submit"; var msg = info(); msg.textContent = msg0 || "";
       var liens = el("p", "bq-aide bq-cnx-liens");
@@ -1143,7 +1145,12 @@
       var x = el("button", "bq-lien", T.cnxChanger); x.type = "button";
       x.addEventListener("click", function () { oublierSession(); dessinerCompte(); majPanier(); });
       z.append(p, x);
-    } else z.append(formConnexion(function () { dessinerCompte(); majPanier(); }));
+    } else {
+      // 12/12 : sans compte par défaut ; la connexion reste à un clic (formulaire déplié seulement si on le demande).
+      var intro = el("p", "bq-aide", T.cnxIntro), lien = el("button", "bq-lien", T.cnxOuvrir); lien.type = "button";
+      lien.addEventListener("click", function () { z.textContent = ""; z.append(formConnexion(function () { dessinerCompte(); majPanier(); })); var e = z.querySelector("input"); if (e) e.focus(); });
+      z.append(el("p", "bq-compte-t", T.cnxSans), intro, lien);
+    }
   }
 
   /* ---------- Panier et commande (05/12 : deux étapes — 1. le panier ; 2. compte, livraison et paiement) ---------- */
@@ -1215,10 +1222,10 @@
     var suite = $("bq-suite"), pay = $("bq-payer");
     suite.hidden = ETAPE !== 1; pay.hidden = ETAPE !== 2;
     suite.textContent = T.commander + " · " + eur(st - rem);
-    var connecte = !!sessionLue();
-    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked && connecte && !(liv === "relais" && relaisExige() && !RELAIS);
+    // 12/12 (Clément) : le compte est facultatif ; sans compte, Stripe demande l'e-mail.
+    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS);
     pay.disabled = !pret;
-    pay.textContent = !V.actif ? T.bientotPay : !connecte ? T.cnxRequis : T.payer + (liv ? " " + eur(st - rem + port) : "");
+    pay.textContent = !V.actif ? T.bientotPay : T.payer + (liv ? " " + eur(st - rem + port) : "");
   }
   /* « Pour compléter » (05/12) : deux articles au plus sous les lignes du panier, à l'étape 1.
      1. un sifflet (le moins cher en vente) s'il n'y en a pas encore dans le panier ;
@@ -1321,8 +1328,7 @@
   $("bq-payer").addEventListener("click", function () {
     var b = $("bq-payer"), m = $("bq-msg"); b.disabled = true; m.textContent = T.ouverture;
     var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville } : {};
-    jeton().then(function (jt) {
-      if (!jt) { m.textContent = T.cnxRequis; dessinerCompte(); majPanier(); return null; }
+    jeton().then(function (jt) {   // pas de jeton = commande sans compte
       return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
         retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr), jt);
     }).then(function (j) {
@@ -1347,12 +1353,15 @@
   function ouvrirSuivi(session, essai) {
     zS.textContent = ""; zS.append(el("h2", null, T.suivi), el("p", "bq-aide", T.suiviAttente)); zS.firstChild.id = "bq-suivi-h";
     if (!dSuivi.open) dSuivi.showModal();
-    // 05/12 : le suivi se fait connecté, avec le compte de la commande (Clément) ; sinon, formulaire de connexion puis nouvel essai.
+    // Commande passée connecté : suivie avec son compte. Commande sans compte (12/12) : le lien du mail suffit ; le serveur répond AUTH
+    // seulement si la commande est rattachée à un compte, et on propose alors de se connecter.
     jeton().then(function (jt) {
-      if (!jt) { zS.lastChild.remove(); zS.append(formConnexion(function () { ouvrirSuivi(session, 0); })); return; }
       appel({ action: "suivi", session: session }, jt).then(function (j) {
         if (j.ok) return rendreSuivi(j.commande, session);
-        if (j.error === "AUTH") { oublierSession(); return ouvrirSuivi(session, 0); }
+        if (j.error === "AUTH") {
+          if (jt) { oublierSession(); return ouvrirSuivi(session, 0); }
+          zS.lastChild.remove(); zS.append(formConnexion(function () { ouvrirSuivi(session, 0); })); return;
+        }
         if (j.error === "AUTRE_COMPTE") {
           zS.lastChild.textContent = T.autreCompte;
           var x = el("button", "btn btn-ghost", T.cnxChanger); x.type = "button"; x.addEventListener("click", function () { oublierSession(); ouvrirSuivi(session, 0); }); zS.append(x); return;
@@ -1386,7 +1395,7 @@
     });
     zS.append(ul, el("p", "bq-suivi-total", T.total + (EN ? ": " : " : ") + eur(cmd.total)));
     var lien = location.origin + RACINE + "?suivi=" + encodeURIComponent(session);
-    var p = el("p", "bq-aide bq-garder"); p.append(T.garderLien + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
+    var p = el("p", "bq-aide bq-garder"); p.append((sessionLue() ? T.garderLien : T.garderLienSans) + " ", (function () { var x = el("a", null, lien); x.href = lien; return x; })()); zS.append(p);
     if (cmd.annulable) zS.append(formAnnulation(session));   // rien n'est encore fabriqué : annulation et remboursement immédiats
     if (cmd.retractation_le) zS.append(el("p", "bq-ok", T.retDejaLe.replace("{d}", new Date(cmd.retractation_le).toLocaleString(EN ? "en-GB" : "fr-FR", { dateStyle: "long", timeStyle: "short" }))));
     else if (["remboursee", "contestee"].indexOf(cmd.statut) < 0 && !/^cs_ech_/.test(session) && cmd.total > 0) {   // échange à 0 € : pas de rétractation
