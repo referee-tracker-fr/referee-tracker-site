@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://www.referee-tracker.fr/img/og.jpg">
   <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=b161">
+  <link rel="stylesheet" href="/site.css?v=b163">
   <script src="/garde.js?v=b157"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.referee-tracker.fr/#org","name":"Referee Tracker","alternateName":["Ref Tracker","RefTracker"],"url":"https://www.referee-tracker.fr/","logo":"https://www.referee-tracker.fr/img/logo-icon.png","email":"contact@referee-tracker.fr","description":"Outils pour les officiels de basket en France : application de suivi des arbitres (convocations, kilomètres, indemnités, paiements), REF CLIPS pour l'analyse vidéo, et OTM Tracker pour les officiels de table de marque. Projet indépendant conçu par un arbitre.","areaServed":{"@type":"Country","name":"France"},"knowsAbout":["arbitrage de basket","officiels de table de marque","indemnités d'arbitre","analyse vidéo d'arbitrage","feuille de marque"],"slogan":"Ton match, de la convocation au virement."},{"@type":"WebSite","@id":"https://www.referee-tracker.fr/#site","name":"Referee Tracker","alternateName":["Ref Tracker","RefTracker"],"url":"https://www.referee-tracker.fr/","inLanguage":"fr","publisher":{"@id":"https://www.referee-tracker.fr/#org"}},{"@type":"ItemList","name":"Les outils Referee Tracker","itemListElement":[{"@type":"ListItem","position":1,"name":"Referee Tracker, l'app de suivi des arbitres","url":"https://www.referee-tracker.fr/application/"},{"@type":"ListItem","position":2,"name":"REF CLIPS, le logiciel d'analyse vidéo des arbitres","url":"https://www.referee-tracker.fr/clips/"},{"@type":"ListItem","position":3,"name":"Les guides des arbitres et des officiels de table","url":"https://www.referee-tracker.fr/guides/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Faut-il un compte par outil ?","acceptedAnswer":{"@type":"Answer","text":"Non. Ton compte Referee Tracker ouvre aussi REF CLIPS : tes matchs y apparaissent directement. OTM Tracker utilise le même compte."}},{"@type":"Question","name":"Est-ce que c'est gratuit ?","acceptedAnswer":{"@type":"Answer","text":"L'inscription à l'application est gratuite, sans carte bancaire, pendant l'accès anticipé. Les guides sont gratuits et en accès libre."}},{"@type":"Question","name":"Ça marche dans mon comité ou ma ligue ?","acceptedAnswer":{"@type":"Answer","text":"Oui, partout en France : l'app lit tes convocations 5x5 et 3x3. Si le barème de ton comité n'y est pas encore, tu l'indiques une fois dans l'app."}},{"@type":"Question","name":"Referee Tracker lit-il ma boîte mail ?","acceptedAnswer":{"@type":"Answer","text":"Non, jamais. Tu transfères toi-même tes convocations (ou tu crées une règle de transfert automatique) vers ton adresse Referee Tracker : l'app ne voit que ce que tu lui envoies."}},{"@type":"Question","name":"Où sont mes données ?","acceptedAnswer":{"@type":"Answer","text":"Dans une base de données hébergée dans l'Union européenne, avec des connexions chiffrées. Aucune donnée bancaire n'est demandée. Le détail est dans la politique de confidentialité."}},{"@type":"Question","name":"Est-ce un outil officiel ?","acceptedAnswer":{"@type":"Answer","text":"Non. Referee Tracker (on dit aussi « Ref Tracker ») est un projet indépendant, créé par un arbitre, sans lien avec les instances du basket."}}]}]}</script>
 </head>
@@ -116,6 +116,18 @@
 
 
 
+<!-- AVIS (décision D5 du 12/12) : section prête, masquée. Pour publier : ne mettre que de vrais avis avec accord écrit gardé (capture),
+     un <article> par avis (texte exact, prénom + initiale, niveau, date), retirer « hidden », puis relancer le contrôle.
+     Pas de note en étoiles ni de données structurées Review tant qu'il n'y a pas assez d'avis réels. CHARTE.md § 10. -->
+<section id="avis" aria-labelledby="h-avis" hidden>
+  <div class="wrap">
+    <div class="head c rv"><h2 id="h-avis">Ce qu'en disent les arbitres.</h2><p class="lead">Avis de testeurs de la bêta, qui ont eu l'accès gratuit. Recueillis par l'éditeur, publiés avec leur accord écrit, sans retouche sur le fond.</p></div>
+    <div class="ac-comp rv">
+      <!-- <article class="ac-outil"><p class="r">« Texte exact de l'avis »</p><p class="r"><span>Prénom N., arbitre départemental</span>Avis du JJ/MM/AAAA, testeur bêta</p></article> -->
+    </div>
+  </div>
+</section>
+
 <section id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="head c rv"><h2 id="h-faq">Questions fréquentes sur Referee Tracker.</h2></div>
@@ -150,9 +162,9 @@
     <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/clips/fonctionnalites.html">Fonctionnalités</a></li><li><a href="/clips/telecharger.html">Télécharger</a></li><li><a href="/clips/guides/analyser-son-match-video.html">Analyser son match en vidéo</a></li></ul></details>
     <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/guides/devenir-arbitre-basket.html">Devenir arbitre</a></li><li><a href="/guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="/guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="/guides/">Tous les guides</a></li></ul></details>
    </nav>
-   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="/supprimer-mon-compte.html">Supprimer mon compte</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="mailto:contact@referee-tracker.fr">Contact</a></li></ul><a class="pied-lang" href="/en/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="/supprimer-mon-compte.html">Supprimer mon compte</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="/aide.html">Aide et contact</a></li><li><a href="/etat.html">État du service</a></li></ul><a class="pied-lang" href="/en/" hreflang="en" lang="en">🌐 English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
   </div>
 </footer>
-<script src="/site.js?v=b158" defer></script>
+<script src="/site.js?v=b159" defer></script>
 </body>
 </html>
