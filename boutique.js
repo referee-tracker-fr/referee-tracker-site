@@ -169,7 +169,7 @@
       en: ["Fox 40 Sonik Blast CMG", "120 dB to cut through crowd noise. The soft CMG mouth grip protects your teeth and sits well in the mouth. The harder you blow, the louder it gets. Self-draining chambers, no moving parts. Supplied without lanyard."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Type", "Sans bille, embout souple CMG", "Type", "Pealess, soft CMG mouth grip"], ["Puissance", "Environ 120 dB", "Loudness", "About 120 dB"], ["Cordon", "non fourni", "Lanyard", "not included"]] },
-    { id: "blazza", cat: "equip", prix: 4790, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Molten"],
+    { id: "blazza", cat: "equip", prix: 5400, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Molten"],
       fr: ["Molten Blazza", "Le haut de gamme de Molten pour le basket : embout en titane, son direct qui monte très vite. Cordon fourni. Commandé pour toi chez le fournisseur."],
       en: ["Molten Blazza", "Molten's top-end basketball whistle: titanium mouthpiece, a direct sound that rises very fast. Lanyard included. Ordered for you from the supplier."],
       delai: ["Sur commande uniquement : expédié sous 2 à 3 semaines.", "Made to order only: shipped within 2 to 3 weeks."],
