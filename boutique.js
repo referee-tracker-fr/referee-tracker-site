@@ -157,7 +157,7 @@
     { id: "fox40-classic", cat: "equip", prix: 990, drop: 1, tailles: null, couleurs: ["noir", "bleu", "rose"], marques: ["Fox 40"],
       fr: ["Fox 40 Classic", "Le classique sans bille : il ne se bloque pas, ne gèle pas et sonne net dès le premier souffle. Marqué du logo RT par nos soins, livré neuf en sachet scellé, sans cordon. Pour chaque sifflet rose ou bleu, 1 € reversé à la recherche contre le cancer."],
       en: ["Fox 40 Classic", "The classic pealess whistle: never jams, never freezes, sounds clean from the first breath. Marked with the RT logo by us, supplied new in a sealed bag, without lanyard. For every pink or blue whistle, €1 goes to cancer research."],
-      delai: ["Expédié sous 1 à 2 semaines.", "Shipped within 1 to 2 weeks."],
+      delai: ["Expédié sous 48 h s'il est en stock, sinon sous 1 à 2 semaines.", "Shipped within 48 hours if in stock, otherwise within 1 to 2 weeks."],
       car: [["Type", "3 chambres, sans bille", "Type", "3 chambers, pealess"], ["Puissance", "115 dB", "Loudness", "115 dB"], ["Matière", "Plastique ABS", "Material", "ABS plastic"], ["Poids", "Environ 9 g", "Weight", "About 9 g"], ["Marquage", "Logo RT sur un côté, ajouté par nos soins", "Marking", "RT logo on one side, added by us"], ["Cordon", "non fourni", "Lanyard", "not included"]] },
     { id: "dolfin-b", cat: "equip", prix: 1190, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten"],
       fr: ["Molten Dolfin B", "Pensé pour le basket : un son sec sur deux fréquences, qui passe au-dessus d'une salle pleine. Embout résistant à la morsure, cordon fourni."],
