@@ -174,12 +174,12 @@
       en: ["Molten Blazza", "Molten's top-end basketball whistle: titanium mouthpiece, a direct sound that rises very fast. Lanyard included. Ordered for you from the supplier."],
       delai: ["Sur commande uniquement : expédié sous 2 à 3 semaines.", "Made to order only: shipped within 2 to 3 weeks."],
       car: [["Type", "Sans bille, spécial basket", "Type", "Pealess, made for basketball"], ["Embout", "Titane", "Mouthpiece", "Titanium"], ["Puissance", "113 dB", "Loudness", "113 dB"], ["Fréquences", "3,74 et 4,10 kHz", "Frequencies", "3.74 and 4.10 kHz"], ["Cordon", "fourni", "Lanyard", "included"]] },
-    { id: "pack-match", cat: "equip", prix: 1890, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Fox 40"],
+    { id: "pack-match", cat: "equip", prix: 2590, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Fox 40"],
       fr: ["Pack Match", "Le Dolfin B et son cordon de sécurité Fox 40 Break-away, qui s'ouvre si on tire dessus. Prêt pour le match. Coloris du cordon selon le stock du fournisseur."],
       en: ["Match pack", "The Dolfin B with its Fox 40 Break-away safety lanyard, which opens if pulled. Ready for the game. Lanyard colour depends on the supplier's stock."],
       delai: ["Expédié sous 1 à 2 semaines.", "Shipped within 1 to 2 weeks."],
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et cordon tour de cou Fox 40 Break-away", "Contents", "Molten Dolfin B whistle (black or grey) and Fox 40 Break-away neck lanyard"], ["Cordon", "Environ 48 cm, fermoir de sécurité", "Lanyard", "About 48 cm, safety clasp"]] },
-    { id: "pack-maillot", cat: "equip", prix: 1890, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Smitty"],
+    { id: "pack-maillot", cat: "equip", prix: 2690, drop: 1, tailles: null, couleurs: ["noir", "grisclair"], marques: ["Molten", "Smitty"],
       fr: ["Pack Maillot", "Pour arbitrer en maillot col V : le mini cordon Smitty (23 cm, 2 clips) s'accroche au maillot, le Dolfin B reste à portée de main, rien autour du cou."],
       en: ["Jersey pack", "For refereeing in a V-neck jersey: the Smitty mini lanyard (23 cm, 2 clips) clips to the jersey, the Dolfin B stays at hand, nothing round your neck."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
@@ -189,12 +189,12 @@
       en: ["PT System pack", "For games where the clock starts on the whistle: the Fox 40 P.T. System lanyard and its microphone adapter, Precision Timing compatible, with the Dolfin B."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Contenu", "Sifflet Molten Dolfin B (noir ou gris) et cordon Fox 40 P.T. System noir", "Contents", "Molten Dolfin B whistle (black or grey) and black Fox 40 P.T. System lanyard"], ["Cordon", "91 cm, réglable, adaptateur micro, fermoir de sécurité", "Lanyard", "91 cm, adjustable, microphone adapter, safety clasp"]] },
-    { id: "cordon-breakaway", cat: "equip", prix: 390, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Fox 40"],
+    { id: "cordon-breakaway", cat: "equip", prix: 420, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Fox 40"],
       fr: ["Cordon Fox 40 Break-away", "Le cordon tour de cou des arbitres : son fermoir de sécurité s'ouvre si on tire dessus. Va avec tous les sifflets à anneau. Sifflet non fourni."],
       en: ["Fox 40 Break-away lanyard", "The referee's neck lanyard: its safety clasp opens if it is pulled. Fits any whistle with a ring. Whistle not included."],
       delai: ["Expédié sous 1 à 2 semaines.", "Shipped within 1 to 2 weeks."],
       car: [["Longueur", "Environ 48 cm", "Length", "About 48 cm"], ["Fermoir", "De sécurité, s'ouvre si on tire", "Clasp", "Safety breakaway"], ["Attache", "Mousqueton pour l'anneau du sifflet", "Clip", "Snap hook for the whistle ring"], ["Sifflet", "non fourni", "Whistle", "not included"]] },
-    { id: "mini-cordon", cat: "equip", prix: 390, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Smitty"],
+    { id: "mini-cordon", cat: "equip", prix: 460, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Smitty"],
       fr: ["Mini cordon Smitty", "Le mini cordon de 23 cm qui s'accroche au col du maillot : le sifflet reste à portée de bouche, sans rien autour du cou. Sifflet non fourni."],
       en: ["Smitty mini lanyard", "The 23 cm mini lanyard that clips to your jersey collar: the whistle stays within reach, with nothing round your neck. Whistle not included."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
@@ -494,7 +494,7 @@
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
     E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
-      PROMO: "This code is not valid (unknown, expired or used up).", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+      PROMO: "This code is not valid (unknown, expired or used up).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to boutique@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
@@ -515,7 +515,7 @@
     retPasMail: "Our email could not be sent: keep this page and write to boutique@referee-tracker.fr if needed.", retInconnue: "No order matches this reference and email address.",
     retDeja: "Your withdrawal has already been recorded for this order.", retDejaLe: "Withdrawal received on {d}. Return the items within 14 days; we refund you within 14 days.", retErreur: "Sending failed. Try again in a moment or write to boutique@referee-tracker.fr.",
     commander: "Checkout", livEtape: "chosen at the next step", livOfferte: "free (pickup point)",
-    cnxTitre: "Sign in", cnxSans: "No account needed", cnxOuvrir: "I have an account: sign in", cnxIntro: "You give your email at checkout and follow your order with the link we send you. Signed in, it also appears in My account.", cnxEmail: "Email", cnxMdp: "Password", cnxBouton: "Sign in",
+    complement: "Sold only with another item (garment, accessory or whistle pack).", complementPanier: "Add a garment or a pack to order", cnxTitre: "Sign in", cnxSans: "No account needed", cnxOuvrir: "I have an account: sign in", cnxIntro: "You give your email at checkout and follow your order with the link we send you. Signed in, it also appears in My account.", cnxEmail: "Email", cnxMdp: "Password", cnxBouton: "Sign in",
     cnxCreer: "Create an account", cnxOubli: "Forgot your password?", cnxManque: "Enter your email and password.", cnxEnCours: "Signing in…", cnxFaux: "Wrong email or password.",
     cpCreerTitre: "Create your account", cpCreerIntro: "An email and a password are all you need. We send you a code to check your address.",
     cpMdpTitre: "New password", cpMdpIntro: "Enter your email: we send you a code to choose a new password.", cpPrenom: "First name (optional)",
@@ -555,7 +555,7 @@
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
     E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
-      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à boutique@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
@@ -576,7 +576,7 @@
     retPasMail: "Notre e-mail n'a pas pu partir : garde cette page et écris à boutique@referee-tracker.fr si besoin.", retInconnue: "Aucune commande ne correspond à cette référence et à cette adresse e-mail.",
     retDeja: "Ta rétractation est déjà enregistrée pour cette commande.", retDejaLe: "Rétractation reçue le {d}. Renvoie les articles sous 14 jours ; nous te remboursons sous 14 jours.", retErreur: "L'envoi a échoué. Réessaie dans un instant ou écris à boutique@referee-tracker.fr.",
     commander: "Commander", livEtape: "choisie à l'étape suivante", livOfferte: "offerte (point relais)",
-    cnxTitre: "Me connecter", cnxSans: "Pas besoin de compte", cnxOuvrir: "J'ai un compte : me connecter", cnxIntro: "Tu donnes ton e-mail au paiement et tu suis ta commande avec le lien reçu. Connecté, elle s'ajoute aussi à « Mon compte ».", cnxEmail: "E-mail", cnxMdp: "Mot de passe", cnxBouton: "Me connecter",
+    complement: "Vendu seulement avec un autre article (vêtement, accessoire ou pack sifflet).", complementPanier: "Ajoute un vêtement ou un pack pour commander", cnxTitre: "Me connecter", cnxSans: "Pas besoin de compte", cnxOuvrir: "J'ai un compte : me connecter", cnxIntro: "Tu donnes ton e-mail au paiement et tu suis ta commande avec le lien reçu. Connecté, elle s'ajoute aussi à « Mon compte ».", cnxEmail: "E-mail", cnxMdp: "Mot de passe", cnxBouton: "Me connecter",
     cnxCreer: "Créer un compte", cnxOubli: "Mot de passe oublié ?", cnxManque: "Indique ton e-mail et ton mot de passe.", cnxEnCours: "Connexion…", cnxFaux: "E-mail ou mot de passe incorrect.",
     cpCreerTitre: "Crée ton compte", cpCreerIntro: "Un e-mail et un mot de passe suffisent. On t'envoie un code pour vérifier ton adresse.",
     cpMdpTitre: "Nouveau mot de passe", cpMdpIntro: "Indique ton e-mail : on t'envoie un code pour choisir un nouveau mot de passe.", cpPrenom: "Prénom (facultatif)",
@@ -639,6 +639,7 @@
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
     }).catch(function () {});
+  function enComplement(a) { return !!a && a.cat === "equip" && !/^pack-/.test(a.id); }   // D20 : sifflet ou cordon à l'unité
   function enVente(a) { return V.actif && a.drop > 0; }   // 05/12 : plus de vagues (drops) : tout ce qui est en vente s'achète tout de suite
 
   /* ---------- Panier (localStorage : confort seulement) ---------- */
@@ -931,6 +932,7 @@
     var contenuMat = [compo, listePts];
     if (a.cat !== "equip") c.append(pli(T.matiere, contenuMat));
     if (a.soin) c.append(pli(T.entretien, [a.soin[EN ? 1 : 0]]));
+    if (enComplement(a)) c.append(el("p", "bq-aide", T.complement));
     if (a.cat === "equip") {
       var tb2 = el("table", "bq-car"); (a.car || []).forEach(function (r) { var tr = el("tr"); tr.append(el("th", null, r[EN ? 2 : 0]), el("td", null, r[EN ? 3 : 1])); tb2.append(tr); });
       var mq = a.marques.join(EN ? " and " : " et "), plusM = a.marques.length > 1;
@@ -1221,9 +1223,12 @@
     $("bq-code-x").hidden = !PROMO; $("bq-code-ok").hidden = !!PROMO; $("bq-code").readOnly = !!PROMO;
     var suite = $("bq-suite"), pay = $("bq-payer");
     suite.hidden = ETAPE !== 1; pay.hidden = ETAPE !== 2;
-    suite.textContent = T.commander + " · " + eur(st - rem);
+    // D20 (12/12) : sifflets et cordons à l'unité seulement avec un autre article ; le serveur refuse aussi (COMPLEMENT).
+    var seul = P.length && P.every(function (l) { return enComplement(PAR_ID[l.id]); });
+    suite.disabled = !!seul;
+    suite.textContent = seul ? T.complementPanier : T.commander + " · " + eur(st - rem);
     // 12/12 (Clément) : le compte est facultatif ; sans compte, Stripe demande l'e-mail.
-    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS);
+    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && !seul && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS);
     pay.disabled = !pret;
     pay.textContent = !V.actif ? T.bientotPay : T.payer + (liv ? " " + eur(st - rem + port) : "");
   }
