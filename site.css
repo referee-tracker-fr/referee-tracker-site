@@ -1025,3 +1025,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .guide .tarifs .fondateur .pn-cgv{max-width:420px;margin:10px auto;font-size:.84rem;line-height:1.45;text-align:center}
 .cp-aide a{color:var(--gold2)}
 .cp [hidden]{display:none!important}
+
+/* État du service : bandeau (site.js) et page /etat.html */
+.bandeau-etat{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#F5B400;color:#060D1F;font-weight:700;text-align:center;text-decoration:none}
+#etat-service[data-etat=perturbe],#etat-service[data-etat=maintenance]{border-color:#F5B400}

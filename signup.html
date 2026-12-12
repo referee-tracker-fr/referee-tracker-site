@@ -300,11 +300,12 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         </fieldset>
 
         <fieldset>
-          <legend>Your licence number <span class="muted">(optional)</span></legend>
+          <legend>Your licence number</legend>
           <div class="grid2">
             <div class="field">
               <label for="numero_licence">Licence number</label>
-              <input class="input" id="numero_licence" name="numero_licence" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="e.g. VT123456">
+              <input class="input" id="numero_licence" name="numero_licence" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="e.g. VT123456" required aria-required="true">
+              <p class="err" id="err-numero_licence"></p>
             </div>
           </div>
           <small class="muted">Your e-Marque key? You will enter it directly in the app: it stays on your device.</small>
