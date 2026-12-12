@@ -12,16 +12,17 @@
   const EN = document.documentElement.lang === "en";
   // Anti-robot : heure d'ouverture du formulaire ; le serveur écarte un envoi fait en moins de 4 s ou avec le champ piège rempli.
   const T0 = Date.now();
-  // Formule choisie dans le panier (?formule=pro&periode=saison) : affichée en haut et jointe à la demande.
-  // Grille D1 (12/12) : plus d'option REF CLIPS (incluse dans Progresser, code « elite » côté serveur) : clips reste toujours faux.
+  // Formule choisie dans le panier (?formule=pro&periode=saison&clips=1) : affichée en haut et jointe à la demande.
+  // Option REF CLIPS : seulement avec Essentiel ou Pro (liste officielle du 12/12) ; Élite l'inclut (code « elite » côté serveur).
   const FORMULE = (() => {
     const q = new URLSearchParams(location.search);
-    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Progresser", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
+    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
     if (!NOMS[q.get("formule")]) return null;
     const fondateur = q.get("formule") === "fondateur";
     const periode = q.get("periode") === "saison" ? "saison" : "mois";
-    return { formule: q.get("formule"), periode, clips: false, payer: q.get("payer") === "1", renonciation: q.get("renonciation") === "1", majeur: q.get("majeur") === "1",
-      libelle: NOMS[q.get("formule")] + (fondateur ? "" : (periode === "saison" ? (EN ? ", per season" : ", à la saison") : (EN ? ", monthly" : ", au mois"))) };
+    const clips = q.get("clips") === "1" && (q.get("formule") === "ess" || q.get("formule") === "pro");
+    return { formule: q.get("formule"), periode, clips, payer: q.get("payer") === "1", renonciation: q.get("renonciation") === "1", majeur: q.get("majeur") === "1",
+      libelle: NOMS[q.get("formule")] + (clips ? " + REF CLIPS" : "") + (fondateur ? "" : (periode === "saison" ? (EN ? ", per season" : ", à la saison") : (EN ? ", monthly" : ", au mois"))) };
   })();
   const t = (fr, en) => (EN ? en : fr);
   const $ = (s, r) => (r || document).querySelector(s);
@@ -43,7 +44,7 @@
   }
   if (FORMULE && $("#formule-choisie")) {
     $("#formule-nom").textContent = FORMULE.libelle;
-    const l = $("#formule-choisie a"); l.href += "?formule=" + FORMULE.formule + "&periode=" + FORMULE.periode;
+    const l = $("#formule-choisie a"); l.href += "?formule=" + FORMULE.formule + "&periode=" + FORMULE.periode + (FORMULE.clips ? "&clips=1" : "");
     $("#formule-choisie").hidden = false;
   }
 
@@ -389,7 +390,7 @@
       const r = await fetch(SUPABASE_URL + "/functions/v1/paiement", {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
-        body: JSON.stringify({ action: "creer", formule: FORMULE.formule, periode: FORMULE.periode, clips: false,
+        body: JSON.stringify({ action: "creer", formule: FORMULE.formule, periode: FORMULE.periode, clips: FORMULE.clips,
           inscription_id: dernierEnvoi.inscription_id, jeton: dernierEnvoi.jeton, retour: EN ? "site_en" : "site", renonciation: FORMULE.renonciation, acces_immediat: FORMULE.renonciation, majeur: FORMULE.majeur }),
       });
       const d = await r.json().catch(() => null);

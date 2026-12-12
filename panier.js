@@ -1,10 +1,11 @@
 // Panier en 3 étapes (page tarifs + page panier).
-// Grille D1 (12/12) : Essentiel, Pro, Progresser (REF CLIPS inclus), REF CLIPS seul. Pas d'option REF CLIPS. Le code « elite » reste celui du serveur.
+// Grille (liste officielle du 12/12) : Essentiel, Pro (option REF CLIPS +2,49 €/mois ou +19,99 €/saison), Élite (REF CLIPS inclus), REF CLIPS seul. Code serveur « elite ».
 // Le paiement n'est pas encore ouvert : rien n'est envoyé d'ici, on calcule le total et on transmet le choix à l'inscription.
 (function () {
   "use strict";
   // Prix en centimes : [au mois, la saison]
   var PRIX = { ess: [249, 1999], pro: [499, 3999], elite: [699, 5599], clips: [399, 3199] };
+  var OPTION = [249, 1999];
 
   // Vente en ligne : c'est la base qui décide (interrupteur). Fermée, ou en cas d'erreur, la page reste telle quelle.
   var SUPA = "https://jlstedchnmdteazuqbly.supabase.co";
@@ -105,10 +106,10 @@
   if (!f) return;
   var fr = f.dataset.lang === "fr";
   var T = fr
-    ? { ess: "Essentiel", pro: "Pro", elite: "Progresser", clips: "REF CLIPS seul", mois: "par mois", saison: "la saison",
+    ? { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS seul", opt: "Option REF CLIPS", mois: "par mois", saison: "la saison",
         lMois: "Au mois, jusqu'à {n} prélèvements", lSaison: "À la saison, en une fois",
         dMois: "Jusqu'à {n} prélèvements de {p}, de {d} à juin.", dSaison: "Au mois, ça ferait {p}.", sMois: "Au mois, ça ferait {p} : tu gardes {e}.", sMoins: "Au mois, ça ferait {p} : moins cher que la saison à ce moment de l'année." }
-    : { ess: "Essentiel", pro: "Pro", elite: "Progresser", clips: "REF CLIPS only", mois: "a month", saison: "a season",
+    : { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS only", opt: "REF CLIPS add-on", mois: "a month", saison: "a season",
         lMois: "Monthly, up to {n} payments", lSaison: "Per season, one payment",
         dMois: "Up to {n} payments of {p}, {d} to June.", dSaison: "Monthly would be {p}.", sMois: "Monthly would be {p}: you keep {e}.", sMoins: "Monthly would be {p}: cheaper than the season at this time of year." };
   if (SAISON.n === 1) {   // en juin : un seul prélèvement
@@ -120,25 +121,30 @@
     ess: ["Arbitre et officiel de table (OTM) : les deux rôles, sans supplément", "Convocations 5x5 et 3x3 lues automatiquement", "Indemnités au centime, kilomètres compris", "Qui te doit quoi : paiements et retards", "Agenda synchronisé", "Notifications : nouveau match, annulation, retard"],
     pro: ["Tout Essentiel", "Export PDF de l'année pour ta déclaration de revenus", "Statistiques de ta saison", "Carte des salles où tu as arbitré", "Hôtel et télépéage", "Contacts de tes collègues", "QCM d'entraînement"],
     elite: ["Toute l'app", "Règlement : pose tes questions à l'IA", "QCM adaptés à tes erreurs", "Progression : observations et axes de travail", "Rapports de match pré-remplis", "REF CLIPS sur Mac et Windows : clips, dessin, codage, rapport vidéo"],
-    clips: ["REF CLIPS, sur Mac et Windows", "Découpe tes matchs en clips", "Dessine sur l'image et code tes actions", "Rapport vidéo prêt à partager"] } : {
+    clips: ["REF CLIPS, sur Mac et Windows", "Découpe tes matchs en clips", "Dessine sur l'image et code tes actions", "Rapport vidéo prêt à partager"],
+    opt: "REF CLIPS : clips, dessin, codage, rapport vidéo" } : {
     ess: ["Referee and table official (OTM): both roles, at no extra cost", "5x5 and 3x3 appointments read automatically", "Fees to the cent, mileage included", "Who owes you what: payments and delays", "Synced calendar", "Alerts: new game, cancellation, late payment"],
     pro: ["Everything in Essentiel", "Yearly PDF export for your tax return", "Season statistics", "Map of the venues you've refereed", "Hotel and toll tags", "Your colleagues' contacts", "Practice quizzes"],
     elite: ["The whole app", "Rules: ask the AI your questions", "Quizzes based on your mistakes", "Progress: feedback and focus areas", "Pre-filled game reports", "REF CLIPS on Mac and Windows: clips, drawing, tagging, video report"],
-    clips: ["REF CLIPS, on Mac and Windows", "Cut your games into clips", "Draw on the image and tag your calls", "Video report ready to share"] };
+    clips: ["REF CLIPS, on Mac and Windows", "Cut your games into clips", "Draw on the image and tag your calls", "Video report ready to share"],
+    opt: "REF CLIPS: clips, drawing, tagging, video report" };
   function euros(c) {
     var n = (c / 100).toFixed(2);
     return fr ? n.replace(".", ",") + " €" : "€" + n;
   }
   function $(s) { return f.querySelector(s); }
 
-  // Choix reçus dans l'adresse (?formule=pro&periode=saison), seulement s'ils sont connus.
+  // Choix reçus dans l'adresse (?formule=pro&periode=saison&clips=1), seulement s'ils sont connus.
   var q = new URLSearchParams(location.search);
   if (PRIX[q.get("formule")]) f.formule.value = q.get("formule");
   if (q.get("periode") === "saison" || q.get("periode") === "mois") f.periode.value = q.get("periode");
+  if (q.get("clips") === "1") f.clips.checked = true;
 
   function etat() {
     var fo = f.formule.value, i = f.periode.value === "saison" ? 1 : 0;
-    return { fo: fo, i: i, total: PRIX[fo][i], totalMois: PRIX[fo][0] };
+    var opt = (fo === "ess" || fo === "pro") && f.clips.checked;
+    return { fo: fo, i: i, optPossible: fo === "ess" || fo === "pro", opt: opt,
+             total: PRIX[fo][i] + (opt ? OPTION[i] : 0), totalMois: PRIX[fo][0] + (opt ? OPTION[0] : 0) };
   }
 
   function rejouer(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
@@ -147,18 +153,22 @@
   function maj() {
     var e = etat();
     if (recapitulatif) recapitulatif(e);
-    // étape 2 : prix des deux façons de payer
-    var saison = PRIX[e.fo][1];
+    // étape 2 : prix des deux façons de payer et option
+    var saison = PRIX[e.fo][1] + (e.opt ? OPTION[1] : 0);
     $('[data-prix="mois"]').textContent = euros(e.totalMois) + " " + T.mois;
     $('[data-prix="saison"]').textContent = euros(saison) + " " + T.saison;
     var auMois = e.totalMois * SAISON.n;
     $("[data-saison-d]").textContent = (auMois > saison ? T.sMois : T.sMoins).replace("{p}", euros(auMois)).replace("{e}", euros(auMois - saison));
     $('[data-prix="mois"]').nextElementSibling.textContent = texteMois(SAISON.n) + (EN ? ". No commitment." : ". Sans engagement.");
+    $("#pn-opt").hidden = !e.optPossible;
+    f.clips.disabled = !e.optPossible;
     $("#pn-inclus").hidden = e.fo !== "elite";
+    $("#pn-opt-p").textContent = "+" + euros(OPTION[e.i]) + " " + (e.i ? T.saison : T.mois);
     // étape 3 : articles du panier
     var ul = $("#pn-lignes");
     ul.textContent = "";
     var lignes = [[T[e.fo],  e.i ? T.lSaison : T.lMois.replace("{n}", SAISON.n), PRIX[e.fo][e.i], "", e.fo]];
+    if (e.opt) lignes.push([T.opt,  e.i ? T.lSaison : T.lMois.replace("{n}", SAISON.n), OPTION[e.i], "", "clips"]);
     lignes.forEach(function (l) {
       var li = document.createElement("li"); li.className = "pn-art pc-" + l[4];
       var tu = document.createElement("span"); tu.className = "pn-tuile"; tu.setAttribute("aria-hidden", "true");
@@ -176,12 +186,13 @@
     var tot = $("#pn-total"); tot.textContent = euros(e.total) + suffixe; rejouer(tot);
     $("#pn-payer-m").textContent = euros(e.total) + suffixe;
     var inc = $("#pn-inc"); inc.textContent = "";
-    INC[e.fo].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; inc.append(li); });
+    INC[e.fo].concat(e.opt ? [INC.opt] : []).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; inc.append(li); });
     $("#pn-detail").textContent = e.i ? T.dSaison.replace("{p}", euros(e.totalMois * SAISON.n)) : T.dMois.replace("{n}", SAISON.n).replace("{p}", euros(e.total)).replace("{d}", SAISON.debut);
     // l'essai gratuit emporte le choix vers l'inscription
     var a = $("#pn-essai"), u = new URL(a.getAttribute("href"), location.href);
     u.search = "";
     u.searchParams.set("formule", e.fo); u.searchParams.set("periode", e.i ? "saison" : "mois");
+    if (e.opt) u.searchParams.set("clips", "1");
     a.href = u.toString();
     // adresse de la page à jour (retour arrière, partage)
     history.replaceState(null, "", "?" + u.searchParams.toString() + "#etape" + courante);
@@ -226,7 +237,7 @@
     var recap = document.createElement("ul"); recap.className = "pn-resume"; recap.id = "pn-recap";
     payer.before(recap, casesPaiement(function (ok) { payer.disabled = !ok; }), lienCGV());
     recapitulatif = function (e) {
-      var nom = T[e.fo], lignes;
+      var nom = T[e.fo] + (e.opt ? " + REF CLIPS" : ""), lignes;
       if (e.i) lignes = fr
         ? [nom + " à la saison : " + euros(e.total) + ", toutes charges comprises (TVA non applicable).", "Un seul paiement, aujourd'hui. Accès jusqu'au 31 août, sans renouvellement automatique."]
         : [nom + " per season: " + euros(e.total) + ", all charges included (VAT not applicable).", "One payment, today. Access until 31 August, no automatic renewal."];
@@ -248,5 +259,6 @@
   f.addEventListener("submit", function (e) { e.preventDefault(); });
 
   // Arrivée depuis la page tarifs : formule déjà choisie → on passe directement à l'étape suivante.
-  aller(PRIX[q.get("formule")] ? 3 : 1);   // formule et période déjà choisies sur la page tarifs
+  // formule et période déjà choisies sur la page tarifs ; Essentiel et Pro passent par l'étape 2 pour l'option REF CLIPS
+  aller(PRIX[q.get("formule")] ? ((q.get("formule") === "ess" || q.get("formule") === "pro") && q.get("clips") !== "1" ? 2 : 3) : 1);
 })();
