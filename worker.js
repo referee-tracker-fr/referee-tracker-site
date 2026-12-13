@@ -18,7 +18,7 @@ function dureeCache(chemin) {
   return "";
 }
 
-// Bandeau d'annonce réglé dans l'admin (Paramètres > « Bandeau du site », clé pub.site), lu par la fonction publique rt_site_public.
+// Bandeau d'annonce réglé dans l'admin (fixé en bas de l'écran : l'en-tête du site est fixé en haut) (Paramètres > « Bandeau du site », clé pub.site), lu par la fonction publique rt_site_public.
 // Relu au plus toutes les 60 s ; si la base ne répond pas en 1,5 s, la page part sans bandeau (jamais de page ralentie ou cassée).
 const SB = "https://jlstedchnmdteazuqbly.supabase.co", CLE_PUB = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb";
 const LIEN_SITE = /^(\/(?![\/\\])|https:\/\/(www\.)?referee-tracker\.fr\/)/;   // même règle que le serveur de l'admin
@@ -28,7 +28,7 @@ function bandeauHtml(v) {
   const texte = v && v.actif === true && typeof v.texte === "string" ? v.texte.trim().slice(0, 160) : "";
   if (!texte) return "";
   const lien = typeof v.lien === "string" && LIEN_SITE.test(v.lien) ? v.lien : "", fond = v.ton === "alerte" ? "#B45309" : "#0B1F3B";
-  return '<style>.rt-bandeau{background:' + fond + ';color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px}.rt-bandeau a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>' +
+  return '<style>body{padding-bottom:48px}.rt-bandeau{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + fond + ';color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.25)}.rt-bandeau a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>' +
     '<div class="rt-bandeau" role="region" aria-label="Annonce">' + echap(texte) + (lien ? '<a href="' + echap(lien) + '">En savoir plus</a>' : "") + "</div>";
 }
 async function bandeau() {
