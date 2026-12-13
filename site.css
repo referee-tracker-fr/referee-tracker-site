@@ -1014,3 +1014,18 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* État du service : bandeau (site.js) et page /etat.html */
 .bandeau-etat{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#F5B400;color:#060D1F;font-weight:700;text-align:center;text-decoration:none}
 #etat-service[data-etat=perturbe],#etat-service[data-etat=maintenance]{border-color:#F5B400}
+
+/* Accueil (14/12) : captures des outils et guides les plus lus */
+.ac-vrai{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:22px;align-items:end}
+.ac-vrai figure{margin:0}
+.ac-vrai img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16}
+.ac-vrai .tel img{border-radius:26px;max-width:260px;margin:0 auto}
+.ac-vrai figcaption{margin-top:12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.ac-vrai figcaption b{display:block;color:var(--text);font-size:1rem}
+.ac-guides{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac-guides a{display:block;height:100%;padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16;color:var(--muted);text-decoration:none;line-height:1.5;transition:border-color .25s,transform .25s}
+.ac-guides a:hover{border-color:rgba(245,180,0,.55);transform:translateY(-2px)}
+.ac-guides span{display:block;font:700 .72rem/1 var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.ac-guides b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
+@media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1}.ac-guides{grid-template-columns:1fr}}
+.ac-guides-tous{text-align:center;margin:0}
