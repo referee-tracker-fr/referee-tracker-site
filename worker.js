@@ -18,6 +18,30 @@ function dureeCache(chemin) {
   return "";
 }
 
+// Bandeau d'annonce réglé dans l'admin (Paramètres > « Bandeau du site », clé pub.site), lu par la fonction publique rt_site_public.
+// Relu au plus toutes les 60 s ; si la base ne répond pas en 1,5 s, la page part sans bandeau (jamais de page ralentie ou cassée).
+const SB = "https://jlstedchnmdteazuqbly.supabase.co", CLE_PUB = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb";
+const LIEN_SITE = /^(\/(?![\/\\])|https:\/\/(www\.)?referee-tracker\.fr\/)/;   // même règle que le serveur de l'admin
+let memoBandeau = { t: 0, html: "" };
+const echap = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+function bandeauHtml(v) {
+  const texte = v && v.actif === true && typeof v.texte === "string" ? v.texte.trim().slice(0, 160) : "";
+  if (!texte) return "";
+  const lien = typeof v.lien === "string" && LIEN_SITE.test(v.lien) ? v.lien : "", fond = v.ton === "alerte" ? "#B45309" : "#0B1F3B";
+  return '<style>.rt-bandeau{background:' + fond + ';color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px}.rt-bandeau a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>' +
+    '<div class="rt-bandeau" role="region" aria-label="Annonce">' + echap(texte) + (lien ? '<a href="' + echap(lien) + '">En savoir plus</a>' : "") + "</div>";
+}
+async function bandeau() {
+  if (Date.now() - memoBandeau.t < 60000) return memoBandeau.html;
+  let html = memoBandeau.html;
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/rt_site_public", { headers: { apikey: CLE_PUB }, signal: AbortSignal.timeout(1500), cf: { cacheTtl: 60, cacheEverything: true } });
+    if (r.ok) html = bandeauHtml(await r.json());
+  } catch (e) { /* base injoignable : on garde le dernier bandeau connu */ }
+  memoBandeau = { t: Date.now(), html };
+  return html;
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -59,6 +83,9 @@ export default {
     for (const [k, v] of Object.entries(ENTETES)) h.set(k, v);
     const cache = statut === 404 ? "" : dureeCache(u.pathname);
     if (cache) h.set("Cache-Control", cache);
-    return new Response(r.body, { status: statut, headers: h });
+    const rep = new Response(r.body, { status: statut, headers: h });
+    if (statut !== 200 || !/^text\/html/.test(h.get("Content-Type") || "")) return rep;
+    const b = await bandeau();
+    return b ? new HTMLRewriter().on("body", { element: (e) => { e.prepend(b, { html: true }); } }).transform(rep) : rep;
   },
 };
