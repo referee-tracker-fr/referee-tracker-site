@@ -1,6 +1,6 @@
 {
  "format": 1,
- "controle": "2026-12-19T11:17:51Z",
+ "controle": "2026-12-19T21:57:27Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 76,
@@ -531,7 +531,7 @@
    "url": "/en/pricing.html",
    "langue": "en",
    "titre": "Referee Tracker pricing: monthly or per season",
-   "description": "Referee Tracker: from €2.49 a month, September to June, nothing in summer. 1-month free trial with no card, almost -20% per season, no commitment.",
+   "description": "Referee Tracker: from €2.49 a month, September to June, nothing in summer. 15-day free trial with no card, almost -20% per season, no commitment.",
    "canonique": "https://www.referee-tracker.fr/en/pricing.html",
    "dans_plan": true,
    "indexable": true,
@@ -891,7 +891,7 @@
    "url": "/tarifs.html",
    "langue": "fr",
    "titre": "Tarifs de Referee Tracker : au mois ou à la saison",
-   "description": "Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 1 mois d'essai sans carte bancaire, près de -20 % à la saison, sans engagement.",
+   "description": "Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 15 jours d'essai sans carte bancaire, près de -20 % à la saison, sans engagement.",
    "canonique": "https://www.referee-tracker.fr/tarifs.html",
    "dans_plan": true,
    "indexable": true,

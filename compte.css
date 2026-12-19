@@ -141,18 +141,6 @@
 .cx .ab-aide{margin:16px 0 0}
 .ab-actions{margin:18px 0 0!important}
 .ab-form{margin-top:22px;padding-top:6px}.cp .ab-form h3{font-size:1.1rem;margin:0 0 14px}
-.ab-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border:0;margin:0 0 14px;padding:0}
-.ab-plan{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:border-color .2s,background .2s}
-.ab-plan:hover{border-color:rgba(245,180,0,.5)}
-.ab-plan input{position:absolute;opacity:0;pointer-events:none}
-.ab-plan:has(input:checked){border-color:var(--gold);background:rgba(245,180,0,.09);box-shadow:inset 0 0 0 1px var(--gold)}
-.ab-plan:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
-.ab-plan-n{font-weight:800}.ab-plan-p{color:var(--muted);font-size:.86rem}.ab-plan-t{margin-top:6px;color:var(--gold2);font-size:.75rem;font-weight:700}
-.ab-per{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 8px;border:1px solid var(--cx-trait);border-radius:999px}
-.ab-seg{cursor:pointer}.ab-seg input{position:absolute;opacity:0;pointer-events:none}
-.ab-seg span{display:block;padding:8px 16px;border-radius:999px;color:var(--muted);font-weight:600;font-size:.9rem}.ab-seg b{font-weight:600;margin-left:4px}
-.ab-seg input:checked+span{background:rgba(245,180,0,.14);color:var(--gold2)}.ab-seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
-.ab-form .cp-radio{max-width:620px}
 .ab-form #cp-payer:disabled,.cx .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 .ab-bas{display:flex;flex-wrap:wrap;gap:6px 24px;margin:26px 0 0;padding-top:14px;border-top:1px solid var(--cx-trait)}
 .cx .ab-discret{padding:4px 0;color:var(--muted);font-size:.88rem}.cx .ab-discret:hover{color:var(--cx-rose)}
@@ -179,8 +167,86 @@
   .cx-rang{grid-template-columns:minmax(0,1fr);padding:18px 20px}.cx-act{align-items:flex-start;max-width:none}.cx-act .cp-msg{text-align:left}
   .cx-dl{grid-template-columns:minmax(0,1fr)}
   .ab-carte{padding:20px}.cx .ab-nom{font-size:1.45rem}
-  .ab-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .cp .cx h3.cx-sous{margin:30px 0 8px;font-size:1.05rem;color:#fff}.cx-r [data-z]>h3.cx-sous:first-child{margin-top:0}
 .cx-rang .cx-pill{justify-self:end}
 .cx [data-z="droits"]{margin-top:36px;padding-top:6px;border-top:1px solid var(--cx-trait)}
+/* Page de choix de formule (D25, D26), direction A retenue par Clément le 19/12 : sobre, filets fins, l'or seulement sur Élite et le bouton.
+   mon-compte.html#choisir y mène. */
+.ch{margin-top:40px;scroll-margin-top:130px}
+.ch-c>input,.ch-fond>input,.ch-seul>input,.ch-tg input,.ch-sout input{position:absolute;opacity:0;pointer-events:none}
+.ch [data-s],.ch.ch-saison [data-m]{display:none}.ch.ch-saison [data-s]{display:inline}
+.ch-tete{text-align:center;margin-bottom:28px}
+.cp .ch-tete p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.cp .ch-tete h3{margin:0;font:800 clamp(1.9rem,4vw,2.75rem)/1.1 var(--font);letter-spacing:-.02em;color:#fff}
+.ch-tg{display:flex;width:max-content;max-width:100%;margin:24px auto 0;padding:4px;border:1px solid var(--line);border-radius:999px;min-width:0}
+.ch-tg label{cursor:pointer}
+.ch-tg span{display:block;padding:10px 22px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.ch-tg em{font-style:normal;color:var(--green);font-size:12px;margin-left:6px}
+.ch-tg input:checked+span{background:#fff;color:#0A1630}
+.ch-tg input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
+/* Fondateur : un bandeau fin, lisible en 2 secondes */
+.ch-fond{display:flex;align-items:center;gap:24px;max-width:860px;margin:0 auto 30px;padding:16px 22px;border-radius:16px;cursor:pointer;border:1px solid rgba(245,180,0,.35);background:linear-gradient(90deg,rgba(245,180,0,.10),rgba(245,180,0,0) 70%)}
+.ch-fond:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ch-fond-t{flex:1;font-weight:600;color:#fff}.ch-fond-t b{display:block;margin-bottom:4px;font:800 12px/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.ch-fond-p{font:800 22px/1 var(--font);color:#fff;white-space:nowrap}.ch-fond-p small{font-size:13px;font-weight:500;color:var(--muted)}
+.ch-fond-b{font-weight:700;font-size:14px;color:var(--gold2);white-space:nowrap}
+/* « Choisir » devient « Choisie » une fois cochée */
+.ch-choix span+span,.ch-fond-b span+span,input:checked~.ch-choix span:first-child,input:checked~.ch-fond-b span:first-child{display:none}
+input:checked~.ch-choix span+span,input:checked~.ch-fond-b span+span{display:inline}
+/* 3 cartes : Essentiel · Élite · Pro */
+.ch-cartes{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:16px;align-items:center;border:0;margin:0;padding:0;min-width:0}
+.ch-c{position:relative;display:flex;flex-direction:column;padding:30px 28px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .2s}
+.ch-c:hover{border-color:rgba(255,255,255,.22)}
+.ch-c:has(input:checked){border-color:rgba(255,255,255,.55)}
+.ch-elite{padding:40px 30px;border-color:rgba(245,180,0,.6);background:linear-gradient(180deg,rgba(245,180,0,.08),rgba(245,180,0,0) 55%),#0B1630;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ch-elite:hover,.ch-elite:has(input:checked){border-color:var(--gold)}
+.ch-c:has(input:focus-visible),.ch-fond:has(input:focus-visible),.ch-seul:has(input:focus-visible){outline:3px solid var(--gold2);outline-offset:4px}
+.ch-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--gold);color:#141006;font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ch-badge.ch-act{top:auto;bottom:-11px;background:#fff;color:#0A1630}
+.ch-nom{font:700 15px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.ch-elite .ch-nom{color:var(--gold2)}
+.ch-prix{margin:18px 0 4px;color:var(--muted);font-size:15px}.ch-prix b{margin-right:4px;font:800 2.8rem/1 var(--font);letter-spacing:-.03em;color:#fff}
+.ch-sous{color:var(--muted);font-size:13px}
+.cp .ch-liste{list-style:none;flex:1;margin:22px 0 26px;padding:20px 0 0;border-top:1px solid var(--line)}
+.cp .ch-liste li{position:relative;margin:0 0 10px;padding-left:22px;font-size:15px;line-height:1.45;color:var(--text)}
+.ch-liste li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--muted)}.ch-elite .ch-liste li::before{background:var(--gold)}
+.ch-choix{display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:14px;color:#fff}
+input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141006;border-color:transparent}
+/* REF CLIPS seul et option */
+.ch-seul,.ch-opt{display:block;width:max-content;max-width:100%;margin:22px auto 0;padding:6px 12px;border-radius:999px;text-align:center;color:var(--muted);font-size:14px;cursor:pointer}
+.ch-seul b{color:var(--clips2,#FF8095)}
+.ch-seul:has(input:checked){box-shadow:inset 0 0 0 1px #FF8095;color:#fff}
+.ch-opt{margin-top:8px;color:var(--text)}.ch-opt input{accent-color:var(--gold);width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0}.ch-opt b{color:var(--gold2)}
+/* Caisse : Soutien, cases légales, récap en une ligne, bouton */
+.ch-caisse{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sout paie" "legal legal";gap:18px 28px;align-items:center;max-width:1000px;margin:36px auto 0;padding:22px 26px;border-radius:20px;border:1px solid var(--line);background:#0B1630}
+.ch-caisse:not(:has(.ch-sout:not([hidden]))){grid-template-areas:"paie paie" "legal legal"}
+.ch-sout{grid-area:sout;display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.ch-sout legend{float:left;width:100%;margin-bottom:8px;font-weight:700;font-size:14px;color:#fff}.ch-sout legend span{font-weight:400;color:var(--muted)}
+.ch-sout label{cursor:pointer}.ch-sout label>span{display:block;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px;color:#fff}
+.ch-sout input:checked+span{border-color:var(--gold);color:var(--gold2)}.ch-sout input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
+.ch-unite{color:var(--muted);font-size:12.5px;margin-left:4px}
+.ch-paie{grid-area:paie;display:flex;align-items:center;justify-content:flex-end;gap:28px}
+.cp .ch-recap{margin:0;min-width:0}.ch-recap b{display:block;font-size:19px;color:#fff}.ch-recap span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.ch-payer{flex:none;padding:15px 30px}
+.ch-legal{grid-area:legal;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.45}
+.ch-legal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;max-width:520px}.ch-legal input{accent-color:var(--gold);width:16px;height:16px;margin:1px 0 0;flex:none}
+.ch-legal a{color:var(--gold2)}
+.ch .ch-payer:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media (max-width:760px){
+  .ch{margin-top:28px}
+  .ch-tete{margin-bottom:20px}.ch-tg{margin-top:16px}.ch-tg span{padding:10px 16px}
+  .ch-fond{flex-wrap:wrap;gap:6px 12px;margin-bottom:18px;padding:12px 14px}.ch-fond-t{flex:1 1 100%;font-size:14px}.ch-fond-t b{font-size:10.5px;letter-spacing:.06em}
+  .ch-fond-p{font-size:18px;flex:1}
+  /* cartes en carrousel, Élite d'abord */
+  .ch-cartes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:14px 20px 8px;align-items:stretch;scrollbar-width:none}
+  .ch-cartes::-webkit-scrollbar{display:none}
+  .ch-c{flex:0 0 78%;scroll-snap-align:center;padding:22px 20px}.ch-elite{order:-1;padding:24px 20px}
+  .ch-prix{margin-top:12px}.ch-prix b{font-size:2.2rem}.cp .ch-liste{margin:14px 0 16px;padding-top:14px}.cp .ch-liste li{font-size:14px;margin-bottom:7px}
+  .ch-seul{margin-top:12px;font-size:13px}
+  /* la caisse s'efface : le bloc de paiement devient enfant de la page de choix et peut rester collé en bas de l'écran */
+  .ch-caisse{display:contents}
+  .ch-sout{margin:18px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#0B1630}
+  .ch-legal{display:block;margin-top:14px;padding-top:12px}.ch-legal label{margin-bottom:6px}
+  .ch-paie{position:sticky;bottom:0;z-index:5;margin:10px -20px 0;padding:12px 20px 16px;background:rgba(6,13,31,.97);border-top:1px solid var(--line)}
+  .ch-recap b{font-size:15px}.ch-recap span{font-size:11.5px}.ch-payer{padding:14px 20px}
+}
