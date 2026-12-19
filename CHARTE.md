@@ -154,3 +154,13 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 - `/installer-app.html` (EN `/en/install-app.html`) : installation depuis le navigateur (décision D13). Ne jamais écrire « disponible sur l'App Store ou Google Play » tant que l'app n'y est pas.
 - Pied de page : « Aide et contact » et « État du service » remplacent le lien « Contact ».
 
+
+## 13. Pages en préparation réglées dans l'admin (D30, 19/12/2026)
+- Le site en ligne porte la version finale ; les pages pas encore prêtes sont choisies dans l'admin (clé `pub.site` > `preparation`, lue par `rt_site_public`, relue toutes les 60 s par `worker.js`).
+- Pour une page en préparation, le serveur remplace `<main>` par la carte « En préparation » (fond déjà flouté `img/<tarifs|boutique|otm>-apercu*.webp`), retire la description, les données structurées et les scripts de page, et ajoute `noindex` et `no-store`. Le vrai contenu (prix, trous [SIRET]…) n'est jamais envoyé.
+- Une page et son équivalent dans l'autre langue (liens hreflang) sont floutés ensemble. « /boutique/ » vise tout le dossier, « * » tout le site.
+- Jamais floutées : Mon compte, Supprimer mon compte, Aide, État du service, Inscription, pages légales.
+- Base injoignable : dernier état connu ; au premier démarrage sans réponse, ou si la base ne connaît pas encore le réglage : tarifs et boutique (`PREP_SECOURS`).
+- Le plan du site servi en ligne et IndexNow ignorent ces pages ; le flux Google de la boutique répond 404 tant que la boutique est en préparation.
+- Aperçu : `?apercu=<clé>` (secret Cloudflare `APERCU_CLE`, jamais dans le dépôt) montre la vraie page avec une étiquette « Aperçu » ; `?apercu=fin` l'arrête.
+- Les §§ 9, 9 bis et 10 (pages fermées écrites à la main) sont remplacés par ce réglage pour Tarifs, Panier et Boutique.
