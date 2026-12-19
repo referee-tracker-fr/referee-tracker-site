@@ -3,47 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#060D1F">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://jlstedchnmdteazuqbly.supabase.co; script-src 'self'; connect-src 'self' https://jlstedchnmdteazuqbly.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <script src="/garde.js?v=b125"></script>
   <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-icon.png">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Referee Tracker">
-  <meta property="og:image" content="https://www.referee-tracker.fr/img/og.jpg">
+  <meta property="og:image" content="https://www.referee-tracker.fr/img/boutique/couverture.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/site.css?v=b165">
-  <script src="/garde.js?v=b125"></script>
+  <link rel="stylesheet" href="/boutique.css?v=b198">
   <title>Third Team shop: clothing made for basketball referees</title>
-  <meta name="description" content="Third Team, the Referee Tracker collection for basketball referees: sweatshirts, tees, bags and whistles. The shop opens soon.">
+  <meta name="description" content="Third Team, the Referee Tracker collection for basketball referees: hoodies, tees, training gear, bags and whistles. Made to order.">
   <link rel="canonical" href="https://www.referee-tracker.fr/en/shop/">
   <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/">
   <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/">
   <link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/">
   <meta property="og:title" content="Third Team shop | Referee Tracker">
-  <meta property="og:description" content="Third Team, the Referee Tracker collection for basketball referees: sweatshirts, tees, bags and whistles. The shop opens soon.">
+  <meta property="og:description" content="Third Team, the Referee Tracker collection for basketball referees: hoodies, tees, training gear, bags and whistles. Made to order.">
   <meta property="og:url" content="https://www.referee-tracker.fr/en/shop/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.referee-tracker.fr/en/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.referee-tracker.fr/en/shop/"}]}]}</script>
-  <style>
-    /* Shop in preparation (Clément's decision, 09/12): nothing from the real shop is in this page.
-       The backdrop is an already-blurred picture of the collection (img/boutique-apercu*.webp), not a CSS blur (charter, § 8).
-       On opening day: this page is replaced by the one from the boutique branch, and BOUTIQUE_OUVERTE becomes true
-       in outils/verifier-seo.mjs (shop footer). */
-    .bq-prep{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#060D1F url("/img/boutique-apercu.webp") center/cover no-repeat}
-    @media (orientation:portrait){.bq-prep{background-image:url("/img/boutique-apercu-v.webp")}}
-    .prep{position:absolute;inset:72px 0 0;z-index:5;display:grid;place-items:center;padding:24px 20px}
-    .prep-c{width:100%;max-width:480px;text-align:center;padding:34px 28px 30px;border-radius:24px;background:rgba(10,31,68,.88);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(2,6,18,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-    .prep-b{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 13px;border-radius:999px;background:rgba(245,180,0,.14);border:1px solid rgba(245,180,0,.4);color:var(--gold2);font-size:.86rem;font-weight:700}
-    .prep-b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-    .prep-c h1{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
-    .prep-c p{margin:0 auto 24px;max-width:380px;color:#D5DDEC;line-height:1.6}
-    .prep-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-    @media (max-width:480px){.prep-cta .btn{flex:1 1 100%;justify-content:center}}
-  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.referee-tracker.fr/en/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://www.referee-tracker.fr/en/shop/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -61,9 +46,76 @@
     </nav>
   </div>
 </header>
-
-<main id="contenu" class="bq-prep">
-<div class="prep" role="region" aria-labelledby="prep-h"><div class="prep-c"><span class="prep-b">Coming soon</span><h1 id="prep-h">The shop is coming soon</h1><p>Third Team, the collection for basketball referees: clothing, bags and whistles. We are finalising the range. In the meantime, discover the app.</p><div class="prep-cta"><a class="btn btn-gold" href="/signup.html">Sign up</a><a class="btn btn-ghost" href="/en/app/#fonctions">Discover the app</a></div></div></div>
+<main id="contenu" class="guide">
+<div class="bq" data-lang="en">
+<nav class="bq-colls" id="bq-colls" aria-label="Collections" hidden><a href="/en/shop/" aria-current="page"><b>Third Team</b><span>Referees</span></a><a href="/en/shop/table-crew/"><b>Table Crew</b><span>Table officials</span></a></nav>
+<section class="bq-hero"><div class="wrap bq-hero-g">
+<div class="bq-hero-t"><p class="bq-marque">Third Team</p><h1>The collection for <span class="grad">basketball referees</span></h1><p>Hoodies, tees, training gear and whistles. Every piece is made for you, to order.</p><div class="bq-hero-cta"><a class="btn btn-gold" href="#collection">See the collection</a><a class="btn btn-ghost" href="#equipement">Whistles</a></div></div>
+<div class="bq-hero-p" aria-hidden="true"><img fetchpriority="high" src="/img/boutique/une-hoodie-navy.jpg" alt="" width="900" height="1452"><img src="/img/boutique/une-hoodie-noir-dos.jpg" alt="" width="900" height="1452"><img src="/img/boutique/une-crewneck-gris.jpg" alt="" width="900" height="1452" decoding="async"></div>
+<p class="bq-ia">AI-generated images, simulated print</p>
+</div></section>
+<ul class="bq-garanties wrap" aria-label="Our commitments"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span><b>Made for you</b>Shipped within 3 weeks</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span><b>Free pickup point</b>From €59 of items</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span><b>Free size exchange</b>Within 30 days</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Secure payment</b>Card, with Stripe</span></li></ul>
+<div class="wrap">
+<p class="bq-info" id="bq-info" role="status" hidden></p>
+<p class="bq-etat" id="bq-etat" role="status">The shop opens soon: browse the collection now.</p>
+<a class="bq-sifflets" href="#equipement"><span class="bq-sifflets-i"><img src="/img/boutique/sifflets-couleurs.jpg" alt="Pink, blue and black Fox 40 Classic whistles with the RT logo (simulated marking)" width="1500" height="760" loading="lazy"></span><span class="bq-sifflets-t"><b>Referee whistles</b><span>Fox 40 and Molten, alone or in a pack with a lanyard. <strong id="bq-sifflets-prix">From €9.90</strong></span><span class="bq-sifflets-don">€1 goes to cancer research for every pink or blue whistle, all year round.</span><span class="btn btn-gold bq-sifflets-cta">See the whistles</span></span></a>
+<nav class="bq-cats" id="collection" aria-label="Shop sections"><a href="#hors-terrain">Off court</a><a href="#entrainement">Training</a><a href="#accessoires">Bags & accessories</a><a href="#equipement">Whistles</a></nav>
+<section class="bq-sec" id="hors-terrain" aria-labelledby="bq-ext-h"><div class="bq-sec-t"><h2 id="bq-ext-h">Off court</h2></div>
+<div class="bq-grille" id="bq-ext"><ul class="bq-statique"><li><img src="/img/boutique/v/hoodie-arch_navy_A_face.jpg" alt="Hoodie Arch, Hooded sweatshirt" width="300" height="300" loading="lazy"><b>Hoodie Arch</b><span>Hooded sweatshirt</span><span>Price coming soon</span></li><li><img src="/img/boutique/v/tee-everyday_navy_A_face.jpg" alt="Tee Everyday, T-shirt" width="300" height="300" loading="lazy"><b>Tee Everyday</b><span>T-shirt</span><span>Price coming soon</span></li></ul></div></section>
+<section class="bq-sec" id="entrainement" aria-labelledby="bq-sport-h"><div class="bq-sec-t"><h2 id="bq-sport-h">Training</h2></div><div class="bq-grille" id="bq-sport"></div></section>
+<section class="bq-sec" id="accessoires" aria-labelledby="bq-acc-h"><div class="bq-sec-t"><h2 id="bq-acc-h">Bags & accessories</h2></div><div class="bq-grille" id="bq-acc"></div></section>
+<section class="bq-feature" aria-labelledby="bq-sig-h"><div class="bq-feature-i"><img src="/img/boutique/gourde-inox_inox_face.jpg" alt="Engraved Referee Tracker steel bottle" loading="lazy" width="1200" height="1200"></div><div class="bq-feature-t"><h2 id="bq-sig-h">The engraved bottle</h2><p>510 ml steel, logo laser-engraved into the metal: nothing fades.</p><button type="button" class="btn btn-gold" data-bq-voir="gourde-inox">See the bottle</button></div></section>
+<section class="bq-sec" id="equipement" aria-labelledby="bq-eq-h"><div class="bq-sec-t"><h2 id="bq-eq-h">Whistles and lanyards</h2><p>New and genuine; the Fox 40 Classic is marked with the RT logo by us. No partnership with Fox 40 or Molten.</p></div><div class="bq-grille" id="bq-equip"></div></section>
+<section class="bq-fin" id="aide" aria-labelledby="bq-aide-h">
+<div class="bq-fin-tete"><h2 id="bq-aide-h">Need help?</h2><p>We answer within 2 business days, often the same day.</p></div>
+<ul class="bq-fin-routes">
+<li><a href="?support" data-bq-sav="question"><span><b>A question before buying</b><span>Size, fabric, lead time: just ask.</span></span><svg class="bq-fin-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+<li><a href="?support&amp;motif=suivi" data-bq-sav="suivi"><span><b>My order</b><span>Tracking, size exchange, parcel or defect.</span></span><svg class="bq-fin-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+<li><a href="?support&amp;motif=groupe" data-bq-sav="groupe"><span><b>Club, committee or league</b><span>One order for the whole group.</span></span><svg class="bq-fin-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+</ul>
+<div class="bq-fin-faq"><h3>Frequently asked questions</h3><div class="bq-fin-faq-l">
+<div>
+<details><summary>When will I receive my order?</summary><p>Each piece is made after you order: shipped within 3 weeks at the latest (exact date in your confirmation email), then 3 to 5 days in transit. You follow every step with the link in your email, or in your account if you have one.</p></details>
+<details><summary>How do I choose my size?</summary><p>Each product has its size guide, with the garment measured flat. Compare with a piece that fits you well; between two sizes, take the larger one.</p></details>
+<details><summary>What if the size is wrong?</summary><p>One size exchange per order, within 30 days, for an unworn and unwashed item: you send it back (tracked postage paid by you), we ship the new size at no cost.</p></details>
+</div><div>
+<details><summary>How do I withdraw?</summary><p>Within 14 days of delivery, no reason needed: « Withdraw » button on your order or link at the bottom of the page. Return postage paid by you; price and original delivery refunded within 14 days.</p></details>
+<details><summary>An item is faulty or my parcel has not arrived</summary><p>Write to customer service (a photo for a defect): new piece or refund, free return label if needed. Parcel stuck for 3 days: investigation with the carrier, then resend or refund within 10 days. 2-year legal guarantee.</p></details>
+<details><summary>Are the photos real?</summary><p>The garments are our suppliers' real models, but the images are generated by AI (people included) and the print is simulated: they show the piece, where the print goes and its colour, and are not contractual. Photos of the real pieces will come with the samples.</p></details>
+</div></div></div>
+<p class="bq-fin-liens"><a href="/en/terms-of-sale.html#shop">Terms of sale</a><a id="bq-retract-ouvrir" href="?retractation">Withdraw from an order</a><a href="mailto:boutique@referee-tracker.fr">boutique@referee-tracker.fr</a></p>
+</section>
+</div>
+<button type="button" class="bq-ouvrir btn btn-gold" id="bq-ouvrir" hidden aria-label="Open the cart">Cart <span id="bq-n">0</span></button>
+<dialog class="bq-dlg" id="bq-fiche" aria-label="Item"><button type="button" class="bq-fermer" data-bq-fermer aria-label="Close">×</button><div class="bq-fiche" id="bq-fiche-z"></div></dialog>
+<dialog class="bq-dlg bq-tiroir" id="bq-panier" aria-labelledby="bq-panier-h">
+<div class="bq-t-tete"><button type="button" class="bq-retour" id="bq-retour" hidden aria-label="Back to the cart">←</button><h2 id="bq-panier-h">Cart <span id="bq-nb"></span></h2><button type="button" class="bq-fermer" data-bq-fermer aria-label="Close">×</button></div>
+<ol class="bq-pas-etapes" aria-label="Order steps"><li id="bq-e1" aria-current="step">Cart</li><li id="bq-e2">Delivery and payment</li></ol>
+<div class="bq-t-corps">
+<div class="bq-vide" id="bq-vide"><p>Your cart is empty.</p><button type="button" class="btn btn-gold" data-bq-fermer>Keep shopping</button></div>
+<div id="bq-etape1">
+<div class="bq-jauge" id="bq-jauge"><p id="bq-seuil"></p><div class="bq-barre" aria-hidden="true"><span id="bq-barre"></span></div></div>
+<ul class="bq-lignes" id="bq-lignes"></ul>
+<details class="bq-promo" id="bq-promo"><summary>I have a promo code</summary><div class="bq-promo-l"><input id="bq-code" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="button" class="btn btn-ghost btn-sm" id="bq-code-ok">Apply</button><button type="button" class="btn btn-ghost btn-sm" id="bq-code-x" hidden>Remove</button></div><p class="bq-code-msg" id="bq-code-msg" role="status" aria-live="polite"></p></details>
+<p class="bq-aide" id="bq-exp" hidden></p>
+</div>
+<div id="bq-etape2" hidden>
+<section class="bq-compte" id="bq-compte" aria-label="Your account"></section>
+<fieldset class="bq-liv"><legend>Delivery</legend><div id="bq-liv-opts"></div></fieldset>
+<p class="bq-aide" id="bq-legal"></p>
+<label class="renonce"><input type="checkbox" id="bq-cgv"><span>I accept the <a href="/en/terms-of-sale.html#shop" target="_blank" rel="noopener">terms of sale</a>.</span></label>
+<p class="bq-aide bq-rgpd">Your data is used to process your order: payment by Stripe, delivery by the carrier, tracking with the link in your email (and in your account if you have one). <a href="https://app.referee-tracker.fr/confidentialite.html" target="_blank" rel="noopener">Privacy</a></p>
+</div>
+</div>
+<div class="bq-t-pied" id="bq-pied">
+<dl class="bq-totaux"><div><dt>Subtotal</dt><dd id="bq-st"></dd></div><div id="bq-rm-l" hidden><dt>Promo code <span id="bq-rm-c"></span></dt><dd id="bq-rm"></dd></div><div><dt>Delivery</dt><dd id="bq-lv"></dd></div><div class="bq-tt"><dt>Total</dt><dd id="bq-tt"></dd></div></dl>
+<button type="button" class="btn btn-gold bq-plein" id="bq-suite">Checkout</button>
+<button type="button" class="btn btn-gold bq-plein" id="bq-payer" hidden disabled></button>
+<p class="bq-msg" id="bq-msg" role="status" aria-live="polite"></p>
+<p class="bq-secu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure card payment, with Stripe.</p>
+</div>
+</dialog>
+</div>
 </main>
 <footer>
   <div class="wrap">
@@ -73,9 +125,10 @@
     <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/en/clips/features.html">Features</a></li><li><a href="/en/clips/download.html">Download</a></li><li><a href="/en/clips/guides/analyze-your-game-video.html">Analyze your game on video</a></li></ul></details>
     <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/en/guides/how-to-become-basketball-referee.html">Becoming a referee</a></li><li><a href="/en/guides/basketball-referee-fees.html">How fees are calculated</a></li><li><a href="/en/guides/basketball-referee-game-checklist.html">Pre-game checklist</a></li><li><a href="/en/guides/">All guides</a></li></ul></details>
    </nav>
-   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Legal notice (FR)</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Privacy (FR)</a></li><li><a href="/en/delete-account.html">Delete my account</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">Terms (FR)</a></li><li><a href="/en/help.html">Help and contact</a></li><li><a href="/en/status.html">Service status</a></li></ul><a class="pied-lang" href="/boutique/" hreflang="fr" lang="fr">Version française</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data.</span></div>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Legal notice (FR)</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Privacy (FR)</a></li><li><a href="/en/delete-account.html">Delete my account</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">Terms (FR)</a></li><li><a href="/en/terms-of-sale.html">Terms of sale</a></li><li><a href="/en/my-account.html#resilier">Cancel your contract</a></li><li><a href="/en/help.html">Help and contact</a></li><li><a href="/en/status.html">Service status</a></li></ul><a class="pied-lang" href="/boutique/" hreflang="fr" lang="fr">Version française</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data.</span></div>
   </div>
 </footer>
 <script src="/site.js?v=b159" defer></script>
+<script src="/boutique.js?v=b198" defer></script>
 </body>
 </html>

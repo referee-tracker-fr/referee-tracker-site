@@ -17,9 +17,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="site.css?v=b166">
+  <link rel="stylesheet" href="compte.css?v=b172">
   <script src="/garde.js?v=b125"></script>
   <title>Mon compte | Referee Tracker</title>
-  <meta name="description" content="Ton compte Referee Tracker : ta formule, son état, changer de formule, résilier, factures et carte.">
+  <meta name="description" content="Ton compte Referee Tracker : formule et accès, factures par année, commandes, paiement, sécurité et données.">
   <link rel="canonical" href="https://www.referee-tracker.fr/mon-compte.html">
   <link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/mon-compte.html">
   <link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/my-account.html">
@@ -46,7 +47,7 @@
 <div class="tarifs-tete">
 <span class="eyebrow">Mon compte</span>
 <h1>Mon compte</h1>
-<p class="lead">Ta formule, son état, tes factures et ta carte. Connecte-toi avec le même compte que l'app.</p>
+<p class="lead">Ta formule et tes accès, tes factures, tes commandes, ton paiement, ta sécurité et tes données. Connecte-toi avec le même compte que l'app.</p>
 </div>
 <noscript><p class="cp-carte">Active JavaScript pour te connecter.</p></noscript>
 <form id="cp-connexion" class="cp-carte" hidden novalidate>
@@ -66,12 +67,24 @@
 <button class="cp-lien" type="button" data-cp-sortir>Annuler</button>
 <p class="cp-msg" role="status" aria-live="polite"></p>
 </form>
-<section id="cp-compte" class="cp-carte" hidden aria-labelledby="cp-h">
-<div class="cp-tete"><h2 id="cp-h">Mon abonnement</h2><button class="cp-lien" type="button" data-cp-sortir>Se déconnecter</button></div>
-<p class="cp-qui"></p>
-<div id="cp-zone"></div>
-<p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p>
+<div id="cp-compte" class="cx" hidden>
+<section class="cx-pass" aria-labelledby="cx-nom">
+<span class="cx-avatar" aria-hidden="true">R</span>
+<div class="cx-id"><h2 id="cx-nom">Mon compte</h2><p class="cx-mail cp-qui"></p><p class="cx-badges"></p></div>
+<div class="cx-pass-act"><a class="btn btn-gold" href="https://app.referee-tracker.fr">Ouvrir l'app</a><button type="button" class="btn btn-ghost" data-cp-sortir>Se déconnecter</button></div>
 </section>
+<div class="equipe-merci" data-equipe hidden></div>
+<nav class="cx-onglets" aria-label="Rubriques de mon compte">
+<a href="#apercu" data-r="apercu">Aperçu</a><a href="#abonnement" data-r="abonnement">Abonnement et accès</a><a href="#factures" data-r="factures">Factures</a><a href="#commandes" data-r="commandes">Commandes</a><a href="#paiement" data-r="paiement">Paiement</a><a href="#securite" data-r="securite">Sécurité</a><a href="#donnees" data-r="donnees">Données</a>
+</nav>
+<section class="cx-r" data-r="apercu" aria-labelledby="cx-t1"><h2 id="cx-t1" class="sr">Aperçu</h2><div data-z="apercu"></div></section>
+<section class="cx-r" data-r="abonnement" aria-labelledby="cx-t2" hidden><h2 id="cx-t2">Abonnement et accès</h2><div id="cp-zone"></div><p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p><div data-z="droits"></div></section>
+<section class="cx-r" data-r="factures" aria-labelledby="cx-t3" hidden><h2 id="cx-t3">Factures</h2><div data-z="factures"></div></section>
+<section class="cx-r" data-r="commandes" aria-labelledby="cx-t4" hidden><h2 id="cx-t4">Commandes</h2><div data-z="commandes"></div></section>
+<section class="cx-r" data-r="paiement" aria-labelledby="cx-t5" hidden><h2 id="cx-t5">Paiement</h2><div data-z="paiement"></div></section>
+<section class="cx-r" data-r="securite" aria-labelledby="cx-t6" hidden><h2 id="cx-t6">Sécurité</h2><div data-z="securite"></div><p class="cx-txt"><a class="cp-lien" href="https://app.referee-tracker.fr/confidentialite.html">Comment tes données sont protégées</a></p></section>
+<section class="cx-r" data-r="donnees" aria-labelledby="cx-t7" hidden><h2 id="cx-t7">Données</h2><div data-z="donnees"></div></section>
+</div>
 </article>
 </div>
 </main>
@@ -83,10 +96,11 @@
     <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/clips/fonctionnalites.html">Fonctionnalités</a></li><li><a href="/clips/telecharger.html">Télécharger</a></li><li><a href="/clips/guides/analyser-son-match-video.html">Analyser son match en vidéo</a></li></ul></details>
     <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/guides/devenir-arbitre-basket.html">Devenir arbitre</a></li><li><a href="/guides/indemnites-arbitre-basket.html">Calcul des indemnités</a></li><li><a href="/guides/preparer-match-arbitre-basket.html">Checklist avant un match</a></li><li><a href="/guides/">Tous les guides</a></li></ul></details>
    </nav>
-   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="/supprimer-mon-compte.html">Supprimer mon compte</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="/aide.html">Aide et contact</a></li><li><a href="/etat.html">État du service</a></li></ul><a class="pied-lang" href="en/my-account.html" hreflang="en" lang="en">English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
+   <div class="pied-bas"><ul class="pied-legaux"><li><a href="https://app.referee-tracker.fr/mentions-legales.html">Mentions légales</a></li><li><a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a></li><li><a href="/supprimer-mon-compte.html">Supprimer mon compte</a></li><li><a href="https://app.referee-tracker.fr/cgu.html">CGU</a></li><li><a href="/cgv.html">CGV</a></li><li><a href="/mon-compte.html#resilier">Résilier votre contrat</a></li><li><a href="/aide.html">Aide et contact</a></li><li><a href="/etat.html">État du service</a></li></ul><a class="pied-lang" href="en/my-account.html" hreflang="en" lang="en">English version</a><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives.</span></div>
   </div>
 </footer>
 <script src="site.js?v=b159" defer></script>
-<script src="compte.js?v=b150" defer></script>
+<script src="compte.js?v=b173" defer></script>
+<script src="compte-espace.js?v=b173" defer></script>
 </body>
 </html>
