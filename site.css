@@ -941,8 +941,8 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .partage a:hover,.partage button:hover{border-color:rgba(245,180,0,.6);background:rgba(245,180,0,.08)}
 .partage+.essai-discret{margin-top:24px}
 
-/* ---------- Accueil carrefour (/, /en/) : décision de Clément du 09/12/2026 ----------
-   L'accueil présente les trois outils à égalité (Clément, 09/12 : « on a 3 outils », « trop IA »). Le haut est une feuille de match : un vrai match heure par heure,
+/* ---------- Accueil carrefour (/, /en/) : décision du 09/12/2026 ----------
+   L'accueil présente les trois outils à égalité (retour du 09/12 : « on a 3 outils », « trop IA »). Le haut est une feuille de match : un vrai match heure par heure,
    chaque outil au moment où il sert (convocation, table de marque, vidéo, virement). La page de l'app est à /application/ (EN /en/app/). */
 .ac-final-b{justify-content:center;margin:0}
 /* la feuille de match du haut de page : une vraie suite de moments (c'est une chronologie, d'où la liste numérotée),
@@ -973,7 +973,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 @media (prefers-reduced-motion:reduce){.ac-feuille li{animation:none}}
 @media (max-width:960px){.ac-hero .ac-note{margin:0 auto}.ac-feuille{text-align:left;max-width:560px;margin:8px auto 0}}
 @media (max-width:560px){.ac-hero h1{font-size:clamp(2rem,8.6vw,2.4rem)}.ac-feuille a{grid-template-columns:78px 1fr;gap:2px 12px;padding:14px 14px 14px 16px}.ac-feuille .h{font-size:.98rem}.ac-f-tete{padding:12px 16px;font-size:12px}}
-/* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (Clément, 10/12 : « les blocs sont collés »), une par outil.
+/* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (retour du 10/12 : « les blocs sont collés »), une par outil.
    Les lignes s'alignent d'une colonne à l'autre (subgrid) ; sur téléphone, chaque outil passe l'un sous l'autre. */
 .ac-comp{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;row-gap:0}
 .ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 4;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -993,7 +993,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
 @media (max-width:860px){.ac-comp{grid-template-columns:1fr;row-gap:18px;max-width:560px;margin:0 auto}.ac-outil{grid-template-rows:auto;grid-row:auto}}
 
-/* ---------- Menu (Clément, 10/12 : « le menu est moche ») : en minuscules, chaque outil avec son logo et sa couleur ---------- */
+/* ---------- Menu (retour du 10/12 : « le menu est moche ») : en minuscules, chaque outil avec son logo et sa couleur ---------- */
 .nav-outils-p{width:360px}
 .nav-outils-p a.p,.menu-mob-p a.p{position:relative;--c:#F5B400}
 .p-clips{--c:#FF3355!important}.p-otm{--c:#22D3EE!important}
@@ -1007,9 +1007,26 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .menu-mob-p a.p small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;font-weight:500;color:var(--muted)}
 .menu-sep{height:1px;margin:6px 8px;background:rgba(255,255,255,.1)}
 .menu-mob-p a.menu-cx{margin-top:6px;border:1px solid rgba(255,255,255,.22);text-align:center}
-/* Vitesse (Clément, 09/12 : « le site ne doit pas être trop gourmand ») : plus d'apparition en fondu au défilement ;
+/* Vitesse (retour du 09/12 : « le site ne doit pas être trop gourmand ») : plus d'apparition en fondu au défilement ;
    les animations en boucle (frise de REF CLIPS, bandeau qui défile) s'arrêtent hors de l'écran (classe « hors », site.js). */
 .hors,.hors *{animation-play-state:paused!important}
+/* paiement : compteur Fondateur et retour « paiement annulé » */
+.guide .tarifs .fondateur-compteur{font-weight:800;color:var(--gold2);margin:10px auto 0}
+.guide .tarifs .paiement-annule{display:inline-block;margin:18px auto 0;padding:10px 16px;border-radius:12px;background:rgba(245,180,0,.1);border:1px solid rgba(245,180,0,.4);font-size:.92rem}
+/* paiement : case de renonciation au droit de rétractation */
+.renonce{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.84rem;line-height:1.4;color:#D5DDEC;margin:0 0 10px;cursor:pointer}
+.renonce input{position:static!important;opacity:1!important;pointer-events:auto!important;width:18px;height:18px;flex:none;margin-top:1px;accent-color:#F5B400}
+.fondateur .renonce{max-width:420px;margin:14px auto 10px}
+.btn.off,.pn-btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+.legal-formulaire{margin:16px 0 0;padding:16px 18px;border:1px dashed rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.03)}
+/* paiement : récapitulatif et lien CGV avant de payer */
+.pn-resume{list-style:none;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;font-size:.88rem;line-height:1.5;color:#D5DDEC}
+.pn-resume li{padding-left:18px;position:relative;margin:0 0 6px}.pn-resume li:last-child{margin:0}
+.pn-resume li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pn-recap .pn-cgv,.pn-cgv{font-size:.84rem;color:var(--muted);margin:0 0 12px;text-align:left}.pn-cgv a{color:var(--gold2)}
+.guide .tarifs .fondateur .pn-cgv{max-width:420px;margin:10px auto;font-size:.84rem;line-height:1.45;text-align:center}
+.cp-aide a{color:var(--gold2)}
+.cp [hidden]{display:none!important}
 
 /* État du service : bandeau (site.js) et page /etat.html */
 .bandeau-etat{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#F5B400;color:#060D1F;font-weight:700;text-align:center;text-decoration:none}
