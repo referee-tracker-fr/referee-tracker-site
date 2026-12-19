@@ -10,15 +10,15 @@
   var STOCK = "rt_compte_session";
   var PRIX = { essentiel: [2.49, 19.99], pro: [4.99, 39.99], elite: [6.99, 55.99], clips: [3.99, 31.99], option: [2.49, 19.99], fondateur: 34.99 };
   var NOMS = { essentiel: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder" : "Fondateur" };
-  // Contenu des cartes de la page de choix : 5 lignes reprises de Tarifs (liste officielle du 12/12).
+  // Contenu des cartes de la page de choix : 3 points par formule (direction A, 19/12).
   var LISTES = EN ? {
-    essentiel: ["Appointments read automatically, 5x5 and 3x3", "Fees to the cent, mileage included", "Who owes you what: payments and delays", "Synced calendar", "Alerts: new game, cancellation, delay"],
-    pro: ["Everything in Essentiel", "Yearly PDF export for your tax return", "Season statistics and venue map", "Rules: 30 AI questions a month", "Pre-filled game reports"],
-    elite: ["Everything in Pro", "REF CLIPS on Mac and Windows", "Rules: 300 AI questions a month", "Quizzes adapted to your mistakes", "Progress: observations and goals"]
+    essentiel: ["Appointments read automatically", "Fees and mileage", "Who owes you what"],
+    pro: ["Everything in Essentiel", "PDF export for your tax return", "Season statistics"],
+    elite: ["Everything in Pro", "REF CLIPS included", "300 AI rules questions a month"]
   } : {
-    essentiel: ["Convocations 5x5 et 3x3 lues automatiquement", "Indemnités au centime, kilomètres compris", "Qui te doit quoi : paiements et retards", "Agenda synchronisé", "Notifications : nouveau match, annulation, retard"],
-    pro: ["Tout Essentiel", "Export PDF de l'année pour ta déclaration", "Statistiques de saison et carte des salles", "Règlement : 30 questions par mois à l'IA", "Rapports de match pré-remplis"],
-    elite: ["Tout Pro", "REF CLIPS sur Mac et Windows", "Règlement : 300 questions par mois à l'IA", "QCM adaptés à tes erreurs", "Progression : observations et axes de travail"]
+    essentiel: ["Convocations lues toutes seules", "Indemnités et kilomètres", "Qui te doit quoi"],
+    pro: ["Tout Essentiel", "Export PDF pour les impôts", "Statistiques de saison"],
+    elite: ["Tout Pro", "REF CLIPS inclus", "300 questions à l'IA par mois"]
   };
   var T = EN ? {
     reseau: "Can't connect right now, try again in a moment.", erreur: "Something went wrong, try again in a moment.",
@@ -40,20 +40,17 @@
     avant: "Before you confirm the cancellation:", c1: "no new payment will be taken;", c2: "you keep your plan until {d}, the end of the period already paid;",
     c3: "then your account becomes read-only: your games, payments and exports stay visible;", c4: "you get a confirmation email.",
     confirmer: "Notify cancellation", annuler: "Back",
-    chTitre: "Choose your plan", chEssai: "Your free trial runs until {d}. Nothing is charged before then.", periodeL: "Payment", moins20: "almost -20%",
-    plusComplet: "Most complete", laSaison: "per season", dixMois: "September to June, nothing in summer", auLieu: "instead of {p} paid monthly",
-    choisir: "Choose", choisie: "Selected", seulT: "Only REF CLIPS?", seulTxt: "Video analysis on Mac and Windows, without the app.",
-    ajoutTxt: "Video analysis of your games on Mac and Windows.", inclus: "REF CLIPS is included in Élite.",
-    soutienT: "I support the project", soutienTxt: "A small extra each month for an independent project. You get the Supporter badge in the app.",
-    fondTag: "Founder offer · {n} places left out of 50", fondTitre: "Élite until 31 August 2028, for {p} once", fondTexte: "REF CLIPS included, nothing renews. On sale until 31 March 2027.", fondBtn: "Choose the Founder offer", fondNom: "Founder (Élite until 31 Aug 2028)",
-    recapT: "Summary", rFormule: "Plan", rPaiement: "Payment", rSoutien: "Support", rDebut: "First payment", rTotal: "Total", clipsInclus: ", REF CLIPS included",
-    perMois: "Monthly, September to June", perSaison: "Per season, until 31 August", perUne: "Once", aujourdhui: "Today",
-    payerP: "Pay {p}", abonnerP: "Subscribe for {p} a month", sur: "Secure payment by Stripe. Monthly plans have no commitment: cancel any time from this page.",
-    changerT: "Change plan", choisirT: "Choose a plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
-    aide: "Monthly: September to June, no commitment, restarts each September (we remind you in August). Per season: one payment, until 31 August, no renewal.",
-    fond: "Founder: {p} once, all features until 31 August 2028. {n} places left.", ajout: "Add REF CLIPS",
-    renonce: "I request immediate access. If I withdraw within 14 days, I only pay for the part already used.", majeur: "I am 18 or have my legal guardian's consent",
-    cgv: "By paying, you accept the <a href=\"terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">terms of sale</a>. 14 days to withdraw: you only pay for the part already used.",
+    chTitre: "Choose your plan", periodeL: "Payment", moins20: "-20%",
+    plusComplet: "Most complete", laSaison: "per season", dixMois: "September to June", auLieu: "instead of {p} monthly",
+    choisir: "Choose", choisie: "Selected", seulT: "Just the video?",
+    soutienT: "A boost for the project?", facultatif: "(optional)",
+    fondTag: "Support the launch", fondPlaces: "{n} places out of 50", fondTitre: "Élite until August 2028", fondBtn: "Choose Founder →", uneFoisC: "once",
+    rSoutien: "Support", aujourdhui: "today", leJour: "on {d}",
+    recapMois: "First payment {d} · no commitment", recapSaison: "Paid today, valid until 31 August", recapUn: "Paid today, Élite until 31 August 2028",
+    renonceC: "I want access now; if I withdraw within 14 days, I pay for the part used.", majeurC: "I am 18 or have a legal guardian's consent. <a href=\"/en/terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">Terms of sale</a>",
+    payerP: "Pay {p}", abonnerC: "Subscribe",
+    changerT: "Change plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
+    ajout: "Add REF CLIPS",
     retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "your access stops straight away;", r2: "you are refunded for the part not used, on your card;", r3: "your account becomes read-only: your games, payments and exports stay visible.",
     retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded. Refund: {p}, on your card within 5 to 10 days.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
     payer: "Pay", abonner: "Subscribe", valider: "Switch to this plan",
@@ -89,20 +86,17 @@
     avant: "Avant de confirmer la résiliation :", c1: "aucun nouveau prélèvement ne sera fait ;", c2: "tu gardes ta formule jusqu'au {d}, la fin de la période déjà payée ;",
     c3: "ensuite ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles ;", c4: "tu reçois un mail de confirmation.",
     confirmer: "Notifier la résiliation", annuler: "Annuler",
-    chTitre: "Choisis ta formule", chEssai: "Ton essai gratuit court jusqu'au {d}. Rien n'est prélevé avant.", periodeL: "Paiement", moins20: "près de -20 %",
-    plusComplet: "Le plus complet", laSaison: "la saison", dixMois: "De septembre à juin, rien l'été", auLieu: "au lieu de {p} au mois",
-    choisir: "Choisir", choisie: "Choisie", seulT: "Seulement REF CLIPS ?", seulTxt: "L'analyse vidéo sur Mac et Windows, sans l'app.",
-    ajoutTxt: "L'analyse vidéo de tes matchs sur Mac et Windows.", inclus: "REF CLIPS est inclus dans Élite.",
-    soutienT: "Je soutiens le projet", soutienTxt: "Un petit supplément chaque mois pour un projet indépendant. Tu as le badge Soutien dans l'app.",
-    fondTag: "Offre Fondateur · encore {n} places sur 50", fondTitre: "Élite jusqu'au 31 août 2028, pour {p} en une fois", fondTexte: "REF CLIPS inclus, rien ne se renouvelle. En vente jusqu'au 31 mars 2027.", fondBtn: "Choisir l'offre Fondateur", fondNom: "Fondateur (Élite jusqu'au 31 août 2028)",
-    recapT: "Récapitulatif", rFormule: "Formule", rPaiement: "Paiement", rSoutien: "Soutien", rDebut: "Premier prélèvement", rTotal: "Total", clipsInclus: ", REF CLIPS inclus",
-    perMois: "Au mois, de septembre à juin", perSaison: "À la saison, jusqu'au 31 août", perUne: "En une fois", aujourdhui: "Aujourd'hui",
-    payerP: "Payer {p}", abonnerP: "M'abonner pour {p} par mois", sur: "Paiement sécurisé par Stripe. Au mois, sans engagement, tu résilies quand tu veux depuis cette page.",
-    changerT: "Changer de formule", choisirT: "Choisir une formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
-    aide: "Au mois : de septembre à juin, sans engagement, reprise chaque septembre (tu es prévenu en août). À la saison : en une fois, jusqu'au 31 août, sans renouvellement.",
-    fond: "Fondateur : {p} en une fois, toutes les fonctions jusqu'au 31 août 2028. Encore {n} places.", ajout: "Ajouter REF CLIPS",
-    renonce: "Je demande l'accès immédiat. Si je me rétracte dans les 14 jours, je paie seulement la part déjà utilisée.", majeur: "J'ai 18 ans ou l'accord de mon représentant légal",
-    cgv: "En payant, tu acceptes les <a href=\"cgv.html\" target=\"_blank\" rel=\"noopener\">conditions générales de vente</a>. 14 jours pour te rétracter : tu paies seulement la part déjà utilisée.",
+    chTitre: "Choisis ta formule", periodeL: "Paiement", moins20: "-20 %",
+    plusComplet: "Le plus complet", laSaison: "la saison", dixMois: "De septembre à juin", auLieu: "au lieu de {p} au mois",
+    choisir: "Choisir", choisie: "Choisie", seulT: "Seulement la vidéo ?",
+    soutienT: "Un coup de pouce au projet ?", facultatif: "(facultatif)",
+    fondTag: "Soutiens le lancement", fondPlaces: "{n} places sur 50", fondTitre: "Élite jusqu'en août 2028", fondBtn: "Choisir Fondateur →", uneFoisC: "une fois",
+    rSoutien: "Soutien", aujourdhui: "aujourd'hui", leJour: "le {d}",
+    recapMois: "Premier prélèvement {d} · sans engagement", recapSaison: "Payé aujourd'hui, valable jusqu'au 31 août", recapUn: "Payé aujourd'hui, Élite jusqu'au 31 août 2028",
+    renonceC: "Je veux l'accès tout de suite ; si je me rétracte sous 14 jours, je paie la part utilisée.", majeurC: "J'ai 18 ans ou l'accord d'un responsable légal. <a href=\"/cgv.html\" target=\"_blank\" rel=\"noopener\">CGV</a>",
+    payerP: "Payer {p}", abonnerC: "M'abonner",
+    changerT: "Changer de formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
+    ajout: "Ajouter REF CLIPS",
     retracter: "Se rétracter", retrT: "Te rétracter avant le {d} :", r1: "ton accès s'arrête tout de suite ;", r2: "tu es remboursé de la part non utilisée, sur ta carte ;", r3: "ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles.",
     retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée. Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
     payer: "Payer", abonner: "S'abonner", valider: "Passer à cette formule",
@@ -272,8 +266,8 @@
   // Date du premier prélèvement au mois, pour le récapitulatif.
   function premier() {
     var t = debut(), d = new Date(t), m = d.getMonth();
-    if (m === 6 || m === 7) return date(new Date(d.getFullYear(), 8, 1).toISOString());
-    return t - Date.now() < 60000 ? T.aujourdhui : date(d.toISOString());
+    if (m === 6 || m === 7) return T.leJour.replace("{d}", date(new Date(d.getFullYear(), 8, 1).toISOString()));
+    return t - Date.now() < 60000 ? T.aujourdhui : T.leJour.replace("{d}", date(d.toISOString()));
   }
   function prelevements() {
     var t = debut();
@@ -315,11 +309,11 @@
     // Soutien (D25) : montré seulement quand la fonction paiement l'accepte (rt_paiement_public.soutien_ouvert, posé par PACKS).
     var soutienOk = !!(pub && pub.soutien_ouvert), soutien0 = Number(A.soutien) || 0;
     var mS = function (m, sa) { return '<span data-m>' + m + '</span><span data-s>' + sa + "</span>"; };
-    // Page de choix (D25, D26) : 3 cartes côte à côte comme sur Tarifs, Fondateur en tête, REF CLIPS seul à part, options, récapitulatif.
-    var cartes = ["essentiel", "pro", "elite"].map(function (k) {
+    // Page de choix, direction A retenue par Clément (19/12) : sobre, peu de texte, Élite au centre, caisse en une ligne.
+    var cartes = ["essentiel", "elite", "pro"].map(function (k) {
       return '<label class="ch-c ch-' + k + '"><input type="radio" name="cp-f" value="' + k + '"' + (k === choixF ? " checked" : "") + ">" +
-        '<span class="ch-tags">' + (k === "elite" ? '<span class="ch-badge">' + T.plusComplet + "</span>" : "") +
-          (changer && k === A.formule ? '<span class="ch-badge ch-act">' + T.tag + "</span>" : "") + "</span>" +
+        (k === "elite" ? '<span class="ch-badge">' + T.plusComplet + "</span>" : "") +
+        (changer && k === A.formule ? '<span class="ch-badge ch-act">' + T.tag + "</span>" : "") +
         '<span class="ch-nom">' + esc(NOMS[k]) + "</span>" +
         '<span class="ch-prix">' + mS("<b>" + eur(PRIX[k][0]) + "</b> " + T.parMoisCourt, "<b>" + eur(PRIX[k][1]) + "</b> " + T.laSaison) + "</span>" +
         '<span class="ch-sous">' + mS(T.dixMois, T.auLieu.replace("{p}", eur(PRIX[k][0] * 10))) + "</span>" +
@@ -327,34 +321,28 @@
         '<span class="ch-choix" aria-hidden="true"><span>' + T.choisir + "</span><span>" + T.choisie + "</span></span></label>";
     }).join("");
     var seul = changer ? "" : '<label class="ch-seul"><input type="radio" name="cp-f" value="clips"' + (choixF === "clips" ? " checked" : "") + ">" +
-      '<span class="ch-seul-t"><b>' + T.seulT + "</b><span>" + T.seulTxt + "</span></span>" +
-      '<span class="ch-seul-p">' + mS("<b>" + eur(PRIX.clips[0]) + "</b> " + T.parMoisCourt, "<b>" + eur(PRIX.clips[1]) + "</b> " + T.laSaison) + "</span></label>";
+      T.seulT + " <b>" + esc(NOMS.clips) + ", " + mS(eur(PRIX.clips[0]) + " " + T.parMoisCourt, eur(PRIX.clips[1]) + " " + T.laSaison) + "</b></label>";
+    var n = pub && pub.fondateur_restantes;
     var fond = fondateur ? '<label class="ch-fond"><input type="radio" name="cp-f" value="fondateur"' + (choixF === "fondateur" ? " checked" : "") + ">" +
-      '<span class="ch-fond-tag">' + esc(T.fondTag.replace("{n}", pub.fondateur_restantes)) + "</span>" +
-      '<span class="ch-fond-t">' + esc(T.fondTitre.replace("{p}", eur(PRIX.fondateur))) + "</span>" +
-      '<span class="ch-fond-x">' + T.fondTexte + "</span>" +
+      '<span class="ch-fond-t"><b>' + esc(T.fondTag + (n != null ? " · " + T.fondPlaces.replace("{n}", n) : "")) + "</b>" + esc(T.fondTitre) + "</span>" +
+      '<span class="ch-fond-p">' + eur(PRIX.fondateur) + " <small>" + T.uneFoisC + "</small></span>" +
       '<span class="ch-fond-b" aria-hidden="true"><span>' + T.fondBtn + "</span><span>" + T.choisie + "</span></span></label>" : "";
     var tg = '<fieldset class="ch-tg" id="cp-per"' + (changer ? " hidden" : "") + '><legend class="sr">' + T.periodeL + "</legend>" +
       '<label><input type="radio" name="cp-per" value="mois"' + (per !== "saison" ? " checked" : "") + "><span>" + T.auMoisL + "</span></label>" +
-      '<label><input type="radio" name="cp-per" value="saison"' + (per === "saison" ? " checked" : "") + "><span>" + T.saisonL + " <em>" + T.moins20 + "</em></span></label></fieldset>" +
-      '<p class="ch-aide" id="cp-per-aide"' + (changer ? " hidden" : "") + ">" + T.aide + "</p>";
-    var opts = '<div class="ch-opts">' +
-      '<label class="ch-opt" id="cp-clips-l"><input type="checkbox" id="cp-clips"' + ((A.formule_suivante ? A.clips_suivant : A.option_clips || s.clips) ? " checked" : "") + ">" +
-        '<span class="ch-opt-t"><b>' + T.ajout + "</b><span>" + T.ajoutTxt + '</span></span><span class="ch-opt-p" id="cp-clips-p"></span></label>' +
-      '<p class="ch-inclus" id="cp-clips-inc">' + T.inclus + "</p>" +
-      (soutienOk ? '<div class="ch-opt ch-sout" id="cp-sout-l"><label class="ch-sout-l"><input type="checkbox" id="cp-sout"' + (soutien0 ? " checked" : "") + ">" +
-        '<span class="ch-opt-t"><b>' + T.soutienT + '</b><span>' + T.soutienTxt + "</span></span></label>" +
-        '<fieldset class="ch-paliers" id="cp-paliers"><legend class="sr">' + T.soutienT + "</legend>" + [1, 3, 5].map(function (n) {
-          return '<label><input type="radio" name="cp-sout-n" value="' + n + '"' + ((soutien0 || 3) === n ? " checked" : "") + "><span>" + mS("+" + eurR(n), "+" + eurR(n * 8)) + "</span></label>";
-        }).join("") + '<span class="ch-unite">' + mS(T.parMoisCourt, T.laSaison) + "</span></fieldset></div>" : "") + "</div>";
-    var recap = '<div class="ch-recap"><h4>' + T.recapT + '</h4><dl class="ch-dl" id="cp-dl"></dl>' +
-      '<p class="ch-total"><span>' + T.rTotal + '</span><b id="cp-tot"></b></p><p class="cp-total ch-note" id="cp-total"></p>' +
-      '<div id="cp-renon-l" class="ch-legal"><label class="cp-radio cp-renonce"><input type="checkbox" id="cp-renon"> <span>' + T.renonce + "</span></label>" +
-      '<label class="cp-radio cp-renonce"><input type="checkbox" id="cp-majeur"> <span>' + T.majeur + "</span></label>" +
-      '<p class="cp-aide">' + T.cgv + "</p></div>" +
-      '<button type="button" class="btn btn-gold ch-payer" id="cp-payer">' + (changer ? T.valider : T.payer) + '</button><p class="ch-sur">' + T.sur + "</p></div>";
-    var formulaire = (changer ? "" : '<div class="ch-tete"><h3>' + T.chTitre + "</h3>" + (A.essai && A.essai_fin ? "<p>" + esc(T.chEssai.replace("{d}", date(A.essai_fin))) + "</p>" : "") + "</div>") +
-      fond + tg + '<fieldset class="ch-cartes"><legend class="sr">' + T.formule + "</legend>" + cartes + "</fieldset>" + seul + opts + recap;
+      '<label><input type="radio" name="cp-per" value="saison"' + (per === "saison" ? " checked" : "") + "><span>" + T.saisonL + " <em>" + T.moins20 + "</em></span></label></fieldset>";
+    var option = '<label class="ch-opt" id="cp-clips-l"><input type="checkbox" id="cp-clips"' + ((A.formule_suivante ? A.clips_suivant : A.option_clips || s.clips) ? " checked" : "") + "> " +
+      T.ajout + ' <b id="cp-clips-p"></b></label>';
+    // Soutien (D25) : montré seulement quand la fonction paiement l'accepte. Pastilles à cocher, une seule à la fois, aucune = pas de soutien.
+    var sout = soutienOk ? '<fieldset class="ch-sout" id="cp-sout-l"><legend>' + T.soutienT + " <span>" + T.facultatif + "</span></legend>" + [1, 3, 5].map(function (v) {
+        return '<label><input type="checkbox" name="cp-sout-n" value="' + v + '"' + (soutien0 === v ? " checked" : "") + "><span>" + mS("+" + eurR(v), "+" + eurR(v * 8)) + "</span></label>";
+      }).join("") + '<span class="ch-unite">' + mS(T.parMoisCourt, T.laSaison) + "</span></fieldset>" : "";
+    var caisse = '<div class="ch-caisse">' + sout +
+      '<div id="cp-renon-l" class="ch-legal"><label><input type="checkbox" id="cp-renon"> <span>' + T.renonceC + "</span></label>" +
+      '<label><input type="checkbox" id="cp-majeur"> <span>' + T.majeurC + "</span></label></div>" +
+      '<div class="ch-paie"><p class="ch-recap"><b id="cp-tot"></b><span id="cp-total"></span></p>' +
+      '<button type="button" class="btn btn-gold ch-payer" id="cp-payer">' + (changer ? T.valider : T.payer) + "</button></div></div>";
+    var formulaire = '<div class="ch-tete">' + (changer ? "" : "<h3>" + T.chTitre + "</h3>") + tg + "</div>" +
+      fond + '<fieldset class="ch-cartes"><legend class="sr">' + T.formule + "</legend>" + cartes + "</fieldset>" + seul + option + caisse;
     var bas = (A.au_mois_en_cours ? '<button type="button" class="cp-lien ab-discret" id="cp-resil">' + T.resilier + "</button>" : "") +
       (A.retractation_jusqu_au ? '<button type="button" class="cp-lien ab-discret" id="cp-retr">' + T.retracter + "</button>" : "");
     zone.innerHTML = carte +
@@ -378,34 +366,34 @@
       var saison = changer ? A.periode === "saison" : !!coche && coche.value === "saison";
       var un = f === "fondateur", opt = avecOption(f), clips = opt && $("cp-clips").checked, i = saison ? 1 : 0;
       var sn = zone.querySelector('input[name="cp-sout-n"]:checked');
-      var sv = soutienOk && !un && $("cp-sout").checked && sn ? Number(sn.value) : 0;
+      var sv = soutienOk && !un && sn ? Number(sn.value) : 0;
       $("cp-form").classList.toggle("ch-saison", saison && !un);
-      $("cp-per").hidden = $("cp-per-aide").hidden = changer || un;
-      $("cp-clips-l").hidden = !opt; $("cp-clips-inc").hidden = f !== "elite";
-      if (soutienOk) { $("cp-sout-l").hidden = un; $("cp-paliers").hidden = !$("cp-sout").checked; }
+      $("cp-per").hidden = changer || un;
+      $("cp-clips-l").hidden = !opt;
+      if (soutienOk) $("cp-sout-l").hidden = un;
       $("cp-clips-p").textContent = "+" + eur(PRIX.option[i]) + " " + (saison ? T.laSaison : T.parMoisCourt);
       var t = un ? PRIX.fondateur : PRIX[f][i] + (clips ? PRIX.option[i] : 0) + sv * (saison ? 8 : 1);
-      var suffixe = un ? T.uneFois : saison ? T.pourSaison : T.parMois, note = un || saison ? "" : prelevements().trim(), montee = true;
-      var meme = changer && f === A.formule && clips === !!A.option_clips && sv === soutien0;
+      var montee = true, meme = changer && f === A.formule && clips === !!A.option_clips && sv === soutien0;
+      var note = un ? T.recapUn : saison ? T.recapSaison : T.recapMois.replace("{d}", premier());
       if (changer) {
         var avant = PRIX[A.formule][i] + (A.option_clips && avecOption(A.formule) ? PRIX.option[i] : 0) + soutien0 * (saison ? 8 : 1);
         montee = prixMois(f, clips) + sv > prixMois(A.formule, !!A.option_clips) + soutien0;
         note = meme ? T.actuelle : montee ? (saison ? T.diff.replace("{p}", eur(t - avant)) : T.nouveau.replace("{p}", eur(t))) : T.moins;
       }
-      var lignes = [[T.rFormule, un ? T.fondNom : NOMS[f] + (clips ? " + REF CLIPS" : f === "elite" ? T.clipsInclus : "")],
-        [T.rPaiement, un ? T.perUne : saison ? T.perSaison : T.perMois]];
-      if (sv) lignes.push([T.rSoutien, "+" + eurR(sv * (saison ? 8 : 1)) + " " + (saison ? T.laSaison : T.parMoisCourt)]);
-      if (!changer) lignes.push([T.rDebut, un || saison ? T.aujourdhui : premier()]);
-      $("cp-dl").innerHTML = lignes.map(function (l) { return "<div><dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd></div>"; }).join("");
-      $("cp-tot").textContent = eur(t) + suffixe;
+      // Récapitulatif en une ligne : « Élite + REF CLIPS + soutien · 6,99 € / mois », puis la date ou l'effet du changement.
+      var nom = un ? NOMS.fondateur : NOMS[f] + (clips ? " + REF CLIPS" : "") + (sv ? " + " + T.rSoutien.toLowerCase() : "");
+      $("cp-tot").textContent = nom + " · " + eur(t) + (un ? " " + T.uneFoisC : " " + (saison ? T.laSaison : T.parMoisCourt));
       $("cp-total").textContent = note;
-      if (!changer) $("cp-payer").textContent = (un || saison ? T.payerP : T.abonnerP).replace("{p}", eur(t));
+      if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
       $("cp-renon-l").hidden = changer && !montee;
       $("cp-payer").disabled = meme || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
       return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, montee: montee };
     }
     if (zone.querySelector('input[name="cp-f"]')) {
-      zone.querySelectorAll("#cp-form input").forEach(function (x) { x.addEventListener("change", total); });
+      zone.querySelectorAll("#cp-form input").forEach(function (x) { x.addEventListener("change", function () {
+        if (x.name === "cp-sout-n" && x.checked) zone.querySelectorAll('input[name="cp-sout-n"]').forEach(function (y) { if (y !== x) y.checked = false; });
+        total();
+      }); });
       total();
       $("cp-payer").addEventListener("click", function () {
         var b = $("cp-payer"), c = total(); b.disabled = true;
