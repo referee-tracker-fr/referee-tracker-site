@@ -21,7 +21,7 @@ jobs:
         run: node outils/verifier-seo.mjs
       - name: Vérifier que la fiche de référencement (seo-etat.json, lue par l'admin) est à jour
         run: node outils/verifier-seo.mjs --verifier-etat seo-etat.json
-      - name: Vérifier le flou piloté par l'admin et le bloc boutique (worker.js, equipe.js)
+      - name: Vérifier les pages en préparation, le bloc boutique et les droits de Mon compte
         run: node outils/test-flou.mjs
   # IndexNow : à chaque mise en ligne (fusion dans main), on prévient Bing, Yandex, Seznam, Naver et les moteurs qui
   # s'appuient sur Bing (DuckDuckGo, Ecosia, Qwant…) que les pages du plan du site ont changé. Gratuit, sans compte.

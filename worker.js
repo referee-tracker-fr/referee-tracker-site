@@ -23,13 +23,13 @@ function dureeCache(chemin) {
 
 // Réglages du site faits dans l'admin (clé pub.site de config_globale), lus par la fonction publique rt_site_public :
 // - le bandeau d'annonce (fixé en bas de l'écran), Paramètres > « Bandeau du site » ;
-// - le flou (pub.site.flou) : les pages choisies sont floutées, avec une carte « en préparation » par-dessus.
+// - les pages en préparation (pub.site.preparation, réglées dans l'admin) : floutées, avec une carte « en préparation » par-dessus.
 // Relus au plus toutes les 60 s ; si la base ne répond pas en 1,5 s, on garde le dernier état connu (jamais de page ralentie ou cassée).
 const SB = "https://jlstedchnmdteazuqbly.supabase.co", CLE_PUB = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb";
 const LIEN_SITE = /^(\/(?![\/\\])|https:\/\/(www\.)?referee-tracker\.fr\/)/;   // même règle que le serveur de l'admin
 const SITE = "https://www.referee-tracker.fr";
-// Floutées si la base n'a jamais répondu depuis le démarrage, ou si elle ne connaît pas encore le réglage « flou » : par sécurité.
-export const FLOU_SECOURS = ["/tarifs.html", "/en/pricing.html", "/panier.html", "/en/cart.html", "/boutique/", "/en/shop/"];
+// Floutées si la base n'a jamais répondu depuis le démarrage, ou si la clé « preparation » est absente : par sécurité, Tarifs et Boutique FR/EN.
+export const FLOU_SECOURS = ["/tarifs.html", "/en/pricing.html", "/boutique/", "/en/shop/"];
 // Jamais floutées, même avec « * » : pages que la loi ou les comptes existants exigent lisibles, et l'inscription (bouton de la carte).
 export const JAMAIS_FLOU = ["/mon-compte.html", "/en/my-account.html", "/supprimer-mon-compte.html", "/en/delete-account.html", "/aide.html", "/en/help.html",
   "/etat.html", "/en/status.html", "/mentions-legales.html", "/confidentialite.html", "/cgu.html", "/cgv.html", "/en/terms-of-sale.html",
@@ -54,20 +54,22 @@ function bandeauHtml(v) {
     '<div class="rt-bandeau" role="region" aria-label="Annonce">' + echap(texte) + (lien ? '<a href="' + echap(lien) + '">En savoir plus</a>' : "") + "</div>";
 }
 
-/* ---------- Flou piloté par l'admin (pub.site.flou) ---------- */
+/* ---------- Pages en préparation, floutées (pub.site.preparation, contrat de l'admin #95) ---------- */
 const liste = (x) => (Array.isArray(x) ? x : []).filter((c) => typeof c === "string" && (c === "*" || c.startsWith("/"))).slice(0, 200);
 const court = (x, n) => (typeof x === "string" ? x.trim().slice(0, n) : "");
-const bouton = (b) => (b && typeof b === "object" ? { texte: court(b.texte, 40), lien: typeof b.lien === "string" && LIEN_SITE.test(b.lien) ? b.lien : "" } : { texte: "", lien: "" });
-// Réglage lu. Absent (base jamais jointe, ou pas encore à jour) : FLOU_SECOURS. « pages » vide = rien de flouté.
+const lien = (x) => (typeof x === "string" && LIEN_SITE.test(x) ? x : "");
+// Réglage : { pages (préfixes ou ["*"]), exclues, titre, message, bouton_texte, bouton_lien, titre_en?, message_en?, bouton_texte_en? }.
+// Absent (base jamais jointe, ou clé « preparation » manquante) : FLOU_SECOURS. « pages » vide = rien de flouté. Textes EN : repli sur le FR.
 export function flou(v) {
-  const f = v && typeof v === "object" && v.flou && typeof v.flou === "object" ? v.flou : null;
-  const g = f || {}, textes = (sfx) => ({ badge: court(g["badge" + sfx], 40), titre: court(g["titre" + sfx], 80), message: court(g["message" + sfx], 300), bouton: bouton(g["bouton" + sfx]) });
-  return { pages: f ? liste(f.pages) : FLOU_SECOURS, fr: textes(""), en: textes("_en") };
+  const f = v && typeof v === "object" && v.preparation && typeof v.preparation === "object" ? v.preparation : null, g = f || {};
+  const fr = { titre: court(g.titre, 80), message: court(g.message, 300), bouton: { texte: court(g.bouton_texte, 40), lien: lien(g.bouton_lien) } };
+  const en = { titre: court(g.titre_en, 80) || fr.titre, message: court(g.message_en, 300) || fr.message, bouton: { texte: court(g.bouton_texte_en, 40) || fr.bouton.texte, lien: fr.bouton.lien } };
+  return { pages: f ? liste(f.pages) : FLOU_SECOURS, exclues: liste(f && f.exclues).filter((c) => c !== "*"), fr, en };
 }
 // Préfixes de chemin : « /boutique/ » vise tout le dossier, « /tarifs » vise /tarifs.html ; « * » vise tout le site.
 // Une page et ses équivalents dans l'autre langue (liens hreflang) sont floutés ensemble ; aucune page de JAMAIS_FLOU ne l'est.
 export function estFloue(F, chemins) {
-  if (!F.pages.length || chemins.some((c) => JAMAIS_FLOU.includes(c))) return false;
+  if (!F.pages.length || chemins.some((c) => JAMAIS_FLOU.includes(c) || (F.exclues || []).some((m) => c.startsWith(m)))) return false;
   return chemins.some((c) => F.pages.some((m) => m === "*" || c.startsWith(m)));
 }
 const chemin = (href) => (href && href.startsWith(SITE) ? new URL(href).pathname : null);

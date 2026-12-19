@@ -1,38 +1,41 @@
-// Vérifie les règles du flou piloté par l'admin (worker.js, pub.site.flou) et le bloc boutique. Lancé par le contrôle : node outils/test-flou.mjs
+// Vérifie les règles des pages en préparation floutées (worker.js, pub.site.preparation) et le bloc boutique. Lancé par le contrôle : node outils/test-flou.mjs
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { flou, estFloue, equivalents, planFiltre, reglages, carteFlou, JAMAIS_FLOU } from "../worker.js";
 import { blocEquipe, EQUIPE } from "../equipe.js";
 
-// Réglage absent (base jamais jointe ou pas encore à jour) : tarifs, panier et boutique, FR et EN.
+// Clé « preparation » absente (base jamais jointe ou pas encore à jour) : Tarifs et Boutique, FR et EN.
 const S = flou(null);
 for (const c of ["/tarifs.html", "/en/pricing.html", "/boutique/hoodie-arch/", "/en/shop/"]) assert.ok(estFloue(S, [c]), c);
-assert.ok(!estFloue(S, ["/"]) && estFloue(flou({ actif: false }), ["/tarifs.html"]));
+assert.ok(!estFloue(S, ["/"]) && !estFloue(S, ["/panier.html"]) && estFloue(flou({ actif: false }), ["/tarifs.html"]));
 // La carte s'écrit aussi sur le repli (textes par défaut, FR et EN).
 assert.ok(carteFlou(S, "/tarifs.html").includes("En préparation") && carteFlou(S, "/en/pricing.html").includes('href="/signup.html"'));
 // Liste vide : rien de flouté.
-assert.ok(!estFloue(flou({ flou: { pages: [] } }), ["/tarifs.html"]));
+assert.ok(!estFloue(flou({ preparation: { pages: [] } }), ["/tarifs.html"]));
 // « * » : tout, sauf les pages exigées lisibles.
-const T = flou({ flou: { pages: ["*"] } });
+const T = flou({ preparation: { pages: ["*"], exclues: ["/guides/"] } });
 for (const c of ["/", "/application/", "/en/pricing.html"]) assert.ok(estFloue(T, [c]), c);
-for (const c of JAMAIS_FLOU) assert.ok(!estFloue(T, [c]), c);
+for (const c of JAMAIS_FLOU.concat(["/guides/arbitre.html"])) assert.ok(!estFloue(T, [c]), c);
+// Jamais floutées même si listées.
+assert.ok(!estFloue(flou({ preparation: { pages: ["/cgv.html", "/mon-compte.html"] } }), ["/cgv.html"]));
 // Préfixes de chemin, et une page suit son équivalent dans l'autre langue (hreflang).
-const P = flou({ flou: { pages: ["/tarifs"] } });
+const P = flou({ preparation: { pages: ["/tarifs"] } });
 assert.ok(estFloue(P, ["/tarifs.html"]));
 const eq = equivalents('<link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"><link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/">');
 assert.deepEqual(eq, ["/tarifs.html"]);
 assert.ok(estFloue(P, ["/en/pricing.html"].concat(eq)));
-// Textes : lien de bouton hors du site refusé, versions EN gardées.
-const L = flou({ flou: { pages: [], titre: "FR", titre_en: "EN", bouton: { texte: "Go", lien: "https://ailleurs.example/" } } });
-assert.equal(L.fr.bouton.lien, ""); assert.equal(L.en.titre, "EN");
+// Textes : lien de bouton hors du site refusé, versions EN gardées, repli EN sur le FR.
+const L = flou({ preparation: { pages: [], titre: "FR", titre_en: "EN", message: "Msg", bouton_texte: "Go", bouton_lien: "https://ailleurs.example/" } });
+assert.equal(L.fr.bouton.lien, ""); assert.equal(L.en.titre, "EN"); assert.equal(L.en.message, "Msg"); assert.equal(L.en.bouton.texte, "Go");
 // Plan du site : le bloc d'une page floutée disparaît.
 const xml = '<urlset><url><loc>https://www.referee-tracker.fr/tarifs.html</loc></url><url><loc>https://www.referee-tracker.fr/en/pricing.html</loc><xhtml:link hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/></url><url><loc>https://www.referee-tracker.fr/</loc></url></urlset>';
 assert.equal((planFiltre(xml, P).match(/<url>/g) || []).length, 1);
 // Base en panne après une première réponse : on garde le dernier état connu.
 const vraiNow = Date.now; let t = 1e12; Date.now = () => t;
-globalThis.fetch = async () => new Response(JSON.stringify({ flou: { pages: ["/cgv"] } }));
-assert.deepEqual((await reglages()).flou.pages, ["/cgv"]);
+globalThis.fetch = async () => new Response(JSON.stringify({ preparation: { pages: ["/guides/"] } }));
+assert.deepEqual((await reglages()).preparation.pages, ["/guides/"]);
 t += 61000; globalThis.fetch = async () => { throw new Error("panne"); };
-assert.deepEqual((await reglages()).flou.pages, ["/cgv"]);
+assert.deepEqual((await reglages()).preparation.pages, ["/guides/"]);
 Date.now = vraiNow;
 // Bloc boutique : boutique fermée = liens vers la collection et « Ouvre bientôt » ; ouverte = pages produits ; sans catalogue = lien seul.
 const fiche = (id) => ({ id, nom: [id, id], prix: 2500, couleurs: [{ k: "navy" }], images: { navy: { A: [["/img/boutique/v/" + id + ".jpg", "Face", "Front"]] } } });
@@ -41,4 +44,10 @@ const ferme = blocEquipe(B, false);
 assert.ok(ferme.includes("Ouvre bientôt") && !ferme.includes('href="/boutique/hoodie-arch/"') && (ferme.match(/equipe-a"/g) || []).length === 3);
 assert.ok(blocEquipe({ ...B, vente: { actif: true } }, true).includes('href="/en/shop/polo-arrival/"'));
 assert.ok(!blocEquipe(null, false).includes("equipe-a\"") && blocEquipe(null, false).includes('href="/boutique/"'));
-console.log("Flou et bloc boutique : OK");
+// Mon compte (compte-espace.js) lit les droits du serveur tels quels : « REF CLIPS seul » payé = REF CLIPS inclus (audit, trou 4).
+const src = readFileSync(new URL("../compte-espace.js", import.meta.url), "utf8");
+const droitsDe = new Function(/function droitsDe\(A\) \{[\s\S]*?\n  \}/.exec(src)[0] + "; return droitsDe;")();
+assert.deepEqual(droitsDe({ pack: "lecture_seule", clips: true, formule: "clips" }), { arbitre: 2, otm: 2, clips: 1 });
+assert.deepEqual(droitsDe({ pack: "pro", clips: false }), { arbitre: 1, otm: 1, clips: 0 });
+assert.deepEqual(droitsDe({ pack: "essentiel", clips: true, option_clips: true }), { arbitre: 1, otm: 1, clips: 1 });
+console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
