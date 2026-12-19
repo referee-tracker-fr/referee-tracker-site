@@ -442,6 +442,8 @@
   function noterRetour() {
     if (!retour) return;
     msg($("cp-msg"), retour[1] === "merci" ? T.merci : T.annule);
+    // Après un paiement réussi : la boutique Third Team (bloc « Équipe-toi » écrit par le serveur du site, equipe.js).
+    if (retour[1] === "merci") document.querySelectorAll(".equipe-merci").forEach(function (x) { x.hidden = false; });
     if (retour[1] === "merci") setTimeout(charger, 6000);   // la confirmation de Stripe arrive quelques secondes après
   }
   if (S) {

@@ -1,6 +1,7 @@
 // Sert les fichiers du site et ajoute les en-têtes de sécurité (impossibles sur GitHub Pages).
 // 03/12/2026 : pages produits de la boutique (/boutique/<id>/, /en/shop/<id>/), plan des produits et flux Google (boutique-pages.js).
-import { routeBoutique } from "./boutique-pages.js";
+import { routeBoutique, lireBoutique } from "./boutique-pages.js";
+import { blocEquipe } from "./equipe.js";
 const ENTETES = {
   "X-Frame-Options": "DENY",
   "Content-Security-Policy": "frame-ancestors 'none'",
@@ -20,12 +21,31 @@ function dureeCache(chemin) {
   return "";
 }
 
-// Bandeau d'annonce réglé dans l'admin (fixé en bas de l'écran : l'en-tête du site est fixé en haut) (Paramètres > « Bandeau du site », clé pub.site), lu par la fonction publique rt_site_public.
-// Relu au plus toutes les 60 s ; si la base ne répond pas en 1,5 s, la page part sans bandeau (jamais de page ralentie ou cassée).
+// Réglages du site faits dans l'admin (clé pub.site de config_globale), lus par la fonction publique rt_site_public :
+// - le bandeau d'annonce (fixé en bas de l'écran), Paramètres > « Bandeau du site » ;
+// - le flou (pub.site.flou) : les pages choisies sont floutées, avec une carte « en préparation » par-dessus.
+// Relus au plus toutes les 60 s ; si la base ne répond pas en 1,5 s, on garde le dernier état connu (jamais de page ralentie ou cassée).
 const SB = "https://jlstedchnmdteazuqbly.supabase.co", CLE_PUB = "sb_publishable_B1w244FrkzbIn-SZ-T_z8w_4HVg9stb";
 const LIEN_SITE = /^(\/(?![\/\\])|https:\/\/(www\.)?referee-tracker\.fr\/)/;   // même règle que le serveur de l'admin
-let memoBandeau = { t: 0, html: "" };
+const SITE = "https://www.referee-tracker.fr";
+// Floutées si la base n'a jamais répondu depuis le démarrage, ou si elle ne connaît pas encore le réglage « flou » : par sécurité.
+export const FLOU_SECOURS = ["/tarifs.html", "/en/pricing.html", "/panier.html", "/en/cart.html", "/boutique/", "/en/shop/"];
+// Jamais floutées, même avec « * » : pages que la loi ou les comptes existants exigent lisibles, et l'inscription (bouton de la carte).
+export const JAMAIS_FLOU = ["/mon-compte.html", "/en/my-account.html", "/supprimer-mon-compte.html", "/en/delete-account.html", "/aide.html", "/en/help.html",
+  "/etat.html", "/en/status.html", "/mentions-legales.html", "/confidentialite.html", "/cgu.html", "/cgv.html", "/en/terms-of-sale.html",
+  "/resiliation.html", "/en/cancel-subscription.html", "/inscription.html", "/signup.html", "/404.html"];
+let memo = { t: 0, v: null };
 const echap = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export async function reglages() {
+  if (Date.now() - memo.t < 60000) return memo.v;
+  let v = memo.v;
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/rt_site_public", { headers: { apikey: CLE_PUB }, signal: AbortSignal.timeout(1500), cf: { cacheTtl: 60, cacheEverything: true } });
+    if (r.ok) v = await r.json();
+  } catch (e) { /* base injoignable : on garde le dernier état connu */ }
+  memo = { t: Date.now(), v };
+  return v;
+}
 function bandeauHtml(v) {
   const texte = v && v.actif === true && typeof v.texte === "string" ? v.texte.trim().slice(0, 160) : "";
   if (!texte) return "";
@@ -33,15 +53,68 @@ function bandeauHtml(v) {
   return '<style>body{padding-bottom:48px}.rt-bandeau{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + fond + ';color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.25)}.rt-bandeau a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>' +
     '<div class="rt-bandeau" role="region" aria-label="Annonce">' + echap(texte) + (lien ? '<a href="' + echap(lien) + '">En savoir plus</a>' : "") + "</div>";
 }
-async function bandeau() {
-  if (Date.now() - memoBandeau.t < 60000) return memoBandeau.html;
-  let html = memoBandeau.html;
-  try {
-    const r = await fetch(SB + "/rest/v1/rpc/rt_site_public", { headers: { apikey: CLE_PUB }, signal: AbortSignal.timeout(1500), cf: { cacheTtl: 60, cacheEverything: true } });
-    if (r.ok) html = bandeauHtml(await r.json());
-  } catch (e) { /* base injoignable : on garde le dernier bandeau connu */ }
-  memoBandeau = { t: Date.now(), html };
-  return html;
+
+/* ---------- Flou piloté par l'admin (pub.site.flou) ---------- */
+const liste = (x) => (Array.isArray(x) ? x : []).filter((c) => typeof c === "string" && (c === "*" || c.startsWith("/"))).slice(0, 200);
+const court = (x, n) => (typeof x === "string" ? x.trim().slice(0, n) : "");
+const bouton = (b) => (b && typeof b === "object" ? { texte: court(b.texte, 40), lien: typeof b.lien === "string" && LIEN_SITE.test(b.lien) ? b.lien : "" } : { texte: "", lien: "" });
+// Réglage lu. Absent (base jamais jointe, ou pas encore à jour) : FLOU_SECOURS. « pages » vide = rien de flouté.
+export function flou(v) {
+  const f = v && typeof v === "object" && v.flou && typeof v.flou === "object" ? v.flou : null;
+  const g = f || {}, textes = (sfx) => ({ badge: court(g["badge" + sfx], 40), titre: court(g["titre" + sfx], 80), message: court(g["message" + sfx], 300), bouton: bouton(g["bouton" + sfx]) });
+  return { pages: f ? liste(f.pages) : FLOU_SECOURS, fr: textes(""), en: textes("_en") };
+}
+// Préfixes de chemin : « /boutique/ » vise tout le dossier, « /tarifs » vise /tarifs.html ; « * » vise tout le site.
+// Une page et ses équivalents dans l'autre langue (liens hreflang) sont floutés ensemble ; aucune page de JAMAIS_FLOU ne l'est.
+export function estFloue(F, chemins) {
+  if (!F.pages.length || chemins.some((c) => JAMAIS_FLOU.includes(c))) return false;
+  return chemins.some((c) => F.pages.some((m) => m === "*" || c.startsWith(m)));
+}
+const chemin = (href) => (href && href.startsWith(SITE) ? new URL(href).pathname : null);
+export function equivalents(html) {
+  const out = [];
+  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/hreflang=/i.test(m[0]) || /hreflang=["']?x-default/i.test(m[0])) continue;
+    const h = /href=["']([^"']+)/i.exec(m[0]);
+    const c = h && chemin(h[1]); if (c) out.push(c);
+  }
+  return out;
+}
+// Page floutée : le vrai contenu reste dessous, flouté et inerte ; la carte (même style que l'ancienne page Tarifs en préparation) est par-dessus.
+// Appareil lent (classe « leger » posée par site.js) : contenu presque effacé au lieu du flou, qui coûte cher.
+export function carteFlou(F, c) {
+  const en = c.startsWith("/en/"), t = en ? F.en : F.fr, b = t.bouton.texte ? t.bouton : F.fr.bouton;
+  const badge = t.badge || (en ? "Coming soon" : "En préparation");
+  const titre = t.titre || (en ? "This page is coming soon" : "Cette page arrive bientôt");
+  const message = t.message || (en ? "We are finishing this part of the site. In the meantime, you can sign up to the app." : "Nous finalisons cette partie du site. En attendant, tu peux t'inscrire à l'application.");
+  const texte = b.texte || (en ? "Sign up" : "M'inscrire"), lien = b.lien || (en ? "/signup.html" : "/inscription.html");
+  return "<style>main.rt-flou{filter:blur(12px);pointer-events:none;user-select:none}.leger main.rt-flou{filter:none;opacity:.08}" +
+    ".prep{position:fixed;inset:72px 0 0;z-index:55;display:grid;place-items:center;padding:24px 20px;pointer-events:none}" +
+    ".prep-c{pointer-events:auto;width:100%;max-width:480px;text-align:center;padding:34px 28px 30px;border-radius:24px;background:rgba(10,31,68,.92);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(2,6,18,.55),inset 0 1px 0 rgba(255,255,255,.16)}" +
+    ".prep-b{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 13px;border-radius:999px;background:rgba(245,180,0,.14);border:1px solid rgba(245,180,0,.4);color:var(--gold2);font-size:.86rem;font-weight:700}" +
+    ".prep-b::before{content:\"\";width:7px;height:7px;border-radius:50%;background:var(--gold)}" +
+    ".prep-c h2{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.15;letter-spacing:-.01em;color:#fff}" +
+    ".prep-c p{margin:0 auto 24px;max-width:380px;color:#D5DDEC;line-height:1.6}@media (max-width:480px){.prep-c .btn{width:100%;justify-content:center}}</style>" +
+    '<div class="prep" role="region" aria-labelledby="prep-h"><div class="prep-c"><span class="prep-b">' + echap(badge) + "</span>" +
+    '<h2 id="prep-h">' + echap(titre) + "</h2><p>" + echap(message) + '</p><a class="btn btn-gold" href="' + echap(lien) + '">' + echap(texte) + "</a></div></div>";
+}
+// Plan du site : les pages floutées (et leur équivalent dans l'autre langue) en sont retirées.
+export function planFiltre(xml, F) {
+  return xml.replace(/\s*<url>[\s\S]*?<\/url>/g, (bloc) => {
+    const cs = [...bloc.matchAll(/(?:<loc>|href=")(https:\/\/www\.referee-tracker\.fr[^<"]*)/g)].map((m) => chemin(m[1])).filter(Boolean);
+    return estFloue(F, cs) ? "" : bloc;
+  });
+}
+// Aperçu pour Clément : /une-page?apercu=<clé> pose un cookie (empreinte de la clé, jamais la clé) qui retire le flou.
+// La clé est le secret Cloudflare APERCU_CLE ; sans ce secret, l'aperçu est refusé. ?apercu=fin l'arrête.
+async function empreinte(x) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rt-apercu:" + x));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function apercuOk(req, env) {
+  if (!env.APERCU_CLE) return false;
+  const m = /(?:^|;\s*)rt_apercu=([0-9a-f]{64})/.exec(req.headers.get("Cookie") || "");
+  return !!m && m[1] === await empreinte(env.APERCU_CLE);
 }
 
 export default {
@@ -51,6 +124,13 @@ export default {
       u.protocol = "https:";
       u.hostname = "www.referee-tracker.fr";
       return Response.redirect(u.toString(), 301);
+    }
+    if (u.searchParams.has("apercu")) {
+      const cle = u.searchParams.get("apercu"); u.searchParams.delete("apercu");
+      const h = new Headers({ Location: u.toString(), "Cache-Control": "no-store" });
+      if (env.APERCU_CLE && cle === env.APERCU_CLE) h.append("Set-Cookie", "rt_apercu=" + await empreinte(cle) + "; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax");
+      else if (cle === "fin") h.append("Set-Cookie", "rt_apercu=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+      return new Response(null, { status: 302, headers: h });
     }
     // Fiche de référencement lue par l'admin (app.referee-tracker.fr) : jamais indexée, jamais gardée en cache.
     if (u.pathname === "/seo-etat.json") {
@@ -89,9 +169,28 @@ export default {
     for (const [k, v] of Object.entries(ENTETES)) h.set(k, v);
     const cache = statut === 404 ? "" : dureeCache(u.pathname);
     if (cache) h.set("Cache-Control", cache);
-    const rep = new Response(r.body, { status: statut, headers: h });
-    if (statut !== 200 || !/^text\/html/.test(h.get("Content-Type") || "")) return rep;
-    const b = await bandeau();
-    return b ? new HTMLRewriter().on("body", { element: (e) => { e.prepend(b, { html: true }); } }).transform(rep) : rep;
+    const type = h.get("Content-Type") || "", v = await reglages(), F = flou(v);
+    if (statut === 200 && /xml/.test(type) && F.pages.length) {
+      if (u.pathname === "/boutique/flux-google.xml" && estFloue(F, ["/boutique/", "/en/shop/"])) return new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+      if (/^\/sitemap[\w-]*\.xml$/.test(u.pathname)) { h.set("Cache-Control", "no-cache"); h.delete("Content-Length"); return new Response(planFiltre(await r.text(), F), { status: 200, headers: h }); }
+    }
+    if (statut !== 200 || !/^text\/html/.test(type)) return new Response(r.body, { status: statut, headers: h });
+    let html = null, floue = false;
+    if (F.pages.length) { html = await r.text(); floue = estFloue(F, [u.pathname].concat(equivalents(html))) && !(await apercuOk(req, env)); }
+    if (floue) { h.set("Cache-Control", "no-store"); h.set("X-Robots-Tag", "noindex"); h.delete("ETag"); h.delete("Last-Modified"); }
+    h.delete("Content-Length");
+    const en = u.pathname.startsWith("/en/"), b = bandeauHtml(v);
+    let w = new HTMLRewriter(), equipe = null;
+    if (floue) w = w.on('meta[name="robots"]', { element: (e) => e.remove() })
+      .on("head", { element: (e) => e.append('<meta name="robots" content="noindex">', { html: true }) })
+      .on("main", { element: (e) => { e.setAttribute("class", ((e.getAttribute("class") || "") + " rt-flou").trim()); e.setAttribute("inert", ""); e.setAttribute("aria-hidden", "true"); } });
+    // Bloc boutique « Équipe-toi » (equipe.js) : écrit seulement là où la page le demande.
+    w = w.on("[data-equipe]", { element: async (e) => {
+      if (equipe === null) { let B = null; try { B = await lireBoutique(fetch); } catch (x) { B = null; } equipe = blocEquipe(B, en); }
+      e.setInnerContent(equipe, { html: true });
+    } });
+    const avant = (b || "") + (floue ? carteFlou(F, u.pathname) : "");
+    if (avant) w = w.on("body", { element: (e) => { e.prepend(avant, { html: true }); } });
+    return w.transform(new Response(html === null ? r.body : html, { status: 200, headers: h }));
   },
 };
