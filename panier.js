@@ -38,12 +38,12 @@
     p.append(EN ? "By paying, you accept the " : "En payant, tu acceptes les ", a, ".");
     return p;
   }
-  // Prélèvements au mois (même règle que le serveur) : le 1er tombe à la fin de l'essai (30 jours après la 1re connexion),
+  // Prélèvements au mois (même règle que le serveur) : le 1er tombe à la fin de l'essai (15 jours après la 1re connexion, D28),
   // reporté au 1er septembre s'il tombe en juillet-août, puis un par mois jusqu'en juin inclus. « Jusqu'à » : l'essai démarre à la 1re connexion.
   var MOIS = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
                 : ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var SAISON = (function () {
-    var m = new Date(Date.now() + 30 * 86400000).getMonth();
+    var m = new Date(Date.now() + 15 * 86400000).getMonth();
     if (m === 6 || m === 7) m = 8;
     return { n: m >= 8 ? 18 - m : 6 - m, debut: MOIS[m] };
   })();

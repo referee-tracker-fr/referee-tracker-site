@@ -14,12 +14,12 @@
   // Boutique fermée (CHARTE § 9) : la fonction « boutique » n'est pas encore en ligne, on ne l'appelle pas. Passer à true à l'ouverture.
   var BOUTIQUE_OUVERTE = false;
   var ROUTES = ["apercu", "abonnement", "factures", "commandes", "paiement", "securite", "donnees"];
-  var ALIAS = { accueil: "apercu", resilier: "abonnement", acces: "abonnement", carte: "paiement" };
+  var ALIAS = { accueil: "apercu", resilier: "abonnement", choisir: "abonnement", acces: "abonnement", carte: "paiement" };
   var COUL = { navy: ["Marine", "Navy"], noir: ["Noir", "Black"], blanc: ["Blanc", "White"], gris: ["Gris chiné", "Heather grey"], ivoire: ["Ivoire", "Ivory"], inox: ["Inox", "Steel"], grisclair: ["Gris", "Grey"], bleu: ["Bleu", "Blue"], rose: ["Rose", "Pink"] };
   var T = EN ? {
     monCompte: "My account", membre: "Member since {m}", bientot: "Coming soon",
     chargement: "Loading…", indispo: "This section isn't available right now. Try again in a moment.",
-    oAbo: "Subscription", oGerer: "Manage my subscription", oCmd: "Latest order", oCmdVide: "No order yet.", oCmdAttente: "Your Third Team orders and their tracking will show here when the shop opens.",
+    oAbo: "Subscription", oGerer: "Manage my subscription", oChoisir: "Choose my plan", oCmd: "Latest order", oCmdVide: "No order yet.", oCmdAttente: "Your Third Team orders and their tracking will show here when the shop opens.",
     oSuivre: "See tracking", oBoutique: "Visit the shop", oToutes: "All my orders", oFac: "Latest invoices", oFacTout: "All my invoices",
     oSec: "Account security", s2faOk: "Two-factor authentication is on", s2faNon: "Two-factor authentication is off", s2faAide: "Turn it on in the app, under My profile.",
     sMail: "Email confirmed", sDerniere: "Last login {d}", oSecGerer: "Manage security",
@@ -57,7 +57,7 @@
   } : {
     monCompte: "Mon compte", membre: "Membre depuis {m}", bientot: "Bientôt disponible",
     chargement: "Chargement…", indispo: "Cette rubrique n'est pas disponible pour le moment. Réessaie dans un instant.",
-    oAbo: "Abonnement", oGerer: "Gérer mon abonnement", oCmd: "Dernière commande", oCmdVide: "Aucune commande pour l'instant.", oCmdAttente: "Tes commandes Third Team et leur suivi s'afficheront ici à l'ouverture de la boutique.",
+    oAbo: "Abonnement", oGerer: "Gérer mon abonnement", oChoisir: "Choisir ma formule", oCmd: "Dernière commande", oCmdVide: "Aucune commande pour l'instant.", oCmdAttente: "Tes commandes Third Team et leur suivi s'afficheront ici à l'ouverture de la boutique.",
     oSuivre: "Voir le suivi", oBoutique: "Découvrir la boutique", oToutes: "Toutes mes commandes", oFac: "Dernières factures", oFacTout: "Toutes mes factures",
     oSec: "Sécurité du compte", s2faOk: "Double authentification activée", s2faNon: "Double authentification désactivée", s2faAide: "Active-la dans l'app, rubrique Mon profil.",
     sMail: "E-mail confirmé", sDerniere: "Dernière connexion le {d}", oSecGerer: "Gérer la sécurité",
@@ -135,7 +135,7 @@
   /* ---------- Onglets ---------- */
   var ouvrirCmd = null;   // commande à ouvrir en arrivant sur l'onglet Commandes (depuis l'aperçu)
   function route(clic) {
-    var h = location.hash.replace("#", ""), resil = h === "resilier";
+    var h = location.hash.replace("#", ""), resil = h === "resilier", choix = h === "choisir";
     if (ALIAS[h]) h = ALIAS[h];
     if (ROUTES.indexOf(h) < 0) h = "apercu";
     racine.querySelectorAll(".cx-r").forEach(function (s) { s.hidden = s.dataset.r !== h; });
@@ -150,6 +150,7 @@
       if (haut < 0 || haut > innerHeight * 0.6) nav.scrollIntoView({ block: "start" });
       var t = racine.querySelector('.cx-r[data-r="' + h + '"] h2'); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
     }
+    if (choix && clic) { var f = $("cp-form"); if (f && !f.hidden) f.scrollIntoView({ block: "start" }); }
   }
   window.addEventListener("hashchange", function () { route(true); });
   // Liens internes (#commandes…) : on reste sur la page, même si une balise <base> change l'adresse de référence.
@@ -222,8 +223,9 @@
   function apercu() {
     var z = racine.querySelector('[data-z="apercu"]'); if (!z) return;
     var e = R().etat(), cmd = D.cmd, u = D.user;
+    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || A.pack === "lecture_seule"));   // D26 : pendant l'essai, mène à la page de choix
     var abo = '<section class="cx-bloc cx-b-abo"><h3>' + esc(T.oAbo) + '</h3><div class="cx-b-l1"><p class="cx-plan">' + esc(e.nom) + (e.mode ? " <span>" + esc(e.mode) + "</span>" : "") + "</p>" + pill(e.etat, e.ton) + "</div>" +
-      (e.prix ? '<p class="cx-prix">' + esc(e.prix) + "</p>" : "") + '<p class="cx-txt">' + esc(e.ligne) + '</p><a class="btn btn-ghost" href="#abonnement">' + esc(T.oGerer) + "</a></section>";
+      (e.prix ? '<p class="cx-prix">' + esc(e.prix) + "</p>" : "") + '<p class="cx-txt">' + esc(e.ligne) + '</p>' + (choisir ? '<a class="btn btn-gold" href="#choisir">' + esc(T.oChoisir) + "</a>" : '<a class="btn btn-ghost" href="#abonnement">' + esc(T.oGerer) + "</a>") + "</section>";
     var c = cmd && cmd[0], blocCmd;
     if (cmd === undefined) blocCmd = '<p class="cx-txt">' + esc(T.chargement) + "</p>";
     else if (!c) blocCmd = '<p class="cx-txt">' + esc(cmd === null ? T.oCmdAttente : T.oCmdVide) + "</p>" + (BOUTIQUE_OUVERTE ? '<a class="btn btn-ghost" href="' + BOUTIQUE + '">' + esc(T.oBoutique) + "</a>" : "");
