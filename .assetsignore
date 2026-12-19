@@ -1,6 +1,7 @@
 # Fichiers du dépôt à ne pas publier sur le site
 .*
 README.md
+CHARTE.md
 LICENSE
 CNAME
 _config.yml
@@ -9,4 +10,5 @@ worker.js
 worker.test.mjs
 graphify-out
 node_modules
+outils
 boutique-pages.js

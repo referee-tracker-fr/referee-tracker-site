@@ -1,49 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://www.referee-tracker.fr/</loc><lastmod>2026-11-18</lastmod><priority>1.0</priority>
+  <url><loc>https://www.referee-tracker.fr/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/refclips/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/refclips/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/application/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/application/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/application/"/>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/paiements.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/stats.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/pc-accueil.webp</image:loc></image:image>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/</loc><lastmod>2026-11-18</lastmod><priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/"/>
+  <url><loc>https://www.referee-tracker.fr/en/app/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/application/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/application/"/>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/accueil.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/paiements.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/stats.webp</image:loc></image:image>
     <image:image><image:loc>https://www.referee-tracker.fr/img/app/pc-accueil.webp</image:loc></image:image>
   </url>
-  <url><loc>https://www.referee-tracker.fr/tarifs.html</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/pricing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/tarifs.html"/>
+  <url><loc>https://www.referee-tracker.fr/clips/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/accueil.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/dessin.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/rapport.webp</image:loc></image:image>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/pricing.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/tarifs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/pricing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/tarifs.html"/>
+  <url><loc>https://www.referee-tracker.fr/clips/fonctionnalites.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/boutique/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/"/>
+  <url><loc>https://www.referee-tracker.fr/clips/telecharger.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/shop/</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/"/>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/guides/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/"/>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/accueil.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/dessin.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/codes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.referee-tracker.fr/clips/img/rapport.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/features.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/fonctionnalites.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/download.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/telecharger.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/analyze-your-game-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/analyser-son-match-video.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/cut-share-game-clip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/couper-partager-clip.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/referee-self-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/auto-evaluation-arbitre.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/clips/guides/video-session-with-coach.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/clips/guides/seance-video-observateur.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/guides/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/guides/</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority>
+  <url><loc>https://www.referee-tracker.fr/en/guides/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/"/>
@@ -78,84 +150,264 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-video-analysis.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/analyse-video-arbitre-basket.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority>
+  <url><loc>https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority>
+  <url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-fees.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/indemnites-arbitre-basket.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority>
+  <url><loc>https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-season-planning.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html"/>
   </url>
-  <url><loc>https://www.referee-tracker.fr/en/guides/referee-season-planning.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority>
+  <url><loc>https://www.referee-tracker.fr/en/guides/referee-season-planning.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-season-planning.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/organiser-saison-arbitre-basket.html"/>
   </url>
-<url><loc>https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-game-checklist.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/preparer-match-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/improve-as-basketball-referee.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/improve-as-basketball-referee.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/improve-as-basketball-referee.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/improve-as-basketball-referee.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/progresser-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-calendar.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-calendar.html</loc><lastmod>2026-11-24</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-calendar.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-calendar.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/agenda-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-fees-tax-return.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/referee-fees-tax-return.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/referee-fees-tax-return.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-fees-tax-return.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/declarer-indemnites-arbitre.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/mileage-allowance-scale-referee.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/mileage-allowance-scale-referee.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/mileage-allowance-scale-referee.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/mileage-allowance-scale-referee.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/bareme-kilometrique-arbitre.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-pre-season-checklist.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html"/>
 </url>
-<url><loc>https://www.referee-tracker.fr/en/guides/referee-pre-season-checklist.html</loc><lastmod>2026-11-25</lastmod>
+<url><loc>https://www.referee-tracker.fr/en/guides/referee-pre-season-checklist.html</loc><lastmod>2026-12-04</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/referee-pre-season-checklist.html"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/preparer-saison-arbitre-basket.html"/>
 </url>
+<url><loc>https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/how-to-become-basketball-referee.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/how-to-become-basketball-referee.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/how-to-become-basketball-referee.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/devenir-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-signals.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-signals.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-signals.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/gestes-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-rules-misunderstood.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/regles-basket-mal-comprises.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/refereeing-3x3-basketball.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/arbitrer-3x3-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-uniform.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/tenue-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-table-officials.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-table-officials.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-table-officials.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/officiel-table-de-marque-basket.html"/>
+</url>
+  <url><loc>https://www.referee-tracker.fr/guides/faute-technique-basket.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/faute-technique-basket.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/technical-foul-basketball.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/faute-technique-basket.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/guides/technical-foul-basketball.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/faute-technique-basket.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/technical-foul-basketball.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/faute-technique-basket.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/fiba-rule-changes-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/guides/fiba-rule-changes-2026.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/fiba-rule-changes-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/nouvelles-regles-basket-2026.html"/>
+  </url>
+<url><loc>https://www.referee-tracker.fr/guides/faute-antisportive-basket.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/faute-antisportive-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/unsportsmanlike-foul-basketball.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/faute-antisportive-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/unsportsmanlike-foul-basketball.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/faute-antisportive-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/unsportsmanlike-foul-basketball.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/faute-antisportive-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-scoresheet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-scoresheet.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-scoresheet.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/feuille-de-marque-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/guides/placement-arbitre-basket.html</loc><lastmod>2026-12-11</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/placement-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-positioning.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/placement-arbitre-basket.html"/>
+</url>
+<url><loc>https://www.referee-tracker.fr/en/guides/basketball-referee-positioning.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/guides/placement-arbitre-basket.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/guides/basketball-referee-positioning.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/guides/placement-arbitre-basket.html"/>
+</url>
+  <url><loc>https://www.referee-tracker.fr/supprimer-mon-compte.html</loc><lastmod>2026-12-11</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/delete-account.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/delete-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/supprimer-mon-compte.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/aide.html</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/aide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/aide.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/help.html</loc><lastmod>2026-12-12</lastmod><priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/aide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/aide.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/installer-app.html</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/installer-app.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/install-app.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/installer-app.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/install-app.html</loc><lastmod>2026-12-12</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/installer-app.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/install-app.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/installer-app.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/etat.html</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/etat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/status.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/etat.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/status.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/etat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/status.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/etat.html"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/otm/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/otm/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/otm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/otm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/otm/"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/boutique/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/shop/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/boutique/table-crew/</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/table-crew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/table-crew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/table-crew/"/>
+  </url>
+  <url><loc>https://www.referee-tracker.fr/en/shop/table-crew/</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.referee-tracker.fr/boutique/table-crew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.referee-tracker.fr/en/shop/table-crew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.referee-tracker.fr/boutique/table-crew/"/>
+  </url>
 </urlset>

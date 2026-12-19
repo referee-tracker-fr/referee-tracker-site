@@ -7,9 +7,6 @@
   const FN_INSCRIPTION = SUPABASE_URL + "/functions/v1/inscription";
   const MAX_FICHIER = 20 * 1024 * 1024;
   const MAX_FICHIERS = 300;
-  // Anti-robot Cloudflare Turnstile : clé de site PUBLIQUE (pas un secret). Vide = rien n'est chargé, comme avant.
-  // Tests locaux : "1x00000000000000000000AA" (toujours valide), "2x00000000000000000000AB" (toujours refusée).
-  const TURNSTILE_SITEKEY = "";
 
   // Page anglaise (signup.html) : messages en anglais ; rien ne change dans ce qui est envoyé au serveur.
   const EN = document.documentElement.lang === "en";
@@ -18,32 +15,18 @@
   // Formule choisie dans le panier (?formule=pro&periode=saison&clips=1) : affichée en haut et jointe à la demande.
   const FORMULE = (() => {
     const q = new URLSearchParams(location.search);
-    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
+    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul" };
     if (!NOMS[q.get("formule")]) return null;
-    const fondateur = q.get("formule") === "fondateur";
     const periode = q.get("periode") === "saison" ? "saison" : "mois";
     const clips = q.get("clips") === "1" && (q.get("formule") === "ess" || q.get("formule") === "pro");
-    return { formule: q.get("formule"), periode, clips, payer: q.get("payer") === "1", renonciation: q.get("renonciation") === "1", majeur: q.get("majeur") === "1",
-      libelle: NOMS[q.get("formule")] + (fondateur ? "" : (clips ? " + REF CLIPS" : "") + (periode === "saison" ? (EN ? ", per season" : ", à la saison") : (EN ? ", monthly" : ", au mois"))) };
+    return { formule: q.get("formule"), periode, clips,
+      libelle: NOMS[q.get("formule")] + (clips ? " + REF CLIPS" : "") + (periode === "saison" ? (EN ? ", per season" : ", à la saison") : (EN ? ", monthly" : ", au mois")) };
   })();
   const t = (fr, en) => (EN ? en : fr);
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const form = $("#form");
   if (!form) return;
-  // Retour de Stripe après un paiement réussi (nouvel inscrit) : on remplace le formulaire par un message.
-  if (new URLSearchParams(location.search).get("paiement") === "merci") {
-    const box = document.createElement("div"); box.className = "panel paiement-merci"; box.setAttribute("role", "status");
-    const h = document.createElement("h2"); h.textContent = t("Paiement reçu", "Payment received");
-    const p = document.createElement("p");
-    p.textContent = t("Tu vas recevoir par mail ton code de première connexion ; ta formule est active dès ta première connexion.",
-                      "You will receive your first sign-in code by email; your plan is active from your first sign-in.");
-    box.append(h, p);
-    form.replaceWith(box);
-    const prog = $("#progress"); if (prog) prog.hidden = true;
-    const fc = $("#formule-choisie"); if (fc) fc.hidden = true;
-    return;
-  }
   if (FORMULE && $("#formule-choisie")) {
     $("#formule-nom").textContent = FORMULE.libelle;
     const l = $("#formule-choisie a"); l.href += "?formule=" + FORMULE.formule + "&periode=" + FORMULE.periode + (FORMULE.clips ? "&clips=1" : "");
@@ -106,7 +89,6 @@
       else test("nom_ffbb", nom.split(/\s+/).filter(Boolean).length >= 2, t("Indique ton NOM puis ton prénom, comme sur les convocations (ex. MARTIN JULIE).", "Enter your LAST NAME then your first name, as on your appointments (e.g. MARTIN JULIE)."));
       test("email_connexion", RE_EMAIL.test(val("email_connexion")), t("Adresse e-mail invalide.", "Invalid e-mail address."));
       const tel = val("telephone").replace(/[.\-]/g, "");
-      { const em = val("emarque_v2").replace(/\s+/g, ""); test("emarque_v2", !em || /^[A-Za-z0-9]{6,40}$/.test(em), t("Clé e-Marque : lettres et chiffres uniquement (6 à 40).", "e-Marque key: letters and numbers only (6 to 40).")); }
       test("telephone", !!tel && RE_TEL.test(tel), tel ? t("Numéro de téléphone invalide (ex. 06 12 34 56 78).", "Invalid phone number (e.g. 06 12 34 56 78).") : t("Indique ton numéro de téléphone.", "Enter your phone number."));
     }
     if (n === 2) {
@@ -119,6 +101,8 @@
       test("ligue", !!val("ligue"), t("Choisis ta ligue.", "Choose your regional league."));
     }
     if (n === 3) {
+      // 11/12 : licence obligatoire (un seul essai par licence). Même nettoyage que le serveur.
+      { const lic = val("numero_licence").toUpperCase().replace(/[^A-Z0-9]/g, ""); test("numero_licence", lic.length >= 5, t("Indique ton numéro de licence (il est sur ta carte de licence).", "Enter your licence number (it is on your licence card).")); }
       test("adresse", val("adresse").length >= 3, t("Indique ton adresse de départ.", "Enter your starting address."));
       if (val("adresse").length >= 3 && ADR.service && ADR.proposee && !ADR.choisie) test("adresse", false, t("Clique sur ton adresse dans la liste juste en dessous du champ.", "Click your address in the list just below the field."));
       test("code_postal", /^\d{5}$/.test(val("code_postal")), t("Code postal à 5 chiffres.", "5-digit postcode."));
@@ -283,6 +267,7 @@
       [t("Comité", "Committee"), val("cd") === "AUTRE" && val("cd_autre") ? val("cd_autre") : libelle("cd")],
       [t("Ligue", "Regional league"), libelle("ligue")],
       [t("Championnat de France", "National championships"), enCF() ? t("Oui (d'après ton niveau)", "Yes (based on your level)") : t("Non", "No")],
+      [t("N° de licence", "Licence number"), val("numero_licence").toUpperCase()],
       [t("Départ", "Starting point"), val("adresse") + ", " + val("code_postal") + " " + val("ville")],
       [t("Convocations passées", "Past appointments"), fichiers.length ? fichiers.length + " PDF" : t("aucune", "none")],
     ];
@@ -299,25 +284,6 @@
 
   function montrerAlerte(msg) { alerte.textContent = msg; alerte.hidden = !msg; }
 
-  // Turnstile : widget « managed » au-dessus du bouton d'envoi ; le jeton part avec la demande (un jeton ne sert qu'une fois).
-  const TS = { id: null, echec: false };
-  if (TURNSTILE_SITEKEY) {
-    const zone = document.createElement("div");
-    zone.className = "turnstile";
-    btnEnvoyer.closest(".actions").before(zone);
-    const sc = document.createElement("script");
-    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    sc.async = true;
-    sc.onload = () => {
-      try { TS.id = window.turnstile.render(zone, { sitekey: TURNSTILE_SITEKEY, language: EN ? "en" : "fr", appearance: "interaction-only", "error-callback": () => { TS.echec = true; } }); }
-      catch (_) { TS.echec = true; }
-    };
-    sc.onerror = () => { TS.echec = true; };   // Cloudflare injoignable : on envoie sans jeton, les autres protections restent
-    document.head.appendChild(sc);
-  }
-  function jetonTurnstile() { return TS.id !== null && window.turnstile ? window.turnstile.getResponse(TS.id) || "" : ""; }
-  function nouveauJeton() { if (TS.id !== null && window.turnstile) { try { window.turnstile.reset(TS.id); } catch (_) {} } }
-
   function payload() {
     return {
       prenom: val("prenom"),
@@ -325,7 +291,6 @@
       email_connexion: val("email_connexion").toLowerCase(),
       telephone: val("telephone"),
       numero_licence: val("numero_licence"),
-      emarque_v2: val("emarque_v2").replace(/\s+/g, "").toUpperCase(),   // b103 — facultatif, rangé à part côté serveur
       email_ffbb: val("email_ffbb").toLowerCase(),
       fournisseur_mail: val("fournisseur_mail"),
       niveau: val("niveau"),
@@ -334,13 +299,11 @@
       adresse: { adresse: val("adresse"), code_postal: val("code_postal"), ville: val("ville"), lat: ADR.choisie ? ADR.choisie.lat : null, lon: ADR.choisie ? ADR.choisie.lon : null, verifiee: !!ADR.choisie },
       vehicule: { modele: val("vehicule_modele"), conso: val("vehicule_conso") ? Number(val("vehicule_conso")) : null, cv: val("vehicule_cv") ? Number(val("vehicule_cv")) : null },
       consentements: { cgu: $("#consent_cgu").checked, donnees: $("#consent_donnees").checked, age15: $("#consent_age").checked },
-      // Accord explicite (cases décochées par défaut, séparées des conditions d'utilisation) : rien n'est envoyé sans case cochée.
-      communications: { offres: !!($("#comm_mail") && $("#comm_mail").checked), whatsapp: !!($("#comm_whatsapp") && $("#comm_whatsapp").checked), consentement: true },
+      communications: { offres: !!($("#comm_mail") && $("#comm_mail").checked), whatsapp: !!($("#comm_whatsapp") && $("#comm_whatsapp").checked) },   // accord explicite, cases décochées par défaut (art. L34-5 CPCE)
       fichiers: fichiers.map((f) => ({ nom: f.name, taille: f.size })),
       origine: location.hostname,
       site_web: ($("#site_web") || {}).value || "",   // champ piège : vide chez un humain
       duree: Date.now() - T0,                          // temps passé sur le formulaire, en ms
-      turnstile: jetonTurnstile(),                     // vide si Turnstile n'est pas branché
       formule_souhaitee: FORMULE ? { formule: FORMULE.formule, periode: FORMULE.periode, clips: FORMULE.clips } : null, // pas encore enregistrée côté serveur
     };
   }
@@ -408,35 +371,9 @@
 
   let echecsCourants = [];
 
-  // Paiement juste après l'inscription (bouton « Payer » du panier). La fonction refuse si la vente est fermée :
-  // dans ce cas, ou en cas d'erreur, l'inscription reste valable et l'essai gratuit commence normalement.
-  async function ouvrirPaiement() {
-    try {
-      const r = await fetch(SUPABASE_URL + "/functions/v1/paiement", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
-        body: JSON.stringify({ action: "creer", formule: FORMULE.formule, periode: FORMULE.periode, clips: FORMULE.clips,
-          inscription_id: dernierEnvoi.inscription_id, jeton: dernierEnvoi.jeton, retour: EN ? "site_en" : "site", renonciation: FORMULE.renonciation, acces_immediat: FORMULE.renonciation, majeur: FORMULE.majeur }),
-      });
-      const d = await r.json().catch(() => null);
-      if (r.ok && d && d.ok && typeof d.url === "string" && d.url.startsWith("https://checkout.stripe.com/")) { location.href = d.url; return; }
-      if (d && d.error === "MAJEUR") {
-        $("#done-mail").textContent += " " + t("Le paiement n'a pas démarré : il faut avoir 18 ans ou l'accord de ton représentant légal. Ton essai gratuit commence ; tu pourras payer plus tard depuis Mon compte.",
-          "Payment did not start: you must be 18 or have your legal guardian's consent. Your free trial begins; you can pay later from My account.");
-        return;
-      }
-    } catch (_) { /* on garde l'écran de confirmation */ }
-    $("#done-mail").textContent += " " + t("Le paiement n'a pas pu démarrer : ton essai gratuit commence, tu pourras payer plus tard depuis l'app.",
-      "Payment could not start: your free trial begins, you can pay later from the app.");
-  }
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!valider(4)) return;
-    if (TURNSTILE_SITEKEY && TS.id !== null && !TS.echec && !jetonTurnstile()) {
-      montrerAlerte(t("Vérification anti-robot en cours : patiente une seconde puis renvoie.", "Anti-robot check in progress: wait a second, then send again."));
-      return;
-    }
     montrerAlerte("");
     btnEnvoyer.disabled = true;
     const texteBouton = btnEnvoyer.textContent;
@@ -446,7 +383,7 @@
       dernierEnvoi = { inscription_id: rep.inscription_id, jeton: rep.jeton || "", uploads: rep.uploads || [] };
       // b70 — places limitées : réponse « attente » → message liste d'attente, pas d'upload.
       if (rep.attente) {
-        $("#h-5").textContent = t("Demande bien reçue", "Request received");
+        $("#h-5").textContent = t("Inscription bien reçue", "Sign-up received");
         $("#h-5").nextElementSibling.innerHTML = t("Les accès sont ouverts progressivement. <strong>On te prévient par e-mail</strong> dès que ton accès est prêt : rien à refaire de ton côté.", "Access is opened gradually. <strong>We'll let you know by e-mail</strong> as soon as your access is ready: nothing else to do on your side.");
         $("#done-mail").textContent = t("Confirmation envoyée à ", "Confirmation sent to ") + val("email_connexion") + ".";
         afficher(5);
@@ -459,18 +396,15 @@
       } else { echecsCourants = []; }
       afficher(5);
       afficherEchecs(echecsCourants);
-      if (FORMULE && FORMULE.payer) await ouvrirPaiement();
     } catch (err) {
       const code = String(err && err.message || "");
       const msgs = {
-        TROP_TOT: t("Une demande a déjà été envoyée récemment (même e-mail ou même connexion). Si tu n'as rien reçu, écris-nous à contact@referee-tracker.fr.", "A request was already sent recently (same e-mail or same connection). If you haven't received anything, write to us at contact@referee-tracker.fr."),
+        TROP_TOT: t("Une inscription a déjà été envoyée récemment (même e-mail ou même connexion). Si tu n'as rien reçu, écris-nous à contact@referee-tracker.fr.", "A sign-up was already sent recently (same e-mail or same connection). If you haven't received anything, write to us at contact@referee-tracker.fr."),
         VALIDATION: t("Certaines informations sont invalides. Vérifie les étapes précédentes (prénom et nom : lettres, espaces, apostrophes et tirets uniquement).", "Some information is invalid. Check the previous steps (first and last name: letters, spaces, apostrophes and hyphens only)."),
-        VERIFICATION: t("La vérification anti-robot n'a pas abouti : recharge la page et réessaie. Si ça continue, écris à contact@referee-tracker.fr.", "The anti-bot check did not go through: reload the page and try again. If it keeps happening, write to contact@referee-tracker.fr."),
         TROP_DE_FICHIERS: t("Trop de fichiers : 300 maximum.", "Too many files: 300 maximum."),
       };
       montrerAlerte(msgs[code] || t("L'envoi a échoué. Vérifie ta connexion et réessaie ; si le problème persiste, écris à contact@referee-tracker.fr.", "Sending failed. Check your connection and try again; if the problem persists, write to contact@referee-tracker.fr."));
       upWrap.hidden = true;
-      nouveauJeton();
     } finally {
       btnEnvoyer.disabled = false; btnEnvoyer.textContent = texteBouton;
     }

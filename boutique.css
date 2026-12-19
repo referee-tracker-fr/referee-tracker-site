@@ -96,7 +96,7 @@
 
 /* ---------- fenêtres (fiche, panier, suivi) ---------- */
 .bq-dlg{width:min(1080px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--text);overflow:auto;box-shadow:0 40px 120px rgba(0,0,0,.6)}
-.bq-dlg::backdrop{background:rgba(3,7,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bq-dlg::backdrop{background:rgba(3,7,18,.82)}
 .bq-fermer{position:absolute;right:14px;top:14px;z-index:3;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:rgba(6,13,31,.85);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .bq-fermer:hover{border-color:rgba(255,255,255,.4)}
 .bq .btn-gold:disabled,.bq-dlg .btn-gold:disabled{background:#1C2A4A;color:var(--muet);box-shadow:none;cursor:not-allowed;transform:none}
