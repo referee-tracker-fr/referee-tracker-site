@@ -90,9 +90,10 @@ a.pill{text-decoration:none}a.pill:hover{border-color:rgba(245,180,0,.6)}
 .typed{color:#fff;border-right:3px solid var(--gold);padding-right:4px;white-space:nowrap;animation:curseur 1s step-end 12}
 @keyframes curseur{50%{border-color:transparent}}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
-.proof{display:flex;gap:22px;flex-wrap:wrap;list-style:none;padding:0;margin:0;color:var(--muted);font-size:14px;font-weight:600}
-.proof li{display:flex;align-items:center;gap:8px}
-.proof svg{width:18px;height:18px;color:var(--green)}
+.proof{display:block;list-style:none;padding:0;margin:0;color:var(--muted);font-size:14px;font-weight:500}
+.proof li{display:inline}
+.proof li:not(:last-child)::after{content:"·";margin:0 8px}
+.proof svg{display:none}   /* 13/12 : plus de coches vertes (« trop IA »), une ligne de texte comme sur l'accueil */
 
 /* ---- téléphone ---- */
 .scene{position:relative;display:flex;justify-content:center;perspective:1400px}
@@ -323,8 +324,7 @@ footer a:hover{color:#fff}
   .hero .lead{font-size:15.5px}
   .hero .lead strong{display:block;margin-bottom:6px}
   .cta{margin:22px 0 16px;justify-content:center}.cta .btn{width:100%;justify-content:center}
-  .proof{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12.5px;text-align:left;max-width:340px;margin:0 auto}
-  .proof li{display:flex;gap:6px;align-items:flex-start}
+  .proof{font-size:12.5px;text-align:center}
   .phone{width:min(210px,58vw);border-radius:34px;padding:8px}
   /* étapes compactes */
   .etapes{gap:10px}.etape{padding:18px 18px 16px 64px}.etape .n{position:absolute;left:16px;top:18px;margin:0}
@@ -976,7 +976,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (retour du 10/12 : « les blocs sont collés »), une par outil.
    Les lignes s'alignent d'une colonne à l'autre (subgrid) ; sur téléphone, chaque outil passe l'un sous l'autre. */
 .ac-comp{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;row-gap:0}
-.ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 6;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 4;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ac-outil.clips{--c:#FF3355;--c2:#FF8095}
 .ac-outil.otm{--c:#22D3EE;--c2:#7FF0FF}
 .ac-outil-t{display:flex;align-items:center;gap:12px;padding:20px 22px;border-top:3px solid var(--c);background:#08122A;color:var(--text);text-decoration:none}
@@ -986,6 +986,8 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-outil .r{margin:0;padding:14px 22px;border-top:1px solid rgba(255,255,255,.08);font-size:.95rem;line-height:1.5}
 .ac-outil .r>span{display:block;margin-bottom:3px;color:var(--muted);font-size:.8rem;font-weight:600}
 .ac-outil .r strong{color:var(--c2)}
+.ac-outil .t{margin:0;padding:18px 22px 8px;font-size:1rem;line-height:1.6}
+.ac-outil .m{margin:0;padding:0 22px 18px;color:var(--muted);font-size:.88rem}
 .ac-outil-b{display:flex;flex-direction:column;gap:10px;align-self:end;padding:18px 22px 22px;border-top:1px solid rgba(255,255,255,.08)}
 .ac-outil-b .btn{justify-content:center}
 .ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
@@ -1029,3 +1031,18 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* État du service : bandeau (site.js) et page /etat.html */
 .bandeau-etat{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#F5B400;color:#060D1F;font-weight:700;text-align:center;text-decoration:none}
 #etat-service[data-etat=perturbe],#etat-service[data-etat=maintenance]{border-color:#F5B400}
+
+/* Accueil (14/12) : captures des outils et guides les plus lus */
+.ac-vrai{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:22px;align-items:end}
+.ac-vrai figure{margin:0}
+.ac-vrai img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16}
+.ac-vrai .tel img{border-radius:26px;max-width:260px;margin:0 auto}
+.ac-vrai figcaption{margin-top:12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.ac-vrai figcaption b{display:block;color:var(--text);font-size:1rem}
+.ac-guides{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac-guides a{display:block;height:100%;padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16;color:var(--muted);text-decoration:none;line-height:1.5;transition:border-color .25s,transform .25s}
+.ac-guides a:hover{border-color:rgba(245,180,0,.55);transform:translateY(-2px)}
+.ac-guides span{display:block;font:700 .72rem/1 var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.ac-guides b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
+@media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1}.ac-guides{grid-template-columns:1fr}}
+.ac-guides-tous{text-align:center;margin:0}

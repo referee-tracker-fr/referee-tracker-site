@@ -14,7 +14,7 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Se connecter », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
 - Ajouter la boutique : une entrée `["/boutique/", "Boutique"]` (EN `["/en/shop/", "Shop"]`) après Tarifs dans `menu()`, et la rubrique `boutique` dans `rubrique()` pour `boutique/` et `en/shop/`.
-- OTM Tracker est dans le menu (produit `otm`, lien `/otm/`, EN `/en/otm/`) depuis le 09/12, avec la mention « bientôt » ; sa page est fermée comme la boutique (§ 9 bis).
+- OTM Tracker est dans le menu (produit `otm`, lien `/otm/`, EN `/en/otm/`). Branche `otm-page` (12/12) : page ouverte, mention « bientôt » retirée du menu, de l'accueil et des guides de la table, pages au plan du site. À publier seulement quand l'app gère les officiels de table (§ 9 bis).
 - Exception voulue : les pages de formulaire (inscription.html, signup.html) gardent un en-tête allégé (logo + Se connecter) pour ne pas distraire.
 
 ## 2. Titres
@@ -52,7 +52,7 @@ Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la pa
 - Haut de page : petite ligne « Pour les arbitres et les officiels de table de basket », grand titre « Ton match, de la convocation au virement. », une phrase par outil, bouton « Je m'inscris gratuitement », une ligne d'infos (gratuit, sans carte bancaire, partout en France). Le visuel est une **feuille de match** (`.ac-feuille`) : un vrai match heure par heure (convocation reçue → table de marque → débrief vidéo → virement reçu), horaires en chiffres de tableau d'affichage, chaque ligne dans la couleur de l'outil qui sert à ce moment-là et menant à sa page. Un seul mouvement : les lignes arrivent l'une après l'autre au chargement (coupé en mode léger et si le visiteur réduit les animations).
 - Clément, 09/12 : « l'objectif est de vendre, pas de noyer l'utilisateur ». Cours, diapo 112 : l'accueil aiguille, ce sont les pages produit qui font s'inscrire. Donc une accueil courte, quatre blocs seulement :
   1. la feuille de match ;
-  2. « Quel outil pour toi ? » : trois fiches séparées (`.ac-comp`, une par outil : pour qui, ce que ça fait, sur quoi, disponible, puis l'action). OTM Tracker y a une vraie action, « Être prévenu de l'ouverture » (e-mail prérempli vers contact@), comme sur /otm/ ;
+  2. « Quel outil pour toi ? » : trois fiches séparées (`.ac-comp`, une par outil : deux phrases (`.t`, pour qui et ce que ça fait), une ligne discrète (`.m`, sur quoi et disponibilité), puis l'action ; plus de lignes à étiquettes depuis le 13/12). OTM Tracker y a une vraie action, « Être prévenu de l'ouverture » (e-mail prérempli vers contact@), comme sur /otm/ ;
   3. FAQ de 6 questions : les hésitations avant de s'inscrire. Ce qui rassure est rangé là (boîte mail, données dans l'Union européenne, projet indépendant, « Ref Tracker ») plutôt que dans un bloc de texte. Clément, 10/12, à propos du bloc « Qui fait Referee Tracker ? » : « nul et moche », retiré ;
   4. inscription.
 
@@ -69,6 +69,17 @@ Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la pa
 - `site.css` : tout ce qui est commun (barre du haut, menu, pied de page, titres, boutons, cartes). Monter sa version (`site.css?v=bNNN`) sur toutes les pages à chaque changement.
 - Feuille d'une rubrique (`clips/clips.css`, `boutique.css`…) : seulement ce qui est propre à son contenu. Interdit : toucher `.top`, `.nav`, `.menu-mob`, `.nav-outils`, ou mettre un titre (h1, h2, h3) en italique.
 - `style.css` : ancienne feuille des pages de formulaire, à ne pas étendre.
+
+## 6 bis. Écrire comme une personne (13/12/2026)
+
+Retours de visiteurs : le site « fait trop IA ». Règles à garder sur toute nouvelle page :
+- Pas de point à la fin des sous-titres (h2, h3). Le grand titre de l'accueil garde le sien, c'est un slogan.
+- Peu de « : » dans les phrases. On écrit deux phrases ou une virgule (« Tu tapes le code et le clip part chez ton formateur »). Les « : » restent pour les listes, les réglages et les chemins de menu.
+- Pas de formules toutes faites : « pensé pour toi », « dans ta poche », « fini les… », « zéro saisie », « tout se fait tout seul », « nulle part ailleurs », « parle ta langue », « en un coup d'œil », « sérieux sur la sécurité ».
+- Pas de mot qui s'écrit tout seul dans le titre (animation `.typed` retirée), pas de coches vertes (`.proof` est une ligne de texte séparée par des points médians), pas d'emoji dans les liens de langue.
+- Pas d'étiquette (`.eyebrow`) qui répète le titre en dessous (« FAQ », « M'inscrire », « Avant / Après »). Une étiquette doit apporter une information (catégorie d'un guide, « Nouveau »).
+- Pas de verbe en gras au début de chaque ligne d'une liste.
+- Des chiffres et des exemples tirés d'un vrai match plutôt que des promesses.
 
 ## 6. Mots
 

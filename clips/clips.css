@@ -101,7 +101,7 @@
   .hero.studio .lead{font-size:15.5px}
   .hero.studio .cta .btn-ghost{display:none}
   .hero.studio .cta .btn{width:100%;justify-content:center}
-  .proof{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12.5px;text-align:left;max-width:340px;margin:0 auto}
+  .proof{font-size:12.5px;text-align:center}
   .fenetre{margin-top:30px;transform:none;border-radius:12px}
   .f-barre span{display:none}
   .f-tl{padding:8px 10px 10px}.f-m em{display:none}
