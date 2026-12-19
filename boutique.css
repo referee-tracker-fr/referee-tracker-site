@@ -486,3 +486,8 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
 .bq[data-collection="tc"] .bq-hero::after{background:radial-gradient(closest-side,rgba(34,211,238,.16),transparent)}
 .bq[data-collection="tc"] .bq-colls a[aria-current]{border-color:var(--tc);color:var(--tc)}
 .bq[data-collection="tc"] .bq-colls a[aria-current] b{color:var(--tc)}
+
+/* Code de double authentification demandé par la fonction boutique (MFA_REQUIRED, audit du compte unique trou 5) */
+.bq-mfa{max-width:380px;width:calc(100% - 32px);padding:24px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#0F1E3F;color:#EEF2FA}
+.bq-mfa::backdrop{background:rgba(2,6,18,.7)}
+.bq-mfa form{display:grid;gap:12px}.bq-mfa label{display:grid;gap:6px;font-weight:600}.bq-mfa input{font:600 20px/1 var(--font);letter-spacing:.3em;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0A1630;color:#fff}

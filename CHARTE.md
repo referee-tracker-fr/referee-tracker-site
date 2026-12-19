@@ -154,3 +154,11 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 - `/installer-app.html` (EN `/en/install-app.html`) : installation depuis le navigateur (décision D13). Ne jamais écrire « disponible sur l'App Store ou Google Play » tant que l'app n'y est pas.
 - Pied de page : « Aide et contact » et « État du service » remplacent le lien « Contact ».
 
+
+## 13. Flou piloté par l'admin, essai daté, boutique mise en avant (19/12/2026)
+- **Flou** : le site en ligne porte la version définitive ; les pages choisies dans l'admin (`pub.site.preparation` = { pages, exclues, titre, message, bouton_texte, bouton_lien, titre_en, message_en, bouton_texte_en }, lu par `rt_site_public`, relu toutes les 60 s par `worker.js`) sont floutées, avec la carte « En préparation » par-dessus. `pages` : préfixes de chemin (« /boutique/ », « /tarifs ») ou « * ». Une page et son équivalent dans l'autre langue (hreflang) vont ensemble. Page floutée : `noindex` (balise et en-tête), `no-store`, retirée du plan du site servi en ligne et donc d'IndexNow ; flux Google de la boutique en 404.
+- Le flou CSS est permis ici seulement (exception au § 8) ; sur appareil lent (classe `leger`), le contenu est presque effacé au lieu d'être flouté. Le texte réel reste lisible dans le code source de la page : ne rien y mettre de confidentiel.
+- Jamais floutées : Mon compte, Supprimer mon compte, Aide, État, pages légales (mentions, confidentialité, CGU, CGV, résiliation), Inscription. Base injoignable : dernier état connu ; jamais rien lu ou clé `preparation` absente : Tarifs et Boutique (FR et EN).
+- Aperçu : `?apercu=<clé>` (secret Cloudflare `APERCU_CLE`) retire le flou pour Clément ; `?apercu=fin` l'arrête.
+- **Essai daté** : tout élément `data-essai` affiche « 15 jours offerts : inscris-toi aujourd'hui, essai jusqu'au 3 janvier » (`essai.js`, date du jour + 15 jours, heure de Paris) ; le texte écrit dans la page, sans date, sert de repli.
+- **Équipe-toi** : `<div data-equipe></div>` reçoit le bloc boutique écrit par le serveur (`equipe.js`, liste des articles en tête du fichier). Boutique fermée : les cartes mènent à la collection avec « Ouvre bientôt ».

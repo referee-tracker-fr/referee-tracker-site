@@ -251,13 +251,12 @@
   function a2f(u) { return (u.factors || []).some(function (x) { return x.factor_type === "totp" && x.status === "verified" && !/^admin/i.test(x.friendly_name || ""); }); }
 
   /* ---------- Abonnement et accès : droits ouverts par la formule (D10) ---------- */
-  // Arbitre et OTM : Essentiel, Pro, Élite, Fondateur. REF CLIPS : Élite (« elite »), Fondateur, REF CLIPS seul, option avec Essentiel ou Pro.
-  // Accès complet (phase de test, vente fermée) et essai : tout est ouvert. Lecture seule : l'app reste consultable.
+  // Lus tels quels dans rt_mon_acces (calcul du serveur, rt_acces_calc) : « pack » pour l'app (arbitre et OTM), « clips » pour REF CLIPS.
+  // Ne rien recalculer ici (audit du compte unique, trou 4 : « REF CLIPS seul » payé s'affichait « non inclus »).
   function droitsDe(A) {
-    if (!A || !A.paiement_actif || A.pack === "complet" || A.essai) return { arbitre: 1, otm: 1, clips: 1 };
-    if (A.pack === "lecture_seule") return { arbitre: 2, otm: 2, clips: 0 };
-    var f = A.formule;
-    return { arbitre: f !== "clips" ? 1 : 0, otm: f !== "clips" ? 1 : 0, clips: f === "elite" || f === "fondateur" || f === "clips" || A.option_clips ? 1 : 0 };
+    if (!A) return { arbitre: 1, otm: 1, clips: 1 };   // vente fermée (pas d'état d'abonnement) : tout est ouvert
+    var app = A.pack === "lecture_seule" ? 2 : 1;
+    return { arbitre: app, otm: app, clips: A.clips === true ? 1 : 0 };
   }
   function droits() {
     var z = racine.querySelector('[data-z="droits"]'); if (!z) return;

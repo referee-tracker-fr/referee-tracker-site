@@ -494,7 +494,7 @@
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
     E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
-      PROMO: "This code is not valid (unknown, expired or used up).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+      MFA_ANNULE: "Two-factor code needed to continue.", PROMO: "This code is not valid (unknown, expired or used up).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to boutique@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
@@ -555,7 +555,7 @@
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
     E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
-      PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+      MFA_ANNULE: "Le code de double authentification est demandé pour continuer.", PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à boutique@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
@@ -621,10 +621,53 @@
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function $(id) { return document.getElementById(id); }
-  function appel(corps, jt) {   // jt : jeton du compte connecté (commande, suivi), facultatif
+  function appel(corps, jt, deja) {   // jt : jeton du compte connecté (commande, suivi), facultatif
     var h = { apikey: CLE, "Content-Type": "application/json" }; if (jt) h.Authorization = "Bearer " + jt;
     return fetch(SB + "/functions/v1/boutique", { method: "POST", headers: h, body: JSON.stringify(corps) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.statusHttp = r.status; return j; }); }, function () { return { ok: false, error: "RESEAU" }; });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.statusHttp = r.status; return j; }); }, function () { return { ok: false, error: "RESEAU" }; })
+      .then(function (j) {
+        // Compte protégé par la double authentification (audit du compte unique, trou 5) : la fonction demande le code, comme Mon compte.
+        if (j.error !== "MFA_REQUIRED" || !jt || deja) return j;
+        return codeMfa(jt).then(function (j2) { return j2 ? appel(corps, j2, true) : { ok: false, error: "MFA_ANNULE" }; });
+      });
+  }
+  // Code à 6 chiffres de l'application d'authentification (même règle et mêmes textes que compte.js) ; renvoie le nouveau jeton, ou null.
+  function codeMfa(jt) {
+    var au = function (chemin, corps, methode) {
+      return fetch(SB + "/auth/v1/" + chemin, { method: methode || "POST", headers: { apikey: CLE, Authorization: "Bearer " + jt, "Content-Type": "application/json" }, body: corps ? JSON.stringify(corps) : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); }, function () { return { ok: false, j: {} }; });
+    };
+    return au("user", null, "GET").then(function (r) {
+      var fa = ((r.j && r.j.factors) || []).filter(function (x) { return x.factor_type === "totp" && x.status === "verified" && !/^admin/i.test(x.friendly_name || ""); })[0];
+      if (!fa) return null;
+      return new Promise(function (fin) {
+        var d = el("dialog", "bq-mfa"), f = el("form"); f.method = "dialog"; f.noValidate = true;
+        var c = champ2(EN ? "Code" : "Code", "text", "one-time-code", 6); c.i.inputMode = "numeric"; c.i.pattern = "[0-9]{6}";
+        var ok = el("button", "btn btn-gold", EN ? "Confirm" : "Valider"); ok.type = "submit";
+        var non = el("button", "bq-lien", EN ? "Cancel" : "Annuler"); non.type = "button";
+        var msg = el("p", "bq-msg"); msg.setAttribute("role", "status"); msg.setAttribute("aria-live", "polite");
+        f.append(el("p", "bq-compte-t", EN ? "Two-factor authentication" : "Double authentification"),
+          el("p", "bq-aide", EN ? "Enter the 6-digit code from your authenticator app." : "Tape le code à 6 chiffres de ton application d'authentification."), c.l, ok, non, msg);
+        d.append(f); document.body.append(d);
+        var finir = function (v) { d.close(); d.remove(); fin(v); };
+        non.addEventListener("click", function () { finir(null); });
+        d.addEventListener("cancel", function (e) { e.preventDefault(); finir(null); });
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var code = c.i.value.replace(/\D/g, "");
+          if (code.length !== 6) { msg.textContent = EN ? "Enter the 6 digits of the code." : "Tape les 6 chiffres du code."; return; }
+          ok.disabled = true; msg.textContent = "";
+          au("factors/" + encodeURIComponent(fa.id) + "/challenge", {}).then(function (r) {
+            if (!r.ok || !r.j.id) throw 0;
+            return au("factors/" + encodeURIComponent(fa.id) + "/verify", { challenge_id: r.j.id, code: code });
+          }).then(function (r) {
+            if (!r.ok || !r.j.access_token) throw 0;
+            finir(sessionGardee(r.j, (sessionLue() || {}).email).access_token);
+          }).catch(function () { ok.disabled = false; msg.textContent = EN ? "Wrong code, try again." : "Code incorrect, réessaie."; c.i.select(); });
+        });
+        d.showModal(); c.i.focus();
+      });
+    });
   }
 
   // Vente : la base décide (fermée, ou en cas d'erreur : catalogue seul).
