@@ -181,6 +181,26 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <fieldset>
           <legend>Niveau</legend>
           <div class="field">
+            <label for="officiel">Tu es</label>
+            <select class="input" id="officiel" name="officiel">
+              <option value="arbitre">Arbitre</option>
+              <option value="otm">Officiel de table de marque (OTM)</option>
+              <option value="les-deux">Les deux : arbitre et OTM</option>
+            </select>
+          </div>
+          <div class="field" id="f-niveau-otm" hidden>
+            <label for="niveau_otm">Niveau d'officiel de table</label>
+            <select class="input" id="niveau_otm" name="niveau_otm">
+              <option value="">Choisir…</option>
+              <option value="Club">Club</option>
+              <option value="Départemental">Départemental</option>
+              <option value="Régional">Régional</option>
+              <option value="Fédéral (championnat de France)">Fédéral (championnat de France)</option>
+              <option value="Haut niveau">Haut niveau</option>
+            </select>
+            <p class="err" id="err-niveau_otm"></p>
+          </div>
+          <div class="field" id="f-niveau">
             <label for="niveau">Niveau d'arbitrage principal</label>
             <select class="input" id="niveau" name="niveau" required>
               <option value="">Choisir…</option>
@@ -400,7 +420,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b163"></script>
+<script src="script.js?v=b164"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>
