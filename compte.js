@@ -313,6 +313,12 @@
     return false;
   }
 
+  // Téléphone : les cartes défilent, celle qui est choisie est amenée à l'écran.
+  function centrer() {
+    var x = zone.querySelector('.ch-c input:checked'), g = zone.querySelector(".ch-cartes"); if (!x || g.scrollWidth <= g.clientWidth) return;
+    var c = x.parentNode.getBoundingClientRect(), r = g.getBoundingClientRect(); g.scrollLeft += c.left - r.left - (r.width - c.width) / 2;
+  }
+  window.addEventListener("hashchange", function () { setTimeout(centrer, 0); });   // onglet ouvert après coup
   function dessiner() {
     var e = etat();
     var carte = '<div class="ab-carte"><div class="ab-l1"><p class="ab-nom">' + esc(e.nom) + (e.mode ? " <span>" + esc(e.mode) + "</span>" : "") + "</p>" +
@@ -377,9 +383,10 @@
       (bas ? '<p class="ab-bas">' + bas + "</p>" : "");
     if ($("cp-changer")) $("cp-changer").addEventListener("click", function () {
       var ouvert = $("cp-form").hidden; $("cp-form").hidden = !ouvert; this.setAttribute("aria-expanded", String(ouvert));
-      if (ouvert) { var x = zone.querySelector('input[name="cp-f"]:checked'); if (x) x.focus(); }
+      if (ouvert) { var x = zone.querySelector('input[name="cp-f"]:checked'); if (x) x.focus(); centrer(); }
     });
 
+    centrer();
     function total() {
       var fx = zone.querySelector('input[name="cp-f"]:checked'), f = fx ? fx.value : choixF, coche = zone.querySelector('input[name="cp-per"]:checked');
       var saison = changer || renouv ? A.periode === "saison" : !!coche && coche.value === "saison";
