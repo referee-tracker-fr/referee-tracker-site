@@ -105,7 +105,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function eur(c) { var n = ((Number(c) || 0) / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function jour(s) { return !s ? null : new Date(String(s).length === 10 ? s + "T12:00:00Z" : s); }
-  function date(s, heure) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", heure ? { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" } : { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
+  function un1er(t) { return EN ? t : t.replace(/^1 /, "1er "); }
+  function date(s, heure) { var d = jour(s); return !d || isNaN(d) ? "" : un1er(d.toLocaleDateString(EN ? "en-GB" : "fr-FR", heure ? { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" } : { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })); }
   function dateCourte(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Paris" }); }
   function mois(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", { month: "short", year: "numeric", timeZone: "Europe/Paris" }); }
   function annee(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { year: "numeric", timeZone: "Europe/Paris" }); }
