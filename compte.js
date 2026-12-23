@@ -53,10 +53,11 @@
     ajout: "Add REF CLIPS",
     retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "your access stops straight away;", r2: "you are refunded for the part not used, on your card;", r3: "your account becomes read-only: your games, payments and exports stay visible.",
     retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded. Refund: {p}, on your card within 5 to 10 days.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
-    payer: "Pay", abonner: "Subscribe", valider: "Switch to this plan",
+    payer: "Pay", abonner: "Subscribe", valider: "Switch to this plan", validerTard: "Switch next season",
     total: "Total: {p}", uneFois: " once", pourSaison: " for the season", parMois: " a month",
     actuelle: "This is your current plan.", diff: "You only pay the difference: {p}, right away.",
     nouveau: "New price: {p} a month. The difference for the current month is charged now, pro rata of the days left.",
+    gardeClips: "You keep REF CLIPS until the end of the season. Your change starts after that. To get it right away, keep the REF CLIPS add-on.",
     moins: "This change starts next season. You keep your current plan until then.",
     ouverture: "Opening the secure payment page…", enreg: "Saving…",
     noteSaison: "Noted: your new plan starts next season.", fait: "Done: your change is saved.", soutPaye: "Your support is already paid for this season.", offerte: "The difference is on us, nothing to pay.", baisse: "Applied right away, nothing to pay now. New price from the next payment: {p} a month.",
@@ -99,10 +100,11 @@
     ajout: "Ajouter REF CLIPS",
     retracter: "Se rétracter", retrT: "Te rétracter avant le {d} :", r1: "ton accès s'arrête tout de suite ;", r2: "tu es remboursé de la part non utilisée, sur ta carte ;", r3: "ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles.",
     retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée. Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
-    payer: "Payer", abonner: "S'abonner", valider: "Passer à cette formule",
+    payer: "Payer", abonner: "S'abonner", valider: "Passer à cette formule", validerTard: "Changer à la saison prochaine",
     total: "Total : {p}", uneFois: " en une fois", pourSaison: " pour la saison", parMois: " par mois",
     actuelle: "C'est ta formule actuelle.", diff: "Tu paies seulement la différence : {p}, tout de suite.",
     nouveau: "Nouveau prix : {p} par mois. La différence pour le mois en cours est prélevée tout de suite, au prorata des jours restants.",
+    gardeClips: "Tu gardes REF CLIPS jusqu'à la fin de la saison. Ton changement prendra effet ensuite. Pour l'avoir tout de suite, garde l'option REF CLIPS.",
     moins: "Ce changement prendra effet à la saison prochaine. Tu gardes ta formule actuelle jusque-là.",
     ouverture: "Ouverture de la page de paiement sécurisée…", enreg: "Enregistrement…",
     noteSaison: "C'est noté : ta nouvelle formule commencera à la saison prochaine.", fait: "C'est fait : ton changement est enregistré.", soutPaye: "Ton Soutien est déjà payé pour cette saison.", offerte: "La différence est offerte, rien à payer.", baisse: "Appliqué tout de suite, rien à payer maintenant. Nouveau prix dès le prochain prélèvement : {p} par mois.",
@@ -284,7 +286,9 @@
     var montee = !meme && (aClips(ap) || !aClips(av)) && prixDe(ap.f, ap.clips, i) > prixDe(av.f, av.clips, i);
     var g = montee ? ap : av, sout = saison ? Math.max(av.sout, ap.sout) : ap.sout, k = saison ? 8 : 1;
     var prix = prixDe(g.f, g.clips, i) + sout * k, hausse = Math.round((prix - prixDe(av.f, av.clips, i) - av.sout * k) * 100) / 100;
-    return { rien: meme && sout === av.sout, deja: meme && ap.sout < av.sout && saison, montee: montee, plusTard: !meme && !montee, soutien: sout !== av.sout, hausse: Math.max(0, hausse), prix: prix };
+    return { rien: meme && sout === av.sout, deja: meme && ap.sout < av.sout && saison, montee: montee, plusTard: !meme && !montee,
+      // garder l'option REF CLIPS rendrait ce changement immédiat
+      perdClips: !meme && aClips(av) && !aClips(ap) && avecOption(ap.f) && prixDe(ap.f, true, i) > prixDe(av.f, av.clips, i), soutien: sout !== av.sout, hausse: Math.max(0, hausse), prix: prix };
   }
 
   // Appel à la fonction de paiement. Redirection seulement vers Stripe.
@@ -388,7 +392,8 @@
       if (changer) {
         var e = effet({ f: A.formule, clips: !!A.option_clips, sout: soutien0 }, { f: f, clips: clips, sout: sv }, saison);
         paye = e.hausse > 0; rien = e.rien;
-        note = [e.deja ? T.soutPaye : rien ? T.actuelle : "", e.plusTard ? T.moins : "",
+        $("cp-payer").textContent = e.plusTard && !paye ? T.validerTard : T.valider;
+        note = [e.deja ? T.soutPaye : rien ? T.actuelle : "", e.perdClips ? T.gardeClips : e.plusTard ? T.moins : "",
           paye ? (!saison ? T.nouveau.replace("{p}", eur(e.prix)) : e.hausse < 0.5 ? T.offerte : T.diff.replace("{p}", eur(e.hausse))) : e.montee || (e.soutien && !saison) ? T.baisse.replace("{p}", eur(e.prix)) : ""].filter(Boolean).join(" ");
       }
       // Récapitulatif en une ligne : « Élite + REF CLIPS + soutien · 6,99 € / mois », puis la date ou l'effet du changement.
