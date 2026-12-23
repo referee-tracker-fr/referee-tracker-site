@@ -105,7 +105,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function eur(c) { var n = ((Number(c) || 0) / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function jour(s) { return !s ? null : new Date(String(s).length === 10 ? s + "T12:00:00Z" : s); }
-  function date(s, heure) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", heure ? { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" } : { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
+  function un1er(t) { return EN ? t : t.replace(/^1 /, "1er "); }
+  function date(s, heure) { var d = jour(s); return !d || isNaN(d) ? "" : un1er(d.toLocaleDateString(EN ? "en-GB" : "fr-FR", heure ? { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" } : { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" })); }
   function dateCourte(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Paris" }); }
   function mois(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString(EN ? "en-GB" : "fr-FR", { month: "short", year: "numeric", timeZone: "Europe/Paris" }); }
   function annee(s) { var d = jour(s); return !d || isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { year: "numeric", timeZone: "Europe/Paris" }); }
@@ -223,7 +224,7 @@
   function apercu() {
     var z = racine.querySelector('[data-z="apercu"]'); if (!z) return;
     var e = R().etat(), cmd = D.cmd, u = D.user;
-    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || A.pack === "lecture_seule"));   // D26 : pendant l'essai, mène à la page de choix
+    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || (A.pack === "lecture_seule" && !A.clips)));   // D26 : pendant l'essai, mène à la page de choix
     var abo = '<section class="cx-bloc cx-b-abo"><h3>' + esc(T.oAbo) + '</h3><div class="cx-b-l1"><p class="cx-plan">' + esc(e.nom) + (e.mode ? " <span>" + esc(e.mode) + "</span>" : "") + "</p>" + pill(e.etat, e.ton) + "</div>" +
       (e.prix ? '<p class="cx-prix">' + esc(e.prix) + "</p>" : "") + '<p class="cx-txt">' + esc(e.ligne) + '</p>' + (choisir ? '<a class="btn btn-gold" href="#choisir">' + esc(T.oChoisir) + "</a>" : '<a class="btn btn-ghost" href="#abonnement">' + esc(T.oGerer) + "</a>") + "</section>";
     var c = cmd && cmd[0], blocCmd;

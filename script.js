@@ -12,12 +12,19 @@
   const EN = document.documentElement.lang === "en";
   // Anti-robot : heure d'ouverture du formulaire ; le serveur écarte un envoi fait en moins de 4 s ou avec le champ piège rempli.
   const T0 = Date.now();
+  // ?app=1 : ouverte depuis l'app des stores. Règles Apple 3.1.3 et Google Play : ni prix, ni offre, ni lien vers une page de vente.
+  const APP = new URLSearchParams(location.search).get("app") === "1";
+  if (APP) {
+    document.querySelectorAll("[data-hors-app]").forEach((x) => x.remove());
+    document.querySelectorAll(".brand").forEach((x) => x.removeAttribute("href"));
+    document.querySelectorAll("a[hreflang]").forEach((x) => { x.search = "?app=1"; });
+  }
   // Formule choisie dans le panier (?formule=pro&periode=saison&clips=1) : affichée en haut et jointe à la demande.
   // Option REF CLIPS : seulement avec Essentiel ou Pro (liste officielle du 12/12) ; Élite l'inclut (code « elite » côté serveur).
   const FORMULE = (() => {
     const q = new URLSearchParams(location.search);
     const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
-    if (!NOMS[q.get("formule")]) return null;
+    if (APP || !NOMS[q.get("formule")]) return null;
     const fondateur = q.get("formule") === "fondateur";
     const periode = q.get("periode") === "saison" ? "saison" : "mois";
     const clips = q.get("clips") === "1" && (q.get("formule") === "ess" || q.get("formule") === "pro");

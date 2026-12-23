@@ -50,4 +50,20 @@ const droitsDe = new Function(/function droitsDe\(A\) \{[\s\S]*?\n  \}/.exec(src
 assert.deepEqual(droitsDe({ pack: "lecture_seule", clips: true, formule: "clips" }), { arbitre: 2, otm: 2, clips: 1 });
 assert.deepEqual(droitsDe({ pack: "pro", clips: false }), { arbitre: 1, otm: 1, clips: 0 });
 assert.deepEqual(droitsDe({ pack: "essentiel", clips: true, option_clips: true }), { arbitre: 1, otm: 1, clips: 1 });
+// Changer de formule (compte.js, effet) : mêmes règles que l'action « changer » de la fonction paiement.
+const cpt = readFileSync(new URL("../compte.js", import.meta.url), "utf8"), prend = (re) => re.exec(cpt)[0];
+const effet = new Function(prend(/var PRIX = .*/) + prend(/function avecOption.*/) + "\n" + prend(/function prixDe.*/) + "\n" + prend(/function effet\([\s\S]*?\n  \}/) + "; return effet;")();
+const c = (f, clips = false, sout = 0) => ({ f, clips, sout });
+assert.ok(effet(c("pro"), c("elite"), false).montee && effet(c("pro"), c("elite"), false).prix === 6.99);
+assert.equal(effet(c("pro"), c("elite"), true).hausse, 16);
+assert.ok(effet(c("elite"), c("pro"), false).plusTard && effet(c("elite"), c("pro"), false).hausse === 0);
+assert.ok(effet(c("clips"), c("pro"), false).plusTard, "REF CLIPS déjà payé n'est pas retiré en cours de saison");
+for (const saison of [false, true]) {
+  const d = effet(c("clips"), c("pro"), saison);
+  assert.ok(d.perdClips && !d.montee && d.hausse === 0, "différé, rien à payer");
+  assert.ok(effet(c("clips"), c("pro", true), saison).montee && effet(c("essentiel", true), c("elite"), saison).montee);
+}
+assert.ok(!effet(c("elite"), c("essentiel"), false).perdClips);   // garder l'option n'y changerait rien : message général
+assert.equal(effet(c("pro", false, 3), c("pro"), false).prix, 4.99);   // Soutien baissé au mois : tout de suite
+assert.ok(effet(c("pro", false, 3), c("pro"), true).deja);             // à la saison : déjà payé
 console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
