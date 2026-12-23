@@ -218,7 +218,7 @@ input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gol
 .ch-seul:has(input:checked){box-shadow:inset 0 0 0 1px #FF8095;color:#fff}
 .ch-opt{margin-top:8px;color:var(--text)}.ch-opt input{accent-color:var(--gold);width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0}.ch-opt b{color:var(--gold2)}
 /* Caisse : Soutien, cases légales, récap en une ligne, bouton */
-.ch-caisse{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sout paie" "legal legal";gap:18px 28px;align-items:center;max-width:1000px;margin:36px auto 0;padding:22px 26px;border-radius:20px;border:1px solid var(--line);background:#0B1630}
+.ch-caisse{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"sout paie" "legal legal";gap:18px 28px;align-items:center;max-width:1000px;margin:36px auto 0;padding:22px 26px;border-radius:20px;border:1px solid var(--line);background:#0B1630}
 .ch-caisse:not(:has(.ch-sout:not([hidden]))){grid-template-areas:"paie paie" "legal legal"}
 .ch-sout{grid-area:sout;display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0;min-width:0}
 .ch-sout legend{float:left;width:100%;margin-bottom:8px;font-weight:700;font-size:14px;color:#fff}.ch-sout legend span{font-weight:400;color:var(--muted)}
@@ -226,7 +226,7 @@ input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gol
 .ch-sout input:checked+span{border-color:var(--gold);color:var(--gold2)}.ch-sout input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:2px}
 .ch-unite{color:var(--muted);font-size:12.5px;margin-left:4px}
 .ch-paie{grid-area:paie;display:flex;align-items:center;justify-content:flex-end;gap:28px}
-.cp .ch-recap{margin:0;min-width:0}.ch-recap b{display:block;font-size:19px;color:#fff}.ch-recap span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.cp .ch-recap{margin:0;min-width:0;max-width:440px}.ch-recap b{display:block;font-size:19px;color:#fff}.ch-recap span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
 .ch-payer{flex:none;padding:15px 30px}
 .ch-legal{grid-area:legal;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.45}
 .ch-legal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;max-width:520px}.ch-legal input{accent-color:var(--gold);width:16px;height:16px;margin:1px 0 0;flex:none}
@@ -250,3 +250,5 @@ input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gol
   .ch-paie{position:sticky;bottom:0;z-index:5;margin:10px -20px 0;padding:12px 20px 16px;background:rgba(6,13,31,.97);border-top:1px solid var(--line)}
   .ch-recap b{font-size:15px}.ch-recap span{font-size:11.5px}.ch-payer{padding:14px 20px}
 }
+/* résultat d'une action, en haut de l'onglet Abonnement */
+.cx #cp-msg:not(:empty):has(+#cp-zone){margin:0 0 16px;padding:14px 18px;border-radius:14px;border:1px solid rgba(110,231,160,.4);background:rgba(110,231,160,.08);color:#fff;font-weight:600}
