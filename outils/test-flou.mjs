@@ -58,7 +58,12 @@ assert.ok(effet(c("pro"), c("elite"), false).montee && effet(c("pro"), c("elite"
 assert.equal(effet(c("pro"), c("elite"), true).hausse, 16);
 assert.ok(effet(c("elite"), c("pro"), false).plusTard && effet(c("elite"), c("pro"), false).hausse === 0);
 assert.ok(effet(c("clips"), c("pro"), false).plusTard, "REF CLIPS déjà payé n'est pas retiré en cours de saison");
-assert.ok(effet(c("clips"), c("pro", true), false).montee);
+for (const saison of [false, true]) {
+  const d = effet(c("clips"), c("pro"), saison);
+  assert.ok(d.perdClips && !d.montee && d.hausse === 0, "différé, rien à payer");
+  assert.ok(effet(c("clips"), c("pro", true), saison).montee && effet(c("essentiel", true), c("elite"), saison).montee);
+}
+assert.ok(!effet(c("elite"), c("essentiel"), false).perdClips);   // garder l'option n'y changerait rien : message général
 assert.equal(effet(c("pro", false, 3), c("pro"), false).prix, 4.99);   // Soutien baissé au mois : tout de suite
 assert.ok(effet(c("pro", false, 3), c("pro"), true).deja);             // à la saison : déjà payé
 console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
