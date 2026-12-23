@@ -223,7 +223,7 @@
   function apercu() {
     var z = racine.querySelector('[data-z="apercu"]'); if (!z) return;
     var e = R().etat(), cmd = D.cmd, u = D.user;
-    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || A.pack === "lecture_seule"));   // D26 : pendant l'essai, mène à la page de choix
+    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || (A.pack === "lecture_seule" && !A.clips)));   // D26 : pendant l'essai, mène à la page de choix
     var abo = '<section class="cx-bloc cx-b-abo"><h3>' + esc(T.oAbo) + '</h3><div class="cx-b-l1"><p class="cx-plan">' + esc(e.nom) + (e.mode ? " <span>" + esc(e.mode) + "</span>" : "") + "</p>" + pill(e.etat, e.ton) + "</div>" +
       (e.prix ? '<p class="cx-prix">' + esc(e.prix) + "</p>" : "") + '<p class="cx-txt">' + esc(e.ligne) + '</p>' + (choisir ? '<a class="btn btn-gold" href="#choisir">' + esc(T.oChoisir) + "</a>" : '<a class="btn btn-ghost" href="#abonnement">' + esc(T.oGerer) + "</a>") + "</section>";
     var c = cmd && cmd[0], blocCmd;

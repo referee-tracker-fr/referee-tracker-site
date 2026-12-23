@@ -46,8 +46,8 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
     <div class="form-intro">
       <h1>Je m'inscris</h1>
       <p>Quatre étapes, cinq minutes. On configure ensuite ton compte à la main pour ta zone et ton niveau.</p>
-      <p><b data-essai>15 jours offerts, sans carte bancaire</b></p>
-      <p class="formule-choisie" id="formule-choisie" hidden>Formule choisie : <b id="formule-nom"></b> · <a href="panier.html">changer</a></p>
+      <p data-hors-app><b data-essai>15 jours offerts, sans carte bancaire</b></p>
+      <p data-hors-app class="formule-choisie" id="formule-choisie" hidden>Formule choisie : <b id="formule-nom"></b> · <a href="panier.html">changer</a></p>
     </div>
 
     <div class="progress" id="progress" aria-label="Progression">
@@ -377,7 +377,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
           <ul id="done-fail-list"></ul>
           <button type="button" class="btn btn-navy btn-sm" id="btn-retry">Réessayer l'envoi des fichiers</button>
         </div>
-        <p style="margin-top:24px"><a class="btn btn-ghost" href="./">Retour à l'accueil</a></p>
+        <p data-hors-app style="margin-top:24px"><a class="btn btn-ghost" href="./">Retour à l'accueil</a></p>
       </section>
     </form>
   </div>
@@ -392,15 +392,15 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
     <nav aria-label="Liens légaux">
       <a href="https://app.referee-tracker.fr/confidentialite.html">Confidentialité</a>
       <a href="https://app.referee-tracker.fr/cgu.html">Conditions d'utilisation</a>
-      <a href="cgv.html">CGV</a>
-      <a href="mon-compte.html#resilier">Résilier votre contrat</a>
+      <a data-hors-app href="cgv.html">CGV</a>
+      <a data-hors-app href="mon-compte.html#resilier">Résilier votre contrat</a>
       <a href="mailto:contact@referee-tracker.fr">contact@referee-tracker.fr</a>
     <a href="signup.html" hreflang="en" lang="en">English version</a>
     </nav>
   </div>
 </footer>
 
-<script src="script.js?v=b163"></script>
+<script src="script.js?v=b165"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>

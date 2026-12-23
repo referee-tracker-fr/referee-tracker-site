@@ -46,7 +46,7 @@
     soutienT: "A boost for the project?", facultatif: "(optional)",
     fondTag: "Support the launch", fondPlaces: "{n} places out of 50", fondTitre: "Élite until August 2028", fondBtn: "Choose Founder →", uneFoisC: "once",
     rSoutien: "Support", aujourdhui: "today", leJour: "on {d}",
-    recapMois: "First payment {d} · no commitment", recapSaison: "Paid today, valid until 31 August", recapUn: "Paid today, Élite until 31 August 2028",
+    recapMois: "First payment {d} · no commitment", recapSaison: "Paid today, valid until 31 August {a}", recapUn: "Paid today, Élite until 31 August 2028",
     renonceC: "I want access now; if I withdraw within 14 days, I pay for the part used.", majeurC: "I am 18 or have a legal guardian's consent. <a href=\"/en/terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">Terms of sale</a>",
     payerP: "Pay {p}", abonnerC: "Subscribe",
     changerT: "Change plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
@@ -57,15 +57,15 @@
     total: "Total: {p}", uneFois: " once", pourSaison: " for the season", parMois: " a month",
     actuelle: "This is your current plan.", diff: "You only pay the difference: {p}, right away.",
     nouveau: "New price: {p} a month. The difference for the current month is charged now, pro rata of the days left.",
-    moins: "Cheaper plan: it starts next season. You keep your current plan until then.",
+    moins: "This change starts next season. You keep your current plan until then.",
     ouverture: "Opening the secure payment page…", enreg: "Saving…",
-    noteSaison: "Noted: your new plan starts next season.", fait: "Done: your new plan is active.",
+    noteSaison: "Noted: your new plan starts next season.", fait: "Done: your change is saved.", soutPaye: "Your support is already paid for this season.", offerte: "The difference is on us, nothing to pay.", baisse: "Applied right away, nothing to pay now. New price from the next payment: {p} a month.",
     resil: "Cancelling…", resilFait: "Done: your contract is cancelled, no more payments. A confirmation email has been sent.",
     E: { PAIEMENT_FERME: "Payment is not open yet.", FONDATEUR_FERME: "The Founder offer isn't available (full or closed).", DEJA_FONDATEUR: "You already have the Founder offer.",
       AUCUN_ABONNEMENT: "No monthly subscription in progress.", RENONCIATION: "Tick the « immediate access » box to continue.", ACCES_IMMEDIAT: "Tick the « immediate access » box to continue.",
       PAIEMENT_REFUSE: "Your card was declined: nothing changed. Update it under Payment.", MEME_FORMULE: "This is already your plan.",
       PAS_DE_FORMULE: "No paid plan in progress: choose a plan.", AUCUN_PAIEMENT: "No payment found for this account.", MAJEUR: "Tick the box « I am 18 or have my legal guardian's consent » to continue.", DELAI_DEPASSE: "The 14-day withdrawal period is over. You can still cancel your contract.", FORMULE: "This plan isn't available.",
-      AUTH: "Your session has expired: log in again.", DEJA_ABONNE: "You already have an active plan: use “Change plan”." }
+      AUTH: "Your session has expired: log in again.", MFA_REQUIRED: "Log out, then log in again with your two-factor code.", SOUTIEN_FERME: "Support isn't available right now: untick it to continue.", DEJA_ABONNE: "You already have an active plan: use “Change plan”." }
   } : {
     reseau: "Connexion impossible pour le moment, réessaie dans un instant.", erreur: "Une erreur est survenue, réessaie dans un instant.",
     identifiants: "E-mail ou mot de passe incorrect.", champs: "Indique ton e-mail et ton mot de passe.", connexion: "Connexion…",
@@ -92,7 +92,7 @@
     soutienT: "Un coup de pouce au projet ?", facultatif: "(facultatif)",
     fondTag: "Soutiens le lancement", fondPlaces: "{n} places sur 50", fondTitre: "Élite jusqu'en août 2028", fondBtn: "Choisir Fondateur →", uneFoisC: "une fois",
     rSoutien: "Soutien", aujourdhui: "aujourd'hui", leJour: "le {d}",
-    recapMois: "Premier prélèvement {d} · sans engagement", recapSaison: "Payé aujourd'hui, valable jusqu'au 31 août", recapUn: "Payé aujourd'hui, Élite jusqu'au 31 août 2028",
+    recapMois: "Premier prélèvement {d} · sans engagement", recapSaison: "Payé aujourd'hui, valable jusqu'au 31 août {a}", recapUn: "Payé aujourd'hui, Élite jusqu'au 31 août 2028",
     renonceC: "Je veux l'accès tout de suite ; si je me rétracte sous 14 jours, je paie la part utilisée.", majeurC: "J'ai 18 ans ou l'accord d'un responsable légal. <a href=\"/cgv.html\" target=\"_blank\" rel=\"noopener\">CGV</a>",
     payerP: "Payer {p}", abonnerC: "M'abonner",
     changerT: "Changer de formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
@@ -103,15 +103,15 @@
     total: "Total : {p}", uneFois: " en une fois", pourSaison: " pour la saison", parMois: " par mois",
     actuelle: "C'est ta formule actuelle.", diff: "Tu paies seulement la différence : {p}, tout de suite.",
     nouveau: "Nouveau prix : {p} par mois. La différence pour le mois en cours est prélevée tout de suite, au prorata des jours restants.",
-    moins: "Formule moins chère : elle prendra effet à la saison prochaine. Tu gardes ta formule actuelle jusque-là.",
+    moins: "Ce changement prendra effet à la saison prochaine. Tu gardes ta formule actuelle jusque-là.",
     ouverture: "Ouverture de la page de paiement sécurisée…", enreg: "Enregistrement…",
-    noteSaison: "C'est noté : ta nouvelle formule commencera à la saison prochaine.", fait: "C'est fait : ta nouvelle formule est active.",
+    noteSaison: "C'est noté : ta nouvelle formule commencera à la saison prochaine.", fait: "C'est fait : ton changement est enregistré.", soutPaye: "Ton Soutien est déjà payé pour cette saison.", offerte: "La différence est offerte, rien à payer.", baisse: "Appliqué tout de suite, rien à payer maintenant. Nouveau prix dès le prochain prélèvement : {p} par mois.",
     resil: "Résiliation…", resilFait: "C'est fait : ton contrat est résilié, plus aucun prélèvement. Un mail de confirmation t'a été envoyé.",
     E: { PAIEMENT_FERME: "Le paiement n'est pas encore ouvert.", FONDATEUR_FERME: "L'offre Fondateur n'est pas disponible (complète ou fermée).", DEJA_FONDATEUR: "Tu as déjà l'offre Fondateur.",
       AUCUN_ABONNEMENT: "Aucun abonnement au mois en cours.", RENONCIATION: "Coche la case « accès immédiat » pour continuer.", ACCES_IMMEDIAT: "Coche la case « accès immédiat » pour continuer.",
       PAIEMENT_REFUSE: "Ta carte a été refusée : rien n'a changé. Mets-la à jour dans l'onglet Paiement.", MEME_FORMULE: "C'est déjà ta formule.",
       PAS_DE_FORMULE: "Aucune formule payée en cours : choisis une formule.", AUCUN_PAIEMENT: "Aucun paiement trouvé pour ce compte.", MAJEUR: "Coche la case « J'ai 18 ans ou l'accord de mon représentant légal » pour continuer.", DELAI_DEPASSE: "Le délai de 14 jours pour te rétracter est dépassé. Tu peux toujours résilier ton contrat.", FORMULE: "Cette formule n'est pas disponible.",
-      AUTH: "Ta session a expiré : reconnecte-toi.", DEJA_ABONNE: "Tu as déjà une formule en cours : utilise « Changer de formule »." }
+      AUTH: "Ta session a expiré : reconnecte-toi.", MFA_REQUIRED: "Déconnecte-toi puis reconnecte-toi avec ton code de double authentification.", SOUTIEN_FERME: "Le Soutien n'est pas disponible pour le moment : décoche-le pour continuer.", DEJA_ABONNE: "Tu as déjà une formule en cours : utilise « Changer de formule »." }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -245,37 +245,47 @@
     var d = function (x) { return date(x); };
     if (!A || !A.paiement_actif || A.pack === "complet") return { nom: T.nomComplet, mode: "", etat: T.etatOffert, ton: "ok", prix: "", ligne: T.lComplet };
     if (A.essai) return { nom: T.nomEssai, mode: "", etat: T.etatEssai, ton: "info", prix: "", ligne: T.lEssai.replace("{d}", d(A.essai_fin)) };
-    if (A.pack === "lecture_seule") return { nom: T.nomLecture, mode: "", etat: T.etatLecture, ton: "off", prix: "", ligne: T.lLecture };
+    if (A.pack === "lecture_seule" && !clipsSeul()) return { nom: T.nomLecture, mode: "", etat: T.etatLecture, ton: "off", prix: "", ligne: T.lLecture };
     if (A.formule === "fondateur") return { nom: NOMS.fondateur, mode: "", etat: T.etatActif, ton: "ok", prix: T.prixUneT.replace("{p}", eur(PRIX.fondateur)), ligne: T.lFondateur.replace("{d}", d(A.payee_jusqu_au)) };
-    var f = PRIX[A.formule] ? A.formule : "pro", clips = A.option_clips && avecOption(f), mois = A.periode !== "saison";
-    var prix = PRIX[f][mois ? 0 : 1] + (clips ? PRIX.option[mois ? 0 : 1] : 0);
+    var f = PRIX[A.formule] ? A.formule : "pro", clips = A.option_clips && avecOption(f), mois = A.periode !== "saison", sout = Number(A.soutien) || 0;
+    var prix = PRIX[f][mois ? 0 : 1] + (clips ? PRIX.option[mois ? 0 : 1] : 0) + sout * (mois ? 1 : 8);
     return {
-      nom: NOMS[f] + (clips ? " + REF CLIPS" : ""), mode: mois ? T.modeMois : T.modeSaison,
+      nom: NOMS[f] + (clips ? " + REF CLIPS" : "") + (sout ? " + " + T.rSoutien.toLowerCase() : ""), mode: mois ? T.modeMois : T.modeSaison,
       etat: A.resilie_le ? T.etatResilie : T.etatActif, ton: A.resilie_le ? "warn" : "ok",
       prix: (mois ? T.prixMoisT : T.prixSaisonT).replace("{p}", eur(prix)),
       ligne: (A.resilie_le ? T.lResilie : mois ? T.lMois : T.lSaison).replace("{d}", d(A.payee_jusqu_au)),
       suite: A.formule_suivante && !A.resilie_le ? T.suite.replace("{f}", NOMS[A.formule_suivante] + (A.clips_suivant ? " + REF CLIPS" : "")) : ""
     };
   }
-  function abonneEnCours() { return A.etat === "actif" && A.pack !== "lecture_seule" && !A.resilie_le && ["essentiel", "pro", "elite"].indexOf(A.formule) >= 0; }
+  // « REF CLIPS seul » payé : le serveur donne pack = lecture_seule (l'app n'est pas comprise) et clips = true.
+  function clipsSeul() { return A.formule === "clips" && A.clips === true; }
+  function abonneEnCours() { return A.etat === "actif" && !A.resilie_le && (clipsSeul() || (A.pack !== "lecture_seule" && ["essentiel", "pro", "elite"].indexOf(A.formule) >= 0)); }
   // Option REF CLIPS : seulement avec Essentiel et Pro (liste officielle du 12/12) ; Élite (« elite » côté serveur) l'inclut.
   function avecOption(f) { return f === "essentiel" || f === "pro"; }
   // Prélèvements au mois (même règle que le serveur) : 1er au plus tard d'aujourd'hui, fin d'essai, fin de période payée ;
   // reporté au 1er septembre s'il tombe en juillet-août ; puis un par mois jusqu'en juin inclus.
   function debut() { return Math.max(Date.now(), A.essai_fin ? Date.parse(A.essai_fin) || 0 : 0, A.payee_jusqu_au ? Date.parse(A.payee_jusqu_au) || 0 : 0); }
+  // Un paiement à la saison fait en juillet-août couvre la saison suivante.
+  function finSaison() { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); }
   // Date du premier prélèvement au mois, pour le récapitulatif.
   function premier() {
     var t = debut(), d = new Date(t), m = d.getMonth();
     if (m === 6 || m === 7) return T.leJour.replace("{d}", date(new Date(d.getFullYear(), 8, 1).toISOString()));
-    return t - Date.now() < 60000 ? T.aujourdhui : T.leJour.replace("{d}", date(d.toISOString()));
+    // Stripe refuse une date à moins de 49 h : le serveur prélève alors tout de suite (sauf en juillet-août).
+    var ete = [6, 7].indexOf(new Date().getMonth()) >= 0;
+    return !ete && t - Date.now() < 49 * 36e5 ? T.aujourdhui : T.leJour.replace("{d}", date(d.toISOString()));
   }
-  function prelevements() {
-    var t = debut();
-    var m = new Date(t).getMonth(); if (m === 6 || m === 7) m = 8;
-    var n = m >= 8 ? 18 - m : 6 - m, mois = new Date(2026, m, 1).toLocaleDateString(EN ? "en-GB" : "fr-FR", { month: "long" });
-    return n === 1 ? (EN ? " 1 payment, in June." : " 1 prélèvement, en juin.") : (EN ? " " + n + " payments, " + mois + " to June." : " " + n + " prélèvements, de " + mois + " à juin.");
+  function prixDe(f, clips, i) { return PRIX[f][i] + (clips && avecOption(f) ? PRIX.option[i] : 0); }
+  // Effet d'un changement, mêmes règles que l'action « changer » du serveur : formule plus chère tout de suite, moins chère à la saison
+  // suivante ; Soutien appliqué tout de suite au mois, jamais baissé en cours de saison (déjà payé). av, ap : { f, clips, sout }.
+  function effet(av, ap, saison) {
+    var i = saison ? 1 : 0, meme = ap.f === av.f && ap.clips === av.clips;
+    var aClips = function (c) { return c.clips || c.f === "clips" || c.f === "elite"; };   // REF CLIPS déjà payé n'est jamais retiré en cours de saison
+    var montee = !meme && (aClips(ap) || !aClips(av)) && prixDe(ap.f, ap.clips, i) > prixDe(av.f, av.clips, i);
+    var g = montee ? ap : av, sout = saison ? Math.max(av.sout, ap.sout) : ap.sout, k = saison ? 8 : 1;
+    var prix = prixDe(g.f, g.clips, i) + sout * k, hausse = Math.round((prix - prixDe(av.f, av.clips, i) - av.sout * k) * 100) / 100;
+    return { rien: meme && sout === av.sout, deja: meme && ap.sout < av.sout && saison, montee: montee, plusTard: !meme && !montee, soutien: sout !== av.sout, hausse: Math.max(0, hausse), prix: prix };
   }
-  function prixMois(f, clips) { return PRIX[f][0] + (clips && avecOption(f) ? PRIX.option[0] : 0); }
 
   // Appel à la fonction de paiement. Redirection seulement vers Stripe.
   function appel(corps) {
@@ -366,28 +376,29 @@
       var saison = changer ? A.periode === "saison" : !!coche && coche.value === "saison";
       var un = f === "fondateur", opt = avecOption(f), clips = opt && $("cp-clips").checked, i = saison ? 1 : 0;
       var sn = zone.querySelector('input[name="cp-sout-n"]:checked');
-      var sv = soutienOk && !un && sn ? Number(sn.value) : 0;
+      var sv = un ? 0 : soutienOk ? (sn ? Number(sn.value) : 0) : changer ? soutien0 : 0;
       $("cp-form").classList.toggle("ch-saison", saison && !un);
       $("cp-per").hidden = changer || un;
       $("cp-clips-l").hidden = !opt;
       if (soutienOk) $("cp-sout-l").hidden = un;
       $("cp-clips-p").textContent = "+" + eur(PRIX.option[i]) + " " + (saison ? T.laSaison : T.parMoisCourt);
       var t = un ? PRIX.fondateur : PRIX[f][i] + (clips ? PRIX.option[i] : 0) + sv * (saison ? 8 : 1);
-      var montee = true, meme = changer && f === A.formule && clips === !!A.option_clips && sv === soutien0;
-      var note = un ? T.recapUn : saison ? T.recapSaison : T.recapMois.replace("{d}", premier());
+      var paye = true, rien = false;
+      var note = un ? T.recapUn : saison ? T.recapSaison.replace("{a}", finSaison()) : T.recapMois.replace("{d}", premier());
       if (changer) {
-        var avant = PRIX[A.formule][i] + (A.option_clips && avecOption(A.formule) ? PRIX.option[i] : 0) + soutien0 * (saison ? 8 : 1);
-        montee = prixMois(f, clips) + sv > prixMois(A.formule, !!A.option_clips) + soutien0;
-        note = meme ? T.actuelle : montee ? (saison ? T.diff.replace("{p}", eur(t - avant)) : T.nouveau.replace("{p}", eur(t))) : T.moins;
+        var e = effet({ f: A.formule, clips: !!A.option_clips, sout: soutien0 }, { f: f, clips: clips, sout: sv }, saison);
+        paye = e.hausse > 0; rien = e.rien;
+        note = [e.deja ? T.soutPaye : rien ? T.actuelle : "", e.plusTard ? T.moins : "",
+          paye ? (!saison ? T.nouveau.replace("{p}", eur(e.prix)) : e.hausse < 0.5 ? T.offerte : T.diff.replace("{p}", eur(e.hausse))) : e.montee || (e.soutien && !saison) ? T.baisse.replace("{p}", eur(e.prix)) : ""].filter(Boolean).join(" ");
       }
       // Récapitulatif en une ligne : « Élite + REF CLIPS + soutien · 6,99 € / mois », puis la date ou l'effet du changement.
       var nom = un ? NOMS.fondateur : NOMS[f] + (clips ? " + REF CLIPS" : "") + (sv ? " + " + T.rSoutien.toLowerCase() : "");
       $("cp-tot").textContent = nom + " · " + eur(t) + (un ? " " + T.uneFoisC : " " + (saison ? T.laSaison : T.parMoisCourt));
       $("cp-total").textContent = note;
       if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
-      $("cp-renon-l").hidden = changer && !montee;
-      $("cp-payer").disabled = meme || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
-      return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, montee: montee };
+      $("cp-renon-l").hidden = !paye;
+      $("cp-payer").disabled = rien || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
+      return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, paye: paye };
     }
     if (zone.querySelector('input[name="cp-f"]')) {
       zone.querySelectorAll("#cp-form input").forEach(function (x) { x.addEventListener("change", function () {
@@ -397,7 +408,7 @@
       total();
       $("cp-payer").addEventListener("click", function () {
         var b = $("cp-payer"), c = total(); b.disabled = true;
-        msg($("cp-msg"), changer && !c.montee ? T.enreg : T.ouverture);
+        msg($("cp-msg"), changer && !c.paye ? T.enreg : T.ouverture);
         var corps = { action: changer ? "changer" : "creer", retour: EN ? "compte_en" : "compte", formule: c.formule, periode: c.periode, clips: c.clips, renonciation: $("cp-renon").checked, acces_immediat: $("cp-renon").checked, majeur: $("cp-majeur").checked };
         if (soutienOk) corps.soutien = c.soutien;
         appel(corps)
