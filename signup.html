@@ -181,6 +181,26 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <fieldset>
           <legend>Level</legend>
           <div class="field">
+            <label for="officiel">You are</label>
+            <select class="input" id="officiel" name="officiel">
+              <option value="arbitre">Referee</option>
+              <option value="otm">Table official (OTM)</option>
+              <option value="les-deux">Both: referee and table official</option>
+            </select>
+          </div>
+          <div class="field" id="f-niveau-otm" hidden>
+            <label for="niveau_otm">Table official level</label>
+            <select class="input" id="niveau_otm" name="niveau_otm">
+              <option value="">Choose…</option>
+              <option value="Club">Club</option>
+              <option value="Départemental">County</option>
+              <option value="Régional">Regional</option>
+              <option value="Fédéral (championnat de France)">Federal (national championships)</option>
+              <option value="Haut niveau">Top level</option>
+            </select>
+            <p class="err" id="err-niveau_otm"></p>
+          </div>
+          <div class="field" id="f-niveau">
             <label for="niveau">Main refereeing level</label>
             <select class="input" id="niveau" name="niveau" required>
               <option value="">Choose…</option>
@@ -332,7 +352,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <p class="err" id="err-consent_age"></p>
         <label class="check">
           <input type="checkbox" id="consent_cgu" name="consent_cgu" required>
-          <span>I accept the <a href="https://app.referee-tracker.fr/cgu.html" target="_blank" rel="noopener">Terms of use</a> and the <a href="https://app.referee-tracker.fr/confidentialite.html" target="_blank" rel="noopener">Privacy policy</a> (in French).</span>
+          <span>I accept the <a href="/cgu.html" target="_blank" rel="noopener">Terms of use</a> and the <a href="https://app.referee-tracker.fr/confidentialite.html" target="_blank" rel="noopener">Privacy policy</a> (in French).</span>
         </label>
         <p class="err" id="err-consent_cgu"></p>
         <label class="check">
@@ -387,11 +407,11 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   <div class="wrap">
     <div>
       <strong style="color:#fff">Referee Tracker</strong><br>
-      <span class="legal">Independent non-profit project by a referee, not affiliated with any basketball governing body.</span>
+      <span class="legal">Independent project by a referee, not affiliated with any basketball governing body.</span>
     </div>
     <nav aria-label="Legal links">
       <a href="https://app.referee-tracker.fr/confidentialite.html">Privacy</a>
-      <a href="https://app.referee-tracker.fr/cgu.html">Terms of use</a>
+      <a href="/cgu.html">Terms of use</a>
       <a data-hors-app href="en/terms-of-sale.html">Terms of sale</a>
       <a data-hors-app href="en/my-account.html#resilier">Cancel your contract</a>
       <a href="mailto:contact@referee-tracker.fr">contact@referee-tracker.fr</a>
@@ -400,7 +420,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b165"></script>
+<script src="script.js?v=b166"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>

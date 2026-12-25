@@ -1,6 +1,6 @@
 {
  "format": 1,
- "controle": "2026-12-23T09:41:51Z",
+ "controle": "2026-12-23T20:21:36Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 80,
@@ -65,6 +65,16 @@
    "canonique": "https://www.referee-tracker.fr/boutique/table-crew/",
    "dans_plan": true,
    "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/cgu.html",
+   "langue": "fr",
+   "titre": "Conditions générales d'utilisation",
+   "description": "Conditions générales d'utilisation de Referee Tracker : accès, engagements, IA, responsabilité, fin d'utilisation.",
+   "canonique": "https://www.referee-tracker.fr/cgu.html",
+   "dans_plan": false,
+   "indexable": false,
    "problemes": []
   },
   {
@@ -845,6 +855,16 @@
    "canonique": "https://www.referee-tracker.fr/installer-app.html",
    "dans_plan": true,
    "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/mentions-legales.html",
+   "langue": "fr",
+   "titre": "Mentions légales",
+   "description": "Mentions légales de Referee Tracker : éditeur, hébergeurs, contacts et médiation de la consommation.",
+   "canonique": "https://www.referee-tracker.fr/mentions-legales.html",
+   "dans_plan": false,
+   "indexable": false,
    "problemes": []
   },
   {
