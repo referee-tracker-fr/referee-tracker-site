@@ -242,8 +242,8 @@
         ? [nom + " à la saison : " + euros(e.total) + ", toutes charges comprises (TVA non applicable).", "Un seul paiement, aujourd'hui. Accès jusqu'au 31 août, sans renouvellement automatique."]
         : [nom + " per season: " + euros(e.total) + ", all charges included (VAT not applicable).", "One payment, today. Access until 31 August, no automatic renewal."];
       else lignes = fr
-        ? [nom + " au mois : " + euros(e.total) + " par mois, toutes charges comprises (TVA non applicable).", texteMois(SAISON.n) + ", rien en juillet et août.", "Reprise en septembre pour la nouvelle saison : tu es prévenu en août et tu peux résilier à tout moment."]
-        : [nom + " monthly: " + euros(e.total) + " a month, all charges included (VAT not applicable).", texteMois(SAISON.n) + ", nothing in July and August.", "Restarts in September for the new season: you are reminded in August and can cancel at any time."];
+        ? [nom + " au mois : " + euros(e.total) + " par mois, toutes charges comprises (TVA non applicable).", texteMois(SAISON.n) + ", rien en juillet et août.", "Reprise en septembre pour la nouvelle saison : tu es prévenu en juillet et tu peux résilier à tout moment."]
+        : [nom + " monthly: " + euros(e.total) + " a month, all charges included (VAT not applicable).", texteMois(SAISON.n) + ", nothing in July and August.", "Restarts in September for the new season: you are reminded in July and can cancel at any time."];
       lignes.push(fr ? "14 jours pour te rétracter : tu paies seulement la part déjà utilisée." : "14 days to withdraw: you only pay for the part already used.");
       payer.firstChild.nodeValue = e.i ? (fr ? "Payer " : "Pay ") : (fr ? "S'abonner · " : "Subscribe · ");   // bouton final
       recap.textContent = "";
