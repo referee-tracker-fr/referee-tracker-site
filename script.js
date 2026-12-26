@@ -137,7 +137,7 @@
       test("fichiers", fichiers.length <= MAX_FICHIERS, t("Maximum ", "Maximum ") + MAX_FICHIERS + t(" fichiers.", " files."));
     }
     if (n === 4) {
-      test("consent_age", $("#consent_age").checked, t("Referee Tracker est réservé aux arbitres de 15 ans et plus.", "Referee Tracker is for referees aged 15 and over."));
+      test("consent_age", $("#consent_age").checked, t("Referee Tracker est réservé aux arbitres et aux officiels de table de 15 ans et plus.", "Referee Tracker is for referees and table officials aged 15 and over."));
       test("consent_cgu", $("#consent_cgu").checked, t("Tu dois accepter les conditions pour continuer.", "You must accept the terms to continue."));
       test("consent_donnees", $("#consent_donnees").checked, t("Ce consentement est nécessaire pour traiter tes convocations.", "This consent is required to process your appointments."));
     }
@@ -166,7 +166,16 @@
   $("#cd").addEventListener("change", (e) => { $("#f-cd-autre").hidden = e.target.value !== "AUTRE"; ligueAuto(); });
   $("#cd_autre").addEventListener("change", ligueAuto);
   // Pré-remplir l'e-mail convocations avec l'e-mail de connexion
-  $("#email_connexion").addEventListener("blur", (e) => { const f = $("#email_ffbb"); if (!f.value) f.value = e.target.value.trim(); });
+  $("#email_connexion").addEventListener("blur", (e) => { const f = $("#email_ffbb"); if (!f.value) f.value = e.target.value.trim(); messagerieAuto(); });
+  // La messagerie se déduit de l'adresse (même règle que l'app, rtFournisseurMail_) ; un choix fait à la main n'est jamais changé.
+  let messagerieTrouvee = "";
+  function messagerieAuto() {
+    const d = val("email_ffbb").toLowerCase().split("@")[1] || "", s = $("#fournisseur_mail");
+    const f = /^(gmail|googlemail)\./.test(d) ? "gmail" : /^(outlook|hotmail|live|msn)\./.test(d) ? "outlook" : /^(orange|wanadoo)\.fr$/.test(d) ? "orange" : /^(icloud|me|mac)\.com$/.test(d) ? "icloud" : "";
+    if (s.value && s.value !== messagerieTrouvee) return;
+    s.value = messagerieTrouvee = f; if (f) erreur("fournisseur_mail", "");
+  }
+  $("#email_ffbb").addEventListener("change", messagerieAuto);
 
   /* ---------- Fichiers ---------- */
   const drop = $("#drop"), inputFichiers = $("#fichiers"), listeUl = $("#files"), compteur = $("#files-count");
@@ -448,6 +457,12 @@
         $("#done-mail").textContent = t("Confirmation envoyée à ", "Confirmation sent to ") + val("email_connexion") + ".";
         afficher(5);
         return;
+      }
+      // « automatique » : le compte est créé sans passer par l'admin, le code part dans quelques minutes.
+      if (rep.automatique) {
+        $("#h-5").textContent = t("Ton compte est créé", "Your account is created");
+        $("#h-5").nextElementSibling.innerHTML = t("<strong>Ton code de première connexion</strong> arrive par e-mail dans quelques minutes. Tes informations sont déjà enregistrées.", "<strong>Your first-login code</strong> will reach you by e-mail in a few minutes. Your details are already saved.");
+        const b = $("[data-panel='5'] a.btn-ghost"); if (b) { b.href = "https://app.referee-tracker.fr"; b.textContent = t("Ouvrir l'app", "Open the app"); b.className = "btn btn-gold"; }
       }
       $("#done-mail").textContent = t("E-mail de confirmation envoyé à ", "Confirmation e-mail sent to ") + val("email_connexion") + ".";
       if (fichiers.length && dernierEnvoi.uploads.length) {
