@@ -181,6 +181,26 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <fieldset>
           <legend>Level</legend>
           <div class="field">
+            <label for="officiel">You are</label>
+            <select class="input" id="officiel" name="officiel">
+              <option value="arbitre">Referee</option>
+              <option value="otm">Table official (OTM)</option>
+              <option value="les-deux">Both: referee and table official</option>
+            </select>
+          </div>
+          <div class="field" id="f-niveau-otm" hidden>
+            <label for="niveau_otm">Table official level</label>
+            <select class="input" id="niveau_otm" name="niveau_otm">
+              <option value="">Choose…</option>
+              <option value="Club">Club</option>
+              <option value="Départemental">County</option>
+              <option value="Régional">Regional</option>
+              <option value="Fédéral (championnat de France)">Federal (national championships)</option>
+              <option value="Haut niveau">Top level</option>
+            </select>
+            <p class="err" id="err-niveau_otm"></p>
+          </div>
+          <div class="field" id="f-niveau">
             <label for="niveau">Main refereeing level</label>
             <select class="input" id="niveau" name="niveau" required>
               <option value="">Choose…</option>
@@ -400,7 +420,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b165"></script>
+<script src="script.js?v=b166"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>
