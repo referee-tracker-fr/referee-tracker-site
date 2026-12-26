@@ -46,7 +46,7 @@
     plusComplet: "Most complete", laSaison: "per season", dixMois: "September to June", auLieu: "instead of {p} monthly",
     choisir: "Choose", choisie: "Selected", seulT: "Just the video?",
     soutienT: "A boost for the project?", facultatif: "(optional)",
-    fondTag: "Support the launch", fondPlaces: "{n} places out of 50", fondTitre: "Élite until August 2028", fondBtn: "Choose Founder →", uneFoisC: "once",
+    fondTag: "Support the project", fondTitre: "Élite until August 2028", fondBtn: "Choose Founder →", uneFoisC: "once",
     rSoutien: "Support", aujourdhui: "today", leJour: "on {d}",
     recapMois: "First payment {d} · no commitment", recapSaison: "Paid today, valid until 31 August {a}", recapUn: "Paid today, Élite until 31 August 2028",
     renonceC: "I want access now; if I withdraw within 14 days, I pay for the part used.", majeurC: "I am 18 or have a legal guardian's consent. <a href=\"/en/terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">Terms of sale</a>",
@@ -68,7 +68,7 @@
     ouverture: "Opening the secure payment page…", enreg: "Saving…",
     noteSaison: "Noted: your new plan starts next season.", fait: "Done: your change is saved.", soutPaye: "Your support is already paid for this season.", offerte: "The difference is on us, nothing to pay.", baisse: "Applied right away, nothing to pay now. New price from the next payment: {p} a month.",
     resil: "Cancelling…", resilFait: "Done: your contract is cancelled, no more payments. A confirmation email has been sent.",
-    E: { PAIEMENT_FERME: "Payment is not open yet.", FONDATEUR_FERME: "The Founder offer isn't available (full or closed).", DEJA_FONDATEUR: "You already have the Founder offer.",
+    E: { PAIEMENT_FERME: "Payment is not open yet.", FONDATEUR_FERME: "The Founder offer isn't available right now.", DEJA_FONDATEUR: "You already have the Founder offer.",
       AUCUN_ABONNEMENT: "No monthly subscription in progress.", RENONCIATION: "Tick the « immediate access » box to continue.", ACCES_IMMEDIAT: "Tick the « immediate access » box to continue.",
       PAIEMENT_REFUSE: "A card payment did not go through: your plan has not changed. Update your card under Payment, then try again. If a monthly payment is overdue, it has to be paid first.", MEME_FORMULE: "This is already your plan.",
       PAS_DE_FORMULE: "No paid plan in progress: choose a plan.", AUCUN_PAIEMENT: "No payment found for this account.", MAJEUR: "Tick the box « I am 18 or have my legal guardian's consent » to continue.", DELAI_DEPASSE: "The 14-day withdrawal period is over. You can still cancel your contract.", FORMULE: "This plan isn't available.",
@@ -99,7 +99,7 @@
     plusComplet: "Le plus complet", laSaison: "la saison", dixMois: "De septembre à juin", auLieu: "au lieu de {p} au mois",
     choisir: "Choisir", choisie: "Choisie", seulT: "Seulement la vidéo ?",
     soutienT: "Un coup de pouce au projet ?", facultatif: "(facultatif)",
-    fondTag: "Soutiens le lancement", fondPlaces: "{n} places sur 50", fondTitre: "Élite jusqu'en août 2028", fondBtn: "Choisir Fondateur →", uneFoisC: "une fois",
+    fondTag: "Soutiens le projet", fondTitre: "Élite jusqu'en août 2028", fondBtn: "Choisir Fondateur →", uneFoisC: "une fois",
     rSoutien: "Soutien", aujourdhui: "aujourd'hui", leJour: "le {d}",
     recapMois: "Premier prélèvement {d} · sans engagement", recapSaison: "Payé aujourd'hui, valable jusqu'au 31 août {a}", recapUn: "Payé aujourd'hui, Élite jusqu'au 31 août 2028",
     renonceC: "Je veux l'accès tout de suite ; si je me rétracte sous 14 jours, je paie la part utilisée.", majeurC: "J'ai 18 ans ou l'accord d'un responsable légal. <a href=\"/cgv.html\" target=\"_blank\" rel=\"noopener\">CGV</a>",
@@ -121,7 +121,7 @@
     ouverture: "Ouverture de la page de paiement sécurisée…", enreg: "Enregistrement…",
     noteSaison: "C'est noté : ta nouvelle formule commencera à la saison prochaine.", fait: "C'est fait : ton changement est enregistré.", soutPaye: "Ton Soutien est déjà payé pour cette saison.", offerte: "La différence est offerte, rien à payer.", baisse: "Appliqué tout de suite, rien à payer maintenant. Nouveau prix dès le prochain prélèvement : {p} par mois.",
     resil: "Résiliation…", resilFait: "C'est fait : ton contrat est résilié, plus aucun prélèvement. Un mail de confirmation t'a été envoyé.",
-    E: { PAIEMENT_FERME: "Le paiement n'est pas encore ouvert.", FONDATEUR_FERME: "L'offre Fondateur n'est pas disponible (complète ou fermée).", DEJA_FONDATEUR: "Tu as déjà l'offre Fondateur.",
+    E: { PAIEMENT_FERME: "Le paiement n'est pas encore ouvert.", FONDATEUR_FERME: "L'offre Fondateur n'est pas disponible pour le moment.", DEJA_FONDATEUR: "Tu as déjà l'offre Fondateur.",
       AUCUN_ABONNEMENT: "Aucun abonnement au mois en cours.", RENONCIATION: "Coche la case « accès immédiat » pour continuer.", ACCES_IMMEDIAT: "Coche la case « accès immédiat » pour continuer.",
       PAIEMENT_REFUSE: "Un paiement par carte n'est pas passé : ta formule n'a pas changé. Mets ta carte à jour dans l'onglet Paiement, puis réessaie. Si une mensualité est en retard, elle doit d'abord être payée.", MEME_FORMULE: "C'est déjà ta formule.",
       PAS_DE_FORMULE: "Aucune formule payée en cours : choisis une formule.", AUCUN_PAIEMENT: "Aucun paiement trouvé pour ce compte.", MAJEUR: "Coche la case « J'ai 18 ans ou l'accord de mon représentant légal » pour continuer.", DELAI_DEPASSE: "Le délai de 14 jours pour te rétracter est dépassé. Tu peux toujours résilier ton contrat.", FORMULE: "Cette formule n'est pas disponible.",
@@ -386,9 +386,8 @@
     }).join("");
     var seul = changer ? "" : '<label class="ch-seul"><input type="radio" name="cp-f" value="clips"' + (choixF === "clips" ? " checked" : "") + ">" +
       T.seulT + " <b>" + esc(NOMS.clips) + ", " + mS(eur(PRIX.clips[0]) + " " + T.parMoisCourt, eur(PRIX.clips[1]) + " " + T.laSaison) + "</b></label>";
-    var n = pub && pub.fondateur_restantes;
     var fond = fondateur ? '<label class="ch-fond"><input type="radio" name="cp-f" value="fondateur"' + (choixF === "fondateur" ? " checked" : "") + ">" +
-      '<span class="ch-fond-t"><b>' + esc(T.fondTag + (n != null ? " · " + T.fondPlaces.replace("{n}", n) : "")) + "</b>" + esc(T.fondTitre) + "</span>" +
+      '<span class="ch-fond-t"><b>' + esc(T.fondTag) + "</b>" + esc(T.fondTitre) + "</span>" +
       '<span class="ch-fond-p">' + eur(PRIX.fondateur) + " <small>" + T.uneFoisC + "</small></span>" +
       '<span class="ch-fond-b" aria-hidden="true"><span>' + T.fondBtn + "</span><span>" + T.choisie + "</span></span></label>" : "";
     var tg = '<fieldset class="ch-tg" id="cp-per"' + (changer || renouv ? " hidden" : "") + '><legend class="sr">' + T.periodeL + "</legend>" +

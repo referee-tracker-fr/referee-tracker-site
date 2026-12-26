@@ -60,16 +60,12 @@
     if (s) s.textContent = (EN ? "Monthly would be " : "Au mois, ça ferait ") + eurosTarifs(PRIX[k][0] * SAISON.n);
   });
   function eurosTarifs(c) { var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
-  // Page tarifs : compteur de places et bouton de l'offre Fondateur (seulement si la vente est ouverte).
+  // Page tarifs : bouton de l'offre Fondateur (seulement si la vente est ouverte).
   var fondateur = document.querySelector(".fondateur");
   if (fondateur) vente.then(function (d) {
     if (!d) return;
-    var n = Math.max(0, Number(d.fondateur_restantes) || 0);
-    var c = document.createElement("p"); c.className = "fondateur-compteur";
-    c.textContent = EN ? n + (n > 1 ? " places left" : " place left") + " out of 50" : n + (n > 1 ? " places restantes" : " place restante") + " sur 50";
     var bouton = fondateur.querySelector(".btn");
-    fondateur.insertBefore(c, bouton);
-    if (d.fondateur_ouvert && n > 0) {
+    if (d.fondateur_ouvert) {
       var a = document.createElement("a"); a.className = "btn btn-gold";
       a.href = (EN ? "../signup.html" : "inscription.html") + "?formule=fondateur&payer=1&renonciation=1&majeur=1";
       a.textContent = EN ? "Become a Founder · Pay €34.99" : "Devenir Fondateur · Payer 34,99 €";

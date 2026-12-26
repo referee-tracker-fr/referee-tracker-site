@@ -1031,8 +1031,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* Vitesse (retour du 09/12 : « le site ne doit pas être trop gourmand ») : plus d'apparition en fondu au défilement ;
    les animations en boucle (frise de REF CLIPS, bandeau qui défile) s'arrêtent hors de l'écran (classe « hors », site.js). */
 .hors,.hors *{animation-play-state:paused!important}
-/* paiement : compteur Fondateur et retour « paiement annulé » */
-.guide .tarifs .fondateur-compteur{font-weight:800;color:var(--gold2);margin:10px auto 0}
+/* paiement : retour « paiement annulé » */
 .guide .tarifs .paiement-annule{display:inline-block;margin:18px auto 0;padding:10px 16px;border-radius:12px;background:rgba(245,180,0,.1);border:1px solid rgba(245,180,0,.4);font-size:.92rem}
 /* paiement : case de renonciation au droit de rétractation */
 .renonce{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.84rem;line-height:1.4;color:#D5DDEC;margin:0 0 10px;cursor:pointer}
