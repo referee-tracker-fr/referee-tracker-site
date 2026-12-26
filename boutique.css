@@ -493,3 +493,11 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
 .bq-mfa{max-width:380px;width:calc(100% - 32px);padding:24px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#0F1E3F;color:#EEF2FA}
 .bq-mfa::backdrop{background:rgba(2,6,18,.7)}
 .bq-mfa form{display:grid;gap:12px}.bq-mfa label{display:grid;gap:6px;font-weight:600}.bq-mfa input{font:600 20px/1 var(--font);letter-spacing:.3em;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0A1630;color:#fff}
+
+/* 26/12 : adresse de livraison et point relais saisis dans le panier */
+.bq-adr-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bq-liv .bq-adr-c,.bq-adr-c{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0;background:none;font-size:.82rem;color:var(--muted);cursor:auto}
+.bq-adr-c:nth-child(-n+3){grid-column:1/-1}
+.bq-liv .bq-adr-c input,.bq-adr-c input{width:100%;height:auto;margin:0;font:inherit;font-size:.95rem;color:#fff;background:var(--bg2);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;min-width:0}
+.bq-adr-c input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bq-adr .bq-adr-m:empty{display:none}
