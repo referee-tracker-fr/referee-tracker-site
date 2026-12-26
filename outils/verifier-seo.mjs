@@ -16,12 +16,12 @@ export const SITE = "https://www.referee-tracker.fr";
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
 // Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker : page /otm/ ouverte (branche otm-page, à publier quand l'app gère les officiels de table).
 const TEXTES = {
-  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], connexion: "Se connecter", compte: ["/mon-compte.html", "Mon compte"],
+  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "Matchs, kilomètres et indemnités des arbitres", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
       { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Pour les officiels de table de marque", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35 }] },
-  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], connexion: "Log in", compte: ["/en/my-account.html", "My account"],
+  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "Games, mileage and fees for referees", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
@@ -47,18 +47,18 @@ export function menu(chemin, lienLangue = "") {
   // Un outil = son logo, son nom, une ligne qui dit à quoi il sert ; la couleur du produit apparaît au survol (charte § 3).
   const produit = (p) => `<a${on(p.cle, "p p-" + p.cle)} href="${p.href}"${cur(p.href)}><img src="${p.ico}" alt="" width="${p.l}" height="${p.h}"><span><b>${p.nom}${p.bientot ? ` <em class="bientot">${T.bientot}</em>` : ""}</b><small>${p.sous}</small></span></a>`;
   const produits = T.produits.map(produit).join("");
-  // Téléphone : d'abord les outils (avec leur logo), puis les pages, puis « Se connecter » en bouton, puis la langue.
+  // Téléphone : d'abord les outils (avec leur logo), puis les pages, puis « Mon compte » en bouton, puis la langue.
   const mob = T.produits.map(produit).join("") + `<span class="menu-sep" aria-hidden="true"></span>`
-    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="https://app.referee-tracker.fr">${T.connexion}</a>${lienLangue}`;
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>${lienLangue}`;
   return [
     `<nav class="nav" aria-label="${T.aria}">`,
     `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
     `      <a${on("guides", "l")} href="${T.guides[0]}"${cur(T.guides[0])}>${T.guides[1]}</a>`,
     `      <a${on("tarifs", "l")} href="${T.tarifs[0]}"${cur(T.tarifs[0])}>${T.tarifs[1]}</a>`,
     `      <a${on("boutique", "l")} href="${T.boutique[0]}"${cur(T.boutique[0])}>${T.boutique[1]}</a>`,
-    `      <a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">${T.connexion}</a>`,
+    `      <a class="btn btn-ghost btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
     `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.nosOutils}</span>${mob}</div></details>`,
-    `      <a class="btn btn-gold btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
+    `      <a class="btn btn-gold btn-sm" href="https://app.referee-tracker.fr">${T.app}</a>`,
     `    </nav>`].join("\n");
 }
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
@@ -69,7 +69,7 @@ export function menu(chemin, lienLangue = "") {
 export const BOUTIQUE_OUVERTE = false;
 const PIED = {
   fr: { aria: "Liens du site", accueil: ["/", "Referee Tracker, accueil"],
-    cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Se connecter"]],
+    cta: [["/inscription.html", "M'inscrire"], ["https://app.referee-tracker.fr", "Ouvrir l'app"]],
     colonnes: [
       ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"], ["/otm/", "OTM Tracker"], ["/tarifs.html", "Tarifs"], ["/mon-compte.html", "Mon compte"]]],
       ["REF CLIPS", [["/clips/fonctionnalites.html", "Fonctionnalités"], ["/clips/telecharger.html", "Télécharger"], ["/clips/guides/analyser-son-match-video.html", "Analyser son match en vidéo"]]],
@@ -81,7 +81,7 @@ const PIED = {
     legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["/supprimer-mon-compte.html", "Supprimer mon compte"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["/cgv.html", "CGV"], ["/mon-compte.html#resilier", "Résilier votre contrat"], ["/aide.html", "Aide et contact"], ["/etat.html", "État du service"]],
     legal: "Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives." },
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
-    cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Log in"]],
+    cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Open the app"]],
     colonnes: [
       ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"], ["/en/otm/", "OTM Tracker"], ["/en/pricing.html", "Pricing"], ["/en/my-account.html", "My account"]]],
       ["REF CLIPS", [["/en/clips/features.html", "Features"], ["/en/clips/download.html", "Download"], ["/en/clips/guides/analyze-your-game-video.html", "Analyze your game on video"]]],
