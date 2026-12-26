@@ -66,4 +66,15 @@ for (const saison of [false, true]) {
 assert.ok(!effet(c("elite"), c("essentiel"), false).perdClips);   // garder l'option n'y changerait rien : message général
 assert.equal(effet(c("pro", false, 3), c("pro"), false).prix, 4.99);   // Soutien baissé au mois : tout de suite
 assert.ok(effet(c("pro", false, 3), c("pro"), true).deja);             // à la saison : déjà payé
+// Boutique fermée : seul un compte que le serveur dit testeur voit l'achat ; dans tous les autres cas, la réponse publique est gardée.
+{
+  const f = /function ouverturePour\([\s\S]*?\n  \}/.exec(readFileSync(new URL("../boutique.js", import.meta.url), "utf8"))[0];
+  const ferme = { actif: false }, ok = { access_token: "a.b.c", expires_at: Date.now() / 1000 + 3600 };
+  const essai = async (d, session, rep) => { let n = 0; const r = await new Function("sessionLue", "appel", f + "; return ouverturePour;")(() => session, async (c, jt, deja) => { n++; assert.ok(c.action === "ouverture" && jt === "a.b.c" && deja === true); return rep; })(d); return [r, n]; };
+  assert.deepEqual(await essai(ferme, ok, { ok: true, vente: { actif: true, livraison: 1 } }), [{ actif: true, livraison: 1, testeur: true }, 1]);
+  for (const rep of [{ ok: true, vente: ferme }, { ok: false, error: "ACTION" }, { ok: false, error: "MFA_REQUIRED" }, { ok: false, error: "RESEAU" }, { statusHttp: 500 }]) assert.deepEqual(await essai(ferme, ok, rep), [ferme, 1]);
+  assert.deepEqual(await essai(ferme, null, null), [ferme, 0]);
+  assert.deepEqual(await essai(ferme, { ...ok, expires_at: 1 }, null), [ferme, 0]);
+  assert.deepEqual(await essai({ actif: true }, ok, null), [{ actif: true }, 0]);   // boutique ouverte : appel inutile
+}
 console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
