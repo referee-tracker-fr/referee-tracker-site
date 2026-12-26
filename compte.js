@@ -38,6 +38,8 @@
     voirFactures: "Payment and card", tag: "Your plan", parMoisCourt: "/ month",
     resilier: "Cancel my contract",
     avant: "Before you confirm the cancellation:", c1: "no new payment will be taken;", c2: "you keep your plan until {d}, the end of the period already paid;",
+    nomDec: "Découverte", etatDec: "Free", lDec: "Free, with no time limit: your next game in full, this month's summary and My space. Nothing is deleted.",
+    finDec: "then your account moves to Découverte, the free plan, with fewer features: your saved games are not deleted",
     c3: "then your account becomes read-only: your games, payments and exports stay visible;", c4: "you get a confirmation email.",
     confirmer: "Notify cancellation", annuler: "Back",
     chTitre: "Choose your plan", renouvT: "Renew for the {a} season", periodeL: "Payment", moins20: "-20%",
@@ -85,6 +87,8 @@
     voirFactures: "Paiement et carte", tag: "Ta formule", parMoisCourt: "/ mois",
     resilier: "Résilier votre contrat",
     avant: "Avant de confirmer la résiliation :", c1: "aucun nouveau prélèvement ne sera fait ;", c2: "tu gardes ta formule jusqu'au {d}, la fin de la période déjà payée ;",
+    nomDec: "Découverte", etatDec: "Gratuit", lDec: "Gratuit, sans limite de durée : ton prochain match en entier, le récap du mois et Mon espace. Rien n'est effacé.",
+    finDec: "ensuite ton compte passe en Découverte, la formule gratuite, avec moins de fonctions : tes matchs enregistrés ne sont pas effacés",
     c3: "ensuite ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles ;", c4: "tu reçois un mail de confirmation.",
     confirmer: "Notifier la résiliation", annuler: "Annuler",
     chTitre: "Choisis ta formule", renouvT: "Renouvelle pour la saison {a}", periodeL: "Paiement", moins20: "-20 %",
@@ -250,6 +254,7 @@
     var d = function (x) { return date(x); };
     if (!A || !A.paiement_actif || A.pack === "complet") return { nom: T.nomComplet, mode: "", etat: T.etatOffert, ton: "ok", prix: "", ligne: T.lComplet };
     if (A.essai) return { nom: T.nomEssai, mode: "", etat: T.etatEssai, ton: "info", prix: "", ligne: T.lEssai.replace("{d}", d(A.essai_fin)) };
+    if (A.pack === "decouverte" && !clipsSeul()) return { nom: T.nomDec, mode: "", etat: T.etatDec, ton: "ok", prix: "", ligne: T.lDec };
     if (A.pack === "lecture_seule" && !clipsSeul()) return { nom: T.nomLecture, mode: "", etat: T.etatLecture, ton: "off", prix: "", ligne: T.lLecture };
     if (A.formule === "fondateur") return { nom: NOMS.fondateur, mode: "", etat: T.etatActif, ton: "ok", prix: T.prixUneT.replace("{p}", eur(PRIX.fondateur)), ligne: T.lFondateur.replace("{d}", d(A.payee_jusqu_au)) };
     var f = PRIX[A.formule] ? A.formule : "pro", clips = A.option_clips && avecOption(f), mois = A.periode !== "saison", sout = Number(A.soutien) || 0;
@@ -262,11 +267,13 @@
       suite: A.formule_suivante && !A.resilie_le ? T.suite.replace("{f}", NOMS[A.formule_suivante] + (A.clips_suivant ? " + REF CLIPS" : "")) : ""
     };
   }
+  // « decouverte » : la formule gratuite, donnée par le serveur à la place de lecture_seule quand elle est ouverte.
+  function sansFormule() { return A.pack === "lecture_seule" || A.pack === "decouverte"; }
   // « REF CLIPS seul » payé : le serveur donne pack = lecture_seule (l'app n'est pas comprise) et clips = true.
   function clipsSeul() { return A.formule === "clips" && A.clips === true; }
   // Saison suivante payable dès le 1er juillet (même règle que « creer » côté serveur), une seule fois.
   function renouveler() { return A.formule !== "fondateur" && A.periode === "saison" && [6, 7].indexOf(new Date().getMonth()) >= 0 && Date.parse(A.payee_jusqu_au) > Date.now() && Date.parse(A.payee_jusqu_au) < Date.UTC(finSaison(), 7, 31); }
-  function abonneEnCours() { return !renouveler() && A.etat === "actif" && !A.resilie_le && (clipsSeul() || (A.pack !== "lecture_seule" && ["essentiel", "pro", "elite"].indexOf(A.formule) >= 0)); }
+  function abonneEnCours() { return !renouveler() && A.etat === "actif" && !A.resilie_le && (clipsSeul() || (!sansFormule() && ["essentiel", "pro", "elite"].indexOf(A.formule) >= 0)); }
   // Option REF CLIPS : seulement avec Essentiel et Pro (liste officielle du 12/12) ; Élite (« elite » côté serveur) l'inclut.
   function avecOption(f) { return f === "essentiel" || f === "pro"; }
   // Prélèvements au mois (même règle que le serveur) : 1er au plus tard d'aujourd'hui, fin d'essai, fin de période payée ;
@@ -374,11 +381,11 @@
       '<div class="cp-actions ab-actions">' +
         (changer ? '<button type="button" class="btn btn-gold" id="cp-changer" aria-expanded="false" aria-controls="cp-form">' + T.changerT + "</button>" : "") +
         (A.client_stripe ? '<a class="btn btn-ghost" href="#paiement">' + T.voirFactures + "</a>" : "") + "</div>" +
-      (A.formule === "fondateur" && A.pack !== "lecture_seule" ? ""
+      (A.formule === "fondateur" && !sansFormule() ? ""
         : '<div class="ab-form ch" id="cp-form"' + (changer ? " hidden" : "") + ">" + formulaire + "</div>") +
-      (A.au_mois_en_cours ? '<div class="cp-conf" id="cp-conf" hidden><p><b>' + T.avant + "</b></p><ul><li>" + T.c1 + "</li><li>" + esc(T.c2.replace("{d}", date(A.payee_jusqu_au))) + "</li><li>" + T.c3 + "</li><li>" + T.c4 + "</li></ul>" +
+      (A.au_mois_en_cours ? '<div class="cp-conf" id="cp-conf" hidden><p><b>' + T.avant + "</b></p><ul><li>" + T.c1 + "</li><li>" + esc(T.c2.replace("{d}", date(A.payee_jusqu_au))) + "</li><li>" + (A.decouverte_ouverte ? T.finDec + " ;" : T.c3) + "</li><li>" + T.c4 + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-oui">' + T.confirmer + '</button><button type="button" class="btn btn-ghost" id="cp-non">' + T.annuler + "</button></div></div>" : "") +
-      (A.retractation_jusqu_au ? '<div class="cp-conf" id="cp-retr-conf" hidden><p><b>' + esc(T.retrT.replace("{d}", date(A.retractation_jusqu_au))) + "</b></p><ul><li>" + T.r1 + "</li><li>" + T.r2 + "</li><li>" + T.r3 + "</li></ul>" +
+      (A.retractation_jusqu_au ? '<div class="cp-conf" id="cp-retr-conf" hidden><p><b>' + esc(T.retrT.replace("{d}", date(A.retractation_jusqu_au))) + "</b></p><ul><li>" + T.r1 + "</li><li>" + T.r2 + "</li><li>" + (A.decouverte_ouverte ? T.finDec + "." : T.r3) + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-retr-oui">' + T.retrOui + '</button><button type="button" class="btn btn-ghost" id="cp-retr-non">' + T.annuler + "</button></div></div>" : "") +
       (bas ? '<p class="ab-bas">' + bas + "</p>" : "");
     if ($("cp-changer")) $("cp-changer").addEventListener("click", function () {

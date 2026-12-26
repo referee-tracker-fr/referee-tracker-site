@@ -50,6 +50,7 @@ const droitsDe = new Function(/function droitsDe\(A\) \{[\s\S]*?\n  \}/.exec(src
 assert.deepEqual(droitsDe({ pack: "lecture_seule", clips: true, formule: "clips" }), { arbitre: 2, otm: 2, clips: 1 });
 assert.deepEqual(droitsDe({ pack: "pro", clips: false }), { arbitre: 1, otm: 1, clips: 0 });
 assert.deepEqual(droitsDe({ pack: "essentiel", clips: true, option_clips: true }), { arbitre: 1, otm: 1, clips: 1 });
+assert.deepEqual(droitsDe({ pack: "decouverte", clips: false }), { arbitre: 3, otm: 3, clips: 0 });
 // Changer de formule (compte.js, effet) : mêmes règles que l'action « changer » de la fonction paiement.
 const cpt = readFileSync(new URL("../compte.js", import.meta.url), "utf8"), prend = (re) => re.exec(cpt)[0];
 const effet = new Function(prend(/var PRIX = .*/) + prend(/function avecOption.*/) + "\n" + prend(/function prixDe.*/) + "\n" + prend(/function effet\([\s\S]*?\n  \}/) + "; return effet;")();
