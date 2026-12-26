@@ -70,7 +70,7 @@
     resil: "Cancelling…", resilFait: "Done: your contract is cancelled, no more payments. A confirmation email has been sent.",
     E: { PAIEMENT_FERME: "Payment is not open yet.", FONDATEUR_FERME: "The Founder offer isn't available (full or closed).", DEJA_FONDATEUR: "You already have the Founder offer.",
       AUCUN_ABONNEMENT: "No monthly subscription in progress.", RENONCIATION: "Tick the « immediate access » box to continue.", ACCES_IMMEDIAT: "Tick the « immediate access » box to continue.",
-      PAIEMENT_REFUSE: "Your card was declined: nothing changed. Update it under Payment.", MEME_FORMULE: "This is already your plan.",
+      PAIEMENT_REFUSE: "A card payment did not go through: your plan has not changed. Update your card under Payment, then try again. If a monthly payment is overdue, it has to be paid first.", MEME_FORMULE: "This is already your plan.",
       PAS_DE_FORMULE: "No paid plan in progress: choose a plan.", AUCUN_PAIEMENT: "No payment found for this account.", MAJEUR: "Tick the box « I am 18 or have my legal guardian's consent » to continue.", DELAI_DEPASSE: "The 14-day withdrawal period is over. You can still cancel your contract.", FORMULE: "This plan isn't available.",
       AUTH: "Your session has expired: log in again.", MFA_REQUIRED: "Log out, then log in again with your two-factor code.", SOUTIEN_FERME: "Support isn't available right now: untick it to continue.", DEJA_ABONNE: "You already have an active plan: use “Change plan”." }
   } : {
@@ -123,7 +123,7 @@
     resil: "Résiliation…", resilFait: "C'est fait : ton contrat est résilié, plus aucun prélèvement. Un mail de confirmation t'a été envoyé.",
     E: { PAIEMENT_FERME: "Le paiement n'est pas encore ouvert.", FONDATEUR_FERME: "L'offre Fondateur n'est pas disponible (complète ou fermée).", DEJA_FONDATEUR: "Tu as déjà l'offre Fondateur.",
       AUCUN_ABONNEMENT: "Aucun abonnement au mois en cours.", RENONCIATION: "Coche la case « accès immédiat » pour continuer.", ACCES_IMMEDIAT: "Coche la case « accès immédiat » pour continuer.",
-      PAIEMENT_REFUSE: "Ta carte a été refusée : rien n'a changé. Mets-la à jour dans l'onglet Paiement.", MEME_FORMULE: "C'est déjà ta formule.",
+      PAIEMENT_REFUSE: "Un paiement par carte n'est pas passé : ta formule n'a pas changé. Mets ta carte à jour dans l'onglet Paiement, puis réessaie. Si une mensualité est en retard, elle doit d'abord être payée.", MEME_FORMULE: "C'est déjà ta formule.",
       PAS_DE_FORMULE: "Aucune formule payée en cours : choisis une formule.", AUCUN_PAIEMENT: "Aucun paiement trouvé pour ce compte.", MAJEUR: "Coche la case « J'ai 18 ans ou l'accord de mon représentant légal » pour continuer.", DELAI_DEPASSE: "Le délai de 14 jours pour te rétracter est dépassé. Tu peux toujours résilier ton contrat.", FORMULE: "Cette formule n'est pas disponible.",
       AUTH: "Ta session a expiré : reconnecte-toi.", MFA_REQUIRED: "Déconnecte-toi puis reconnecte-toi avec ton code de double authentification.", SOUTIEN_FERME: "Le Soutien n'est pas disponible pour le moment : décoche-le pour continuer.", DEJA_ABONNE: "Tu as déjà une formule en cours : utilise « Changer de formule »." }
   };
