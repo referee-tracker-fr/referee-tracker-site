@@ -1,7 +1,7 @@
 // Vérifie les règles des pages en préparation floutées (worker.js, pub.site.preparation) et le bloc boutique. Lancé par le contrôle : node outils/test-flou.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { flou, estFloue, equivalents, planFiltre, reglages, carteFlou, JAMAIS_FLOU } from "../worker.js";
+import { bandeauHtml, flou, estFloue, equivalents, planFiltre, reglages, carteFlou, JAMAIS_FLOU } from "../worker.js";
 import { blocEquipe, EQUIPE } from "../equipe.js";
 
 // Clé « preparation » absente (base jamais jointe ou pas encore à jour) : Tarifs et Boutique, FR et EN.
@@ -37,6 +37,16 @@ assert.deepEqual((await reglages()).preparation.pages, ["/guides/"]);
 t += 61000; globalThis.fetch = async () => { throw new Error("panne"); };
 assert.deepEqual((await reglages()).preparation.pages, ["/guides/"]);
 Date.now = vraiNow;
+// Bandeau du site : dates comprises, heure de Paris ; disparaît seul après le dernier jour ; date illisible = rien.
+const promo = { actif: true, texte: "Black Friday : <b>-20 %</b>", texte_en: "Black Friday: 20% off", lien: "/boutique/", ton: "promo", debut: "2027-11-26", fin: "2027-11-30" };
+const le = (iso, en = false, x = {}) => bandeauHtml({ ...promo, ...x }, en, new Date(iso));
+assert.equal(le("2027-11-25T22:59:00Z"), ""); assert.ok(le("2027-11-25T23:01:00Z"));
+assert.ok(le("2027-11-30T22:59:00Z").includes("jusqu'au 30 novembre")); assert.equal(le("2027-11-30T23:01:00Z"), "");
+assert.ok(le("2027-11-27T12:00:00Z").includes("&lt;b&gt;") && le("2027-11-27T12:00:00Z", true).includes("20% off") && le("2027-11-27T12:00:00Z", true).includes("until 30 November"));
+assert.ok(le("2027-11-27T12:00:00Z", false, { fin: "2027-12-01" }).includes("1er décembre"));
+assert.equal(le("2027-11-27T12:00:00Z", false, { fin: "30/11/2027" }), ""); assert.equal(le("2027-11-27T12:00:00Z", false, { actif: false }), "");
+assert.ok(!le("2027-11-27T12:00:00Z", false, { lien: "https://ailleurs.example/" }).includes("ailleurs"));
+assert.ok(bandeauHtml({ actif: true, texte: "Sans date", ton: "info" }).includes("Sans date"));   // réglage actuel de l'admin : inchangé
 // Bloc boutique : boutique fermée = liens vers la collection et « Ouvre bientôt » ; ouverte = pages produits ; sans catalogue = lien seul.
 const fiche = (id) => ({ id, nom: [id, id], prix: 2500, couleurs: [{ k: "navy" }], images: { navy: { A: [["/img/boutique/v/" + id + ".jpg", "Face", "Front"]] } } });
 const B = { fiches: EQUIPE.map(fiche), vente: { actif: false } };
@@ -94,4 +104,4 @@ for (const i of [0, 1]) {
   assert.equal(bilan({ effet: "hausse_annulee", formule: "Pro + Soutien", rembourse: 19.69 }), [T.retrHausse, T.retrAvant.replace("{f}", "Pro + " + T.rSoutien), T.retrRendu.replace("{p}", "19.69€")].join(" "));
   assert.equal(bilan({ effet: "hausse_annulee", formule: null, rembourse: 0 }), [T.retrHausse, T.retrMain, T.retrZero].join(" "));
 }
-console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
+console.log("Bandeau du site, pages en préparation, bloc boutique et droits de Mon compte : OK");
