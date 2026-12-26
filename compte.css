@@ -153,7 +153,7 @@
 @media (max-width:760px){
   .cx-pass{grid-template-columns:auto minmax(0,1fr);padding:24px 20px;gap:16px 16px;border-radius:22px}
   .cx-avatar{width:58px;height:58px;font-size:25px}
-  .cx-pass-act{grid-column:1/-1;flex-direction:row}.cx-pass-act .btn{flex:1;padding:12px 14px;white-space:nowrap}
+  .cx-pass-act{grid-column:1/-1;flex-flow:row wrap}.cx-pass-act .btn{flex:1;padding:12px 14px;white-space:nowrap}
   .cx-pass::after{width:120%;right:-50%;opacity:.09}
   .cx-onglets{top:60px;gap:24px;margin:18px -16px 0;padding:0 16px}
   .cx-r{padding-top:24px}
