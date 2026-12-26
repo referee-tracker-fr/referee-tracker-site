@@ -494,7 +494,7 @@
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
     E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
-      MFA_ANNULE: "Two-factor code needed to continue.", PROMO: "This code is not valid (unknown, expired or used up).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+      MFA_ANNULE: "Two-factor code needed to continue.", PROMO: "This code is not valid (unknown, expired or used up).", ADRESSE: "Check your delivery address (name, street, 5-digit postcode, town).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to boutique@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
@@ -503,7 +503,7 @@
     annTard: "Production has started: cancellation is no longer possible, but you can still withdraw after delivery.", annInconnue: "This email address does not match the order.",
     rembourse: "This order has been refunded.", rembPartiel: "Partial refund: {m} returned to your card.", conteste: "A payment dispute is open on this order.", garderLien: "You also find it in My account. Direct link (sign-in required):", garderLienSans: "Keep this link: it lets you follow your order without an account.",
     livAuPlusTard: "Delivered by {d} at the latest.", reference: "Order reference:",
-    relaisTitre: "Your pickup point", relaisCp: "Postcode", relaisVoir: "Show pickup points", relaisChoisis: "Choose your pickup point to be able to pay.",
+    adrTitre: "Delivery address", adrNom: "First and last name", adrRue: "Street address", adrCplt: "Building, floor… (optional)", adrCp: "Postcode", adrVille: "Town", adrManque: "Fill in your delivery address to pay.", relLibre: "Give the postcode where you want to collect your parcel and, if you know it, the pickup point. We confirm the point by email before shipping.", relLibreNom: "Preferred pickup point (optional)", relManque: "Give the postcode of your pickup point to pay.", relaisTitre: "Your pickup point", relaisCp: "Postcode", relaisVoir: "Show pickup points", relaisChoisis: "Choose your pickup point to be able to pay.",
     relaisAucun: "No pickup point found around this postcode.", relaisChanger: "Change pickup point", relaisRecherche: "Looking for pickup points…",
     retTitre: "Withdraw from your order", retIntro: "You have 14 days after receiving your order to withdraw, without giving a reason. You will receive an acknowledgement by email right away.",
     retBouton: "Withdraw from the contract here", retRef: "Order reference (in your confirmation email)", retEmail: "Email address used for the order", retArticles: "Items concerned",
@@ -555,7 +555,7 @@
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
     E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
-      MFA_ANNULE: "Le code de double authentification est demandé pour continuer.", PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+      MFA_ANNULE: "Le code de double authentification est demandé pour continuer.", PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", ADRESSE: "Vérifie ton adresse de livraison (nom, rue, code postal à 5 chiffres, ville).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à boutique@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
@@ -564,7 +564,7 @@
     annTard: "La fabrication a commencé : l'annulation n'est plus possible, mais tu pourras te rétracter après la réception.", annInconnue: "Cette adresse e-mail ne correspond pas à la commande.",
     rembourse: "Cette commande a été remboursée.", rembPartiel: "Remboursement partiel : {m} rendus sur ta carte.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Tu la retrouves aussi dans Mon compte. Lien direct (connexion demandée) :", garderLienSans: "Garde ce lien : il te permet de suivre ta commande sans compte.",
     livAuPlusTard: "Livraison au plus tard le {d}.", reference: "Référence de commande :",
-    relaisTitre: "Ton point relais", relaisCp: "Code postal", relaisVoir: "Voir les points relais", relaisChoisis: "Choisis ton point relais pour pouvoir payer.",
+    adrTitre: "Adresse de livraison", adrNom: "Prénom et nom", adrRue: "Adresse", adrCplt: "Bâtiment, étage… (facultatif)", adrCp: "Code postal", adrVille: "Ville", adrManque: "Remplis ton adresse de livraison pour pouvoir payer.", relLibre: "Indique le code postal où tu veux retirer ton colis et, si tu le connais, le point relais. On te confirme le point par e-mail avant l'envoi.", relLibreNom: "Point relais souhaité (facultatif)", relManque: "Indique le code postal de ton point relais pour pouvoir payer.", relaisTitre: "Ton point relais", relaisCp: "Code postal", relaisVoir: "Voir les points relais", relaisChoisis: "Choisis ton point relais pour pouvoir payer.",
     relaisAucun: "Aucun point relais trouvé autour de ce code postal.", relaisChanger: "Changer de point relais", relaisRecherche: "Recherche des points relais…",
     retTitre: "Se rétracter d'une commande", retIntro: "Tu as 14 jours après la réception pour te rétracter, sans donner de motif. Tu reçois aussitôt un accusé de réception par e-mail.",
     retBouton: "Me rétracter du contrat", retRef: "Référence de commande (dans ton e-mail de confirmation)", retEmail: "Adresse e-mail de la commande", retArticles: "Articles concernés",
@@ -1267,7 +1267,7 @@
     var coche = dlg.querySelector('input[name="bq-liv"]:checked');
     if (coche && coche.closest("label").hidden) coche.checked = false;
     var liv = (dlg.querySelector('input[name="bq-liv"]:checked') || {}).value;
-    dessinerRelais(liv);
+    dessinerRelais(liv); dessinerAdresse(liv);
     var port = liv && GRILLE[liv] ? GRILLE[liv][haut] : 0, rem = PROMO ? Math.min(PROMO.remise, st) : 0;
     $("bq-st").textContent = eur(st);
     $("bq-rm-l").hidden = !rem; $("bq-rm").textContent = "−" + eur(rem); $("bq-rm-c").textContent = PROMO ? PROMO.code : "";
@@ -1282,7 +1282,7 @@
     suite.disabled = !!seul;
     suite.textContent = seul ? T.complementPanier : T.commander + " · " + eur(st - rem);
     // 12/12 (Clément) : le compte est facultatif ; sans compte, Stripe demande l'e-mail.
-    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && !seul && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS);
+    var pret = V.actif && P.length && P.every(function (l) { return enVente(PAR_ID[l.id]); }) && !seul && liv && $("bq-cgv").checked && !(liv === "relais" && relaisExige() && !RELAIS) && adresseOk(liv);
     pay.disabled = !pret;
     pay.textContent = !V.actif ? T.bientotPay : T.payer + (liv ? " " + eur(st - rem + port) : "");
   }
@@ -1329,7 +1329,7 @@
     z.append(el("p", "bq-sug-titre", T.sugTitre), ul);
   }
   /* Point relais choisi dans le panier (liste du transporteur, quand la boutique l'a branché : V.relais_choix).
-     Sans service, ou s'il ne répond pas : le client indique son point sur la page de paiement, comme avant. */
+     Sans service, ou s'il ne répond pas : champ libre (code postal + point souhaité) juste en dessous, voir dessinerAdresse. */
   var RELAIS = null, relaisPanne = false, relaisListe = null;
   function relaisExige() { return V.relais_choix === true && !relaisPanne; }
   function dessinerRelais(liv) {
@@ -1369,6 +1369,43 @@
     go.addEventListener("click", chercher);
     cp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); chercher(); } });
   }
+  /* Adresse à domicile et point relais sans liste (26/12, Clément : « on demande pas l'adresse ») : demandés ici, jamais sur la page
+     de paiement. Dès que la liste des points relais est branchée (V.relais_choix, compte Boxtal), elle remplace le champ libre. */
+  var ADR = { nom: "", rue: "", complement: "", cp: "", ville: "" }, RLIB = { cp: "", nom: "" };
+  function adresseOk(liv) {
+    if (liv === "domicile") return ADR.nom.trim().length >= 2 && ADR.rue.trim().length >= 3 && /^\d{5}$/.test(ADR.cp.trim()) && ADR.ville.trim().length >= 2;
+    if (liv === "relais" && !relaisExige()) return /^\d{5}$/.test(RLIB.cp.trim());
+    return true;
+  }
+  function champAdr(obj, k, lib, opts) {
+    var l = el("label", "bq-adr-c"), i = el("input"); i.value = obj[k]; i.autocomplete = opts.ac || "off"; if (opts.max) i.maxLength = opts.max;
+    if (opts.num) { i.inputMode = "numeric"; i.pattern = "[0-9]{5}"; }
+    i.addEventListener("input", function () { obj[k] = i.value; majPanier(); });
+    l.append(el("span", null, lib), i); return l;
+  }
+  function dessinerAdresse(liv) {
+    var mode = liv === "domicile" ? "domicile" : liv === "relais" && !relaisExige() ? "relais" : "";
+    var z = $("bq-adr");
+    if (!z) { z = el("div", "bq-relais bq-adr"); z.id = "bq-adr"; ($("bq-relais") || $("bq-liv-opts")).after(z); }
+    z.hidden = !mode;
+    var m = z.querySelector(".bq-adr-m");
+    if (z.dataset.mode !== mode) {
+      z.dataset.mode = mode; z.textContent = "";
+      if (mode === "domicile") {
+        var g = el("div", "bq-adr-g");
+        g.append(champAdr(ADR, "nom", T.adrNom, { ac: "shipping name", max: 80 }), champAdr(ADR, "rue", T.adrRue, { ac: "shipping address-line1", max: 120 }),
+          champAdr(ADR, "complement", T.adrCplt, { ac: "shipping address-line2", max: 120 }), champAdr(ADR, "cp", T.adrCp, { ac: "shipping postal-code", max: 5, num: true }),
+          champAdr(ADR, "ville", T.adrVille, { ac: "shipping address-level2", max: 60 }));
+        z.append(el("p", "bq-relais-t", T.adrTitre), g);
+      } else if (mode === "relais") {
+        var g2 = el("div", "bq-adr-g");
+        g2.append(champAdr(RLIB, "cp", T.adrCp, { ac: "postal-code", max: 5, num: true }), champAdr(RLIB, "nom", T.relLibreNom, { max: 100 }));
+        z.append(el("p", "bq-relais-t", T.relaisTitre), el("p", "bq-aide", T.relLibre), g2);
+      }
+      m = el("p", "bq-aide bq-adr-m"); z.append(m);
+    }
+    if (m) m.textContent = !mode || adresseOk(liv) ? "" : mode === "domicile" ? T.adrManque : T.relManque;
+  }
   dlg.addEventListener("change", function (e) { if (e.target.id !== "bq-code" && e.target.name !== "bq-relais-c") majPanier(); });
   // Code promo : le serveur le vérifie sur le panier réel (prix du serveur) ; il sera revérifié au paiement.
   function verifierPromo(code, silencieux) {
@@ -1386,7 +1423,8 @@
   $("bq-code-x").addEventListener("click", function () { PROMO = null; $("bq-code").value = ""; $("bq-code-msg").textContent = ""; majPanier(); $("bq-code").focus(); });
   $("bq-payer").addEventListener("click", function () {
     var b = $("bq-payer"), m = $("bq-msg"); b.disabled = true; m.textContent = T.ouverture;
-    var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville } : {};
+    var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville }
+      : livC === "relais" ? { relais_cp: RLIB.cp.trim(), relais_libre: RLIB.nom.trim() } : { adresse: { nom: ADR.nom.trim(), rue: ADR.rue.trim(), complement: ADR.complement.trim(), cp: ADR.cp.trim(), ville: ADR.ville.trim() } };
     jeton().then(function (jt) {   // pas de jeton = commande sans compte
       return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
         retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr), jt);
