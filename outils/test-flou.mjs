@@ -66,4 +66,14 @@ for (const saison of [false, true]) {
 assert.ok(!effet(c("elite"), c("essentiel"), false).perdClips);   // garder l'option n'y changerait rien : message général
 assert.equal(effet(c("pro", false, 3), c("pro"), false).prix, 4.99);   // Soutien baissé au mois : tout de suite
 assert.ok(effet(c("pro", false, 3), c("pro"), true).deja);             // à la saison : déjà payé
+// Rétractation : une hausse annulée ne doit jamais annoncer la fin de l'accès ; formule d'avant inconnue = rien inventé.
+for (const i of [0, 1]) {
+  const T = Object.fromEntries([...cpt.matchAll(/\b(retr[A-Z]\w*): "((?:[^"\\]|\\.)*)"/g)].filter((_, n, l) => i ? n >= l.length / 2 : n < l.length / 2).map((m) => [m[1], m[2]]));
+  T.rSoutien = i ? "Soutien" : "Support";
+  const bilan = new Function("T", "eur", prend(/function bilanRetr\([\s\S]*?\n  \}/) + "; return bilanRetr;")(T, (x) => x + "€");
+  assert.equal(bilan({ rembourse: 39.43 }), T.retrFait.replace("{p}", "39.43€"));
+  assert.equal(bilan({ rembourse: 0 }), T.retrRien);
+  assert.equal(bilan({ effet: "hausse_annulee", formule: "Pro + Soutien", rembourse: 19.69 }), [T.retrHausse, T.retrAvant.replace("{f}", "Pro + " + T.rSoutien), T.retrRendu.replace("{p}", "19.69€")].join(" "));
+  assert.equal(bilan({ effet: "hausse_annulee", formule: null, rembourse: 0 }), [T.retrHausse, T.retrMain, T.retrZero].join(" "));
+}
 console.log("Pages en préparation, bloc boutique et droits de Mon compte : OK");
