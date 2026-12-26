@@ -34,6 +34,7 @@ section{padding:96px 0;position:relative}
 .btn-gold:hover{box-shadow:0 14px 40px rgba(245,180,0,.5)}
 .btn-ghost{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
+.nav .btn:hover{transform:none}   /* deux boutons côte à côte dans le menu : ils restent alignés */
 .btn-sm{padding:11px 18px;font-size:14px}
 .btn svg{width:18px;height:18px}
 
@@ -710,10 +711,10 @@ footer a:hover{color:#fff}
 .gi-txt span{display:block;font-size:.87rem;line-height:1.4;color:var(--muted)}
 .gi-neuf{flex:none;font:800 11px/1 var(--font);padding:6px 9px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111}
 /* pourquoi ces guides : le texte de fond, en bas de page */
-.gi-apropos{display:grid;grid-template-columns:270px 1fr;gap:40px;margin:76px 0 0;padding-top:44px;border-top:1px solid var(--line)}
-.gi .gi-apropos h2{margin:0;font-size:1.45rem}
-.gi-apropos-t{columns:2;column-gap:40px}
-.gi-apropos-t p{margin:0 0 1em;color:#C9D3E6;font-size:.98rem;break-inside:avoid}
+.gi-apropos{margin:76px 0 0;padding-top:44px;border-top:1px solid var(--line)}
+.gi .gi-apropos h2{margin:0 0 20px;font-size:1.45rem}
+.gi-apropos-t{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.gi-apropos-t p{margin:0;color:#C9D3E6;font-size:.98rem}
 .gi-apropos-t strong{color:#fff}
 /* l'application, en fin de page */
 .gi-app{display:grid;grid-template-columns:1fr 230px;gap:30px;align-items:center;margin:64px 0 0;padding:36px 40px 0;border-radius:28px;overflow:hidden;background:radial-gradient(520px circle at 88% 100%,rgba(245,180,0,.2),transparent 60%),linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
@@ -730,7 +731,7 @@ footer a:hover{color:#fff}
   .gi-fiches{justify-self:center;text-align:left}
   .gi-cas{grid-template-columns:1fr 1fr}
   .gi-themes{grid-template-columns:1fr}
-  .gi-apropos{grid-template-columns:1fr;gap:16px}
+  .gi-apropos-t{grid-template-columns:1fr;gap:16px}
 }
 @media (max-width:640px){
   .gi-depart{margin-bottom:60px}
@@ -747,7 +748,6 @@ footer a:hover{color:#fff}
   .gi-liste{padding:6px}
   .gi-liste a{padding:11px 10px;gap:12px}
   .gi-apropos{margin-top:60px;padding-top:36px}
-  .gi-apropos-t{columns:1}
   .gi-app{grid-template-columns:1fr;padding:26px 22px 0;margin-top:48px}
   .gi-app>div:first-child{padding-bottom:6px}
   .gi-app-b .btn{flex:1 1 100%;justify-content:center}
@@ -1036,8 +1036,9 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 #etat-service[data-etat=perturbe],#etat-service[data-etat=maintenance]{border-color:#F5B400}
 
 /* Accueil (14/12) : captures des outils et guides les plus lus */
-.ac-vrai{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:22px;align-items:end}
-.ac-vrai figure{margin:0}
+.ac-vrai{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:0 22px}
+/* images posées sur la même ligne, légendes alignées en dessous */
+.ac-vrai figure{margin:0;display:grid;grid-template-rows:subgrid;grid-row:span 2}.ac-vrai img{align-self:end}
 .ac-vrai img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16}
 .ac-vrai .tel img{border-radius:26px;max-width:260px;margin:0 auto}
 .ac-vrai figcaption{margin-top:12px;color:var(--muted);font-size:.92rem;line-height:1.5}
@@ -1047,5 +1048,5 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-guides a:hover{border-color:rgba(245,180,0,.55);transform:translateY(-2px)}
 .ac-guides span{display:block;font:700 .72rem/1 var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
 .ac-guides b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
-@media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1}.ac-guides{grid-template-columns:1fr}}
+@media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1;margin-top:22px}.ac-guides{grid-template-columns:1fr}}
 .ac-guides-tous{text-align:center;margin:0}
