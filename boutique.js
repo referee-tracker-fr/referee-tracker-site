@@ -676,12 +676,23 @@
   var V = { actif: false, drop: 0 };
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
+    .then(ouverturePour)
     .then(function (d) {
-      if (d && d.actif === true) V = { actif: true, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, vendeur: typeof d.vendeur === "string" ? d.vendeur.slice(0, 200) : null,
+      if (d && d.actif === true) V = { testeur: d.testeur === true, actif: true, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, vendeur: typeof d.vendeur === "string" ? d.vendeur.slice(0, 200) : null,
         dons: d.dons && typeof d.dons === "object" ? { rose: String(d.dons.rose || "").slice(0, 120), bleu: String(d.dons.bleu || "").slice(0, 120) } : null };
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
+      if (dessine && V.testeur) afficherVente();   // réponse arrivée après l'affichage
     }).catch(function () {});
+  // Boutique fermée et quelqu'un de connecté : le serveur dit si ce compte est testeur. Session absente ou expirée, erreur, ancienne
+  // fonction : rien ne change. « true » : jamais de demande de code à l'ouverture de la page.
+  function ouverturePour(d) {
+    var s = d && d.actif === true ? null : sessionLue();
+    if (!s || !(s.expires_at - 60 > Date.now() / 1000)) return d;
+    return appel({ action: "ouverture" }, s.access_token, true).then(function (j) {
+      return j.ok === true && j.vente && j.vente.actif === true ? Object.assign({}, j.vente, { testeur: true }) : d;
+    });
+  }
   function enComplement(a) { return !!a && a.cat === "equip" && !/^pack-/.test(a.id); }   // D20 : sifflet ou cordon à l'unité
   function enVente(a) { return V.actif && a.drop > 0; }   // 05/12 : plus de vagues (drops) : tout ce qui est en vente s'achète tout de suite
 
@@ -1364,7 +1375,7 @@
     var m = $("bq-code-msg"); code = String(code || "").trim().toUpperCase();
     if (!code) { PROMO = null; m.textContent = ""; majPanier(); return; }
     if (!silencieux) m.textContent = T.verif;
-    appel({ action: "promo", code_promo: code, lignes: lignesServeur() }).then(function (j) {
+    (V.testeur ? jeton() : Promise.resolve(null)).then(function (jt) { return appel({ action: "promo", code_promo: code, lignes: lignesServeur() }, jt); }).then(function (j) {
       if (j.ok) { PROMO = { code: j.code, remise: j.remise }; m.textContent = T.promoOk.replace("{c}", j.code).replace("{p}", eur(j.remise)); m.className = "bq-code-msg ok"; }
       else { PROMO = null; m.textContent = j.error === "RESEAU" ? T.reseau : j.error === "PROMO_MIN" ? T.E.PROMO_MIN.replace("{m}", eur(j.min)) : T.E[j.error] || T.E.PROMO; m.className = "bq-code-msg"; }
       majPanier();
@@ -1617,10 +1628,13 @@
     .then(function (l) { if (Array.isArray(l) && l.length) { appliquer(l); P = P.filter(ligneValide); garder(); if (dessine) dessinerGrille(); } })   // arrivé en retard : on redessine
     .catch(function () {});
   var dessine = false;
-  Promise.race([Promise.all([vente, catalogue]), new Promise(function (ok) { setTimeout(ok, 3500); })]).then(function () {
-    dessine = true; dessinerGrille(); majPanier();
+  function afficherVente() {
+    dessinerGrille();
     $("bq-etat").textContent = V.actif ? "" : T.ferme; $("bq-etat").hidden = V.actif;
     majPanier();
+  }
+  Promise.race([Promise.all([vente, catalogue]), new Promise(function (ok) { setTimeout(ok, 3500); })]).then(function () {
+    dessine = true; afficherVente();
     var s = retour === "merci" ? sessionRetour : sessionSuivi;
     if (s && /^cs_[A-Za-z0-9_]{2,200}$/.test(s)) ouvrirSuivi(s, 0);
     else if (q0.get("retractation") !== null) ouvrirRetractation();
