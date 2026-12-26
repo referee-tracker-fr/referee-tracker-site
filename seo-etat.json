@@ -1,10 +1,10 @@
 {
  "format": 1,
- "controle": "2026-12-26T03:30:48Z",
+ "controle": "2026-12-26T03:30:58Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 80,
-  "problemes": 4
+  "problemes": 0
  },
  "pages": [
   {
@@ -75,10 +75,7 @@
    "canonique": "https://www.referee-tracker.fr/cgu.html",
    "dans_plan": false,
    "indexable": false,
-   "problemes": [
-    "menu du haut différent du menu commun (charte : menu() dans outils/verifier-seo.mjs)",
-    "pied de page différent du pied commun (charte : pied() dans outils/verifier-seo.mjs)"
-   ]
+   "problemes": []
   },
   {
    "url": "/cgv.html",
@@ -868,10 +865,7 @@
    "canonique": "https://www.referee-tracker.fr/mentions-legales.html",
    "dans_plan": false,
    "indexable": false,
-   "problemes": [
-    "menu du haut différent du menu commun (charte : menu() dans outils/verifier-seo.mjs)",
-    "pied de page différent du pied commun (charte : pied() dans outils/verifier-seo.mjs)"
-   ]
+   "problemes": []
   },
   {
    "url": "/mon-compte.html",
