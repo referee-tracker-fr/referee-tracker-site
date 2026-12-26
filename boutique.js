@@ -479,12 +479,12 @@
 
   var T = EN ? {
     bientot: "Coming soon", drop2: "Coming soon", ferme: "The shop opens soon: browse the collection now.",
-    taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added", choisirTaille: "Choose your size", unique: "One size", indispo: "Not available yet", surDemande: "Colour on request",
+    taille: "Size", qte: "Quantity", ajouter: "Add to cart", ajoute: "Added", choisirTaille: "Choose your size", unique: "One size", indispo: "Not available yet", epuise: "Out of stock", surDemande: "Colour on request",
     coloris: "Colour", design: "Design", coupe: "Fit", guide: "Size guide", fermerGuide: "Hide the size guide",
     guideAide: "Garment measurements laid flat, from the maker, in cm. Lay a garment that fits you well on a table and compare. Between two sizes, take the larger one.",
     guideAbsent: "The maker does not publish a size chart for this model: take your usual size.", photoHomme: "Photos show the men's model; the women's model has a more fitted cut.",
     matiere: "Material and fit", entretien: "Care", livraisonRetours: "Delivery and returns", carac: "Specifications",
-    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ", delivered within 7 days of shipping at the latest. Pickup point €4.49 or home delivery €7.49, free pickup point from €59. 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
+    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ", delivered within 7 days of shipping at the latest. Pickup point " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " or home delivery " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ", free pickup point from " + eur(GRILLE.seuil) + ". 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total", remise: "Promo code",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping."], domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
     offert: "free", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
@@ -494,7 +494,7 @@
     erreur: "Payment could not start. Try again in a moment.", reseau: "Can't connect right now, try again in a moment.",
     E: { BOUTIQUE_FERMEE: "The shop is not open yet.", ARTICLE: "An item in your cart is no longer available: remove it and try again.", TAILLE: "Pick a size for each item.", COULEUR: "A colour in your cart is no longer available: remove the item and try again.",
       DESIGN: "A design in your cart is no longer available: remove the item and try again.", COUPE: "A fit in your cart is no longer available: remove the item and try again.",
-      MFA_ANNULE: "Two-factor code needed to continue.", PROMO: "This code is not valid (unknown, expired or used up).", ADRESSE: "Check your delivery address (name, street, 5-digit postcode, town).", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
+      MFA_ANNULE: "Two-factor code needed to continue.", PROMO: "This code is not valid (unknown, expired or used up).", ADRESSE: "Check your delivery address (name, street, 5-digit postcode, town).", STOCK: "{n} is out of stock right now. Remove it from your cart or lower the quantity.", STOCK_RESTE: "Only {d} × {n} left in stock: lower the quantity.", COMPLEMENT: "Whistles and lanyards sold on their own come with another item: add a garment, an accessory or a whistle pack.", PROMO_MIN: "This code applies from {m} of items.", PROMO_TOTAL: "This code cannot be used on this cart (the total would fall below €0.50).", AUTH: "Sign in to order.", EMAIL_A_CONFIRMER: "Confirm your email address first (link in the email received when you created your account).", CGV: "Tick the box to accept the terms of sale.", LIVRAISON: "Choose a delivery method." },
     suivi: "Your order", suiviDu: "Order of ", suiviAttente: "Payment received: your order is being recorded…", suiviIntrouvable: "We can't find this order. Write to boutique@referee-tracker.fr with your payment email.",
     etapes: ["Order received", "Ordered from the supplier", "Printing and packing", "Shipped", "Delivered"], suivreColis: "Track my parcel", expAuPlusTard: "Shipped by {d} at the latest.",
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
@@ -540,12 +540,12 @@
     sugTitre: "Complete your kit", sugSifflet: "The whistle to go with it", sugCordon: "Your whistle comes without a lanyard", sugRelais: "Free pickup point with it", sugPour: { ext: "For the journey", sport: "For training", acc: "For match day" }, sugPourTc: { ext: "For the journey", sport: "For match day", acc: "For the scorer's table" }, sugChoisir: "Choose", sugAjouter: "Add"
   } : {
     bientot: "Bientôt", drop2: "Bientôt", ferme: "La boutique ouvre bientôt : découvre la collection dès maintenant.",
-    taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté", choisirTaille: "Choisis ta taille", unique: "Taille unique", indispo: "Pas encore disponible", surDemande: "Coloris sur demande",
+    taille: "Taille", qte: "Quantité", ajouter: "Ajouter au panier", ajoute: "Ajouté", choisirTaille: "Choisis ta taille", unique: "Taille unique", indispo: "Pas encore disponible", epuise: "Épuisé pour le moment", surDemande: "Coloris sur demande",
     coloris: "Coloris", design: "Design", coupe: "Coupe", guide: "Guide des tailles", fermerGuide: "Masquer le guide des tailles",
     guideAide: "Mesures du vêtement posé à plat, données par le fabricant, en cm. Pose sur une table un vêtement qui te va bien et compare. Entre deux tailles, prends la plus grande.",
     guideAbsent: "Le fabricant ne publie pas de tableau pour ce modèle : prends ta taille habituelle.", photoHomme: "Photos du modèle homme ; le modèle femme a une coupe plus ajustée.",
     matiere: "Matière et coupe", entretien: "Entretien", livraisonRetours: "Livraison et retours", carac: "Caractéristiques",
-    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ", livré au plus tard 7 jours après l'expédition. Point relais 4,49 € ou domicile 7,49 €, point relais offert dès 59 €. 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
+    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ", livré au plus tard 7 jours après l'expédition. Point relais " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " ou domicile " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ", point relais offert dès " + eur(GRILLE.seuil) + ". 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total", remise: "Code promo",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition."], domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
@@ -555,7 +555,7 @@
     erreur: "Le paiement n'a pas pu démarrer. Réessaie dans un instant.", reseau: "Connexion impossible pour le moment, réessaie dans un instant.",
     E: { BOUTIQUE_FERMEE: "La boutique n'est pas encore ouverte.", ARTICLE: "Un article de ton panier n'est plus disponible : retire-le et réessaie.", TAILLE: "Choisis une taille pour chaque article.", COULEUR: "Un coloris de ton panier n'est plus disponible : retire l'article et réessaie.",
       DESIGN: "Un design de ton panier n'est plus disponible : retire l'article et réessaie.", COUPE: "Une coupe de ton panier n'est plus disponible : retire l'article et réessaie.",
-      MFA_ANNULE: "Le code de double authentification est demandé pour continuer.", PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", ADRESSE: "Vérifie ton adresse de livraison (nom, rue, code postal à 5 chiffres, ville).", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
+      MFA_ANNULE: "Le code de double authentification est demandé pour continuer.", PROMO: "Ce code n'est pas valable (inconnu, expiré ou épuisé).", ADRESSE: "Vérifie ton adresse de livraison (nom, rue, code postal à 5 chiffres, ville).", STOCK: "{n} est épuisé pour le moment. Retire-le du panier ou baisse la quantité.", STOCK_RESTE: "Il ne reste que {d} × {n} en stock : baisse la quantité.", COMPLEMENT: "Les sifflets et cordons à l'unité s'ajoutent à un autre article : ajoute un vêtement, un accessoire ou un pack sifflet.", PROMO_MIN: "Ce code est valable à partir de {m} d'articles.", PROMO_TOTAL: "Ce code ne peut pas servir sur ce panier (le total passerait sous 0,50 €).", AUTH: "Connecte-toi pour commander.", EMAIL_A_CONFIRMER: "Confirme d'abord ton adresse e-mail (lien dans le mail reçu à la création de ton compte).", CGV: "Coche la case pour accepter les conditions générales de vente.", LIVRAISON: "Choisis un mode de livraison." },
     suivi: "Ta commande", suiviDu: "Commande du ", suiviAttente: "Paiement reçu : ta commande s'enregistre…", suiviIntrouvable: "Commande introuvable. Écris à boutique@referee-tracker.fr avec l'adresse e-mail de ton paiement.",
     etapes: ["Commande reçue", "Commandée au fournisseur", "Marquage et préparation", "Expédiée", "Livrée"], suivreColis: "Suivre mon colis", expAuPlusTard: "Expédition au plus tard le {d}.",
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
@@ -621,6 +621,12 @@
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function $(id) { return document.getElementById(id); }
+  // 26/12 (lot 2) : compteurs anonymes de la boutique (vue, ajout, retrait, panier, paiement). Aucun cookie, aucun identifiant, rien
+  // d'enregistré dans le navigateur : un nombre par jour et par article côté serveur. Seulement quand la vente est ouverte.
+  function mesurer(e, id, ids) {
+    if (!V.actif) return;
+    try { fetch(SB + "/functions/v1/boutique", { method: "POST", keepalive: true, credentials: "omit", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify({ action: "mesure", e: e, id: id || "", ids: ids }) }).catch(function () {}); } catch (x) { /* jamais bloquant */ }
+  }
   function appel(corps, jt, deja) {   // jt : jeton du compte connecté (commande, suivi), facultatif
     var h = { apikey: CLE, "Content-Type": "application/json" }; if (jt) h.Authorization = "Bearer " + jt;
     return fetch(SB + "/functions/v1/boutique", { method: "POST", headers: h, body: JSON.stringify(corps) })
@@ -672,14 +678,15 @@
 
   // Vente : la base décide (fermée, ou en cas d'erreur : catalogue seul).
   // Frais de livraison en centimes : [panier sous le seuil, panier au-dessus]. Affichage seulement : le serveur applique la même grille.
-  var GRILLE = { seuil: 5900, relais: [449, 0], domicile: [749, 399] };   // grille « prix doux » du 03/12 (domicile 7,49 € puis 3,99 €)
+  var GRILLE = { seuil: 5900, relais: [449, 0], domicile: [799, 599] };   // grille en base depuis le 26/12 (domicile 7,99 € puis 5,99 €) ; le texte de livraison la lit
   var V = { actif: false, drop: 0 };
   var vente = fetch(SB + "/rest/v1/rpc/rt_boutique_public", { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(ouverturePour)
     .then(function (d) {
       if (d && d.actif === true) V = { testeur: d.testeur === true, actif: true, expedition: typeof d.expedition === "string" ? d.expedition : null, relais_choix: d.relais_choix === true, vendeur: typeof d.vendeur === "string" ? d.vendeur.slice(0, 200) : null,
-        dons: d.dons && typeof d.dons === "object" ? { rose: String(d.dons.rose || "").slice(0, 120), bleu: String(d.dons.bleu || "").slice(0, 120) } : null };
+        dons: d.dons && typeof d.dons === "object" ? { rose: String(d.dons.rose || "").slice(0, 120), bleu: String(d.dons.bleu || "").slice(0, 120) } : null,
+        stock: d.stock && typeof d.stock === "object" ? d.stock : null };   // 26/12 (lot 2) : disponible des sifflets, cordons et packs (« article|couleur »), absent = pas connu
       if (d && d.actif === true) GRILLE = d.livraison && Number.isInteger(d.livraison.seuil) ? d.livraison
         : { seuil: GRILLE.seuil };   // vente ouverte sans grille de livraison : aucun mode proposé, le paiement reste bloqué
       if (dessine && V.testeur) afficherVente();   // réponse arrivée après l'affichage
@@ -709,8 +716,13 @@
   try { P = JSON.parse(localStorage.getItem(STOCK) || "[]").filter(ligneValide); } catch (e) { P = []; }
   var PROMO = null, promoMinuterie = null;
   function garder() { try { localStorage.setItem(STOCK, JSON.stringify(P)); } catch (e) {} majPanier(); if (PROMO) { clearTimeout(promoMinuterie); promoMinuterie = setTimeout(function () { verifierPromo(PROMO.code, true); }, 400); } }
+  // Disponible connu d'un article tenu en stock, sinon null (vêtements à la commande, ancienne base) : le serveur tranche de toute façon.
+  function dispo(id, couleur) { var k = id + "|" + couleur; return V.stock && Object.prototype.hasOwnProperty.call(V.stock, k) ? Math.max(0, Number(V.stock[k]) || 0) : null; }
   function ajouter(id, taille, couleur, qte, design, coupe) {
+    var d = dispo(id, couleur); if (d === 0) return;
+    mesurer("ajout", id);
     var l = P.filter(function (x) { return x.id === id && x.taille === taille && x.couleur === couleur && (x.design || null) === (design || null) && (x.coupe || "") === (coupe || ""); })[0];
+    if (d != null) qte = Math.min(qte, d - (l ? l.qte : 0)); if (qte < 1) return;
     if (l) l.qte = Math.min(5, l.qte + qte); else P.push({ id: id, taille: taille, couleur: couleur, qte: qte, design: design || null, coupe: coupe || "" });
     garder();
   }
@@ -790,6 +802,7 @@
     var b = el("div", "bq-pli-c"); contenu.forEach(function (x) { b.append(typeof x === "string" ? el("p", null, x) : x); }); d.append(b); return d;
   }
   function ouvrirFiche(id, couleur, taille) {
+    mesurer("vue", id);
     var a = PAR_ID[id], z = $("bq-fiche-z"); z.textContent = "";
     var E = { c: a.couleurs.indexOf(couleur) >= 0 ? couleur : a.couleurs[0], d: premierDesign(a), k: aCoupes(a) ? "H" : "", t: "", q: 1 };
     // Taille présélectionnée par l'adresse (?size=M, liens Google Shopping) ; une taille du seul modèle femme bascule sur la coupe femme.
@@ -971,6 +984,7 @@
       var sd = !!a.surDemande && a.surDemande.indexOf(E.c) >= 0;
       if (bloque) { b.disabled = true; b.textContent = T.indispo; }
       else if (sd) { b.disabled = true; b.textContent = T.surDemande; }
+      else if (dispo(a.id, E.c) === 0) { b.disabled = true; b.textContent = T.epuise; }
       else if (a.tailles && !E.t) { b.disabled = true; b.textContent = T.choisirTaille; }
       else { b.disabled = false; b.textContent = T.ajouter + " · " + eur(prixDe(a, E.c) * E.q); }
       moins.disabled = E.q <= 1; plus.disabled = E.q >= 5;
@@ -1211,7 +1225,7 @@
 
   /* ---------- Panier et commande (05/12 : deux étapes — 1. le panier ; 2. compte, livraison et paiement) ---------- */
   var dlg = $("bq-panier"), bouton = $("bq-ouvrir"), ETAPE = 1;
-  function ouvrirPanier() { ETAPE = 1; majPanier(); dlg.showModal(); }
+  function ouvrirPanier() { ETAPE = 1; majPanier(); dlg.showModal(); mesurer("panier"); }
   bouton.addEventListener("click", ouvrirPanier);
   function etape(n) { ETAPE = n; if (n === 2) dessinerCompte(); majPanier(); var z = dlg.querySelector(".bq-t-corps"); if (z) z.scrollTop = 0; }
   $("bq-suite").addEventListener("click", function () { if (P.length) etape(2); });
@@ -1238,11 +1252,11 @@
       var q = el("div", "bq-pas"), moins = el("button", null, "−"), plus = el("button", null, "+"), nq = el("span", null, String(l.qte));
       moins.type = plus.type = "button"; moins.setAttribute("aria-label", T.moins + " " + nom(a)); plus.setAttribute("aria-label", T.plus + " " + nom(a));
       plus.disabled = l.qte >= 5;
-      moins.addEventListener("click", function () { if (l.qte > 1) l.qte--; else P.splice(i, 1); garder(); });
+      moins.addEventListener("click", function () { if (l.qte > 1) l.qte--; else { mesurer("retrait", l.id); P.splice(i, 1); } garder(); });
       plus.addEventListener("click", function () { if (l.qte < 5) { l.qte++; garder(); } });
       q.append(moins, nq, plus);
       var x = el("button", "bq-retirer", T.retirer); x.type = "button"; x.setAttribute("aria-label", T.retirer + " " + nom(a));
-      x.addEventListener("click", function () { P.splice(i, 1); garder(); });
+      x.addEventListener("click", function () { mesurer("retrait", l.id); P.splice(i, 1); garder(); });
       var bas = el("div", "bq-ligne-b"); bas.append(q, x); tx.append(bas);
       li.append(im, tx, el("strong", "bq-ligne-p", eur(prixDe(a, l.couleur) * l.qte))); ul.append(li);
     });
@@ -1426,6 +1440,7 @@
     var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville }
       : livC === "relais" ? { relais_cp: RLIB.cp.trim(), relais_libre: RLIB.nom.trim() } : { adresse: { nom: ADR.nom.trim(), rue: ADR.rue.trim(), complement: ADR.complement.trim(), cp: ADR.cp.trim(), ville: ADR.ville.trim() } };
     jeton().then(function (jt) {   // pas de jeton = commande sans compte
+      mesurer("paiement", "", P.map(function (l) { return l.id; }));
       return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
         retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr), jt);
     }).then(function (j) {
@@ -1434,6 +1449,8 @@
       if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
       if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
       var tx = j.error === "PROMO_MIN" ? T.E.PROMO_MIN.replace("{m}", eur(j.min)) : null;
+      // 26/12 (lot 2) : sifflet, cordon ou pack épuisé, contrôlé par le serveur avant la page de paiement.
+      if (j.error === "STOCK") tx = (j.dispo > 0 ? T.E.STOCK_RESTE.replace("{d}", j.dispo) : T.E.STOCK).replace("{n}", (PAR_ID[j.article] ? nom(PAR_ID[j.article]) : j.nom || "") + (j.couleur && COUL[j.couleur] ? " " + coul(j.couleur).toLowerCase() : ""));
       if (j.error === "PROMO" || j.error === "PROMO_MIN" || j.error === "PROMO_TOTAL") { PROMO = null; $("bq-code-msg").textContent = tx || T.E[j.error] || T.E.PROMO; majPanier(); }
       m.textContent = j.error === "RESEAU" ? T.reseau : tx || T.E[j.error] || T.erreur; b.disabled = !V.actif;
     });
