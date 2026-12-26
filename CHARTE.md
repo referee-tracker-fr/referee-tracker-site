@@ -7,15 +7,15 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 ## 1. Menu du haut et pied de page : une seule source
 
 - Le menu et le pied de page de toutes les pages sont fabriqués par `menu()` et `pied()` dans `outils/verifier-seo.mjs`. On ne les modifie jamais à la main dans une page.
-- Menu : Outils ▾ (Referee Tracker, REF CLIPS, OTM Tracker) · Guides · Tarifs · Boutique · Se connecter · Mon compte. En minuscules depuis le 10/12 (Clément : « le menu est moche »).
+- Menu : Outils ▾ (Referee Tracker, REF CLIPS, OTM Tracker) · Guides · Tarifs · Boutique · Mon compte (discret) · Ouvrir l'app (jaune). En minuscules depuis le 10/12 (Clément : « le menu est moche »).
   - Dans « Outils », chaque outil a son logo, son nom et une ligne qui dit à quoi il sert. Sa couleur apparaît au survol. OTM Tracker porte l'étiquette « Bientôt ».
-  - Sur téléphone, l'ordre est : « Nos outils » avec les trois outils et leurs logos, un trait, Guides, Tarifs, Boutique, puis le bouton « Se connecter » et la langue.
+  - Sur téléphone, l'ordre est : « Nos outils » avec les trois outils et leurs logos, un trait, Guides, Tarifs, Boutique, puis le bouton « Mon compte » et la langue ; « Ouvrir l'app » reste visible en haut.
 - La rubrique en cours est soulignée en jaune (classe `on`), la page exacte porte `aria-current="page"`.
-- Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Se connecter », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
+- Pied de page court (Clément, 05/12 : « trop long, trop de texte ») : logo + « M'inscrire » et « Ouvrir l'app », 3 colonnes (Outils, REF CLIPS, Guides : 3 liens + Tous les guides), liens légaux sur une ligne en bas. Sous la boutique (boutique/, en/shop/) : colonnes Third Team, Aide, Outils. Sur téléphone, les colonnes se replient (tous les liens restent dans la page pour Google).
 - Pour changer le menu ou le pied : modifier `TEXTES` / `PIED` dans `outils/verifier-seo.mjs`, puis réécrire les pages avec `poserMenu()` (même fichier), puis relancer le contrôle.
 - Ajouter la boutique : une entrée `["/boutique/", "Boutique"]` (EN `["/en/shop/", "Shop"]`) après Tarifs dans `menu()`, et la rubrique `boutique` dans `rubrique()` pour `boutique/` et `en/shop/`.
 - OTM Tracker est dans le menu (produit `otm`, lien `/otm/`, EN `/en/otm/`). Branche `otm-page` (12/12) : page ouverte, mention « bientôt » retirée du menu, de l'accueil et des guides de la table, pages au plan du site. À publier seulement quand l'app gère les officiels de table (§ 9 bis).
-- Exception voulue : les pages de formulaire (inscription.html, signup.html) gardent un en-tête allégé (logo + Se connecter) pour ne pas distraire.
+- Exception voulue : les pages de formulaire (inscription.html, signup.html) gardent un en-tête allégé (logo + Ouvrir l'app) pour ne pas distraire.
 
 ## 2. Titres
 
