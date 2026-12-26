@@ -845,11 +845,21 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 
 /* ---- tarifs : tableau comparatif et FAQ ---- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dec{margin:44px 0 0;scroll-margin-top:90px}
+.guide .tarifs .dec h2{text-align:center;margin:0 0 10px;font-size:clamp(1.4rem,3vw,1.9rem)}
+.dec-i{text-align:center;color:var(--muted)}
+.dec-g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 18px}
+.dec-c,.dec-ex{padding:24px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.guide .tarifs .dec h3{margin:0 0 4px;font-size:1.15rem}
+.guide .tarifs .dec-d{color:var(--gold2);font-weight:700;margin:0 0 14px}
+.dec-c>p:last-child:not(.dec-d){color:var(--muted);font-size:.92rem;margin:16px 0 0}
+.dec-ex p{margin:8px 0 0}.dec-ex+.dec-i{margin-top:18px}
+@media (max-width:760px){.dec-g{grid-template-columns:1fr}}
 .cmp{margin:34px 0 0;padding:26px 24px;border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .guide .tarifs .cmp h2,.guide .tarifs .faq-t h2{text-align:center;margin:0 0 18px;font-size:clamp(1.4rem,3vw,1.9rem)}
 .cmp-tab{width:100%;border-collapse:collapse;table-layout:fixed}
 .cmp-tab thead th{position:sticky;top:72px;z-index:1;background:var(--card);font:800 .95rem/1.2 var(--font);padding:12px 6px;color:#fff;text-align:center;border-bottom:1px solid var(--line)}
-.cmp-tab thead th:first-child{width:52%}
+.cmp-tab thead th:first-child{width:40%}.cmp-tab thead small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
 .cmp-tab thead th.cmp-el{color:var(--gold2)}
 .cmp-tab tbody th{text-align:left;font-weight:500;color:#D5DDEC;font-size:.92rem;padding:11px 8px 11px 0;line-height:1.35}
 .cmp-tab td{text-align:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -869,7 +879,8 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .faq-t details[open] summary::after{transform:rotate(45deg)}
 .guide .tarifs .faq-t details p{margin:0 0 16px;color:#C9D3E6}
 .faq-t a{color:var(--gold2)}
-@media (max-width:560px){.cmp{padding:18px 12px}.cmp-tab thead th{font-size:.74rem;padding:10px 1px;top:64px;letter-spacing:-.01em}.cmp-tab thead th:first-child{width:37%}.cmp-tab tbody th{font-size:.82rem}.cmp-tab td{padding:11px 2px;font-size:.7rem;line-height:1.35;hyphens:auto;-webkit-hyphens:auto}.cmp-oui{width:22px;height:22px}}
+/* Téléphone et petite tablette : le nom de la fonction sur toute la largeur, les quatre formules dessous. */
+@media (max-width:760px){.cmp{padding:18px 12px}.cmp-tab,.cmp-tab tbody{display:block}.cmp-tab thead{display:block;position:sticky;top:64px;z-index:1;background:var(--card)}.cmp-tab tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cmp-tab thead th{position:static;font-size:.74rem;padding:10px 1px;letter-spacing:-.01em}.cmp-tab thead th:first-child{display:none}.cmp-long{display:none}.cmp-tab thead small{font:inherit;color:inherit;text-transform:capitalize}.cmp-tab tbody th{grid-column:1/-1;font-size:.88rem;padding:12px 0 2px;text-align:center}.cmp-tab tbody tr:not(.cmp-g) th{border-bottom:0}.cmp-tab td{padding:6px 2px 11px;font-size:.74rem;line-height:1.35}.cmp-oui{width:22px;height:22px}}
 /* Mon compte */
 .cp{max-width:560px;margin:0 auto}
 .cp-carte{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;margin-top:8px}
