@@ -14,11 +14,11 @@
   var LISTES = EN ? {
     essentiel: ["Appointments read automatically", "Fees and mileage", "Who owes you what"],
     pro: ["Everything in Essentiel", "PDF export for your tax return", "Season statistics"],
-    elite: ["Everything in Pro", "REF CLIPS included", "300 AI rules questions a month"]
+    elite: ["Everything in Pro", "REF CLIPS included (Mac only)", "300 AI rules questions a month"]
   } : {
     essentiel: ["Convocations lues toutes seules", "Indemnités et kilomètres", "Qui te doit quoi"],
     pro: ["Tout Essentiel", "Export PDF pour les impôts", "Statistiques de saison"],
-    elite: ["Tout Pro", "REF CLIPS inclus", "300 questions à l'IA par mois"]
+    elite: ["Tout Pro", "REF CLIPS inclus (Mac seulement)", "300 questions à l'IA par mois"]
   };
   var T = EN ? {
     reseau: "Can't connect right now, try again in a moment.", erreur: "Something went wrong, try again in a moment.",
@@ -52,7 +52,7 @@
     renonceC: "I want access now; if I withdraw within 14 days, I pay for the part used.", majeurC: "I am 18 or have a legal guardian's consent. <a href=\"/en/terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">Terms of sale</a>",
     payerP: "Pay {p}", abonnerC: "Subscribe",
     changerT: "Change plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
-    ajout: "Add REF CLIPS",
+    macSeul: "REF CLIPS: Mac only, macOS 13 or later.", ajout: "Add REF CLIPS",
     retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "<b>You bought your plan less than 14 days ago</b>: your access stops straight away and your account becomes read-only (your games, payments and exports stay visible). You are refunded for the part not used, on your card.", r1D: "<b>You bought your plan less than 14 days ago</b>: your access stops straight away and your account moves to Découverte, the free plan, with fewer features (your saved games are not deleted). You are refunded for the part not used, on your card.", r2: "<b>You bought it more than 14 days ago and moved up since</b> (plan, REF CLIPS option or Support): only what you added less than 14 days ago is cancelled. Your access continues, you go back to what you had before and you are refunded for the unused part of that addition. On a monthly plan, if you have already been charged the new price, the difference is refunded too for the days left.",
     retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
     retrHausse: "Done: only what you added less than 14 days ago is cancelled, your access continues.", retrAvant: "Your plan is now: {f}.", retrMain: "We will put your previous plan back by hand: nothing to do on your side.", retrRendu: "Refund: {p}, on your card within 5 to 10 days.", retrARendre: "Refund: {p}. The automatic refund did not go through: we will do it by hand, no later than 14 days after your withdrawal.", retrPartie: "Refund: {p}. The automatic refund of {m} of this amount did not go through: we will do it by hand, no later than 14 days after your withdrawal. The rest arrives on your card within 5 to 10 days.", retrZero: "Nothing to refund.", retrCompl: "If anything is still due to you, you will receive it no later than 14 days after your withdrawal.", retrCalcul: "We are checking by hand whether there is an amount to refund. If anything is still due to you, you will receive it no later than 14 days after your withdrawal.",
@@ -106,7 +106,7 @@
     renonceC: "Je veux l'accès tout de suite ; si je me rétracte sous 14 jours, je paie la part utilisée.", majeurC: "J'ai 18 ans ou l'accord d'un responsable légal. <a href=\"/cgv.html\" target=\"_blank\" rel=\"noopener\">CGV</a>",
     payerP: "Payer {p}", abonnerC: "M'abonner",
     changerT: "Changer de formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
-    ajout: "Ajouter REF CLIPS",
+    macSeul: "REF CLIPS : Mac seulement, macOS 13 ou plus récent.", ajout: "Ajouter REF CLIPS",
     retracter: "Se rétracter", retrT: "Te rétracter avant le {d}\u00a0:", r1: "<b>Tu as acheté ta formule il y a moins de 14 jours</b> : ton accès s'arrête tout de suite et ton compte passe en lecture seule (tes matchs, tes paiements et tes exports restent visibles). Tu es remboursé de la part non utilisée, sur ta carte.", r1D: "<b>Tu as acheté ta formule il y a moins de 14 jours</b> : ton accès s'arrête tout de suite et ton compte passe en Découverte, la formule gratuite, avec moins de fonctions (tes matchs enregistrés ne sont pas effacés). Tu es remboursé de la part non utilisée, sur ta carte.", r2: "<b>Tu l'as achetée il y a plus de 14 jours et tu es monté depuis</b> (formule, option REF CLIPS ou Soutien) : seul ce que tu as ajouté depuis moins de 14 jours est annulé. Ton accès continue, tu retrouves ce que tu avais avant et tu es remboursé de la part non utilisée de cet ajout. Au mois, si tu as déjà été prélevé au nouveau prix, la différence est rendue aussi pour les jours restants.",
     retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
     retrHausse: "C'est fait : seul ce que tu as ajouté depuis moins de 14 jours est annulé, ton accès continue.", retrAvant: "Ta formule est maintenant : {f}.", retrMain: "Nous remettons ta formule d'avant à la main : tu n'as rien à faire.", retrRendu: "Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrARendre: "Remboursement : {p}. Le remboursement automatique n'a pas abouti : nous le faisons à la main, au plus tard 14 jours après ta rétractation.", retrPartie: "Remboursement : {p}. Le remboursement automatique de {m} sur cette somme n'a pas abouti : nous le faisons à la main, au plus tard 14 jours après ta rétractation. Le reste arrive sur ta carte sous 5 à 10 jours.", retrZero: "Rien à rembourser.", retrCompl: "S'il te reste quelque chose à recevoir, tu le reçois au plus tard 14 jours après ta rétractation.", retrCalcul: "Nous vérifions à la main s'il y a un montant à te rendre. S'il te reste quelque chose à recevoir, tu le reçois au plus tard 14 jours après ta rétractation.",
@@ -464,6 +464,7 @@
           .replace("{d}", v.plusTard ? suivant().replace(/^./, function (x) { return x.toUpperCase(); }) : suivant()).replace("{p}", p);
         $("cp-payer").textContent = plus ? T.reprPaie : T.reprB.replace("{p}", p);
       } else if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
+      if (un || f === "elite" || f === "clips" || clips) $("cp-total").textContent += " " + T.macSeul;   // dit avant de payer
       $("cp-renon-l").hidden = !paye;
       $("cp-payer").disabled = rien || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
       return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, paye: paye, reprise: reprise };
