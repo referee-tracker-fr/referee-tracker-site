@@ -413,6 +413,9 @@ footer a:hover{color:#fff}
 .guide .tarifs .tarifs-tete .lead{text-wrap:balance}
 
 .tarifs-tete .lead{margin:0 auto}
+.guide .tarifs .otm-inclus{display:flex;align-items:center;gap:14px;max-width:640px;margin:20px auto 16px;padding:14px 18px;border:1px solid rgba(34,211,238,.4);border-radius:18px;background:rgba(34,211,238,.08);text-align:left;line-height:1.5}
+.guide .tarifs .otm-inclus img{flex:none;width:38px;height:auto;margin:0}
+.otm-inclus b{color:#7FF0FF}
 .tg-in{position:absolute;opacity:0;pointer-events:none}
 /* sélecteur : une pastille dorée glisse sous le choix actif */
 .tg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(520px,100%);margin:0 auto 46px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
@@ -991,6 +994,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-outil .r strong{color:var(--c2)}
 .ac-outil .t{margin:0;padding:18px 22px 8px;font-size:1rem;line-height:1.6}
 .ac-outil .m{margin:0;padding:0 22px 18px;color:var(--muted);font-size:.88rem}
+.ac-outil .m b{color:var(--c2)}
 .ac-outil-b{display:flex;flex-direction:column;gap:10px;align-self:end;padding:18px 22px 22px;border-top:1px solid rgba(255,255,255,.08)}
 .ac-outil-b .btn{justify-content:center}
 .ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
