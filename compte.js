@@ -51,8 +51,9 @@
     payerP: "Pay {p}", abonnerC: "Subscribe",
     changerT: "Change plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
     ajout: "Add REF CLIPS",
-    retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "your access stops straight away;", r2: "you are refunded for the part not used, on your card;", r3: "your account becomes read-only: your games, payments and exports stay visible.",
-    retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded. Refund: {p}, on your card within 5 to 10 days.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
+    retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "<b>You bought your plan less than 14 days ago</b>: your access stops straight away and your account becomes read-only (your games, payments and exports stay visible). You are refunded for the part not used, on your card.", r2: "<b>You bought it more than 14 days ago and moved up since</b> (plan, REF CLIPS option or Support): only what you added less than 14 days ago is cancelled. Your access continues, you go back to what you had before and you are refunded for the unused part of that addition. On a monthly plan, if you have already been charged the new price, the difference is refunded too for the days left.",
+    retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
+    retrHausse: "Done: only what you added less than 14 days ago is cancelled, your access continues.", retrAvant: "Your plan is now: {f}.", retrMain: "We will put your previous plan back by hand: nothing to do on your side.", retrRendu: "Refund: {p}, on your card within 5 to 10 days.", retrARendre: "Refund: {p}. The automatic refund did not go through: we will do it by hand, no later than 14 days after your withdrawal.", retrPartie: "Refund: {p}. The automatic refund of {m} of this amount did not go through: we will do it by hand, no later than 14 days after your withdrawal. The rest arrives on your card within 5 to 10 days.", retrZero: "Nothing to refund.", retrCompl: "A further amount will be refunded separately, no later than 14 days after your withdrawal.", retrCalcul: "The amount to refund is being worked out: you will receive it no later than 14 days after your withdrawal.",
     payer: "Pay", abonner: "Subscribe", valider: "Switch to this plan", validerTard: "Switch next season",
     total: "Total: {p}", uneFois: " once", pourSaison: " for the season", parMois: " a month",
     actuelle: "This is your current plan.", diff: "You only pay the difference: {p}, right away.",
@@ -98,8 +99,9 @@
     payerP: "Payer {p}", abonnerC: "M'abonner",
     changerT: "Changer de formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
     ajout: "Ajouter REF CLIPS",
-    retracter: "Se rétracter", retrT: "Te rétracter avant le {d}\u00a0:", r1: "ton accès s'arrête tout de suite ;", r2: "tu es remboursé de la part non utilisée, sur ta carte ;", r3: "ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles.",
-    retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée. Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
+    retracter: "Se rétracter", retrT: "Te rétracter avant le {d}\u00a0:", r1: "<b>Tu as acheté ta formule il y a moins de 14 jours</b> : ton accès s'arrête tout de suite et ton compte passe en lecture seule (tes matchs, tes paiements et tes exports restent visibles). Tu es remboursé de la part non utilisée, sur ta carte.", r2: "<b>Tu l'as achetée il y a plus de 14 jours et tu es monté depuis</b> (formule, option REF CLIPS ou Soutien) : seul ce que tu as ajouté depuis moins de 14 jours est annulé. Ton accès continue, tu retrouves ce que tu avais avant et tu es remboursé de la part non utilisée de cet ajout. Au mois, si tu as déjà été prélevé au nouveau prix, la différence est rendue aussi pour les jours restants.",
+    retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
+    retrHausse: "C'est fait : seul ce que tu as ajouté depuis moins de 14 jours est annulé, ton accès continue.", retrAvant: "Ta formule est maintenant : {f}.", retrMain: "Nous remettons ta formule d'avant à la main : tu n'as rien à faire.", retrRendu: "Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrARendre: "Remboursement : {p}. Le remboursement automatique n'a pas abouti : nous le faisons à la main, au plus tard 14 jours après ta rétractation.", retrPartie: "Remboursement : {p}. Le remboursement automatique de {m} sur cette somme n'a pas abouti : nous le faisons à la main, au plus tard 14 jours après ta rétractation. Le reste arrive sur ta carte sous 5 à 10 jours.", retrZero: "Rien à rembourser.", retrCompl: "Un complément te sera remboursé à part, au plus tard 14 jours après ta rétractation.", retrCalcul: "Le montant à te rendre est en cours de calcul : tu le reçois au plus tard 14 jours après ta rétractation.",
     payer: "Payer", abonner: "S'abonner", valider: "Passer à cette formule", validerTard: "Changer à la saison prochaine",
     total: "Total : {p}", uneFois: " en une fois", pourSaison: " pour la saison", parMois: " par mois",
     actuelle: "C'est ta formule actuelle.", diff: "Tu paies seulement la différence : {p}, tout de suite.",
@@ -122,6 +124,13 @@
   // Résultat d'une action : en haut de l'onglet, à l'écran. Attente ou erreur : sous le formulaire, près du bouton.
   function annoncer(t) { var m = $("cp-msg"); zone.before(m); msg(m, t); m.scrollIntoView({ block: "center" }); }
   function dire(t) { var m = $("cp-msg"); zone.after(m); msg(m, t); }
+  // Rétractation : seul le serveur sait, après coup, si elle annule tout ou seulement une hausse (« effet »).
+  function bilanRetr(j) {
+    var p = Number(j.rembourse) || 0, m = Number(j.a_la_main) || 0;   // « a_la_main » : ce que Stripe n'a pas pu rendre, compris dans « rembourse »
+    var rendu = (m <= 0 ? T.retrRendu : m < p ? T.retrPartie : T.retrARendre).replace("{p}", eur(p)).replace("{m}", eur(m));
+    if (j.effet !== "hausse_annulee") return p > 0 ? T.retrFait + " " + rendu : T.retrRien;
+    return T.retrHausse + " " + (j.formule ? T.retrAvant.replace("{f}", j.formule.replace("Soutien", T.rSoutien)) : T.retrMain) + " " + (p > 0 ? rendu + (j.complement ? " " + T.retrCompl : "") : j.complement ? T.retrCalcul : T.retrZero);
+  }
   function eur(x) { var n = x.toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function eurR(x) { return eur(x).replace(/[.,]00/, ""); }   // montants ronds du Soutien : « 3 € », pas « 3,00 € »
   function date(s) { var d = s ? new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }) : ""; return EN ? d : d.replace(/^1 /, "1er "); }
@@ -378,7 +387,7 @@
         : '<div class="ab-form ch" id="cp-form"' + (changer ? " hidden" : "") + ">" + formulaire + "</div>") +
       (A.au_mois_en_cours ? '<div class="cp-conf" id="cp-conf" hidden><p><b>' + T.avant + "</b></p><ul><li>" + T.c1 + "</li><li>" + esc(T.c2.replace("{d}", date(A.payee_jusqu_au))) + "</li><li>" + T.c3 + "</li><li>" + T.c4 + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-oui">' + T.confirmer + '</button><button type="button" class="btn btn-ghost" id="cp-non">' + T.annuler + "</button></div></div>" : "") +
-      (A.retractation_jusqu_au ? '<div class="cp-conf" id="cp-retr-conf" hidden><p><b>' + esc(T.retrT.replace("{d}", date(A.retractation_jusqu_au))) + "</b></p><ul><li>" + T.r1 + "</li><li>" + T.r2 + "</li><li>" + T.r3 + "</li></ul>" +
+      (A.retractation_jusqu_au ? '<div class="cp-conf" id="cp-retr-conf" hidden><p><b>' + esc(T.retrT.replace("{d}", date(A.retractation_jusqu_au))) + "</b></p><ul><li>" + T.r1 + "</li><li>" + T.r2 + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-retr-oui">' + T.retrOui + '</button><button type="button" class="btn btn-ghost" id="cp-retr-non">' + T.annuler + "</button></div></div>" : "") +
       (bas ? '<p class="ab-bas">' + bas + "</p>" : "");
     if ($("cp-changer")) $("cp-changer").addEventListener("click", function () {
@@ -457,8 +466,7 @@
       $("cp-retr-oui").addEventListener("click", function () {
         $("cp-retr-oui").disabled = true; dire(T.retrEnCours);
         appel({ action: "retracter" }).then(function (j) {
-          var rembourse = Number(j.rembourse) || 0;
-          return charger().then(function () { annoncer(rembourse > 0 ? T.retrFait.replace("{p}", eur(rembourse)) : T.retrRien); });
+          return charger().then(function () { annoncer(bilanRetr(j)); });
         }).catch(function (e) { dire(e.message); $("cp-retr-oui").disabled = false; });
       });
     }
