@@ -225,7 +225,7 @@ footer .legal { font-size: .8rem; color: rgba(255,255,255,.5); }
 .progress li.done b { background: var(--ok); color: #fff; }
 @media (max-width: 520px) { .progress li:not(.active) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .progress li.active { color: var(--navy); }
-.progress li.done { color: var(--ok); }
+.progress li.done { color: var(--ok); padding: 0; }
 @media (prefers-color-scheme: dark) { .progress li.active { color: var(--gold); } }
 .progress .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .progress .bar > span { display: block; height: 100%; width: 25%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius: 999px; transition: width .3s ease; }
@@ -283,9 +283,9 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .alert { background: rgba(228,0,43,.1); border-left: 4px solid var(--red); border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin-bottom: 18px; font-weight: 600; }
 .alert[hidden] { display: none; }
 
-.recap { background: var(--surface-2); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 22px; font-size: .92rem; display: grid; gap: 6px; }
+.recap { background: var(--surface-2); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 22px; font-size: .92rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .recap div { display: flex; justify-content: space-between; gap: 12px; }
-.recap dt { color: var(--muted); } .recap dd { margin: 0; font-weight: 700; text-align: right; }
+.recap dt { color: var(--muted); } .recap dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 
 .actions { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
 .actions .btn { flex: 1; }
