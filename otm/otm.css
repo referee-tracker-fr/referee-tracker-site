@@ -13,7 +13,7 @@ a.pill:hover{border-color:rgba(34,211,238,.6)}
 .final{border-color:rgba(34,211,238,.3)}
 
 /* ---------- Écran de téléphone dessiné (données fictives) ---------- */
-.otm-ecran{position:absolute;inset:0;padding:44px 14px 16px;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--text)}
+.otm-ecran{text-align:left;position:absolute;inset:0;padding:44px 14px 16px;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--text)}
 .otm-ecran .tete{display:flex;align-items:center;gap:8px;padding:0 4px 6px}
 .otm-ecran .tete img{height:26px;width:auto}
 .otm-ecran .tete img.ic{height:24px}
@@ -22,8 +22,8 @@ a.pill:hover{border-color:rgba(34,211,238,.6)}
 .otm-m{background:#0F1E3F;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:11px 12px;display:grid;gap:5px}
 .otm-m .h{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:space-between;align-items:center;font:700 10.5px/1 var(--font);color:var(--muted);letter-spacing:.04em}
 .otm-m b{font:800 13px/1.25 var(--font)}
-.otm-m .bas{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
-.otm-m .bas strong{color:#fff;font-size:12.5px}
+.otm-m .bas{gap:8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.otm-m .bas strong{white-space:nowrap;color:#fff;font-size:12.5px}
 .badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font:800 9.5px/1 var(--font);letter-spacing:.05em;text-transform:uppercase}
 .badge.otm{background:rgba(34,211,238,.16);color:var(--otm2);border:1px solid rgba(34,211,238,.35)}
 .badge.arb{background:rgba(245,180,0,.14);color:var(--gold2);border:1px solid rgba(245,180,0,.35)}

@@ -92,6 +92,7 @@
 
 /* ---------- Téléphone : court et utile (le logiciel s'installe sur ordinateur) ---------- */
 @media (max-width:960px){.themes{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.themes{gap:10px}.theme{padding:20px 14px 18px}.theme h3{font-size:.92rem}}
 @media (max-width:760px){
   section{padding:46px 0}
   .head{margin-bottom:22px}
