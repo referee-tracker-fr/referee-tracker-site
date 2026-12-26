@@ -139,7 +139,7 @@
 .lire-aussi a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:#fff;font-weight:700;font-size:15px;transition:border-color .2s,transform .2s}
 .lire-aussi a:hover{border-color:rgba(255,51,85,.45);transform:translateY(-2px)}
 .lire-aussi a span{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-size:13.5px}
-.dl-boutons{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0;padding:0;list-style:none}
+.dl-boutons{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:22px 0;padding:0;list-style:none}
 .dl-boutons li{margin:0}
 @media (max-width:700px){.lire-aussi{grid-template-columns:1fr}}
 @media (max-width:760px){.page-hero{padding:102px 0 0}.page-article{padding:10px 0 20px}.dl-boutons li{width:100%}.dl-boutons .btn{width:100%;justify-content:center}}
