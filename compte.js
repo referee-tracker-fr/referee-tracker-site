@@ -490,6 +490,7 @@
           .catch(function (e) {
             dire(e.message); b.disabled = false;
             if (e.facture) { var a = document.createElement("a"); a.className = "btn btn-gold cp-regler"; a.href = e.facture; a.textContent = T.regler; $("cp-msg").append(a); }
+            $("cp-msg").scrollIntoView({ block: "center" });
           });
       });
       // Lien « Choisir ma formule » de l'app et du site (D26) : mon-compte.html#choisir mène droit ici.
