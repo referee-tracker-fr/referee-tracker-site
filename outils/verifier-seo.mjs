@@ -148,6 +148,7 @@ export function regles(fichiers, existants) {
   const erreurs = [], err = (page, message) => erreurs.push({ page, message });
   const pages = new Map();   // adresse -> { chemin, html, publique, hreflang }
   for (const [chemin, contenu] of fichiers) {
+    if (/^(<{7}|>{7}) /m.test(contenu)) err(chemin, "marque de conflit de fusion oubliée");
     if (!chemin.endsWith(".html")) continue;
     const html = sansCommentaires(contenu);
     const robots = balises(html, "meta").find((b) => (attr(b, "name") || "").toLowerCase() === "robots");
