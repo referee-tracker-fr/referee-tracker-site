@@ -413,7 +413,7 @@
       $("cp-tot").textContent = nom + " · " + eur(t) + (un ? " " + T.uneFoisC : " " + (saison ? T.laSaison : T.parMoisCourt));
       $("cp-total").textContent = note;
       if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
-      if (un || f === "elite" || f === "clips" || clips) $("cp-total").textContent += " " + T.macSeul;   // dit avant de payer
+      if (un || f === "elite" || f === "clips" || clips) $("cp-total").textContent = [$("cp-total").textContent, T.macSeul].filter(Boolean).join(" · ");   // dit avant de payer
       $("cp-renon-l").hidden = !paye;
       $("cp-payer").disabled = rien || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
       return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, paye: paye };
