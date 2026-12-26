@@ -116,7 +116,8 @@
     if (n === 2) {
       test("email_ffbb", RE_EMAIL.test(val("email_ffbb")), t("Adresse e-mail invalide.", "Invalid e-mail address."));
       test("fournisseur_mail", !!val("fournisseur_mail"), t("Choisis le fournisseur de ta messagerie.", "Choose your e-mail provider."));
-      test("niveau", !!val("niveau"), t("Choisis ton niveau.", "Choose your level."));
+      if (arbitre()) test("niveau", !!val("niveau"), t("Choisis ton niveau.", "Choose your level."));
+      if (otm()) test("niveau_otm", !!val("niveau_otm"), t("Choisis ton niveau d'officiel de table.", "Choose your table official level."));
       test("cd", !!val("cd"), t("Choisis ton comité départemental.", "Choose your county committee."));
       if (val("cd") === "AUTRE") test("cd_autre", val("cd_autre").length >= 2, t("Précise ton comité.", "Specify your committee."));
       if (!$("#f-parcours").hidden) test("parcours", !!val("parcours"), t("Choisis ton parcours (ou « Aucun »).", "Choose your pathway (or \"None\")."));
@@ -136,7 +137,7 @@
       test("fichiers", fichiers.length <= MAX_FICHIERS, t("Maximum ", "Maximum ") + MAX_FICHIERS + t(" fichiers.", " files."));
     }
     if (n === 4) {
-      test("consent_age", $("#consent_age").checked, t("Referee Tracker est réservé aux arbitres de 15 ans et plus.", "Referee Tracker is for referees aged 15 and over."));
+      test("consent_age", $("#consent_age").checked, t("Referee Tracker est réservé aux arbitres et aux officiels de table de 15 ans et plus.", "Referee Tracker is for referees and table officials aged 15 and over."));
       test("consent_cgu", $("#consent_cgu").checked, t("Tu dois accepter les conditions pour continuer.", "You must accept the terms to continue."));
       test("consent_donnees", $("#consent_donnees").checked, t("Ce consentement est nécessaire pour traiter tes convocations.", "This consent is required to process your appointments."));
     }
@@ -165,7 +166,16 @@
   $("#cd").addEventListener("change", (e) => { $("#f-cd-autre").hidden = e.target.value !== "AUTRE"; ligueAuto(); });
   $("#cd_autre").addEventListener("change", ligueAuto);
   // Pré-remplir l'e-mail convocations avec l'e-mail de connexion
-  $("#email_connexion").addEventListener("blur", (e) => { const f = $("#email_ffbb"); if (!f.value) f.value = e.target.value.trim(); });
+  $("#email_connexion").addEventListener("blur", (e) => { const f = $("#email_ffbb"); if (!f.value) f.value = e.target.value.trim(); messagerieAuto(); });
+  // La messagerie se déduit de l'adresse (même règle que l'app, rtFournisseurMail_) ; un choix fait à la main n'est jamais changé.
+  let messagerieTrouvee = "";
+  function messagerieAuto() {
+    const d = val("email_ffbb").toLowerCase().split("@")[1] || "", s = $("#fournisseur_mail");
+    const f = /^(gmail|googlemail)\./.test(d) ? "gmail" : /^(outlook|hotmail|live|msn)\./.test(d) ? "outlook" : /^(orange|wanadoo)\.fr$/.test(d) ? "orange" : /^(icloud|me|mac)\.com$/.test(d) ? "icloud" : "";
+    if (s.value && s.value !== messagerieTrouvee) return;
+    s.value = messagerieTrouvee = f; if (f) erreur("fournisseur_mail", "");
+  }
+  $("#email_ffbb").addEventListener("change", messagerieAuto);
 
   /* ---------- Fichiers ---------- */
   const drop = $("#drop"), inputFichiers = $("#fichiers"), listeUl = $("#files"), compteur = $("#files-count");
@@ -235,7 +245,18 @@
     if (pp) pp.textContent = PARCOURS[val("parcours")] || "";
   }
   ["niveau", "parcours"].forEach((id) => { const e = $("#" + id); if (e) e.addEventListener("change", majNiveau); });
-  const enCF = () => CF_AUTO.test(val("niveau")) || /^jpr_/.test(val("parcours"));
+  // Rôle (D10, audit OTM du 20/12) : arbitre, officiel de table (OTM) ou les deux. OTM seul : pas de grade d'arbitre demandé.
+  // ?profil=otm (lien des pages OTM Tracker) présélectionne « OTM ». Valeurs attendues par la fonction inscription (officiel, niveau_otm).
+  const arbitre = () => val("officiel") !== "otm", otm = () => val("officiel") !== "arbitre";
+  function majOfficiel() {
+    $("#f-niveau").hidden = !arbitre(); $("#niveau").required = arbitre();
+    $("#f-niveau-otm").hidden = !otm(); $("#niveau_otm").required = otm();
+    if (!arbitre()) $("#f-parcours").hidden = true; else { familleParcours = "?"; majNiveau(); }
+  }
+  if (new URLSearchParams(location.search).get("profil") === "otm") $("#officiel").value = "otm";
+  $("#officiel").addEventListener("change", majOfficiel);
+  majOfficiel();
+  const enCF = () => arbitre() && (CF_AUTO.test(val("niveau")) || /^jpr_/.test(val("parcours")));
   /* b94 — adresse de départ proposée et vérifiée par la Base Adresse Nationale (API Géoplateforme de l'IGN, service public,
      gratuit, sans clé). Seul le texte tapé dans ce champ est envoyé, rien d'autre. Si le service ne répond pas, la saisie libre reste possible. */
   const ADR = { service: true, proposee: false, choisie: null, t: null, items: [], i: -1 };
@@ -285,7 +306,9 @@
       [t("Nom officiel", "Official name"), val("nom_ffbb")],
       [t("E-mail de connexion", "Login e-mail"), val("email_connexion")],
       [t("E-mail convocations", "Appointments e-mail"), val("email_ffbb") + " (" + libelle("fournisseur_mail") + ")"],
-      [t("Niveau", "Level"), libelle("niveau") + (/^(potentiel|jpr)/.test(val("parcours")) ? " · " + libelle("parcours") : "")],
+      [t("Rôle", "Role"), libelle("officiel")],
+      ...(arbitre() ? [[t("Niveau d'arbitrage", "Refereeing level"), libelle("niveau") + (/^(potentiel|jpr)/.test(val("parcours")) ? " · " + libelle("parcours") : "")]] : []),
+      ...(otm() ? [[t("Niveau d'officiel de table", "Table official level"), libelle("niveau_otm")]] : []),
       [t("Comité", "Committee"), val("cd") === "AUTRE" && val("cd_autre") ? val("cd_autre") : libelle("cd")],
       [t("Ligue", "Regional league"), libelle("ligue")],
       [t("Championnat de France", "National championships"), enCF() ? t("Oui (d'après ton niveau)", "Yes (based on your level)") : t("Non", "No")],
@@ -315,8 +338,10 @@
       numero_licence: val("numero_licence"),
       email_ffbb: val("email_ffbb").toLowerCase(),
       fournisseur_mail: val("fournisseur_mail"),
-      niveau: val("niveau"),
-      parcours: val("parcours") === "aucun" ? "" : val("parcours"),
+      niveau: arbitre() ? val("niveau") : "",
+      parcours: !arbitre() || val("parcours") === "aucun" ? "" : val("parcours"),
+      officiel: val("officiel"),
+      niveau_otm: otm() ? val("niveau_otm") : "",
       zones: { cd: val("cd"), cd_autre: val("cd") === "AUTRE" ? val("cd_autre") : "", ligue: val("ligue"), cf: enCF() },
       adresse: { adresse: val("adresse"), code_postal: val("code_postal"), ville: val("ville"), lat: ADR.choisie ? ADR.choisie.lat : null, lon: ADR.choisie ? ADR.choisie.lon : null, verifiee: !!ADR.choisie },
       vehicule: { modele: val("vehicule_modele"), conso: val("vehicule_conso") ? Number(val("vehicule_conso")) : null, cv: val("vehicule_cv") ? Number(val("vehicule_cv")) : null },
@@ -432,6 +457,12 @@
         $("#done-mail").textContent = t("Confirmation envoyée à ", "Confirmation sent to ") + val("email_connexion") + ".";
         afficher(5);
         return;
+      }
+      // « automatique » : le compte est créé sans passer par l'admin, le code part dans quelques minutes.
+      if (rep.automatique) {
+        $("#h-5").textContent = t("Ton compte est créé", "Your account is created");
+        $("#h-5").nextElementSibling.innerHTML = t("<strong>Ton code de première connexion</strong> arrive par e-mail dans quelques minutes. Tes informations sont déjà enregistrées.", "<strong>Your first-login code</strong> will reach you by e-mail in a few minutes. Your details are already saved.");
+        const b = $("[data-panel='5'] a.btn-ghost"); if (b) { b.href = "https://app.referee-tracker.fr"; b.textContent = t("Ouvrir l'app", "Open the app"); b.className = "btn btn-gold"; }
       }
       $("#done-mail").textContent = t("E-mail de confirmation envoyé à ", "Confirmation e-mail sent to ") + val("email_connexion") + ".";
       if (fichiers.length && dernierEnvoi.uploads.length) {

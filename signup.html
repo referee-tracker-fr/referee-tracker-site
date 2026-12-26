@@ -17,7 +17,7 @@
   <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="img/logo-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=b162">
+  <link rel="stylesheet" href="style.css?v=b163">
   <script src="/garde.js?v=b125"></script>
   <style>/* b76 — same dark look as the home page */
 :root{color-scheme:dark;--bg:#060D1F;--surface:#0F1E3F;--surface-2:#132650;--text:#EEF2FA;--muted:#A3B0CB;--line:rgba(255,255,255,.12);--shadow:0 20px 50px rgba(0,0,0,.45);--shadow-sm:0 2px 8px rgba(0,0,0,.3);--focus:#FFD45C}
@@ -25,6 +25,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 .progress li.active{color:var(--gold)!important}.progress li.active b{background:var(--gold)!important;color:#111!important}
 .check-opt{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px 4px;margin:14px 0}.check-opt legend{font-size:12px;color:var(--muted);padding:0 6px}
 .topbar{background:rgba(6,13,31,.96)!important;border-bottom:1px solid rgba(255,255,255,.09)}
+legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold)}.err{color:#FF9BAA}.progress li.done{color:#4ADE80}
 </style>
 </head>
 <body>
@@ -45,8 +46,8 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   <div class="wrap form-shell">
     <div class="form-intro">
       <h1>Sign up</h1>
-      <p>Four steps, five minutes. We then set up your account by hand for your area and your level.</p>
-      <p data-hors-app><b data-essai>15 days free, no card needed</b></p>
+      <p>Four steps, five minutes. After that, we won't ask again: the app knows you, whatever your plan.</p>
+      <p data-hors-app><b data-essai>15 days free</b><br>During the trial you get every feature, no card needed.</p>
       <p data-hors-app class="formule-choisie" id="formule-choisie" hidden>Chosen plan: <b id="formule-nom"></b> · <a href="en/cart.html">change</a></p>
     </div>
 
@@ -85,7 +86,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <div class="field">
           <label for="nom_ffbb">LAST NAME and first name, as on your appointments</label>
           <input class="input" id="nom_ffbb" name="nom_ffbb" type="text" autocomplete="off" required maxlength="80" placeholder="MARTIN JULIE" style="text-transform:uppercase">
-          <small>Exactly as on your appointments, in capitals. E.g. <strong>MARTIN JULIE</strong>. This is how the app recognises you among the appointed referees.</small>
+          <small>Exactly as on your appointments, in capitals. E.g. <strong>MARTIN JULIE</strong>. This is how the app recognises you.</small>
           <p class="err" id="err-nom_ffbb"></p>
         </div>
 
@@ -124,7 +125,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
               <option value="icloud">iCloud</option>
               <option value="autre">Other</option>
             </select>
-            <small>We'll send you auto-forwarding instructions for your mailbox.</small>
+            <small>Found from your e-mail address when possible. It tells us which forwarding instructions to show you.</small>
             <p class="err" id="err-fournisseur_mail"></p>
           </div>
         </fieldset>
@@ -181,6 +182,26 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
         <fieldset>
           <legend>Level</legend>
           <div class="field">
+            <label for="officiel">You are</label>
+            <select class="input" id="officiel" name="officiel">
+              <option value="arbitre">Referee</option>
+              <option value="otm">Table official (OTM)</option>
+              <option value="les-deux">Both: referee and table official</option>
+            </select>
+          </div>
+          <div class="field" id="f-niveau-otm" hidden>
+            <label for="niveau_otm">Table official level</label>
+            <select class="input" id="niveau_otm" name="niveau_otm">
+              <option value="">Choose…</option>
+              <option value="Club">Club</option>
+              <option value="Départemental">County</option>
+              <option value="Régional">Regional</option>
+              <option value="Fédéral (championnat de France)">Federal (national championships)</option>
+              <option value="Haut niveau">Top level</option>
+            </select>
+            <p class="err" id="err-niveau_otm"></p>
+          </div>
+          <div class="field" id="f-niveau">
             <label for="niveau">Main refereeing level</label>
             <select class="input" id="niveau" name="niveau" required>
               <option value="">Choose…</option>
@@ -400,7 +421,7 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
   </div>
 </footer>
 
-<script src="script.js?v=b165"></script>
+<script src="script.js?v=b167"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>

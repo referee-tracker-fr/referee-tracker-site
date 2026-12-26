@@ -140,6 +140,7 @@
 .cx .ab-ligne{margin:10px 0 0;color:var(--muted);font-size:.94rem;max-width:640px}.cx .ab-suite{color:var(--text)}
 .cx .ab-aide{margin:16px 0 0}
 .ab-actions{margin:18px 0 0!important}
+.cp-conf{margin-top:18px}
 .ab-form{margin-top:22px;padding-top:6px}.cp .ab-form h3{font-size:1.1rem;margin:0 0 14px}
 .ab-form #cp-payer:disabled,.cx .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 .ab-bas{display:flex;flex-wrap:wrap;gap:6px 24px;margin:26px 0 0;padding-top:14px;border-top:1px solid var(--cx-trait)}
