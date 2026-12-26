@@ -392,7 +392,7 @@
         (A.client_stripe ? '<a class="btn btn-ghost" href="#paiement">' + T.voirFactures + "</a>" : "") + "</div>" +
       (A.formule === "fondateur" && !sansFormule() ? ""
         : '<div class="ab-form ch" id="cp-form"' + (changer ? " hidden" : "") + ">" + formulaire + "</div>") +
-      (A.au_mois_en_cours ? '<div class="cp-conf" id="cp-conf" hidden><p><b>' + T.avant + "</b></p><ul><li>" + T.c1 + "</li><li>" + esc(T.c2.replace("{d}", date(A.payee_jusqu_au))) + "</li><li>" + (A.decouverte_ouverte ? T.finDec + " ;" : T.c3) + "</li><li>" + T.c4 + "</li></ul>" +
+      (A.au_mois_en_cours ? '<div class="cp-conf" id="cp-conf" hidden><p><b>' + T.avant + "</b></p><ul><li>" + T.c1 + "</li><li>" + esc(T.c2.replace("{d}", date(A.payee_jusqu_au))) + "</li><li>" + (A.decouverte_ouverte ? T.finDec + (EN ? ";" : " ;") : T.c3) + "</li><li>" + T.c4 + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-oui">' + T.confirmer + '</button><button type="button" class="btn btn-ghost" id="cp-non">' + T.annuler + "</button></div></div>" : "") +
       (A.retractation_jusqu_au ? '<div class="cp-conf" id="cp-retr-conf" hidden><p><b>' + esc(T.retrT.replace("{d}", date(A.retractation_jusqu_au))) + "</b></p><ul><li>" + (A.decouverte_ouverte ? T.r1D : T.r1) + "</li><li>" + T.r2 + "</li></ul>" +
         '<div class="cp-actions"><button type="button" class="btn cp-danger" id="cp-retr-oui">' + T.retrOui + '</button><button type="button" class="btn btn-ghost" id="cp-retr-non">' + T.annuler + "</button></div></div>" : "") +
