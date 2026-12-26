@@ -1,10 +1,10 @@
 {
  "format": 1,
- "controle": "2026-12-26T18:48:22Z",
+ "controle": "2026-12-26T18:48:41Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
-  "pages": 81,
-  "problemes": 6
+  "pages": 80,
+  "problemes": 0
  },
  "pages": [
   {
@@ -26,23 +26,6 @@
    "dans_plan": false,
    "indexable": false,
    "problemes": []
-  },
-  {
-   "url": "/_t.html",
-   "langue": "",
-   "titre": "",
-   "description": "",
-   "canonique": "",
-   "dans_plan": false,
-   "indexable": true,
-   "problemes": [
-    "titre absent",
-    "description absente",
-    "adresse canonique absente",
-    "liens de langue (hreflang) absents",
-    "0 titres principaux (h1) au lieu d'un seul",
-    "absente du plan du site (https://www.referee-tracker.fr/_t.html)"
-   ]
   },
   {
    "url": "/aide.html",
