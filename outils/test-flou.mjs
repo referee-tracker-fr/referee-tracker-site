@@ -71,7 +71,10 @@ for (const i of [0, 1]) {
   const T = Object.fromEntries([...cpt.matchAll(/\b(retr[A-Z]\w*): "((?:[^"\\]|\\.)*)"/g)].filter((_, n, l) => i ? n >= l.length / 2 : n < l.length / 2).map((m) => [m[1], m[2]]));
   T.rSoutien = i ? "Soutien" : "Support";
   const bilan = new Function("T", "eur", prend(/function bilanRetr\([\s\S]*?\n  \}/) + "; return bilanRetr;")(T, (x) => x + "€");
-  assert.equal(bilan({ rembourse: 39.43 }), T.retrFait.replace("{p}", "39.43€"));
+  assert.equal(bilan({ rembourse: 39.43 }), T.retrFait + " " + T.retrRendu.replace("{p}", "39.43€"));
+  const tout = bilan({ rembourse: 39.43, a_la_main: 39.43 }), partie = bilan({ effet: "hausse_annulee", formule: "Pro", rembourse: 3.24, a_la_main: 2.24 });
+  assert.ok(/39\.43€/.test(tout) && /14/.test(tout) && !/5 (à|to) 10/.test(tout), "tout à la main : jamais « 5 à 10 jours »");
+  assert.ok(partie.includes("3.24€") && partie.includes("2.24€") && /14/.test(partie) && /5 (à|to) 10/.test(partie) && !/[{}]/.test(tout + partie), partie);
   assert.equal(bilan({ rembourse: 0 }), T.retrRien);
   assert.equal(bilan({ effet: "hausse_annulee", formule: "Pro + Soutien", rembourse: 19.69 }), [T.retrHausse, T.retrAvant.replace("{f}", "Pro + " + T.rSoutien), T.retrRendu.replace("{p}", "19.69€")].join(" "));
   assert.equal(bilan({ effet: "hausse_annulee", formule: null, rembourse: 0 }), [T.retrHausse, T.retrMain, T.retrZero].join(" "));
