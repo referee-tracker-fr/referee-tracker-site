@@ -229,6 +229,8 @@ input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gol
 .ch-paie{grid-area:paie;display:flex;align-items:center;justify-content:flex-end;gap:28px}
 .cp .ch-recap{margin:0;min-width:0;max-width:440px}.ch-recap b{display:block;font-size:19px;color:#fff}.ch-recap span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
 .ch-payer{flex:none;padding:15px 30px}
+.cp-msg .cp-regler{display:table;margin:12px 0 0}
+@media (min-width:761px) and (max-width:1100px){.ch-paie{flex-wrap:wrap;row-gap:12px}}
 .ch-legal{grid-area:legal;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.45}
 .ch-legal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;max-width:520px}.ch-legal input{accent-color:var(--gold);width:16px;height:16px;margin:1px 0 0;flex:none}
 .ch-legal a{color:var(--gold2)}
