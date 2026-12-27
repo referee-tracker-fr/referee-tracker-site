@@ -14,11 +14,11 @@
   var LISTES = EN ? {
     essentiel: ["Appointments read automatically", "Fees and mileage", "Who owes you what"],
     pro: ["Everything in Essentiel", "PDF export for your tax return", "Season statistics"],
-    elite: ["Everything in Pro", "REF CLIPS included", "300 AI rules questions a month"]
+    elite: ["Everything in Pro", "REF CLIPS included (Mac only)", "300 AI rules questions a month"]
   } : {
     essentiel: ["Convocations lues toutes seules", "Indemnités et kilomètres", "Qui te doit quoi"],
     pro: ["Tout Essentiel", "Export PDF pour les impôts", "Statistiques de saison"],
-    elite: ["Tout Pro", "REF CLIPS inclus", "300 questions à l'IA par mois"]
+    elite: ["Tout Pro", "REF CLIPS inclus (Mac seulement)", "300 questions à l'IA par mois"]
   };
   var T = EN ? {
     reseau: "Can't connect right now, try again in a moment.", erreur: "Something went wrong, try again in a moment.",
@@ -50,7 +50,7 @@
     renonceC: "I want access now; if I withdraw within 14 days, I pay for the part used.", majeurC: "I am 18 or have a legal guardian's consent. <a href=\"/en/terms-of-sale.html\" target=\"_blank\" rel=\"noopener\">Terms of sale</a>",
     payerP: "Pay {p}", abonnerC: "Subscribe",
     changerT: "Change plan", formule: "Plan", auMoisL: "Monthly", saisonL: "Per season",
-    ajout: "Add REF CLIPS",
+    macSeul: "REF CLIPS: Mac only, macOS 13 or later.", ajout: "Add REF CLIPS",
     retracter: "Withdraw", retrT: "Withdraw before {d}:", r1: "your access stops straight away;", r2: "you are refunded for the part not used, on your card;", r3: "your account becomes read-only: your games, payments and exports stay visible.",
     retrOui: "Confirm the withdrawal", retrEnCours: "Recording your withdrawal…", retrFait: "Done: your withdrawal is recorded. Refund: {p}, on your card within 5 to 10 days.", retrRien: "Done: your withdrawal is recorded. The whole period paid has been used: nothing to refund.",
     payer: "Pay", abonner: "Subscribe", valider: "Switch to this plan", validerTard: "Switch next season",
@@ -97,7 +97,7 @@
     renonceC: "Je veux l'accès tout de suite ; si je me rétracte sous 14 jours, je paie la part utilisée.", majeurC: "J'ai 18 ans ou l'accord d'un responsable légal. <a href=\"/cgv.html\" target=\"_blank\" rel=\"noopener\">CGV</a>",
     payerP: "Payer {p}", abonnerC: "M'abonner",
     changerT: "Changer de formule", formule: "Formule", auMoisL: "Au mois", saisonL: "À la saison",
-    ajout: "Ajouter REF CLIPS",
+    macSeul: "REF CLIPS : Mac seulement, macOS 13 ou plus récent.", ajout: "Ajouter REF CLIPS",
     retracter: "Se rétracter", retrT: "Te rétracter avant le {d}\u00a0:", r1: "ton accès s'arrête tout de suite ;", r2: "tu es remboursé de la part non utilisée, sur ta carte ;", r3: "ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles.",
     retrOui: "Confirmer la rétractation", retrEnCours: "Enregistrement de ta rétractation…", retrFait: "C'est fait : ta rétractation est enregistrée. Remboursement : {p}, sur ta carte sous 5 à 10 jours.", retrRien: "C'est fait : ta rétractation est enregistrée. Toute la période payée a été utilisée : rien à rembourser.",
     payer: "Payer", abonner: "S'abonner", valider: "Passer à cette formule", validerTard: "Changer à la saison prochaine",
@@ -413,6 +413,7 @@
       $("cp-tot").textContent = nom + " · " + eur(t) + (un ? " " + T.uneFoisC : " " + (saison ? T.laSaison : T.parMoisCourt));
       $("cp-total").textContent = note;
       if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
+      if (un || f === "elite" || f === "clips" || clips) $("cp-total").textContent = [$("cp-total").textContent, T.macSeul].filter(Boolean).join(" · ");   // dit avant de payer
       $("cp-renon-l").hidden = !paye;
       $("cp-payer").disabled = rien || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
       return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, paye: paye };

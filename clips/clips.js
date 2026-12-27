@@ -1,25 +1,16 @@
-// REF CLIPS sur www.referee-tracker.fr/clips/ : bouton de téléchargement selon l'ordinateur, onglets Mac / Windows, démo « tape un code ».
-// Les animations communes (apparitions, compteurs, menu téléphone) viennent de site.js. Les installateurs restent servis par
-// clips.referee-tracker.fr, à des adresses stables qui mènent toujours à la dernière version.
+// REF CLIPS sur www.referee-tracker.fr/clips/ : bouton de téléchargement (Mac seul), démo « tape un code ».
+// Les animations communes (apparitions, compteurs, menu téléphone) viennent de site.js. L'installateur reste servi par
+// clips.referee-tracker.fr, à une adresse stable qui mène toujours à la dernière version.
 (() => {
   const EN = document.documentElement.lang === 'en';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-  /* Mac / Windows */
-  const isWin = /Windows/i.test(navigator.userAgent), isMac = /Macintosh|Mac OS X/i.test(navigator.userAgent);
-  const tab = os => {
-    $$('[data-os]').forEach(b => { b.classList.toggle('on', b.dataset.os === os); b.setAttribute('aria-selected', b.dataset.os === os); });
-    $$('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== os; });
-  };
-  $$('[data-os]').forEach(b => b.addEventListener('click', () => tab(b.dataset.os)));
-  if (isWin) tab('win');
-
-  /* Téléchargement : sur Mac ou Windows, le bouton principal mène directement au bon installateur */
-  const DL = { mac: 'https://clips.referee-tracker.fr/telecharger/mac', win: 'https://clips.referee-tracker.fr/telecharger/windows' };
-  const auto = isWin ? 'win' : isMac ? 'mac' : null;
-  const label = $('[data-os-label]');
-  if (label && auto) label.textContent = EN ? `Download for ${isWin ? 'Windows' : 'Mac'}` : `Télécharger pour ${isWin ? 'Windows' : 'Mac'}`;
-  $$('[data-dl]').forEach(a => { const os = a.dataset.dl === 'auto' ? auto : a.dataset.dl; if (os && DL[os]) a.href = DL[os]; });
+  /* Téléchargement : sur Mac, le bouton principal mène directement à l'installateur ; ailleurs, à la section « Installer » de la page */
+  if (/Macintosh|Mac OS X/i.test(navigator.userAgent) && !navigator.maxTouchPoints) {   // iPhone et iPad se disent aussi « Mac » : ils ont un écran tactile
+    const label = $('[data-os-label]');
+    if (label) label.textContent = EN ? 'Download for Mac' : 'Télécharger pour Mac';
+    $$('[data-dl="auto"]').forEach(a => { a.href = 'https://clips.referee-tracker.fr/telecharger/mac'; });
+  }
 
   /* Démo : on tape le début d'un code, le clip se crée comme dans l'app */
   const CODES = [

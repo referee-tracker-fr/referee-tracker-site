@@ -852,6 +852,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .cmp-tab thead th:first-child{width:52%}
 .cmp-tab thead th.cmp-el{color:var(--gold2)}
 .cmp-tab tbody th{text-align:left;font-weight:500;color:#D5DDEC;font-size:.92rem;padding:11px 8px 11px 0;line-height:1.35}
+.cmp-tab tbody th small{display:block;margin-top:2px;color:var(--muted);font-size:.78rem}
 .cmp-tab td{text-align:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
 .cmp-tab tbody tr:not(.cmp-g) th{border-bottom:1px solid rgba(255,255,255,.05)}
 .cmp-tab td:last-child{background:rgba(245,180,0,.05)}
