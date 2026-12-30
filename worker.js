@@ -46,12 +46,19 @@ export async function reglages() {
   memo = { t: Date.now(), v };
   return v;
 }
-function bandeauHtml(v) {
-  const texte = v && v.actif === true && typeof v.texte === "string" ? v.texte.trim().slice(0, 160) : "";
-  if (!texte) return "";
-  const lien = typeof v.lien === "string" && LIEN_SITE.test(v.lien) ? v.lien : "", fond = v.ton === "alerte" ? "#B45309" : "#0B1F3B";
-  return '<style>body{padding-bottom:48px}.rt-bandeau{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + fond + ';color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.25)}.rt-bandeau a{color:#fff;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>' +
-    '<div class="rt-bandeau" role="region" aria-label="Annonce">' + echap(texte) + (lien ? '<a href="' + echap(lien) + '">En savoir plus</a>' : "") + "</div>";
+// Réglage : { actif, texte, texte_en?, lien?, ton (info | alerte | promo), debut?, fin? }. debut et fin : jours « AAAA-MM-JJ », heure de Paris, compris.
+// Passé le dernier jour, le bandeau disparaît seul. Date illisible : rien n'est affiché (une promotion finie ne doit jamais rester).
+const JOUR = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+export function bandeauHtml(v, en, maintenant = new Date()) {
+  const texte = v && v.actif === true ? (en && court(v.texte_en, 160)) || court(v.texte, 160) : "";
+  if (!texte || [v.debut, v.fin].some((d) => d && !JOUR.test(d))) return "";
+  const jour = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(maintenant);
+  if ((v.debut && jour < v.debut) || (v.fin && jour > v.fin)) return "";
+  const url = lien(v.lien), promo = v.ton === "promo", fond = promo ? "#F5B400" : v.ton === "alerte" ? "#B45309" : "#0B1F3B", encre = promo ? "#060D1F" : "#fff";
+  const date = v.fin ? new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(v.fin)).replace(/^1 (?=\D)/, en ? "1 " : "1er ") : "";
+  const fin = date ? ' <span>· ' + (en ? "until " : "jusqu'au ") + date + "</span>" : "";
+  return "<style>body{padding-bottom:48px}@media (max-width:600px){body{padding-bottom:104px}}.rt-bandeau{position:fixed;left:0;right:0;bottom:0;z-index:60;background:" + fond + ";color:" + encre + ";font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.25)}.rt-bandeau span{white-space:nowrap}.rt-bandeau a{color:inherit;text-decoration:underline;margin-left:8px;white-space:nowrap}</style>" +
+    '<div class="rt-bandeau" role="region" aria-label="' + (en ? "Announcement" : "Annonce") + '">' + echap(texte) + fin + (url ? '<a href="' + echap(url) + '">' + (en ? "Learn more" : "En savoir plus") + "</a>" : "") + "</div>";
 }
 
 /* ---------- Pages en préparation, floutées (pub.site.preparation, contrat de l'admin #95) ---------- */
@@ -181,7 +188,7 @@ export default {
     if (F.pages.length) { html = await r.text(); floue = estFloue(F, [u.pathname].concat(equivalents(html))) && !(await apercuOk(req, env)); }
     if (floue) { h.set("Cache-Control", "no-store"); h.set("X-Robots-Tag", "noindex"); h.delete("ETag"); h.delete("Last-Modified"); }
     h.delete("Content-Length");
-    const en = u.pathname.startsWith("/en/"), b = bandeauHtml(v);
+    const en = u.pathname.startsWith("/en/"), b = bandeauHtml(v, en);
     let w = new HTMLRewriter(), equipe = null;
     if (floue) w = w.on('meta[name="robots"]', { element: (e) => e.remove() })
       .on("head", { element: (e) => e.append('<meta name="robots" content="noindex">', { html: true }) })

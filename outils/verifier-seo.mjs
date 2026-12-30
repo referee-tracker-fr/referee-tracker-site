@@ -19,12 +19,12 @@ const TEXTES = {
   fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "Matchs, kilomètres et indemnités des arbitres", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
-      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, Mac et Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, sur Mac et Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
       { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Pour les officiels de table de marque", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35 }] },
   en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "Games, mileage and fees for referees", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
-      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, Mac and Windows", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
+      { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, on Mac and Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
       { cle: "otm", href: "/en/otm/", nom: "OTM Tracker", sous: "For scorer's table officials", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35 }] },
 };
 // Rubrique d'une page : rt (page de l'app : /application/, /en/app/ ; l'accueil / est un carrefour sans rubrique), clips, otm, guides, tarifs, boutique, ou "" (compte, pages légales…)

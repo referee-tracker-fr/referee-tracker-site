@@ -12,6 +12,8 @@ jobs:
   seo:
     name: Contrôle SEO
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,7 +22,18 @@ jobs:
       - name: Vérifier les pages publiques
         run: node outils/verifier-seo.mjs
       - name: Vérifier que la fiche de référencement (seo-etat.json, lue par l'admin) est à jour
+        if: github.event_name == 'pull_request'
         run: node outils/verifier-seo.mjs --verifier-etat seo-etat.json
+      # Un titre changé depuis l'admin arrive directement dans main : la fiche se refait ici, sinon le contrôle échoue et Bing n'est pas prévenu.
+      - name: Refaire la fiche après une modification faite depuis l'admin
+        if: github.event_name == 'push'
+        run: |
+          node outils/verifier-seo.mjs --verifier-etat seo-etat.json && exit 0
+          node outils/verifier-seo.mjs --etat seo-etat.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Fiche de référencement refaite" seo-etat.json
+          git push || echo "::warning::Fiche non enregistrée : un autre changement est arrivé entre-temps."
       - name: Vérifier les pages en préparation, le bloc boutique et les droits de Mon compte
         run: node outils/test-flou.mjs
   # IndexNow : à chaque mise en ligne (fusion dans main), on prévient Bing, Yandex, Seznam, Naver et les moteurs qui
