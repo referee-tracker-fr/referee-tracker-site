@@ -621,12 +621,12 @@
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function $(id) { return document.getElementById(id); }
-  // 26/12 (lot 2) : compteurs anonymes de la boutique (texte de confidentialité, bloc 2) : fiche vue, ajout, retrait, paiement commencé.
-  // Aucun cookie, rien lu ni écrit dans le navigateur, aucun identifiant envoyé (credentials: omit, pas de jeton) : un total par jour et
-  // par article côté serveur. Seulement quand la vente est ouverte.
+  // Compteurs anonymes de la boutique (politique de confidentialité, sections 2, 4 et 10) : visite, fiche vue, article ajouté ou retiré,
+  // panier commencé, paiement commencé. Aucun cookie, rien lu ni écrit dans le navigateur pour compter, aucun identifiant envoyé : le serveur
+  // fait « +1 » sur le total du jour. Seulement quand la vente est ouverte, sans les testeurs ni les robots qui se déclarent.
   function mesurer(e, id) {
-    if (!V.actif) return;
-    try { fetch(SB + "/functions/v1/boutique", { method: "POST", keepalive: true, credentials: "omit", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify({ action: "mesure", e: e, id: id || "" }) }).catch(function () {}); } catch (x) { /* jamais bloquant */ }
+    if (!V.actif || V.testeur || navigator.webdriver) return;
+    try { fetch(SB + "/functions/v1/boutique", { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify({ action: "mesure", e: e, id: id || "" }) }).catch(function () {}); } catch (x) { /* jamais bloquant */ }
   }
   function appel(corps, jt, deja) {   // jt : jeton du compte connecté (commande, suivi), facultatif
     var h = { apikey: CLE, "Content-Type": "application/json" }; if (jt) h.Authorization = "Bearer " + jt;
@@ -722,9 +722,9 @@
   function dispo(id, couleur) { var k = id + "|" + couleur; return V.stock && Object.prototype.hasOwnProperty.call(V.stock, k) ? Math.max(0, Number(V.stock[k]) || 0) : null; }
   function ajouter(id, taille, couleur, qte, design, coupe) {
     var d = dispo(id, couleur); if (d === 0) return;
-    mesurer("ajout", id);
     var l = P.filter(function (x) { return x.id === id && x.taille === taille && x.couleur === couleur && (x.design || null) === (design || null) && (x.coupe || "") === (coupe || ""); })[0];
     if (d != null) qte = Math.min(qte, d - (l ? l.qte : 0)); if (qte < 1) return;
+    if (!P.length) mesurer("panier"); mesurer("ajout", id);
     if (l) l.qte = Math.min(5, l.qte + qte); else P.push({ id: id, taille: taille, couleur: couleur, qte: qte, design: design || null, coupe: coupe || "" });
     garder();
   }
@@ -1442,13 +1442,12 @@
     var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville }
       : livC === "relais" ? { relais_cp: RLIB.cp.trim(), relais_libre: RLIB.nom.trim() } : { adresse: { nom: ADR.nom.trim(), rue: ADR.rue.trim(), complement: ADR.complement.trim(), cp: ADR.cp.trim(), ville: ADR.ville.trim() } };
     jeton().then(function (jt) {   // pas de jeton = commande sans compte
-      mesurer("paiement");
       return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
         retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr), jt);
     }).then(function (j) {
       if (!j) return;
       if (j.error === "AUTH") { oublierSession(); dessinerCompte(); majPanier(); m.textContent = T.cnxRequis; return; }
-      if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
+      if (j.ok && typeof j.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) { mesurer("paiement"); location.href = j.url; return; }
       if (j.error === "BOUTIQUE_FERMEE") { V.actif = false; $("bq-etat").textContent = T.ferme; $("bq-etat").hidden = false; majPanier(); }
       var tx = j.error === "PROMO_MIN" ? T.E.PROMO_MIN.replace("{m}", eur(j.min)) : null;
       // 26/12 (lot 2) : sifflet, cordon ou pack épuisé, contrôlé par le serveur avant la page de paiement.
@@ -1703,6 +1702,7 @@
     else if (q0.get("service-client") !== null || q0.get("support") !== null) ouvrirSav(q0.get("motif"));
     else if (PAR_ID[q0.get("article") || idChemin] && PAR_ID[q0.get("article") || idChemin].drop > 0) ouvrirFiche(q0.get("article") || idChemin, q0.get("color"), q0.get("size"));   // pas en vente : masqué
   });
+  vente.then(function () { if (!retour && !sessionSuivi) mesurer("visite"); });   // revenir de Stripe ou suivre sa commande n'est pas une visite de plus
   // Bouton du résumé produit écrit par le worker : ouvre la fiche sur place.
   document.querySelectorAll(".bq-ssr-choisir").forEach(function (b) {
     b.addEventListener("click", function (e) { if (!PAR_ID[b.dataset.id]) return; e.preventDefault(); ouvrirFiche(b.dataset.id); });
