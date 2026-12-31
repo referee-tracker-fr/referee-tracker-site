@@ -106,10 +106,10 @@
   if (!f) return;
   var fr = f.dataset.lang === "fr";
   var T = fr
-    ? { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS seul", opt: "Option REF CLIPS", mois: "par mois", saison: "la saison",
+    ? { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS seul", opt: "Option REF CLIPS", mieux: "Prends plutôt Élite : {p} au lieu de {t}, avec REF CLIPS compris.", mois: "par mois", saison: "la saison",
         lMois: "Au mois, jusqu'à {n} prélèvements", lSaison: "À la saison, en une fois",
         dMois: "Jusqu'à {n} prélèvements de {p}, de {d} à juin.", dSaison: "Au mois, ça ferait {p}.", sMois: "Au mois, ça ferait {p} : tu gardes {e}.", sMoins: "Au mois, ça ferait {p} : moins cher que la saison à ce moment de l'année." }
-    : { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS only", opt: "REF CLIPS add-on", mois: "a month", saison: "a season",
+    : { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: "REF CLIPS only", opt: "REF CLIPS add-on", mieux: "Élite is the better deal: {p} instead of {t}, with REF CLIPS included.", mois: "a month", saison: "a season",
         lMois: "Monthly, up to {n} payments", lSaison: "Per season, one payment",
         dMois: "Up to {n} payments of {p}, {d} to June.", dSaison: "Monthly would be {p}.", sMois: "Monthly would be {p}: you keep {e}.", sMoins: "Monthly would be {p}: cheaper than the season at this time of year." };
   if (SAISON.n === 1) {   // en juin : un seul prélèvement
@@ -149,6 +149,7 @@
 
   function rejouer(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
 
+  var dejaInclus = "";
   var recapitulatif = null;   // rempli seulement si la vente est ouverte
   function maj() {
     var e = etat();
@@ -162,7 +163,11 @@
     $('[data-prix="mois"]').nextElementSibling.textContent = texteMois(SAISON.n) + (EN ? ". No commitment." : ". Sans engagement.");
     $("#pn-opt").hidden = !e.optPossible;
     f.clips.disabled = !e.optPossible;
-    $("#pn-inclus").hidden = e.fo !== "elite";
+    // Pro + REF CLIPS coûte plus cher qu'Élite, qui comprend REF CLIPS : on le dit au lieu de laisser payer plus
+    var mieux = e.fo === "pro" && e.opt && PRIX.elite[e.i] < e.total, inclus = $("#pn-inclus");
+    dejaInclus = dejaInclus || inclus.textContent;
+    inclus.textContent = mieux ? T.mieux.replace("{p}", euros(PRIX.elite[e.i])).replace("{t}", euros(e.total)) : dejaInclus;
+    inclus.hidden = e.fo !== "elite" && !mieux;
     $("#pn-opt-p").textContent = "+" + euros(OPTION[e.i]) + " " + (e.i ? T.saison : T.mois);
     // étape 3 : articles du panier
     var ul = $("#pn-lignes");
