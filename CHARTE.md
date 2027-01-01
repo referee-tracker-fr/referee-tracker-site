@@ -133,7 +133,7 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 - Nouveautés et offres : accord explicite, cases décochées, une par canal (e-mail, WhatsApp).
 - Le site vitrine ne garde rien sur l'appareil du visiteur, en dehors de la session de la page Mon compte. Avant d'ajouter un stockage ou un outil de mesure : mettre à jour la politique de confidentialité d'abord.
 - Une FAQ en données structurées dit mot pour mot ce que dit la FAQ visible.
-- Aucun avis ni témoignage sans accord écrit de la personne.
+- Aucun avis ni témoignage sans accord écrit de la personne. Les notes peuvent être publiées en moyenne, sans nom, avec le nombre de réponses, la période, et toutes les réponses comptées (Clément, 01/01/2027).
 
 ## 11. Moteurs de recherche
 
