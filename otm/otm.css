@@ -42,6 +42,7 @@ a.pill:hover{border-color:rgba(34,211,238,.6)}
 @media (max-width:760px){.otm-ecran{zoom:.6}}
 
 /* otm-plus */
+#tarifs-otm .head{max-width:720px;margin-bottom:40px;padding:0;border:0;border-radius:0;background:none}
 .otm-postes{padding:0 0 40px}
 .otm-bande{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px 50px;align-items:center;padding:48px;border-radius:32px;background:linear-gradient(140deg,#7FF0FF,#22D3EE 50%,#0FA9C6);color:#04202A}
 .otm-bande h2{margin:0 0 12px;color:#04202A;font-size:clamp(2rem,4vw,3.1rem);line-height:1}

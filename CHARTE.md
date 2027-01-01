@@ -63,11 +63,16 @@ La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décisi
 
 ### Boutiques (/boutique/, /boutique/table-crew/)
 
-- Fond clair, comme les grandes boutiques en ligne : les photos de produits sont sur fond blanc, elles se fondent dans la page. Le menu et le pied de page restent bleu nuit. Les pages produit gardent le fond du site.
-- Les deux collections ont exactement la même page : bandeau des avantages (jaune ou turquoise), choix de la collection, titre et trois pièces posées à plat, deux mises en avant, rayons, aide. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
+- Fond bleu nuit du site, comme partout. Seul le haut de page est un panneau clair : les photos de produits sont sur fond blanc, elles s'y fondent. Une page entièrement blanche a été essayée et refusée le 02/01/2027.
+- Les deux collections ont exactement la même page : bandeau des avantages (jaune ou turquoise), choix de la collection, titre et trois pièces posées à plat, deux mises en avant de hauteur fixe, rayons, aide. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
 - Pas de personnage généré en vitrine : les pièces à plat d'abord, leur dos au survol. Les photos portées restent dans la fiche.
 - Une mise en avant `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
 - Prix barré : seulement avec le plus bas prix des 30 jours précédents (art. L112-1-1 du code de la consommation). Sans historique, pas de prix barré ; un code de réduction est possible.
+
+### Page des guides (/guides/, /en/guides/)
+
+- Chaque guide est montré par sa couverture (`img/og/<adresse>.jpg`), trois par ligne, rangées par thème, avec trois guides « Par où commencer » en tête. Sur téléphone : deux par ligne, le titre écrit dessous.
+- Un nouveau guide a donc besoin de sa couverture avant d'entrer dans la page (`gi.py` refuse sinon).
 
 ## 5. Feuilles de style
 
