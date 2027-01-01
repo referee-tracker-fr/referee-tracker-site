@@ -42,27 +42,24 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - **Page produit** (/application/ pour l'app Referee Tracker, /clips/, /otm/, /boutique/) : `<div class="wrap hero-g">`, texte à gauche (pill, h1, lead, deux boutons, preuves), visuel à droite (téléphone, logiciel, photos).
 - **Page de lecture** (guides, tarifs, aide, pages légales, 404) : étiquette + titre centré + chapeau, puis une colonne de texte centrée.
 
-### Accueil carrefour (/, /en/)
+### Accueil (/, /en/)
 
-Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la page de l'app est à `/application/` (EN `/en/app/`).
+Décision de Clément du 01/01/2027 : « cette page est notre vitrine, on a besoin d'elle pour faire des ventes ». Elle remplace l'accueil du 09/12, jugée « trop fade ».
 
-- Clément, 09/12 : « on a 3 outils », « ça doit donner envie », « il doit nous permettre de vendre ». Les trois outils ont le même poids ; rien de propre à l'arbitrage seul en haut de page (les 3 étapes et l'avant/après restent sur /application/).
-- Principe des experts suivi (Nielsen Norman Group) : en un coup d'œil, qui on est, ce qu'on fait, et un point d'entrée pour chaque besoin principal ; entrée par le rôle du visiteur, comme les sites à plusieurs produits (Hudl).
-- Clément, 09/12 : « encore trop faible et trop IA ». À éviter sur l'accueil : slogans creux, pastilles, listes à coches, mots en dégradé dans le grand titre, grilles de 4 promesses génériques. À préférer : du concret tiré d'un vrai match (heures, montants, rôles), des phrases simples qui disent ce que fait l'outil.
-- Haut de page : petite ligne « Pour les arbitres et les officiels de table de basket », grand titre « Ton match, de la convocation au virement. », une phrase par outil, bouton « Je m'inscris gratuitement », une ligne d'infos (gratuit, sans carte bancaire, partout en France). Le visuel est une **feuille de match** (`.ac-feuille`) : un vrai match heure par heure (convocation reçue → table de marque → débrief vidéo → virement reçu), horaires en chiffres de tableau d'affichage, chaque ligne dans la couleur de l'outil qui sert à ce moment-là et menant à sa page. Un seul mouvement : les lignes arrivent l'une après l'autre au chargement (coupé en mode léger et si le visiteur réduit les animations).
-- Clément, 09/12 : « l'objectif est de vendre, pas de noyer l'utilisateur ». Cours, diapo 112 : l'accueil aiguille, ce sont les pages produit qui font s'inscrire. Donc une accueil courte, quatre blocs seulement :
-  1. la feuille de match ;
-  2. « Quel outil pour toi ? » : trois fiches séparées (`.ac-comp`, une par outil : deux phrases (`.t`, pour qui et ce que ça fait), une ligne discrète (`.m`, sur quoi et disponibilité), puis l'action ; plus de lignes à étiquettes depuis le 13/12). OTM Tracker y a une vraie action, « Être prévenu de l'ouverture » (e-mail prérempli vers contact@), comme sur /otm/ ;
-  3. FAQ de 6 questions : les hésitations avant de s'inscrire. Ce qui rassure est rangé là (boîte mail, données dans l'Union européenne, projet indépendant, « Ref Tracker ») plutôt que dans un bloc de texte. Clément, 10/12, à propos du bloc « Qui fait Referee Tracker ? » : « nul et moche », retiré ;
-  4. inscription.
+- Ordre, chaque bloc finit sur une action : promesse et vrais écrans, **Nos avis** (bande jaune, tout de suite sous la promesse), le problème réglé (un virement de 291,60 €, six matchs derrière), les outils en grandes affiches de couleur, les offres avec le gratuit en premier, la boutique, les questions, l'inscription.
+- On dit « Nos avis », jamais « retours de la bêta ». Notes : toutes les réponses, leur nombre et la date. Chiffres d'usage : table des matchs, nombre de comptes et date écrits dessous. Le commentaire dans la page dit comment les refaire.
+- Grand titre : « Tu fais le match, l'app fait les comptes. » Le slogan « Ton match, de la convocation au virement. » reste dans les données pour Google.
+- Aplats de couleur : bleu et jaune (Referee Tracker), turquoise (OTM), rouge (REF CLIPS). Sur un fond jaune ou turquoise, le texte est bleu nuit et le bouton aussi (`.btn-nuit`, `.btn-trait`) ; ailleurs le bouton principal reste jaune.
+- Arbitre ou OTM, les prix sont les mêmes : à dire sur l'accueil, les Tarifs et la page OTM.
+- Ref Analytics : toujours « en préparation », dans REF CLIPS, comme assistant de clip. Aucun chiffre de précision, aucune date.
+- Pas d'animation en boucle, pas d'apparition au défilement. Titre pour Google inchangé.
 
-  Les guides ne sont plus sur l'accueil (menu, pied de page, bouton « Voir les guides »). Les visuels détaillés (téléphone, REF CLIPS) sont sur les pages produit.
-- Avis : la place prévue est juste sous la fiche comparative (cours, diapo 92 : les avis rassurent au moment de choisir). Seulement de vrais avis, avec accord écrit (§ 10).
-- Titre pour Google : « Referee Tracker : outils pour arbitres et OTM de basket » (les deux publics dès le résultat de recherche).
-- Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
-- Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
-- Avis d'arbitres : un bloc s'ajoutera seulement avec de vrais avis et l'accord écrit de chaque personne (§ 10), en disant qu'elle a eu l'accès gratuit.
-- Le jour où OTM Tracker ouvre : dans le bandeau OTM, retirer « Arrive bientôt », mettre « Je m'inscris » (bouton jaune) avant « Découvrir OTM Tracker », passer les verbes au présent (« lit ta convocation ») ; étiquette du terrain « La table de marque » ; l'annonce du haut devient « Nouveau : OTM Tracker ». La branche `otm-ouverture` date d'avant ce bandeau : refaire ces changements sur l'accueil actuelle au moment de l'ouverture.
+### Boutiques (/boutique/, /boutique/table-crew/)
+
+- Les deux collections ont exactement la même page : bande de couleur avec des vêtements portés détourés (`img/boutique/look/`), garanties, deux tuiles de mise en avant, rayons. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
+- Les visuels détourés montrent seulement des articles en vente. `couverture.jpg` montre des pièces que nous ne vendons pas : ne pas s'en servir.
+- Une tuile `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
+- Les cartes montrent d'abord la pièce portée. Le sac au logo RT est dans les deux boutiques (`DEUX` dans boutique.js).
 
 ## 5. Feuilles de style
 

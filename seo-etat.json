@@ -1,6 +1,6 @@
 {
  "format": 1,
- "controle": "2027-01-01T17:41:27Z",
+ "controle": "2027-01-01T22:45:33Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 80,
@@ -11,7 +11,7 @@
    "url": "/",
    "langue": "fr",
    "titre": "Referee Tracker : outils pour arbitres et OTM de basket",
-   "description": "Trois outils pour les officiels de basket, un seul compte : suivi des matchs et des indemnités, analyse vidéo REF CLIPS, et OTM Tracker.",
+   "description": "Convocations, kilomètres, indemnités et paiements des arbitres et OTM de basket, suivis dans une seule app. 15 jours offerts, puis gratuit ou dès 2,49 €.",
    "canonique": "https://www.referee-tracker.fr/",
    "dans_plan": true,
    "indexable": true,
@@ -161,7 +161,7 @@
    "url": "/en/",
    "langue": "en",
    "titre": "Referee Tracker: app and guides for basketball officials",
-   "description": "Three tools for basketball officials, one account: game and fee tracking, REF CLIPS video analysis, and OTM Tracker. Built for France.",
+   "description": "Appointments, mileage, match fees and payments for basketball referees and table officials in France. 15 days free, then a free plan or from €2.49.",
    "canonique": "https://www.referee-tracker.fr/en/",
    "dans_plan": true,
    "indexable": true,

@@ -169,7 +169,7 @@
       en: ["Fox 40 Sonik Blast CMG", "120 dB to cut through crowd noise. The soft CMG mouth grip protects your teeth and sits well in the mouth. The harder you blow, the louder it gets. Self-draining chambers, no moving parts. Supplied without lanyard."],
       delai: ["Expédié sous 2 à 3 semaines.", "Shipped within 2 to 3 weeks."],
       car: [["Type", "Sans bille, embout souple CMG", "Type", "Pealess, soft CMG mouth grip"], ["Puissance", "Environ 120 dB", "Loudness", "About 120 dB"], ["Cordon", "non fourni", "Lanyard", "not included"]] },
-    { id: "blazza", cat: "equip", prix: 5400, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Molten"],
+    { id: "blazza", cat: "equip", prix: 5900, drop: 1, tailles: null, couleurs: ["noir"], marques: ["Molten"],
       fr: ["Molten Blazza", "Le haut de gamme de Molten pour le basket : embout en titane, son direct qui monte très vite. Cordon fourni. Commandé pour toi chez le fournisseur."],
       en: ["Molten Blazza", "Molten's top-end basketball whistle: titanium mouthpiece, a direct sound that rises very fast. Lanyard included. Ordered for you from the supplier."],
       delai: ["Sur commande uniquement : expédié sous 2 à 3 semaines.", "Made to order only: shipped within 2 to 3 weeks."],
@@ -416,6 +416,7 @@
     "Détail col et zip": "Collar and zip detail", "Détail polaire": "Fleece detail", "Détail microfibre": "Microfibre detail" });
   var COLL_PAGE = page.dataset.collection === "tc" ? "tc" : "tt";   // collection de la page : Third Team (défaut) ou Table Crew
   function collDe(a) { return a.coll === "tc" ? "tc" : "tt"; }
+  var DEUX = ["sac-matchday"];   // logo RT seul, sans nom de collection : montré aux arbitres et à la table
 
   /* ---------- Catalogue : fiches (même format que la table boutique_produits, gérée dans REFEREE ADMIN) ----------
      Les données écrites plus haut sont le catalogue de départ : elles deviennent des fiches (FICHES_LOCALES), qui servent
@@ -742,10 +743,12 @@
     var lien = el("button", "bq-img"); lien.type = "button"; lien.setAttribute("aria-label", (EN ? "View " : "Voir ") + nom(a));
     var im = el("img"), dos = el("img", "dos");
     im.alt = ""; dos.alt = ""; im.loading = dos.loading = "lazy"; im.width = dos.width = 600; im.height = dos.height = 600;
-    // Au survol : la pièce portée (05/12, « les photos en utilisation »), sinon le dos.
+    // D'abord la pièce portée, la pièce seule au survol. Sans photo portée : la pièce, puis son dos.
+    var bas1 = /jogger|pantalon|short|chaussettes/.test(a.id);
     function poser() {
-      var v = vues(a, choix, choixD); im.src = v[0].src;
-      var d = v.filter(function (x) { return /^Port/.test(x.a); })[0] || v.filter(function (x) { return x.a === "dos" || x.a === "Dos"; })[0] || v[1];
+      var v = vues(a, choix, choixD), p = a.cat !== "acc" && v.filter(function (x) { return /^Port/.test(x.a); })[0];
+      var d = p ? v[0] : v.filter(function (x) { return /^Port/.test(x.a); })[0] || v.filter(function (x) { return x.a === "dos" || x.a === "Dos"; })[0] || v[1];
+      im.src = (p || v[0]).src; im.className = p ? "porte" + (bas1 ? " bas" : "") : "";
       if (d) dos.src = d.src; dos.hidden = !d;
     }
     lien.append(im, dos);
@@ -776,7 +779,7 @@
   function dessinerGrille() {
     [["ext", "bq-ext"], ["sport", "bq-sport"], ["acc", "bq-acc"], ["equip", "bq-equip"]].forEach(function (z) {
       var zone = $(z[1]); if (!zone) return; zone.textContent = "";
-      A.filter(function (a) { return a.cat === z[0] && a.drop > 0 && collDe(a) === COLL_PAGE; }).forEach(function (a) { zone.append(carte(a)); });   // pas en vente : pas montré
+      A.filter(function (a) { return a.cat === z[0] && a.drop > 0 && (collDe(a) === COLL_PAGE || DEUX.indexOf(a.id) >= 0); }).forEach(function (a) { zone.append(carte(a)); });   // pas en vente : pas montré
     });
     // Bascule entre les deux collections : montrée dès que l'autre collection a un article en vente (Table Crew fermée : rien ne change ici).
     var bc = $("bq-colls"); if (bc) bc.hidden = !A.some(function (a) { return a.drop > 0 && collDe(a) !== COLL_PAGE; });
@@ -790,6 +793,8 @@
     // Les sifflets à l'honneur en haut de page : le prix du sifflet le moins cher (pas d'un cordon vendu seul, ce serait trompeur)
     var ps = $("bq-sifflets-prix"), pmin = A.filter(function (a) { return a.cat === "equip" && a.drop > 0 && !/cordon/.test(a.id); }).map(function (a) { return a.prix; }).sort(function (x, y) { return x - y; })[0];
     if (ps && pmin) ps.textContent = (EN ? "From " : "Dès ") + eur(pmin);
+    // Tuiles du haut : montrées seulement si l'article est en vente, avec le prix de la base
+    document.querySelectorAll("[data-bq-si]").forEach(function (t) { var a = PAR_ID[t.dataset.bqSi], ok = !!a && a.drop > 0; t.hidden = !ok; if (ok) t.querySelector("[data-bq-prix]").textContent = eur(a.prix); });
   }
   document.querySelectorAll("[data-bq-voir]").forEach(function (b) { b.addEventListener("click", function () { ouvrirFiche(b.dataset.bqVoir); }); });
 

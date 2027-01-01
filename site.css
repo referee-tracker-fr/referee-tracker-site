@@ -409,13 +409,23 @@ footer a:hover{color:#fff}
 /* ---- page tarifs ---- */
 .tarifs{max-width:1120px!important}
 .tarifs-tete{text-align:center;max-width:760px;margin:0 auto 34px}
-.guide .tarifs .tarifs-tete h1{font-size:clamp(2.2rem,5vw,3.6rem);text-wrap:balance}
+.guide .tarifs .tarifs-tete h1{font-size:clamp(2rem,4.2vw,3.1rem);text-wrap:balance}
 .guide .tarifs .tarifs-tete .lead{text-wrap:balance}
 
 .tarifs-tete .lead{margin:0 auto}
-.guide .tarifs .otm-inclus{display:flex;align-items:center;gap:14px;max-width:640px;margin:20px auto 16px;padding:14px 18px;border:1px solid rgba(34,211,238,.4);border-radius:18px;background:rgba(34,211,238,.08);text-align:left;line-height:1.5}
-.guide .tarifs .otm-inclus img{flex:none;width:38px;height:auto;margin:0}
-.otm-inclus b{color:#7FF0FF}
+/* tar-debut */
+.guide .tarifs .tar-qui{padding:22px 24px 24px;margin:0 0 34px;border-radius:24px;background:linear-gradient(120deg,#67E8F9,#22D3EE 55%,#12B5D2);color:#04202A}
+.guide .tarifs .tar-qui h2{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;color:#04202A;font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.15}
+.guide .tarifs .tar-qui h2 img{flex:none;width:38px;height:auto;margin:0}
+.guide .tarifs .tar-qui ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.guide .tarifs .tar-qui li{margin:0;padding:2px 22px;line-height:1.5;font-size:.98rem;color:#04202A}
+.guide .tarifs .tar-qui li+li{border-left:2px solid rgba(4,32,42,.2)}
+.tar-qui li b{display:block;color:#04202A;font-size:1.08rem;font-weight:800}
+.guide .tarifs .tar-vaut{max-width:820px;margin:34px auto 10px;text-align:center;font-size:1.12rem;line-height:1.55}.tar-vaut b{color:var(--gold2)}
+.btn-blanc{background:#fff;color:#0A1220}
+.guide .tarifs .rc-bientot{font-size:.95rem;border-left:3px solid #FF3355;padding-left:12px;margin:0 0 16px}
+@media (max-width:760px){.guide .tarifs .tar-qui ul{grid-template-columns:1fr;gap:12px}.guide .tarifs .tar-qui{padding:20px 18px}.guide .tarifs .tar-qui h2{justify-content:flex-start;text-align:left}.guide .tarifs .tar-qui li{padding:0}.guide .tarifs .tar-qui li+li{border-left:0;border-top:2px solid rgba(4,32,42,.16);padding-top:12px}}
+/* tar-fin */
 .tg-in{position:absolute;opacity:0;pointer-events:none}
 /* sélecteur : une pastille dorée glisse sous le choix actif */
 .tg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(520px,100%);margin:0 auto 46px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
@@ -966,66 +976,116 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .partage a:hover,.partage button:hover{border-color:rgba(245,180,0,.6);background:rgba(245,180,0,.08)}
 .partage+.essai-discret{margin-top:24px}
 
-/* ---------- Accueil carrefour (/, /en/) : décision du 09/12/2026 ----------
-   L'accueil présente les trois outils à égalité (retour du 09/12 : « on a 3 outils », « trop IA »). Le haut est une feuille de match : un vrai match heure par heure,
-   chaque outil au moment où il sert (convocation, table de marque, vidéo, virement). La page de l'app est à /application/ (EN /en/app/). */
+/* ---------- Accueil (/, /en/) ----------
+   Ordre : promesse + vrais écrans, Nos avis, le problème réglé (un virement, six matchs), les outils en couleur, les offres, la boutique, les questions, l'inscription. */
 .ac-final-b{justify-content:center;margin:0}
-/* la feuille de match du haut de page : une vraie suite de moments (c'est une chronologie, d'où la liste numérotée),
-   horaires en chiffres de tableau d'affichage, chaque ligne mène à l'outil qui sert à ce moment-là */
-.ac-hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}
-.ac-hero h1 .ac-k{display:block;margin:0 0 14px;font:700 clamp(.95rem,1.3vw,1.08rem)/1.4 var(--font);letter-spacing:0;color:var(--gold2)}
-.ac-hero .lead{max-width:540px}
-.ac-note{margin:0;max-width:500px;color:var(--muted);font-size:14px;line-height:1.5}
-.ac-feuille{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
-.ac-f-tete{display:flex;justify-content:space-between;gap:12px;margin:0;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.12);background:#08122A;color:var(--muted);font-size:13px}
-.ac-f-tete b{color:#fff;font-weight:700}
-.ac-feuille ol{list-style:none;margin:0;padding:0}
-.ac-feuille li+li{border-top:1px solid rgba(255,255,255,.09)}
-.ac-feuille li{--c:#F5B400;--c2:#FFD45C}
-.ac-feuille li.clips{--c:#FF3355;--c2:#FF8095}
-.ac-feuille li.otm{--c:#22D3EE;--c2:#7FF0FF}
-.ac-feuille a{position:relative;display:grid;grid-template-columns:112px 1fr;gap:3px 18px;padding:17px 22px 17px 24px;color:var(--text);text-decoration:none;transition:background .2s}
-.ac-feuille a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-.ac-feuille a:hover,.ac-feuille a:focus-visible{background:rgba(255,255,255,.035)}
-.ac-feuille .h{grid-row:span 3;font:700 1.2rem/1.15 var(--mono);color:#FFB020;font-variant-numeric:tabular-nums}
-.ac-feuille b{font-size:1.04rem;color:#fff}
-.ac-feuille .d{color:var(--muted);font-size:.92rem;line-height:1.45}
-.ac-feuille .o{display:flex;align-items:center;gap:8px;margin-top:5px;font:700 .8rem/1 var(--font);color:var(--c2)}
-.ac-feuille .o img{width:18px;height:auto}
-:where(.anime) .ac-feuille li{animation:ac-ligne .5s cubic-bezier(.2,.8,.2,1) both}
-.ac-feuille li:nth-child(2){animation-delay:.18s}.ac-feuille li:nth-child(3){animation-delay:.36s}.ac-feuille li:nth-child(4){animation-delay:.54s}
-@keyframes ac-ligne{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ac-feuille li{animation:none}}
-@media (max-width:960px){.ac-hero .ac-note{margin:0 auto}.ac-feuille{text-align:left;max-width:560px;margin:8px auto 0}}
-@media (max-width:560px){.ac-hero h1{font-size:clamp(2rem,8.6vw,2.4rem)}.ac-feuille a{grid-template-columns:78px 1fr;gap:2px 12px;padding:14px 14px 14px 16px}.ac-feuille .h{font-size:.98rem}.ac-f-tete{padding:12px 16px;font-size:12px}}
-/* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (retour du 10/12 : « les blocs sont collés »), une par outil.
-   Les lignes s'alignent d'une colonne à l'autre (subgrid) ; sur téléphone, chaque outil passe l'un sous l'autre. */
-#avis .lead{margin-inline:auto}
-.ac-avis{display:grid;grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto}
-.ac-avis>div{padding:6px 32px}
-.ac-avis>div+div{border-left:1px solid rgba(255,255,255,.14)}
-.ac-avis dt{font-size:2.3rem;font-weight:800;line-height:1.1;color:#FFD45C}
-.ac-avis dd{margin:10px 0 0;line-height:1.5}
-.ac-avis-pied{margin:26px auto 0;max-width:60ch;text-align:center;color:var(--muted);font-size:.92rem}
-@media (max-width:640px){.ac-avis{grid-template-columns:1fr}.ac-avis>div{padding:0 0 20px}.ac-avis>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}}
-.ac-comp{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;row-gap:0}
-.ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 4;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.ac-outil.clips{--c:#FF3355;--c2:#FF8095}
-.ac-outil.otm{--c:#22D3EE;--c2:#7FF0FF}
-.ac-outil-t{display:flex;align-items:center;gap:12px;padding:20px 22px;border-top:3px solid var(--c);background:#08122A;color:var(--text);text-decoration:none}
-.ac-outil-t img{flex:none;width:40px;height:auto}
-.ac-outil-t h3{margin:0;font-size:1.2rem;line-height:1.2}
-.ac-outil-t small{display:block;margin-top:3px;color:var(--c2);font-size:.86rem;font-weight:600}
-.ac-outil .r{margin:0;padding:14px 22px;border-top:1px solid rgba(255,255,255,.08);font-size:.95rem;line-height:1.5}
-.ac-outil .r>span{display:block;margin-bottom:3px;color:var(--muted);font-size:.8rem;font-weight:600}
-.ac-outil .r strong{color:var(--c2)}
-.ac-outil .t{margin:0;padding:18px 22px 8px;font-size:1rem;line-height:1.6}
-.ac-outil .m{margin:0;padding:0 22px 18px;color:var(--muted);font-size:.88rem}
-.ac-outil .m b{color:var(--c2)}
-.ac-outil-b{display:flex;flex-direction:column;gap:10px;align-self:end;padding:18px 22px 22px;border-top:1px solid rgba(255,255,255,.08)}
-.ac-outil-b .btn{justify-content:center}
-.ac-outil-b a:not(.btn){color:var(--c2);font-weight:600;font-size:.92rem;text-align:center}
-@media (max-width:860px){.ac-comp{grid-template-columns:1fr;row-gap:18px;max-width:560px;margin:0 auto}.ac-outil{grid-template-rows:auto;grid-row:auto}}
+.ac-hero{padding:132px 0 76px}
+.ac-hero .hero-g{grid-template-columns:.92fr 1.08fr;gap:40px}
+.ac-hero h1{font-size:clamp(2.5rem,4.3vw,4rem);line-height:1;letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+.ac-hero h1 .ac-k{display:block;margin:0 0 16px;font:700 clamp(.95rem,1.3vw,1.08rem)/1.4 var(--font);letter-spacing:0;color:var(--gold2)}
+.ac-hero h1>span:last-child{white-space:nowrap}
+.ac-hero .lead{max-width:520px}
+.ac-hero .btn-gold{font-size:17px;padding:19px 30px}
+.ac-note{margin:0;max-width:500px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.ac-ecrans{position:relative;margin-right:-90px}
+.ac-ecrans .pc{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.ac-ecrans .tel{position:absolute;left:-46px;bottom:-54px;width:30%;height:auto;border-radius:26px;border:6px solid #1B2747;box-shadow:0 30px 60px rgba(0,0,0,.7)}
+@media (max-width:960px){.ac-hero .hero-g{grid-template-columns:1fr}.ac-hero .ac-note{margin:0 auto}.ac-ecrans{margin:6px auto 40px;max-width:640px;width:100%}.ac-ecrans .tel{left:-4px}}
+@media (max-width:560px){.ac-hero{padding:108px 0 46px}.ac-hero h1{font-size:clamp(2rem,10.2vw,2.9rem)}:lang(en) .ac-hero h1{font-size:clamp(1.6rem,8.2vw,2.5rem)}.ac-hero .btn-gold{width:100%;justify-content:center}
+  .ac-ecrans{display:flex;justify-content:center;gap:14px;margin-bottom:0;height:400px;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+  .ac-ecrans .pc{display:none}.ac-ecrans .tel{position:static;width:212px;align-self:flex-start}}
+@media (min-width:561px){.ac-ecrans .tel2{display:none}}
+
+/* Nos avis : juste sous la promesse, sur fond jaune pour qu'on ne les rate pas */
+.ac-avis{padding:0;background:linear-gradient(96deg,var(--gold2),var(--gold) 60%,#F09A00);color:#0A1220}
+.ac-avis .wrap{display:grid;grid-template-columns:auto 1fr;gap:20px 56px;align-items:center;padding-top:44px;padding-bottom:36px}
+.ac-avis h2{margin:0 0 6px;font-size:1.35rem;color:#0A1220}
+.ac-note5{margin:0;display:flex;align-items:center;gap:16px}
+.ac-note5 b{font-size:clamp(3.6rem,7vw,5.2rem);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.ac-note5 span{font-weight:700;line-height:1.35}
+.ac-note5 svg{display:block;width:128px;height:24px;margin-bottom:5px}
+.ac-chiffres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.ac-chiffres li{padding:4px 22px;border-left:2px solid rgba(10,18,32,.22);line-height:1.35;font-weight:600;font-size:.95rem}
+.ac-chiffres b{display:block;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.ac-avis-pied{grid-column:1/-1;margin:0;font-size:.84rem;line-height:1.5;color:rgba(10,18,32,.86);max-width:110ch}
+@media (max-width:960px){.ac-avis .wrap{grid-template-columns:1fr}.ac-chiffres{grid-template-columns:1fr 1fr;gap:18px 0}.ac-chiffres li{padding:2px 14px}}
+
+/* Le problème : une ligne sur le relevé, six matchs derrière */
+.ac-pb{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.ac-pb-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ac-pb h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;text-wrap:balance;margin:0 0 18px}
+.ac-pb p{color:#C4CEE2;font-size:1.06rem;line-height:1.65;margin:0 0 16px;max-width:52ch}
+.ac-pb .cta{margin:26px 0 0}
+.ac-releve{background:#F4F6FA;color:#14203A;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:.95rem;line-height:1.35;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.ac-releve small{display:block;color:#56627C;font-size:.82rem}
+.ac-releve b{font:800 1.45rem/1 var(--mono);color:#0E7A3B;white-space:nowrap}
+.ac-trait{width:2px;height:30px;margin:0 auto;background:var(--gold)}
+.ac-six{list-style:none;margin:0;padding:8px 0;border-radius:18px;border:2px solid var(--gold);background:#07112A;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.ac-six li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px 20px;font-size:.96rem;line-height:1.3}
+.ac-six li+li{border-top:1px solid rgba(255,255,255,.08)}
+.ac-six time{font:700 .9rem/1 var(--mono);color:var(--muted)}
+.ac-six small{display:block;color:var(--muted);font-size:.82rem}
+.ac-six b{font:700 1rem/1 var(--mono);white-space:nowrap}
+.ac-six .retard{background:rgba(228,0,43,.14)}.ac-six .retard b,.ac-six .retard small{color:#FF9DAC}
+.ac-ex{margin:12px 0 0!important;font-size:.84rem!important;color:var(--muted)!important;text-align:center}
+@media (max-width:900px){.ac-pb-g{grid-template-columns:1fr;gap:36px}}
+@media (max-width:420px){.ac-six li{grid-template-columns:52px 1fr auto;padding:11px 14px;gap:8px}.ac-releve{padding:14px 16px}.ac-releve b{font-size:1.2rem}}
+
+/* Les outils : de grandes affiches, chacune dans sa couleur */
+.ac-aff{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.ac-aff article{position:relative;overflow:hidden;border-radius:28px;padding:36px 36px 0;min-height:520px;display:flex;flex-direction:column}
+.ac-aff h3{margin:0 0 12px;font-size:clamp(1.55rem,2.5vw,2.1rem);line-height:1.1;text-wrap:balance}
+.ac-aff p{margin:0 0 18px;line-height:1.55;font-size:1.02rem;max-width:46ch}
+.ac-aff .l{display:inline-block;align-self:flex-start;font-weight:800;text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+.ac-aff .nom{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-weight:800;font-size:.98rem}
+.ac-aff .nom img{width:34px;height:auto}
+.ac-a1{grid-column:span 7;background:linear-gradient(150deg,#1D4ED8,#123A9C 55%,#0B2158)}
+.ac-a2{grid-column:span 5;background:linear-gradient(160deg,var(--gold2),var(--gold));color:#0A1220}
+.ac-a3{grid-column:span 5;background:linear-gradient(160deg,#67E8F9,#12B5D2);color:#04202A}
+.ac-a4{grid-column:span 7;background:linear-gradient(150deg,#FF3355,#B30F30 60%,#6E0A22)}
+.ac-a2 .l,.ac-a3 .l{color:inherit}.ac-a1 .l,.ac-a4 .l{color:#fff}
+.ac-aff .vue{margin-top:auto;display:block;height:auto}
+.ac-aff .tel{width:min(250px,72%);margin:26px auto -230px;border-radius:28px;border:6px solid #0A1630;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ac-aff .pc{width:calc(100% + 36px);max-width:none;margin:26px 0 -60px;border-radius:16px 0 0 0;border:1px solid rgba(255,255,255,.25);border-width:1px 0 0 1px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ac-bientot{border-radius:14px;background:rgba(0,0,0,.28);padding:12px 16px;font-size:.95rem!important}
+@media (max-width:900px){.ac-aff article{grid-column:1/-1;min-height:0;padding:28px 24px 0}.ac-aff .pc{width:calc(100% + 24px);margin-bottom:-24px}.ac-aff .tel{margin-bottom:-260px}}
+
+/* Les offres, dès l'accueil */
+.ac-off{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ac-off a{display:flex;flex-direction:column;height:100%;padding:26px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:#0A1630;color:var(--text);text-decoration:none;transition:transform .2s}
+.ac-off a:hover{transform:translateY(-4px)}
+.ac-off h3{margin:0;font-size:1.15rem}
+.ac-off .p{font-size:2.15rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:12px 0 2px}
+.ac-off small{color:var(--muted);font-size:.88rem;font-weight:600}
+.ac-off .d{margin:14px 0 20px;color:#C4CEE2;line-height:1.5;font-size:.97rem}
+.ac-off u{margin-top:auto;font-weight:800;color:var(--gold2);text-underline-offset:5px}
+.ac-off .plein a{background:linear-gradient(170deg,var(--gold2),var(--gold));border-color:transparent;color:#0A1220}
+.ac-off .plein small,.ac-off .plein .d,.ac-off .plein u{color:#0A1220}
+.ac-off .libre a{background:#F4F6FA;border-color:transparent;color:#0A1220}
+.ac-off .libre small,.ac-off .libre .d{color:#3C4863}.ac-off .libre u{color:#0A1220}
+.ac-pb .ac-memes{margin:30px auto 0;max-width:78ch;text-align:center;color:#C4CEE2;line-height:1.6}
+.ac-memes b{color:#7FF0FF}
+@media (max-width:960px){.ac-off{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ac-off{grid-template-columns:1fr;gap:10px}.ac-off a{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:18px 20px;align-items:baseline}.ac-off .p{font-size:1.6rem;margin:0;grid-area:1/2}.ac-off small{grid-column:1/-1}.ac-off .d{grid-column:1/-1;margin:8px 0 0;font-size:.93rem}.ac-off u{display:none}
+  .ac-pb,#outils,#offres,#boutique,#faq{padding:56px 0}.ac-aff{gap:14px}.ac-aff article{border-radius:22px}.ac-aff .tel{width:210px;margin:16px auto -250px}}
+
+/* Lookbook : nos vrais articles portés, détourés (img/boutique/look/), sur la couleur de la collection. Accueil et boutiques. */
+.look{position:relative;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.look img{display:block;height:auto;flex:none;width:34%;margin:0 -3.5% -14%}
+.look img:nth-child(2){z-index:1;width:38%}
+.look-tt{background:linear-gradient(170deg,var(--gold2),var(--gold) 55%,#E89A00)}
+.look-tc{background:linear-gradient(170deg,#7FF0FF,#22D3EE 50%,#0FA9C6)}
+.ac-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ac-duo a{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;color:#0A1220;text-decoration:none}
+.ac-duo .t{padding:30px 32px 0}
+.ac-duo h3{margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1}
+.ac-duo p{margin:0;line-height:1.5;font-weight:600}
+.ac-duo u{display:inline-block;margin:14px 0 0;font-weight:800;text-underline-offset:5px}
+.ac-duo .look{margin-top:22px;flex:1;background:none}
+.ac-ia{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.84rem}
+@media (max-width:760px){.ac-duo{grid-template-columns:1fr}.ac-duo .t{padding:26px 24px 0}}
+.ac-lus{margin:30px auto 0;max-width:820px;text-align:center;color:var(--muted);line-height:1.9}
+.ac-lus a{color:var(--gold2)}
 
 /* ---------- Menu (retour du 10/12 : « le menu est moche ») : en minuscules, chaque outil avec son logo et sa couleur ---------- */
 .nav-outils-p{width:360px}
@@ -1066,18 +1126,4 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 #etat-service[data-etat=perturbe],#etat-service[data-etat=maintenance]{border-color:#F5B400}
 
 /* Accueil (14/12) : captures des outils et guides les plus lus */
-.ac-vrai{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:0 22px}
-/* images posées sur la même ligne, légendes alignées en dessous */
-.ac-vrai figure{margin:0;display:grid;grid-template-rows:subgrid;grid-row:span 2}.ac-vrai img{align-self:end}
-.ac-vrai img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16}
-.ac-vrai .tel img{border-radius:26px;max-width:260px;margin:0 auto}
-.ac-vrai figcaption{margin-top:12px;color:var(--muted);font-size:.92rem;line-height:1.5}
-.ac-vrai figcaption b{display:block;color:var(--text);font-size:1rem}
-.ac-guides{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ac-guides a{display:block;height:100%;padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:#040A16;color:var(--muted);text-decoration:none;line-height:1.5;transition:border-color .25s,transform .25s}
-.ac-guides a:hover{border-color:rgba(245,180,0,.55);transform:translateY(-2px)}
-.ac-guides span{display:block;font:700 .72rem/1 var(--font);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
-.ac-guides b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
-@media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1;margin-top:22px}.ac-guides{grid-template-columns:1fr}}
-.ac-guides-tous{text-align:center;margin:0}
 .pc-badge[hidden],.tg-badge[hidden]{display:none}

@@ -155,3 +155,10 @@ a.pill:hover{border-color:rgba(255,51,85,.6)}
 
 /* Mode léger (posé par site.js quand l'appareil peine) : la ligne de temps reste visible, sans mouvement */
 .leger .f-m{opacity:1}.leger .fenetre{transform:none}
+
+/* assistant */
+.assist{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:44px;border-radius:28px;background:linear-gradient(150deg,#FF3355,#B30F30 60%,#6E0A22)}
+.assist .eyebrow{color:#fff}.assist h2{margin:0 0 14px;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08;text-wrap:balance}.assist p{margin:0;font-size:1.06rem;line-height:1.6}
+.assist ul{list-style:none;margin:0;padding:0}.assist li{padding:16px 0;line-height:1.5}.assist li+li{border-top:1px solid rgba(255,255,255,.3)}.assist li b{display:block;font-size:1.08rem}
+@media (max-width:800px){.assist{grid-template-columns:1fr;gap:18px;padding:28px 22px}}
+/* fin assistant */
