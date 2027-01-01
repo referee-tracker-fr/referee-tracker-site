@@ -29,8 +29,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/site.css?v=b310">
-  <link rel="stylesheet" href="/otm/otm.css?v=3">
+  <link rel="stylesheet" href="/site.css?v=b311">
+  <link rel="stylesheet" href="/otm/otm.css?v=4">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.referee-tracker.fr/en/"},{"@type":"ListItem","position":2,"name":"OTM Tracker","item":"https://www.referee-tracker.fr/en/otm/"}]},{"@type":"SoftwareApplication","name":"OTM Tracker","url":"https://www.referee-tracker.fr/en/otm/","applicationCategory":"SportsApplication","operatingSystem":"Web, iOS, Android","inLanguage":"en","alternateName":["App for basketball table officials","Tracking software for table officials"],"description":"The tracking app for basketball table officials: appointments, your role at the table, match fees, mileage and payments.","publisher":{"@type":"Organization","name":"Referee Tracker","url":"https://www.referee-tracker.fr/"},"image":"https://www.referee-tracker.fr/img/otm/logo-icon.png"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a table official in basketball?","acceptedAnswer":{"@type":"Answer","text":"A table official is the scorer, timekeeper, shot clock operator or assistant scorer. They keep the scoresheet and the game time, next to the referees."}},{"@type":"Question","name":"Which app can table officials use to track their games?","acceptedAnswer":{"@type":"Answer","text":"OTM Tracker reads your appointments, creates your games with your role at the table, works out your mileage and tracks your fees and payments."}},{"@type":"Question","name":"I am a referee and a table official: do I need two accounts?","acceptedAnswer":{"@type":"Answer","text":"No. One account: each game carries your role, referee or table official, and your totals bring everything together, with a filter to see one or the other. For referees, everything is explained on Referee Tracker."}},{"@type":"Question","name":"Is OTM Tracker free?","acceptedAnswer":{"@type":"Answer","text":"You can use it without paying. For the first 15 days you get every feature, no card needed. After that, you choose a plan or stay on the free one, with fewer features. OTM Tracker is included with Referee Tracker at no extra cost. If you are only a table official, you have your own plan."}},{"@type":"Question","name":"Is it an official tool?","acceptedAnswer":{"@type":"Answer","text":"No. OTM Tracker is an independent project, not affiliated with any basketball body."}}]}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
     <div>
       <span class="pill"><img src="/img/otm/logo-icon-sm.png" alt="" width="22" height="20">For basketball table officials</span>
       <h1 id="h1">The tracking app for <span class="grad">table officials.</span></h1>
-      <p class="lead"><strong style="color:#fff">Scorer, timekeeper, shot clock, assistant scorer.</strong> Forward your appointments: OTM Tracker creates your games with your role at the table, works out your mileage and tracks your fees until they are paid. A referee too? Everything is in the same account.</p>
+      <p class="lead"><strong style="color:#fff">Scorer, timer, shot clock, assistant scorer.</strong> Forward your appointments. The app saves your job, counts your mileage and tracks your fees.</p>
       <div class="cta">
         <a class="btn btn-gold" href="/signup.html?profil=otm">Sign me up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#fonctions">See what the app does</a>
@@ -79,6 +79,12 @@
       </div>
       <div class="toast t1 on" aria-hidden="true"><div class="ic">✉</div><div><b>New appointment</b><span>Sat. 8 pm · Scorer · €38.00</span></div></div>
     </div>
+  </div>
+</section>
+
+<section id="postes" class="otm-postes" aria-labelledby="h-postes">
+  <div class="wrap">
+    <div class="otm-bande"><div><h2 id="h-postes">Four jobs, one app</h2><p>Your job shows on every game, and your fees are counted job by job.</p></div><ul><li><b>Scorer</b>The scoresheet, fouls and score.</li><li><b>Timer</b>Playing time and time-outs.</li><li><b>Shot clock</b>The 24-second clock.</li><li><b>Assistant scorer</b>The scoreboard and support for the scorer.</li></ul></div>
   </div>
 </section>
 
@@ -114,13 +120,23 @@
   </div>
 </section>
 
-<section id="tarifs-otm" aria-labelledby="h-tarifs">
+<section id="ecrans" aria-labelledby="h-ecrans">
   <div class="wrap">
-    <div class="head c rv">
-      <h2 id="h-tarifs">Included with Referee Tracker, at no extra cost</h2>
-      <p>Referee and table official? One account and one plan cover both roles. Only a table official? You sign up as one and have your own plan, at the same prices as referees. For 15 days you get everything, no card needed. After that, you choose a plan or stay on the free one, with fewer features: <a href="/en/pricing.html#decouverte">see what's included</a>.</p>
-      <p><a class="btn btn-gold" href="/signup.html?profil=otm">Sign me up</a> <a class="btn btn-ghost" href="/en/pricing.html">See pricing</a></p>
-    </div>
+    <div class="head c rv"><h2 id="h-ecrans">In the app, your weekend at the table</h2></div>
+    <ul class="ac-tour otm-tour"><li><b>Your next game, with your job</b><img loading="lazy" src="/img/app/decouverte.webp" width="585" height="1266" alt="A next game at the table, as scorer"></li><li><b>All your games this season</b><img loading="lazy" src="/img/app/matchs.webp" width="585" height="1266" alt="The list of games"></li><li><b>Who owes you what</b><img loading="lazy" src="/img/app/paiements.webp" width="585" height="1266" alt="Payments received and late"></li><li><b>What the table earns you</b><img loading="lazy" src="/img/app/stats.webp" width="585" height="1266" alt="The season's summary"></li></ul>
+  </div>
+</section>
+
+<section id="tarifs-otm" class="ac-pb" aria-labelledby="h-tarifs">
+  <div class="wrap">
+    <div class="head c rv"><h2 id="h-tarifs">The same prices as referees</h2><p>15 days with everything, no card needed. Referee and table official? One plan covers both.</p></div>
+    <ul class="ac-off"><li class="dec"><h3>Découverte</h3><span class="p">€0</span><small>no time limit</small><p class="d">Your next game at the table and the monthly recap.</p><a class="btn btn-blanc" href="/signup.html?profil=otm">Start for free</a></li><li class="ess"><h3>Essentiel</h3><span class="p">€2.49</span><small>a month</small><p class="d">All your games, your mileage and who owes you what.</p><a class="btn btn-ghost" href="/en/pricing.html">See Essentiel</a></li><li class="pro"><h3>Pro</h3><span class="p">€4.99</span><small>a month</small><p class="d">Statistics and tax export.</p><a class="btn btn-ghost" href="/en/pricing.html">See Pro</a></li><li class="eli"><h3>Élite</h3><span class="p">€6.99</span><small>a month</small><p class="d">Everything, with progress tracking.</p><a class="btn btn-gold" href="/en/pricing.html">See Élite</a></li></ul>
+  </div>
+</section>
+
+<section id="table-crew" aria-label="Table Crew">
+  <div class="wrap">
+    <div class="ac-duo otm-duo"><a class="tc" href="/en/shop/table-crew/"><span class="pieces"><img loading="lazy" src="/img/boutique/tc/tc-crewneck-varsity_gris_B_face.jpg" width="1200" height="1200" alt=""><img loading="lazy" src="/img/boutique/tc/tc-hoodie-arch_navy_B_dos.jpg" width="1200" height="1200" alt="Navy Table Crew hoodie, back view"><img loading="lazy" src="/img/boutique/tc/tc-tee-everyday_navy_B_face.jpg" width="1200" height="1200" alt=""><img loading="lazy" src="/img/boutique/tc/tc-gourde-sport_noir_face.jpg" width="1200" height="1200" alt=""></span><span class="t"><span><h3>Table Crew</h3><p>The collection for table officials</p></span><span class="btn btn-nuit">See the collection</span></span></a></div>
   </div>
 </section>
 
@@ -152,7 +168,7 @@
 <footer>
   <div class="wrap">
    <nav class="pied" aria-label="Site links">
-    <div class="pied-marque"><a class="brand" href="/en/" aria-label="Referee Tracker, home"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="/signup.html">Sign up</a><a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Open the app</a></div></div>
+    <div class="pied-marque"><a class="brand" href="/en/" aria-label="Referee Tracker, home"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="/signup.html">Sign up</a><a class="btn btn-ghost btn-sm" href="https://app.referee-tracker.fr">Open the app</a></div><ul class="pied-reseaux"><li><a href="https://www.instagram.com/referee.tracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.tiktok.com/@referee.tracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.300 2.500c.4 2.300 1.800 3.900 4.200 4.200v3.200c-1.500 0-2.900-.4-4.100-1.200v6.500a6.200 6.200 0 1 1-6.200-6.200c.3 0 .7 0 1 .1v3.300a3 3 0 1 0 2 2.800V2.500z"/></svg></a></li><li><a href="https://www.linkedin.com/company/refereetracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.300 8.800h3.300V20H4.300zM6 3.500a1.900 1.900 0 1 1 0 3.800 1.900 1.900 0 0 1 0-3.800zM9.800 8.800H13v1.500c.5-.9 1.700-1.800 3.400-1.800 3.200 0 3.800 2.100 3.800 4.900V20h-3.300v-5.900c0-1.400 0-2.800-1.600-2.800s-2.100 1.200-2.100 2.700v6H9.800z"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61598020797943" rel="me noopener" target="_blank" aria-label="Referee Tracker sur Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.600 21v-7.700h2.600l.4-3.200h-3V8.200c0-.9.3-1.500 1.600-1.500h1.500V3.800c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.300H7.700v3.200h2.600V21z"/></svg></a></li></ul></div>
     <details class="pied-col" open><summary><h3>Tools</h3></summary><ul><li><a href="/en/app/">Referee Tracker</a></li><li><a href="/en/clips/">REF CLIPS</a></li><li><a href="/en/otm/">OTM Tracker</a></li><li><a href="/en/pricing.html">Pricing</a></li><li><a href="/en/my-account.html">My account</a></li></ul></details>
     <details class="pied-col" open><summary><h3>REF CLIPS</h3></summary><ul><li><a href="/en/clips/features.html">Features</a></li><li><a href="/en/clips/download.html">Download</a></li><li><a href="/en/clips/guides/analyze-your-game-video.html">Analyze your game on video</a></li></ul></details>
     <details class="pied-col" open><summary><h3>Guides</h3></summary><ul><li><a href="/en/guides/how-to-become-basketball-referee.html">Becoming a referee</a></li><li><a href="/en/guides/basketball-referee-fees.html">How fees are calculated</a></li><li><a href="/en/guides/basketball-referee-game-checklist.html">Pre-game checklist</a></li><li><a href="/en/guides/">All guides</a></li></ul></details>

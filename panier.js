@@ -59,7 +59,10 @@
     if (!k) return;
     var m = p.querySelector(".m"), s = p.querySelector(".s");
     if (m) m.textContent = texteMois(SAISON.n);
-    if (s) s.textContent = (EN ? "Monthly would be " : "Au mois, ça ferait ") + eurosTarifs(PRIX[k][0] * SAISON.n);
+    var mois = PRIX[k][0] * SAISON.n, gain = PRIX[k][1] - mois;   // gain > 0 : saison entamée, le mois coûte moins
+    if (m) m.textContent = texteMois(SAISON.n) + (EN ? ": " : " : ") + eurosTarifs(mois);
+    if (s) s.textContent = gain > 0 ? (EN ? "Until 31 August. Right now, monthly is cheaper: " : "Jusqu'au 31 août. En ce moment, le mois revient moins cher : ") + eurosTarifs(mois)
+      : (EN ? "Monthly would be " : "Au mois, ça ferait ") + eurosTarifs(mois) + (EN ? ": you save " : " : tu gardes ") + eurosTarifs(-gain);
   });
   function eurosTarifs(c) { var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   // Page tarifs : bouton de l'offre Fondateur (seulement si la vente est ouverte).

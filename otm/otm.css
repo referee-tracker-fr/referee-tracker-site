@@ -40,3 +40,17 @@ a.pill:hover{border-color:rgba(34,211,238,.6)}
 @media (max-width:760px){#tarifs-otm .head{padding:32px 20px;border-radius:24px}}
 /* Petit téléphone (site mobile) : tout l'écran dessiné est réduit d'un bloc, sinon les matchs et le total sont coupés. */
 @media (max-width:760px){.otm-ecran{zoom:.6}}
+
+/* otm-plus */
+.otm-postes{padding:0 0 40px}
+.otm-bande{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px 50px;align-items:center;padding:48px;border-radius:32px;background:linear-gradient(140deg,#7FF0FF,#22D3EE 50%,#0FA9C6);color:#04202A}
+.otm-bande h2{margin:0 0 12px;color:#04202A;font-size:clamp(2rem,4vw,3.1rem);line-height:1}
+.otm-bande p{margin:0;font-weight:600;font-size:1.08rem;line-height:1.5}
+.otm-bande ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.otm-bande li{padding:18px 20px;border-radius:18px;background:#04202A;color:#C9F4FB;line-height:1.4;font-size:.98rem}
+.otm-bande li b{display:block;margin-bottom:3px;color:#fff;font-size:1.2rem;letter-spacing:-.02em}
+.otm-tour{grid-template-columns:repeat(4,1fr);height:430px;max-width:980px;margin:0 auto;padding:30px 30px 0;border-radius:28px;background:linear-gradient(150deg,#1D4ED8,#123A9C 55%,#0B2158);overflow:hidden}
+.otm-duo{grid-template-columns:1fr}.otm-duo .pieces img{aspect-ratio:1;object-fit:contain}.otm-duo .pieces{grid-template-columns:repeat(4,1fr);max-width:860px;margin:0 auto}
+@media (max-width:900px){.otm-bande{grid-template-columns:1fr;padding:28px 20px;border-radius:24px}.otm-bande li{padding:14px 16px}.otm-tour{height:auto;margin-inline:0;padding:24px 20px 0}}
+@media (max-width:520px){.otm-bande ul{grid-template-columns:1fr}}
+/* fin otm-plus */

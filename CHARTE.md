@@ -44,22 +44,30 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 
 ### Accueil (/, /en/)
 
-Décision de Clément du 01/01/2027 : « cette page est notre vitrine, on a besoin d'elle pour faire des ventes ». Elle remplace l'accueil du 09/12, jugée « trop fade ».
+La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décision du 01/01/2027, revue le 02/01).
 
-- Ordre, chaque bloc finit sur une action : promesse et vrais écrans, **Nos avis** (bande jaune, tout de suite sous la promesse), le problème réglé (un virement de 291,60 €, six matchs derrière), les outils en grandes affiches de couleur, les offres avec le gratuit en premier, la boutique, les questions, l'inscription.
+- Ordre, chaque bloc finit sur un bouton : promesse et vrais écrans, **Nos avis** (bande jaune, tout de suite sous la promesse), le problème réglé (un virement de 291,60 €, six matchs derrière), l'app écran par écran, OTM Tracker et REF CLIPS à égalité, les offres, la boutique, les questions, l'inscription, nos réseaux.
+- Peu de texte : une phrase par bloc, deux au plus. Ce qui se montre (un écran de l'app, un produit) ne s'écrit pas.
 - On dit « Nos avis », jamais « retours de la bêta ». Notes : toutes les réponses, leur nombre et la date. Chiffres d'usage : table des matchs, nombre de comptes et date écrits dessous. Le commentaire dans la page dit comment les refaire.
-- Grand titre : « Tu fais le match, l'app fait les comptes. » Le slogan « Ton match, de la convocation au virement. » reste dans les données pour Google.
-- Aplats de couleur : bleu et jaune (Referee Tracker), turquoise (OTM), rouge (REF CLIPS). Sur un fond jaune ou turquoise, le texte est bleu nuit et le bouton aussi (`.btn-nuit`, `.btn-trait`) ; ailleurs le bouton principal reste jaune.
+- Les offres ont les mêmes couleurs que sur la page Tarifs : vert Découverte, gris-bleu Essentiel, bleu Pro, jaune Élite.
 - Arbitre ou OTM, les prix sont les mêmes : à dire sur l'accueil, les Tarifs et la page OTM.
 - Ref Analytics : toujours « en préparation », dans REF CLIPS, comme assistant de clip. Aucun chiffre de précision, aucune date.
 - Pas d'animation en boucle, pas d'apparition au défilement. Titre pour Google inchangé.
 
+### Typographie et boutons (02/01/2027)
+
+- Montserrat partout. Titres en graisse 800 (plus de 900), serrés (-0,03 em), interligne 1,03 à 1,08. Pas de nom en capitales espacées : les noms de formules s'écrivent normalement.
+- Une action est toujours un bouton, jamais un texte souligné. Sur fond bleu nuit : `.btn-gold` (principal), `.btn-ghost`. Sur fond de couleur ou fond clair : `.btn-nuit`, `.btn-blanc`, `.btn-trait`.
+- Le logo en haut à gauche a la même taille sur toutes les pages, inscription comprise (38 px, 30 px sur téléphone).
+- Nos réseaux sont dans le pied de page de toutes les pages (`pied()` dans outils/verifier-seo.mjs) et en bas de l'accueil.
+
 ### Boutiques (/boutique/, /boutique/table-crew/)
 
-- Les deux collections ont exactement la même page : bande de couleur avec des vêtements portés détourés (`img/boutique/look/`), garanties, deux tuiles de mise en avant, rayons. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
-- Les visuels détourés montrent seulement des articles en vente. `couverture.jpg` montre des pièces que nous ne vendons pas : ne pas s'en servir.
-- Une tuile `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
-- Les cartes montrent d'abord la pièce portée. Le sac au logo RT est dans les deux boutiques (`DEUX` dans boutique.js).
+- Fond clair, comme les grandes boutiques en ligne : les photos de produits sont sur fond blanc, elles se fondent dans la page. Le menu et le pied de page restent bleu nuit. Les pages produit gardent le fond du site.
+- Les deux collections ont exactement la même page : bandeau des avantages (jaune ou turquoise), choix de la collection, titre et trois pièces posées à plat, deux mises en avant, rayons, aide. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
+- Pas de personnage généré en vitrine : les pièces à plat d'abord, leur dos au survol. Les photos portées restent dans la fiche.
+- Une mise en avant `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
+- Prix barré : seulement avec le plus bas prix des 30 jours précédents (art. L112-1-1 du code de la consommation). Sans historique, pas de prix barré ; un code de réduction est possible.
 
 ## 5. Feuilles de style
 

@@ -743,12 +743,10 @@
     var lien = el("button", "bq-img"); lien.type = "button"; lien.setAttribute("aria-label", (EN ? "View " : "Voir ") + nom(a));
     var im = el("img"), dos = el("img", "dos");
     im.alt = ""; dos.alt = ""; im.loading = dos.loading = "lazy"; im.width = dos.width = 600; im.height = dos.height = 600;
-    // D'abord la pièce portée, la pièce seule au survol. Sans photo portée : la pièce, puis son dos.
-    var bas1 = /jogger|pantalon|short|chaussettes/.test(a.id);
+    // La pièce seule d'abord, son dos au survol (sinon une autre vue de la pièce ; la photo portée en dernier).
     function poser() {
-      var v = vues(a, choix, choixD), p = a.cat !== "acc" && v.filter(function (x) { return /^Port/.test(x.a); })[0];
-      var d = p ? v[0] : v.filter(function (x) { return /^Port/.test(x.a); })[0] || v.filter(function (x) { return x.a === "dos" || x.a === "Dos"; })[0] || v[1];
-      im.src = (p || v[0]).src; im.className = p ? "porte" + (bas1 ? " bas" : "") : "";
+      var v = vues(a, choix, choixD); im.src = v[0].src;
+      var d = v.filter(function (x) { return x.a === "dos" || x.a === "Dos"; })[0] || v.filter(function (x, k) { return k > 0 && !/^Port/.test(x.a); })[0] || v[1];
       if (d) dos.src = d.src; dos.hidden = !d;
     }
     lien.append(im, dos);
