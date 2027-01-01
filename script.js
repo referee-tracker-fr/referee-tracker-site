@@ -270,6 +270,7 @@
       communications: { offres: !!($("#comm_mail") && $("#comm_mail").checked), whatsapp: !!($("#comm_whatsapp") && $("#comm_whatsapp").checked) },   // accord explicite, cases décochées par défaut (art. L34-5 CPCE)
       origine: location.hostname,
       source: (new URLSearchParams(location.search).get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30),   // lien d'où vient la personne (?src=affiche-club), jamais une donnée personnelle
+      parrain: ((new URLSearchParams(location.search).get("p") || "").toUpperCase().match(/^[A-Z2-9]{8}$/) || [])[0],   // invitation d'un collègue
       site_web: ($("#site_web") || {}).value || "",   // champ piège : vide chez un humain
       duree: Date.now() - T0,                          // temps passé sur le formulaire, en ms
       formule_souhaitee: FORMULE ? { formule: FORMULE.formule, periode: FORMULE.periode, clips: FORMULE.clips } : null, // pas encore enregistrée côté serveur
