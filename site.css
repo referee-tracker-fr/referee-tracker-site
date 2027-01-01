@@ -1072,3 +1072,4 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-guides b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
 @media (max-width:860px){.ac-vrai{grid-template-columns:1fr 1fr}.ac-vrai .pc{grid-column:1 / -1;margin-top:22px}.ac-guides{grid-template-columns:1fr}}
 .ac-guides-tous{text-align:center;margin:0}
+.pc-badge[hidden],.tg-badge[hidden]{display:none}

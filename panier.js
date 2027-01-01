@@ -51,6 +51,8 @@
     if (n === 1) return EN ? "1 payment, in June" : "1 prélèvement, en juin";
     return EN ? "Up to " + n + " payments, " + SAISON.debut + " to June" : "Jusqu'à " + n + " prélèvements, de " + SAISON.debut + " à juin";
   }
+  // « près de -20 % » n'est vrai que pour une saison de dix mois : caché ensuite.
+  if (SAISON.n < 10) document.querySelectorAll(".pc-badge.s, .tg-badge").forEach(function (b) { b.hidden = true; });
   // Page tarifs : sous les prix des cartes, le compte des mois restants.
   document.querySelectorAll(".pc-sous").forEach(function (p) {
     var carte = p.closest(".pc"), k = carte && (carte.classList.contains("pc-ess") ? "ess" : carte.classList.contains("pc-pro") ? "pro" : carte.classList.contains("pc-elite") ? "elite" : "");
@@ -73,7 +75,7 @@
       a.addEventListener("click", function (e) { if (a.classList.contains("off")) e.preventDefault(); });
       bouton.replaceWith(a);
       var rec = document.createElement("p"); rec.className = "pn-cgv";
-      rec.textContent = EN ? "REF CLIPS: Mac only, macOS 13 or later. 14 days to withdraw: you only pay for the part already used." : "REF CLIPS : Mac seulement, macOS 13 ou plus récent. 14 jours pour te rétracter : tu paies seulement la part déjà utilisée.";
+      rec.textContent = EN ? "REF CLIPS: Mac (macOS 13 or later) or Linux. 14 days to withdraw: you only pay for the part already used." : "REF CLIPS : Mac (macOS 13 ou plus récent) ou Linux. 14 jours pour te rétracter : tu paies seulement la part déjà utilisée.";
       a.before(rec, casesPaiement(function (ok) { a.classList.toggle("off", !ok); a.setAttribute("aria-disabled", String(!ok)); }), lienCGV());
     }
   });
@@ -116,14 +118,14 @@
   var INC = fr ? {
     ess: ["Arbitre et officiel de table (OTM) : les deux rôles, sans supplément", "Convocations 5x5 et 3x3 lues automatiquement", "Indemnités au centime, kilomètres compris", "Qui te doit quoi : paiements et retards", "Agenda synchronisé", "Notifications : nouveau match, annulation, retard", "Mon espace : licence, contacts, procédures"],
     pro: ["Tout Essentiel", "Export PDF de l'année pour ta déclaration de revenus", "Statistiques de ta saison", "Carte des salles où tu as arbitré", "Hôtel et télépéage", "QCM d'entraînement", "Règlement : 30 questions par mois à l'IA", "Rapports de match pré-remplis"],
-    elite: ["Toute l'app", "Règlement : 300 questions par mois à l'IA", "QCM adaptés à tes erreurs", "Progression : observations et axes de travail", "REF CLIPS (Mac seulement, macOS 13 ou plus récent) : clips, dessin, codage, rapport vidéo"],
-    clips: ["REF CLIPS : Mac seulement, macOS 13 ou plus récent", "Découpe tes matchs en clips", "Dessine sur l'image et code tes actions", "Rapport vidéo prêt à partager"],
-    opt: "REF CLIPS (Mac seulement, macOS 13 ou plus récent) : clips, dessin, codage, rapport vidéo" } : {
+    elite: ["Toute l'app", "Règlement : 300 questions par mois à l'IA", "QCM adaptés à tes erreurs", "Progression : observations et axes de travail", "REF CLIPS (Mac, macOS 13 ou plus récent, ou Linux) : clips, dessin, codage, rapport vidéo"],
+    clips: ["REF CLIPS : Mac (macOS 13 ou plus récent) ou Linux", "Découpe tes matchs en clips", "Dessine sur l'image et code tes actions", "Rapport vidéo prêt à partager"],
+    opt: "REF CLIPS (Mac, macOS 13 ou plus récent, ou Linux) : clips, dessin, codage, rapport vidéo" } : {
     ess: ["Referee and table official (OTM): both roles, at no extra cost", "5x5 and 3x3 appointments read automatically", "Fees to the cent, mileage included", "Who owes you what: payments and delays", "Synced calendar", "Alerts: new game, cancellation, late payment", "My space: licence, contacts, procedures"],
     pro: ["Everything in Essentiel", "Yearly PDF export for your tax return", "Season statistics", "Map of the venues you've refereed", "Hotel and toll tags", "Practice quizzes", "Rules: 30 AI questions a month", "Pre-filled game reports"],
-    elite: ["The whole app", "Rules: 300 AI questions a month", "Quizzes based on your mistakes", "Progress: feedback and focus areas", "REF CLIPS (Mac only, macOS 13 or later): clips, drawing, tagging, video report"],
-    clips: ["REF CLIPS: Mac only, macOS 13 or later", "Cut your games into clips", "Draw on the image and tag your calls", "Video report ready to share"],
-    opt: "REF CLIPS (Mac only, macOS 13 or later): clips, drawing, tagging, video report" };
+    elite: ["The whole app", "Rules: 300 AI questions a month", "Quizzes based on your mistakes", "Progress: feedback and focus areas", "REF CLIPS (Mac, macOS 13 or later, or Linux): clips, drawing, tagging, video report"],
+    clips: ["REF CLIPS: Mac (macOS 13 or later) or Linux", "Cut your games into clips", "Draw on the image and tag your calls", "Video report ready to share"],
+    opt: "REF CLIPS (Mac, macOS 13 or later, or Linux): clips, drawing, tagging, video report" };
   function euros(c) {
     var n = (c / 100).toFixed(2);
     return fr ? n.replace(".", ",") + " €" : "€" + n;
@@ -240,7 +242,7 @@
       else lignes = fr
         ? [nom + " au mois : " + euros(e.total) + " par mois, toutes charges comprises (TVA non applicable).", texteMois(SAISON.n) + ", rien en juillet et août.", "Reprise en septembre pour la nouvelle saison : tu es prévenu en juillet et tu peux résilier à tout moment."]
         : [nom + " monthly: " + euros(e.total) + " a month, all charges included (VAT not applicable).", texteMois(SAISON.n) + ", nothing in July and August.", "Restarts in September for the new season: you are reminded in July and can cancel at any time."];
-      if (e.fo === "elite" || e.fo === "clips" || e.opt) lignes.push(fr ? "REF CLIPS : Mac seulement, macOS 13 ou plus récent." : "REF CLIPS: Mac only, macOS 13 or later.");
+      if (e.fo === "elite" || e.fo === "clips" || e.opt) lignes.push(fr ? "REF CLIPS : Mac (macOS 13 ou plus récent) ou Linux." : "REF CLIPS: Mac (macOS 13 or later) or Linux.");
       lignes.push(fr ? "14 jours pour te rétracter : tu paies seulement la part déjà utilisée." : "14 days to withdraw: you only pay for the part already used.");
       payer.firstChild.nodeValue = e.i ? (fr ? "Payer " : "Pay ") : (fr ? "S'abonner · " : "Subscribe · ");   // bouton final
       recap.textContent = "";

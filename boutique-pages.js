@@ -14,7 +14,7 @@ export const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // Mêmes règles que le site et les CGV : livraison en France, fabriqué à la commande (expédié sous 21 jours), retour sous 14 jours à
 // la charge du client. Grille de port lue dans rt_boutique_public.livraison ; à défaut, celle du 03/12.
-const PORT_DEFAUT = { seuil: 5900, relais: [449, 0], domicile: [749, 399] };
+const PORT_DEFAUT = { seuil: 5900, relais: [449, 0], domicile: [799, 599] };
 const DELAI = { fabrique: [1, 21], stock: [1, 5], transport: [2, 5] };   // jours ouvrés : préparation min-max, acheminement min-max
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
