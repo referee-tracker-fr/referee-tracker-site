@@ -1000,6 +1000,14 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 @media (max-width:560px){.ac-hero h1{font-size:clamp(2rem,8.6vw,2.4rem)}.ac-feuille a{grid-template-columns:78px 1fr;gap:2px 12px;padding:14px 14px 14px 16px}.ac-feuille .h{font-size:.98rem}.ac-f-tete{padding:12px 16px;font-size:12px}}
 /* « Quel outil pour toi ? » : trois fiches côte à côte, séparées (retour du 10/12 : « les blocs sont collés »), une par outil.
    Les lignes s'alignent d'une colonne à l'autre (subgrid) ; sur téléphone, chaque outil passe l'un sous l'autre. */
+#avis .lead{margin-inline:auto}
+.ac-avis{display:grid;grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto}
+.ac-avis>div{padding:6px 32px}
+.ac-avis>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.ac-avis dt{font-size:2.3rem;font-weight:800;line-height:1.1;color:#FFD45C}
+.ac-avis dd{margin:10px 0 0;line-height:1.5}
+.ac-avis-pied{margin:26px auto 0;max-width:60ch;text-align:center;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.ac-avis{grid-template-columns:1fr}.ac-avis>div{padding:0 0 20px}.ac-avis>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}}
 .ac-comp{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;row-gap:0}
 .ac-outil{--c:#F5B400;--c2:#FFD45C;display:grid;grid-template-rows:subgrid;grid-row:span 4;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#040A16;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ac-outil.clips{--c:#FF3355;--c2:#FF8095}
