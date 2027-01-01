@@ -42,6 +42,7 @@
     finDec: "then your account moves to Découverte, the free plan, with fewer features: your saved games are not deleted",
     c3: "then your account becomes read-only: your games, payments and exports stay visible;", c4: "you get a confirmation email.",
     confirmer: "Notify cancellation", annuler: "Back",
+    codeL: "Discount code", codeB: "Apply", codeNon: "Unknown code, or no longer valid.", offOui: "{r} with {c}. The discount shows on the payment page.", offPas: "{c} doesn't apply to this choice.", offMois: "First {n} months free", offMois1: "First month free", offN: "on your first {n} payments", off1: "on your first payment",
     chTitre: "Choose your plan", renouvT: "Renew for the {a} season", periodeL: "Payment", moins20: "-20%",
     plusComplet: "Most complete", laSaison: "per season", dixMois: "September to June", auLieu: "instead of {p} monthly", auMoisFerait: "monthly would be {p}", moisRestants: "{n} payment{s}, until June",
     choisir: "Choose", choisie: "Selected", seulT: "Just the video?",
@@ -73,6 +74,7 @@
       PAIEMENT_REFUSE: "A card payment did not go through: your plan has not changed. Update your card under Payment, then try again. If a monthly payment is overdue, it has to be paid first.", MEME_FORMULE: "This is already your plan.",
       PAS_DE_FORMULE: "No paid plan in progress: choose a plan.", AUCUN_PAIEMENT: "No payment found for this account.", MAJEUR: "Tick the box « I am 18 or have my legal guardian's consent » to continue.", DELAI_DEPASSE: "The 14-day withdrawal period is over. You can still cancel your contract.", FORMULE: "This plan isn't available.",
       AUTH: "Your session has expired: log in again.", MFA_REQUIRED: "Log out, then log in again with your two-factor code.", SOUTIEN_FERME: "Support isn't available right now: untick it to continue.", DEJA_ABONNE: "You already have an active plan: use “Change plan”.",
+      OFFRE_REFUSEE: "This code doesn't apply to this choice, or it is no longer valid.", OFFRE_EPUISEE: "This code has been used up.",
       DEJA_EN_COURS: "A request is already in progress. Wait a few moments, then reload the page." }
   } : {
     reseau: "Connexion impossible pour le moment, réessaie dans un instant.", erreur: "Une erreur est survenue, réessaie dans un instant.",
@@ -96,6 +98,7 @@
     finDec: "ensuite ton compte passe en Découverte, la formule gratuite, avec moins de fonctions : tes matchs enregistrés ne sont pas effacés",
     c3: "ensuite ton compte passe en lecture seule : tes matchs, tes paiements et tes exports restent visibles ;", c4: "tu reçois un mail de confirmation.",
     confirmer: "Notifier la résiliation", annuler: "Annuler",
+    codeL: "Code de réduction", codeB: "Appliquer", codeNon: "Code inconnu, ou plus valable.", offOui: "{r} avec {c}. La réduction s'affiche sur la page de paiement.", offPas: "{c} ne marche pas avec ce choix.", offMois: "{n} mois gratuits", offMois1: "1 mois gratuit", offN: "sur tes {n} premiers prélèvements", off1: "sur ton premier prélèvement",
     chTitre: "Choisis ta formule", renouvT: "Renouvelle pour la saison {a}", periodeL: "Paiement", moins20: "-20 %",
     plusComplet: "Le plus complet", laSaison: "la saison", dixMois: "De septembre à juin", auLieu: "au lieu de {p} au mois", auMoisFerait: "au mois, ça ferait {p}", moisRestants: "{n} prélèvement{s}, jusqu'en juin",
     choisir: "Choisir", choisie: "Choisie", seulT: "Seulement la vidéo ?",
@@ -127,6 +130,7 @@
       PAIEMENT_REFUSE: "Un paiement par carte n'est pas passé : ta formule n'a pas changé. Mets ta carte à jour dans l'onglet Paiement, puis réessaie. Si une mensualité est en retard, elle doit d'abord être payée.", MEME_FORMULE: "C'est déjà ta formule.",
       PAS_DE_FORMULE: "Aucune formule payée en cours : choisis une formule.", AUCUN_PAIEMENT: "Aucun paiement trouvé pour ce compte.", MAJEUR: "Coche la case « J'ai 18 ans ou l'accord de mon représentant légal » pour continuer.", DELAI_DEPASSE: "Le délai de 14 jours pour te rétracter est dépassé. Tu peux toujours résilier ton contrat.", FORMULE: "Cette formule n'est pas disponible.",
       AUTH: "Ta session a expiré : reconnecte-toi.", MFA_REQUIRED: "Déconnecte-toi puis reconnecte-toi avec ton code de double authentification.", SOUTIEN_FERME: "Le Soutien n'est pas disponible pour le moment : décoche-le pour continuer.", DEJA_ABONNE: "Tu as déjà une formule en cours : utilise « Changer de formule ».",
+      OFFRE_REFUSEE: "Ce code ne marche pas avec ce choix, ou il n'est plus valable.", OFFRE_EPUISEE: "Ce code a déjà servi autant de fois que prévu.",
       DEJA_EN_COURS: "Une demande est déjà en cours. Attends quelques instants, puis recharge la page." }
   };
 
@@ -403,7 +407,10 @@
     var sout = soutienOk ? '<fieldset class="ch-sout" id="cp-sout-l"><legend>' + T.soutienT + " <span>" + T.facultatif + "</span></legend>" + [1, 3, 5].map(function (v) {
         return '<label><input type="checkbox" name="cp-sout-n" value="' + v + '"' + (soutien0 === v ? " checked" : "") + "><span>" + mS("+" + eurR(v), "+" + eurR(v * 8)) + "</span></label>";
       }).join("") + '<span class="ch-unite">' + mS(T.parMoisCourt, T.laSaison) + "</span></fieldset>" : "";
-    var caisse = '<div class="ch-caisse">' + sout +
+    // Code de réduction : seulement pour un nouvel achat (le serveur n'en prend pas sur un changement de formule).
+    var codeL = changer ? "" : '<div class="ch-code" id="cp-offre-l"><label>' + T.codeL + ' <input id="cp-offre" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>' +
+      '<button type="button" class="btn btn-ghost" id="cp-offre-b">' + T.codeB + '</button><p id="cp-offre-m" role="status"></p></div>';
+    var caisse = '<div class="ch-caisse">' + sout + codeL +
       '<div id="cp-renon-l" class="ch-legal"><label><input type="checkbox" id="cp-renon"> <span>' + T.renonceC + "</span></label>" +
       '<label><input type="checkbox" id="cp-majeur"> <span>' + T.majeurC + "</span></label></div>" +
       '<div class="ch-paie"><p class="ch-recap"><b id="cp-tot"></b><span id="cp-total"></span></p>' +
@@ -429,6 +436,16 @@
     });
 
     centrer();
+    var offre = null;
+    // La réduction s'applique-t-elle à ce choix ? Le serveur reste seul juge au paiement.
+    function offreVaut(f, saison) { return !!offre && f !== "fondateur" && (!offre.formule || offre.formule === f) && (!offre.periode || offre.periode === (saison ? "saison" : "mois")) && !(offre.type === "mois" && saison); }
+    function direOffre(saison) {
+      if (offre.type === "mois") return (offre.valeur > 1 ? T.offMois.replace("{n}", offre.valeur) : T.offMois1);
+      return "−" + (offre.type === "pourcent" ? offre.valeur + (EN ? "%" : " %") : eur(offre.valeur / 100)) + (saison ? "" : offre.duree_mois > 1 ? " " + T.offN.replace("{n}", offre.duree_mois) : " " + T.off1);
+    }
+    function chercherOffre(code) {
+      return appel({ action: "offre", code: code }).then(function (j) { if (!$("cp-offre-m")) return; if (j.offre) offre = j.offre; total(); if (code && !j.offre) $("cp-offre-m").textContent = T.codeNon; }, function (e) { if (code && $("cp-offre-m")) $("cp-offre-m").textContent = e.message; });
+    }
     function total() {
       var fx = zone.querySelector('input[name="cp-f"]:checked'), f = fx ? fx.value : choixF, coche = zone.querySelector('input[name="cp-per"]:checked');
       var saison = changer || renouv ? A.periode === "saison" : !!coche && coche.value === "saison";
@@ -467,6 +484,11 @@
         $("cp-payer").textContent = plus ? T.reprPaie : T.reprB.replace("{p}", p);
       } else if (!changer) $("cp-payer").textContent = un || saison ? T.payerP.replace("{p}", eur(t)) : T.abonnerC;
       if (un || f === "elite" || f === "clips" || clips) $("cp-total").textContent = [$("cp-total").textContent, T.macSeul].filter(Boolean).join(" · ");   // dit avant de payer
+      if ($("cp-offre-l")) {
+        $("cp-offre-l").hidden = un || reprise;
+        if (!un && !reprise && offreVaut(f, saison) && saison) $("cp-payer").textContent = T.payer;   // le montant réduit est celui de la page de paiement
+        if (offre) $("cp-offre-m").textContent = offreVaut(f, saison) ? T.offOui.replace("{r}", direOffre(saison)).replace("{c}", offre.code) : T.offPas.replace("{c}", offre.code);
+      }
       $("cp-renon-l").hidden = !paye;
       $("cp-payer").disabled = rien || (!$("cp-renon-l").hidden && !($("cp-renon").checked && $("cp-majeur").checked));
       return { formule: f, periode: saison ? "saison" : "mois", clips: clips, soutien: sv, paye: paye, reprise: reprise };
@@ -477,11 +499,17 @@
         total();
       }); });
       total();
+      if ($("cp-offre-b")) {
+        chercherOffre("");   // une offre faite à cette personne s'affiche toute seule
+        $("cp-offre-b").addEventListener("click", function () { var v = $("cp-offre").value.trim().toUpperCase(); if (v) chercherOffre(v); });
+        $("cp-offre").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("cp-offre-b").click(); } });
+      }
       $("cp-payer").addEventListener("click", function () {
         var b = $("cp-payer"), c = total(); b.disabled = true;
         dire(c.reprise || (changer && !c.paye) ? T.enreg : T.ouverture);
         var corps = { action: changer ? "changer" : "creer", retour: EN ? "compte_en" : "compte", formule: c.formule, periode: c.periode, clips: c.clips, renonciation: $("cp-renon").checked, acces_immediat: $("cp-renon").checked, majeur: $("cp-majeur").checked };
         if (soutienOk) corps.soutien = c.soutien;
+        if (offre && corps.action === "creer" && !c.reprise && offreVaut(c.formule, c.periode === "saison")) corps.code = offre.code;
         appel(corps)
           .then(function (j) {
             if (j.url) { if (!allerStripe(j.url)) throw new Error(T.erreur); return; }

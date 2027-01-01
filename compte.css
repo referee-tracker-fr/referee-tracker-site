@@ -256,3 +256,4 @@ input:checked~.ch-choix{background:linear-gradient(180deg,var(--gold2),var(--gol
 }
 /* résultat d'une action, en haut de l'onglet Abonnement */
 .cx #cp-msg:not(:empty):has(+#cp-zone){margin:0 0 16px;padding:14px 18px;border-radius:14px;border:1px solid rgba(110,231,160,.4);background:rgba(110,231,160,.08);color:#fff;font-weight:600}
+.ch-code{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0;grid-column:1/-1}.ch-code[hidden]{display:none}.ch-code label{display:grid;gap:6px;flex:1 1 180px;max-width:280px;min-width:0;font-size:14px}.ch-code .btn{min-height:44px}.ch-code input{width:100%;box-sizing:border-box}.ch-code input{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px;text-transform:uppercase}.ch-code p{flex:1 0 100%;margin:0;font-size:14px}.ch-code p:empty{display:none}
