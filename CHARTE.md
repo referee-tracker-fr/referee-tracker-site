@@ -53,6 +53,7 @@ La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décisi
 - Arbitre ou OTM, les prix sont les mêmes : à dire sur l'accueil, les Tarifs et la page OTM.
 - Ref Analytics : toujours « en préparation », dans REF CLIPS, comme assistant de clip. Aucun chiffre de précision, aucune date.
 - Pas d'animation en boucle, pas d'apparition au défilement. Titre pour Google inchangé.
+- Espace entre deux blocs : 76 px sur ordinateur (96 auparavant), 52 px sur téléphone.
 
 ### Typographie et boutons (02/01/2027)
 
@@ -67,7 +68,9 @@ La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décisi
 - Les deux collections ont exactement la même page : bandeau des avantages (jaune ou turquoise), choix de la collection, titre et trois pièces posées à plat, deux mises en avant de hauteur fixe, rayons, aide. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
 - Pas de personnage généré en vitrine : les pièces à plat d'abord, leur dos au survol. Les photos portées restent dans la fiche.
 - Une mise en avant `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
-- Prix barré : seulement avec le plus bas prix des 30 jours précédents (art. L112-1-1 du code de la consommation). Sans historique, pas de prix barré ; un code de réduction est possible.
+- Réductions (Black Friday, soldes) : la fiche d'un article porte `barre = { ref, nom, fin }` et son prix est déjà le prix réduit. La boutique montre alors le bandeau rouge, la pastille « −20 % », l'ancien prix barré et, dans la fiche, la date de fin. `ref` est le plus bas prix des 30 jours précédents (art. L112-1-1 du code de la consommation) : sans historique, pas de prix barré. Un code de réduction reste possible à tout moment.
+- En avant sur chaque page : le don (1 € reversé par sifflet rose ou bleu, bande rose et bleue, Third Team) et la gourde gravée (bande bleue, les deux collections).
+- Pas de sous-titre sous les noms de rayons. La note sur les marques des sifflets reste, en petit sous les articles.
 
 ### Page des guides (/guides/, /en/guides/)
 

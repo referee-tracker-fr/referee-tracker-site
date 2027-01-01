@@ -54,13 +54,15 @@
   // « près de -20 % » n'est vrai que pour une saison de dix mois : caché ensuite.
   if (SAISON.n < 10) document.querySelectorAll(".pc-badge.s, .tg-badge").forEach(function (b) { b.hidden = true; });
   // Page tarifs : sous les prix des cartes, le compte des mois restants.
+  var tg = document.querySelector(".tg");   // un clic sur le libellé donnait aussi le contour du clavier
+  if (tg) { tg.addEventListener("pointerdown", function () { tg.dataset.souris = "1"; }); document.addEventListener("keydown", function () { delete tg.dataset.souris; }); }
   document.querySelectorAll(".pc-sous").forEach(function (p) {
     var carte = p.closest(".pc"), k = carte && (carte.classList.contains("pc-ess") ? "ess" : carte.classList.contains("pc-pro") ? "pro" : carte.classList.contains("pc-elite") ? "elite" : "");
     if (!k) return;
     var m = p.querySelector(".m"), s = p.querySelector(".s");
     if (m) m.textContent = texteMois(SAISON.n);
     var mois = PRIX[k][0] * SAISON.n, gain = PRIX[k][1] - mois;   // gain > 0 : saison entamée, le mois coûte moins
-    if (m) m.textContent = texteMois(SAISON.n) + (EN ? ": " : " : ") + eurosTarifs(mois);
+    if (m) m.textContent = texteMois(SAISON.n);
     if (s) s.textContent = gain > 0 ? (EN ? "Until 31 August. Right now, monthly is cheaper: " : "Jusqu'au 31 août. En ce moment, le mois revient moins cher : ") + eurosTarifs(mois)
       : (EN ? "Monthly would be " : "Au mois, ça ferait ") + eurosTarifs(mois) + (EN ? ": you save " : " : tu gardes ") + eurosTarifs(-gain);
   });

@@ -22,7 +22,7 @@ h3{font-size:1.12rem;font-weight:700}
 p{margin:0 0 1em}
 .muted{color:var(--muted)}
 .grad{background:linear-gradient(92deg,var(--gold2),var(--gold) 40%,#FF7A3D 75%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-section{padding:96px 0;position:relative}
+section{padding:76px 0;position:relative}
 .head{max-width:720px;margin-bottom:48px}
 .head.c{margin-inline:auto;text-align:center}
 .head p{color:var(--muted);font-size:1.08rem}
@@ -419,14 +419,15 @@ footer a:hover{color:#fff}
 .guide .tarifs .pc .pc-nom{text-transform:none;letter-spacing:-.03em!important;padding-left:0!important;font:800 clamp(1.7rem,2.4vw,2.1rem)/1 var(--font)!important}
 .guide .tarifs .pc .pc-prix{font-size:1.75rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.guide .tarifs .pc .pc-prix small{font-size:.9rem;letter-spacing:0}
 .pc-badge.s[hidden],.tg-badge[hidden]{display:none!important}
-#p-mois:focus-visible~.tg label[for=p-mois],#p-saison:focus-visible~.tg label[for=p-saison]{outline:0;box-shadow:inset 0 0 0 2px #0A1220}
+.tg[data-souris] label{outline:0!important}
+.guide .tarifs .pc-sous .m,.guide .tarifs .pc-sous .s{max-width:100%;overflow-wrap:anywhere}
 .guide .tarifs .pc-essai{text-wrap:balance}
 .guide .tarifs .tar-otm{display:flex;align-items:center;justify-content:center;gap:14px;max-width:none;margin:22px 0 0;padding:16px 22px;border-radius:18px;background:linear-gradient(120deg,#67E8F9,#22D3EE 55%,#12B5D2);color:#04202A;font-size:1.05rem;line-height:1.4}
 .guide .tarifs .tar-otm img{flex:none;width:34px;height:auto;margin:0}.tar-otm b{color:#04202A}
 .guide .tarifs .tar-vaut{max-width:820px;margin:30px auto 10px;text-align:center;font-size:1.1rem;line-height:1.5}.tar-vaut b{color:var(--gold2)}
 .guide .tarifs .rc-bientot{font-size:.95rem;border-left:3px solid #FF3355;padding-left:12px;margin:0 0 16px}
 /* Offre Fondateur : la seule bande jaune de la page */
-.guide .tarifs .fondateur{grid-template-columns:1.25fr auto;gap:20px 56px;margin:34px 0 0;padding:40px 44px;border:0;border-radius:28px;background:linear-gradient(120deg,var(--gold2),var(--gold) 60%,#F09A00);color:#0A1220}
+.guide .tarifs .fondateur{grid-template-columns:1.25fr auto;gap:20px 56px;margin:34px 0 0;padding:40px 44px;border:0;border-radius:28px;background:linear-gradient(120deg,#FFEDB5,#FADB7F 55%,#F4C957);color:#0A1220;box-shadow:0 24px 60px rgba(245,180,0,.16)}
 .guide .tarifs .fondateur h2{margin:0 0 10px;font-size:clamp(1.7rem,3.2vw,2.5rem);color:#0A1220}
 .guide .tarifs .fondateur p{margin:0;color:#0A1220;font-weight:600;max-width:52ch}
 .guide .tarifs .fondateur ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
@@ -1088,7 +1089,7 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 .ac-memes b{color:#7FF0FF}
 @media (max-width:1100px){.ac-off{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ac-off{grid-template-columns:1fr;gap:12px}.ac-off li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:20px;align-items:baseline}.ac-off .p{font-size:1.8rem;margin:0;grid-area:1/2}.ac-off small{grid-column:1/-1}.ac-off .d{grid-column:1/-1;margin:8px 0 14px}.ac-off .btn{grid-column:1/-1}
-  .ac-pb,#outils,#offres,#boutique,#faq{padding:56px 0}.ac-aff{gap:14px}.ac-aff article{border-radius:22px}.ac-aff .tel{width:210px;margin:16px auto -250px}}
+  .ac-pb,#outils,#offres,#boutique,#faq{padding:48px 0}.ac-aff{gap:14px}.ac-aff article{border-radius:22px}.ac-aff .tel{width:210px;margin:16px auto -250px}}
 
 /* La boutique : les vraies pièces, posées à plat sur fond clair */
 .ac-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -1103,6 +1104,12 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 @media (max-width:760px){.ac-duo{grid-template-columns:1fr}.ac-duo .t{padding:10px 22px 24px}}
 .ac-lus{margin:30px auto 0;max-width:820px;text-align:center;color:var(--muted);line-height:1.9}
 .ac-lus a{color:var(--gold2)}
+/* Nos réseaux */
+.ac-res{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;margin:34px 0 0}
+.ac-res b{font-size:1.05rem;margin-right:6px}
+.ac-res a{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem}
+.ac-res a:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.ac-res svg{width:19px;height:19px}
 /* Nos réseaux */
 .ac-res{display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;margin:34px 0 0}
 .ac-res b{font-size:1.05rem;margin-right:6px}
@@ -1175,25 +1182,6 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* Accueil (14/12) : captures des outils et guides les plus lus */
 .pc-badge[hidden],.tg-badge[hidden]{display:none}
 
-/* base-debut : typographie, boutons et réseaux (voir CHARTE.md § 3) */
-:root{--muted:#B3BFD6}
-body{font-size:16.5px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-h1,h2,h3{font-weight:800;text-wrap:balance}
-h1{letter-spacing:-.035em;line-height:1.03}
-h2{letter-spacing:-.03em;line-height:1.08}
-h3{letter-spacing:-.015em;line-height:1.2}
-.head{margin-bottom:40px}.head p,.lead{color:#C9D2E5;line-height:1.55}
-p{text-wrap:pretty}
-.btn{letter-spacing:-.005em;justify-content:center;text-align:center}
-.btn-nuit{background:#0A1220;color:#fff}.btn-nuit:hover{background:#16233F}
-.btn-trait{border:2px solid currentColor;background:transparent;color:inherit;padding-block:15px}.btn-trait:hover{background:rgba(127,127,127,.16)}
-.btn-blanc{background:#fff;color:#0A1220}.btn-blanc:hover{background:#E9EEF8}
-.pied-reseaux{display:flex!important;gap:10px!important;margin:22px 0 0!important}
-.pied-reseaux a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff}
-.pied-reseaux a:hover{background:var(--gold);border-color:var(--gold);color:#111}
-.pied-reseaux svg{width:20px;height:20px}
-/* base-fin */
-
 /* guides-index : les couvertures des guides, rangées par thème */
 .gi-tete{margin-bottom:44px}
 .gi-filtres{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 60px}
@@ -1222,3 +1210,22 @@ p{text-wrap:pretty}
   .gi-grille .gi-neuf{left:6px;top:6px;padding:4px 7px;font-size:10px}
   .gi-une .gi-grille li:first-child{grid-column:1/-1}.gi-une .gi-grille li:first-child .gi-txt b{font-size:1.1rem}.gi-une .gi-grille li:first-child .gi-txt span{display:block;margin-top:2px;font-size:.9rem}}
 /* fin guides-index */
+
+/* base-debut : typographie, boutons et réseaux (voir CHARTE.md § 3) */
+:root{--muted:#B3BFD6}
+body{font-size:16.5px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{letter-spacing:-.035em;line-height:1.03}
+h2{letter-spacing:-.03em;line-height:1.08}
+h3{letter-spacing:-.015em;line-height:1.2}
+.head{margin-bottom:34px}.head p,.lead{color:#C9D2E5;line-height:1.55}
+p{text-wrap:pretty}
+.btn{letter-spacing:-.005em;justify-content:center;text-align:center}
+.btn-nuit{background:#0A1220;color:#fff}.btn-nuit:hover{background:#16233F}
+.btn-trait{border:2px solid currentColor;background:transparent;color:inherit;padding-block:15px}.btn-trait:hover{background:rgba(127,127,127,.16)}
+.btn-blanc{background:#fff;color:#0A1220}.btn-blanc:hover{background:#E9EEF8}
+.pied-reseaux{display:flex!important;gap:10px!important;margin:22px 0 0!important}
+.pied-reseaux a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff}
+.pied-reseaux a:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.pied-reseaux svg{width:20px;height:20px}
+/* base-fin */

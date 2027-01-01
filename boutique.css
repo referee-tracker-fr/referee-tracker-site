@@ -550,4 +550,42 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
 @media (max-width:640px){.bq-bandeau{font-size:.82rem}.bq-bandeau ul{gap:2px 26px;padding:9px 12px}.bq-bandeau li+li::before{margin:0 13px 2px -13px}
   .bq-clair .bq-hero{padding-top:20px!important}.bq-clair .bq-hero-g{margin-inline:12px;padding:26px 20px 18px;border-radius:24px}.bq-clair .bq-hero h1{font-size:clamp(1.9rem,9vw,2.6rem)}.bq-hero-cta .btn{padding:16px 10px;white-space:nowrap;flex:1}
   .bq-tuiles{grid-template-columns:1fr;gap:12px}.bq-tuile{grid-template-columns:36% 1fr;height:auto;min-height:190px}.bq-t-t{padding:16px 16px 14px}.bq-t-t>span:not(.bq-t-b){font-size:.92rem}}
+/* espaces : moins de vide entre les blocs, plus d'air entre les articles */
+.bq-clair .bq-sec{margin-top:56px}.bq-clair .bq-sec-t{margin-bottom:18px}
+.bq-clair .bq-grille,.bq-clair .bq-drop{gap:36px 24px}
+.bq-clair .bq-tuiles{margin-top:26px}.bq-clair .bq-cats{margin-top:24px}
+.bq-clair .bq-fin{margin-top:64px;padding-bottom:56px}
+.bq-clair:has(.bq-hero) .bq-etat{margin-top:22px}
+.bq-note{margin:22px 0 0;font-size:.84rem;line-height:1.5;color:var(--muet)}
+/* 1 € reversé : une bande rose et bleue, comme les sifflets */
+.bq-don-b{display:grid;grid-template-columns:auto 1fr auto;gap:14px 26px;align-items:center;margin:56px 0 0;padding:18px 30px 18px 18px;border-radius:24px;background:linear-gradient(100deg,#F0507E,#8B4FBF 55%,#1F5FBF);color:#fff;text-decoration:none;transition:transform .2s}
+.bq-don-b:hover{transform:translateY(-3px)}
+.bq-don-i{display:flex}.bq-don-i img{width:104px;height:104px;border-radius:18px;background:#fff;object-fit:contain}.bq-don-i img+img{margin-left:-22px;box-shadow:-6px 0 14px rgba(0,0,0,.18)}
+.bq-don-t{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+.bq-don-t b{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.bq-don-b+.bq-sec{margin-top:34px}
+/* la gourde gravée, en vedette */
+.bq-vedette{display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:center;margin:56px 0 0;padding:22px;border-radius:28px;background:linear-gradient(140deg,#1D4ED8,#123A9C 55%,#0B2158)}
+.bq-vedette[hidden]{display:none}
+.bq-vedette-i{display:flex;gap:12px}.bq-vedette-i img{display:block;width:220px;height:220px;border-radius:18px;background:#fff;object-fit:contain}
+.bq-vedette h2{margin:0 0 10px;color:#fff;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.02}
+.bq-vedette p{margin:0;max-width:44ch;color:#DCE5F7;font-size:1.08rem;line-height:1.5}
+.bq-vedette .bq-vedette-b{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+.bq-vedette-b strong{color:#fff;font-size:1.6rem;font-weight:800;white-space:nowrap}
+/* liens du bas : des boutons */
+.bq-clair .bq-fin-liens{gap:10px 12px;margin-top:30px;padding-top:24px}
+.bq-clair .bq-fin-liens .btn{gap:9px;color:#fff;text-decoration:none}.bq-fin-liens svg{width:17px;height:17px;flex:none}
+/* réductions : prix barré, pastille et bandeau (seulement si la fiche porte un prix de référence) */
+.bq-prix s,.bq-fiche-prix s{margin-right:8px;font-weight:600;font-size:.8em;color:var(--muet);text-decoration-thickness:2px}
+.bq-prix.promo,.bq-fiche-prix.promo{color:#FF6B81}
+.bq-clair .bq-prix{white-space:nowrap}.bq-clair .bq-bas{flex-wrap:wrap;gap:6px 10px}.bq-clair .bq-bas .bq-prix{margin-left:auto}
+.bq-img .bq-statut-promo{left:auto;right:10px;background:#E4002B;font-size:13px;padding:7px 10px}
+.bq-fiche-op{margin:-10px 0 16px;font-weight:700;font-size:.92rem;color:#FF9DAC}
+.bq-promo-b{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:22px 0 0;padding:16px 22px;border-radius:18px;background:#E4002B;color:#fff;font-size:1.08rem;font-weight:800;text-align:center}
+.bq-promo-b small{font-size:.9rem;font-weight:600;opacity:.92}
+/* panier : le message « ajoute un vêtement » tient sur deux lignes sans pastille déformée */
+#bq-payer:disabled{border-radius:16px;white-space:normal;line-height:1.3;font-size:.95rem;padding:14px 16px;text-wrap:balance}
+@media (max-width:760px){.bq-don-b{grid-template-columns:auto 1fr;padding:16px}.bq-don-b .btn{grid-column:1/-1}.bq-don-i img{width:76px;height:76px;border-radius:14px}
+  .bq-vedette{grid-template-columns:1fr;padding:16px 16px 24px}.bq-vedette-i img{width:calc(50% - 6px);height:auto;aspect-ratio:1}.bq-vedette-i img:only-child{width:60%;margin:0 auto}
+  .bq-clair .bq-grille,.bq-clair .bq-drop{gap:28px 14px}.bq-clair .bq-fin-liens .btn{width:100%;justify-content:flex-start}}
 /* fin vitrine */

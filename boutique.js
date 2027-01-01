@@ -453,7 +453,7 @@
       var acc = f.accroche || ["", ""], nomF = f.nom || [f.id, f.id];
       var a = { id: f.id, cat: f.cat, prix: f.prix, drop: f.drop, tailles: f.tailles && f.tailles.length ? f.tailles : null, couleurs: f.couleurs.map(function (c) { return c.k; }),
         compo: f.compo && f.compo[0] ? f.compo : null, fr: [nomF[0], acc[0] || ""], en: [nomF[1] || nomF[0], acc[1] || acc[0] || ""],
-        pts: f.points || [[], []], soin: f.soin && f.soin[0] ? f.soin : null, coupe: f.coupe || null, surDemande: f.surDemande || [], coll: f.collection === "tc" ? "tc" : "" };
+        pts: f.points || [[], []], soin: f.soin && f.soin[0] ? f.soin : null, coupe: f.coupe || null, surDemande: f.surDemande || [], coll: f.collection === "tc" ? "tc" : "", barre: f.barre || null };
       if (f.equip) { a.marques = f.equip.marques || []; a.car = f.equip.car || []; a.delai = f.equip.delai || ["", ""]; if (f.equip.note) a.note = f.equip.note; }
       A.push(a); PAR_ID[a.id] = a; TYPE[a.id] = f.type || [a.fr[0], a.en[0]];
       if (f.femme && f.femme.tailles && f.femme.tailles.length) { COUPES[a.id] = { F: { tailles: f.femme.tailles, compo: f.femme.compo || null } }; if (f.femme.mesures) MESF[a.id] = f.femme.mesures; }
@@ -617,6 +617,13 @@
       en: d.en + o + " for every " + (c === "rose" ? "pink" : "blue") + " whistle sold, all year round. Total and proof of the donation published every quarter." };
   }
   function prixDe(a, c) { return a.prixC && a.prixC[c] != null ? a.prixC[c] : a.prix; }
+  // Réduction (Black Friday, soldes) : barre.ref = le plus bas prix des 30 jours d'avant (art. L112-1-1 du code de la consommation), calculé par le
+  // serveur ; le prix de la fiche est déjà le prix réduit. Sans barre, ou après barre.fin, rien ne s'affiche.
+  function refDe(a, c) { var b = a && a.barre, p = prixDe(a, c); return b && b.ref > p && (!b.fin || new Date().toISOString().slice(0, 10) <= b.fin) ? b.ref : 0; }
+  function pctDe(a, c) { return Math.round((1 - prixDe(a, c) / refDe(a, c)) * 100); }
+  function poserPrix(n, a, c) { var ref = refDe(a, c); n.textContent = ""; n.classList.toggle("promo", !!ref); if (ref) n.append(el("s", "", eur(ref))); n.append(eur(prixDe(a, c))); }
+  function jourLong(j) { return new Date(j + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long" }); }
+  function texteOp(a) { var b = a.barre; return (b.nom || (EN ? "Offer" : "Offre")) + (b.fin ? (EN ? " until " : " jusqu'au ") + jourLong(b.fin) : "") + (EN ? ". Crossed-out price: the lowest in the last 30 days." : ". Prix barré : le plus bas des 30 derniers jours."); }
   function eur(c) { if (c == null) return EN ? "Price coming soon" : "Prix à venir"; var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function nom(a) { return (EN ? a.en : a.fr)[0]; }
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
@@ -765,11 +772,12 @@
       a.couleurs.forEach(function (k) {
         var b = el("button"); b.type = "button"; b.style.background = COUL[k][0]; b.title = coul(k);
         b.setAttribute("aria-label", coul(k)); b.setAttribute("aria-pressed", String(k === choix));
-        b.addEventListener("click", function () { choix = k; poser(); px.textContent = eur(prixDe(a, k)); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
+        b.addEventListener("click", function () { choix = k; poser(); poserPrix(px, a, k); pa.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
         pa.append(b);
       });
       bas.append(pa);
     }
+    poserPrix(px, a, choix); if (refDe(a, choix)) lien.append(el("span", "bq-statut bq-statut-promo", "−" + pctDe(a, choix) + " %"));
     bas.append(px); tx.append(bas);
     poser(); c.append(lien, tx);
     return c;
@@ -791,6 +799,17 @@
     // Les sifflets à l'honneur en haut de page : le prix du sifflet le moins cher (pas d'un cordon vendu seul, ce serait trompeur)
     var ps = $("bq-sifflets-prix"), pmin = A.filter(function (a) { return a.cat === "equip" && a.drop > 0 && !/cordon/.test(a.id); }).map(function (a) { return a.prix; }).sort(function (x, y) { return x - y; })[0];
     if (ps && pmin) ps.textContent = (EN ? "From " : "Dès ") + eur(pmin);
+    // Tuiles du haut : montrées seulement si l'article est en vente, avec le prix de la base
+    document.querySelectorAll("[data-bq-si]").forEach(function (t) { var a = PAR_ID[t.dataset.bqSi], ok = !!a && a.drop > 0; t.hidden = !ok; if (ok) t.querySelector("[data-bq-prix]").textContent = eur(a.prix); });
+    // Bandeau de réduction : seulement si un article de la page porte un prix barré valable
+    var enPromo = A.filter(function (a) { return a.drop > 0 && collDe(a) === COLL_PAGE && refDe(a, a.couleurs[0]); }), bp = $("bq-promo-b");
+    if (bp) bp.remove();
+    if (enPromo.length) {
+      var op = enPromo[0].barre, mx = Math.max.apply(null, enPromo.map(function (a) { return pctDe(a, a.couleurs[0]); }));
+      bp = el("p", "bq-promo-b", (op.nom || (EN ? "Offer" : "Offre")) + (EN ? ": up to −" : " : jusqu'à −") + mx + " %"); bp.id = "bq-promo-b";
+      if (op.fin) bp.append(el("small", "", (EN ? "until " : "jusqu'au ") + jourLong(op.fin)));
+      var av = document.querySelector(".bq-tuiles") || document.querySelector(".bq-cats"); if (av) av.before(bp);
+    }
     // Tuiles du haut : montrées seulement si l'article est en vente, avec le prix de la base
     document.querySelectorAll("[data-bq-si]").forEach(function (t) { var a = PAR_ID[t.dataset.bqSi], ok = !!a && a.drop > 0; t.hidden = !ok; if (ok) t.querySelector("[data-bq-prix]").textContent = eur(a.prix); });
   }
@@ -895,7 +914,8 @@
     var c = el("div", "bq-fiche-c");
     var etq = el("p", "bq-fiche-type"); if (a.cat !== "equip") etq.append(el("b", null, a.coll === "tc" ? "Table Crew" : "Third Team"), " "); etq.append(type(a));
     c.append(etq, el("h2", "bq-fiche-nom", nom(a)));
-    var px = el("p", "bq-fiche-prix", eur(prixDe(a, E.c))); c.append(px, el("p", "bq-accroche", (EN ? a.en : a.fr)[1]));
+    var px = el("p", "bq-fiche-prix", ""); poserPrix(px, a, E.c); c.append(px); if (refDe(a, E.c)) c.append(el("p", "bq-fiche-op", texteOp(a)));
+    c.append(el("p", "bq-accroche", (EN ? a.en : a.fr)[1]));
     var ligneDon = el("p", "bq-don"); ligneDon.hidden = true; c.append(ligneDon);
     // coloris
     var fC = champ("bq-couleurs", T.coloris);
@@ -1070,7 +1090,7 @@
       compo.textContent = (EN ? "Composition: " : "Composition : ") + compoDe(a, E.k);
       listePts.textContent = ""; (a.pts ? a.pts[EN ? 1 : 0] : []).forEach(function (p) { listePts.append(el("li", null, p)); });
       lienPartage(a.id, E.c);
-      px.textContent = eur(prixDe(a, E.c));
+      poserPrix(px, a, E.c);
       var d = don(a, E.c); ligneDon.hidden = !d; ligneDon.textContent = d ? (EN ? d.en : d.fr) : "";
       majBouton();
     }
