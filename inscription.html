@@ -17,7 +17,7 @@
   <link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="img/logo-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=b163">
+  <link rel="stylesheet" href="style.css?v=b168">
   <script src="/garde.js?v=b125"></script>
   <style>/* b76 — même ambiance sombre que l'accueil */
 :root{color-scheme:dark;--bg:#060D1F;--surface:#0F1E3F;--surface-2:#132650;--text:#EEF2FA;--muted:#A3B0CB;--line:rgba(255,255,255,.12);--shadow:0 20px 50px rgba(0,0,0,.45);--shadow-sm:0 2px 8px rgba(0,0,0,.3);--focus:#FFD45C}
@@ -25,7 +25,8 @@ body{background:radial-gradient(circle at 0% 0%,rgba(29,78,216,.45),transparent 
 .progress li.active{color:var(--gold)!important}.progress li.active b{background:var(--gold)!important;color:#111!important}
 .check-opt{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px 4px;margin:14px 0}.check-opt legend{font-size:12px;color:var(--muted);padding:0 6px}
 .topbar{background:rgba(6,13,31,.96)!important;border-bottom:1px solid rgba(255,255,255,.09)}
-legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold)}.err{color:#FF9BAA}.progress li.done{color:#4ADE80}
+legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold)}.err{color:#FF9BAA}.progress li.done{color:#4ADE80}.progress ol{grid-template-columns:repeat(3,1fr)}
+.lien-form{background:none;border:0;padding:8px 0;color:var(--gold);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -46,152 +47,78 @@ legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold
   <div class="wrap form-shell">
     <div class="form-intro">
       <h1>Je m'inscris</h1>
-      <p>Quatre étapes, cinq minutes. Après, on ne te redemande rien : l'app te connaît, quelle que soit ta formule.</p>
+      <p>Trois étapes, deux minutes. L'app règle le reste à partir de tes réponses.</p>
       <p data-hors-app><b data-essai>15 jours offerts</b><br>Pendant l'essai, tu as toutes les fonctions, sans carte bancaire.</p>
       <p data-hors-app class="formule-choisie" id="formule-choisie" hidden>Formule choisie : <b id="formule-nom"></b> · <a href="panier.html">changer</a></p>
     </div>
 
     <div class="progress" id="progress" aria-label="Progression">
       <ol>
-        <li class="active" data-step="1"><b>1</b><span>Identité</span></li>
-        <li data-step="2"><b>2</b><span>Convocations</span></li>
-        <li data-step="3"><b>3</b><span>Historique</span></li>
-        <li data-step="4"><b>4</b><span>Accord</span></li>
+        <li class="active" data-step="1"><b>1</b><span>Toi</span></li>
+        <li data-step="2"><b>2</b><span>Ton arbitrage</span></li>
+        <li data-step="3"><b>3</b><span>Départ et accords</span></li>
       </ol>
-      <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Étape 1 sur 4"><span id="bar"></span></div>
+      <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Étape 1 sur 3"><span id="bar"></span></div>
     </div>
+
+    <div class="info" id="inscriptions-fermees" hidden><strong>Les inscriptions sont fermées pour le moment.</strong> Tu peux laisser ta demande : elle est gardée dans l'ordre d'arrivée et on t'écrit quand une place s'ouvre. Aucun compte n'est créé avant.</div>
 
     <form id="form" class="panel" method="post" action="#" novalidate autocomplete="on">
       <!-- Anti-robot : champ piège, invisible pour les humains (sorti de l'écran), laissé vide par eux -->
       <div class="piege" aria-hidden="true"><label for="site_web">Site web</label><input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 
-      <!-- ÉTAPE 1 -->
       <section class="step-panel" data-panel="1" aria-labelledby="h-1">
         <h2 id="h-1">Qui es-tu ?</h2>
-        <p class="help">Ces informations servent à créer ton compte et à reconnaître ton nom sur les convocations.</p>
-
+        <p class="help">De quoi créer ton compte et te reconnaître sur tes convocations.</p>
         <div class="grid2">
           <div class="field">
             <label for="prenom">Prénom</label>
-            <input class="input" id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="60" placeholder="Julie">
+            <input class="input" id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="40" placeholder="Julie">
             <p class="err" id="err-prenom"></p>
           </div>
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input class="input" id="nom" name="nom" type="text" autocomplete="family-name" required maxlength="38" placeholder="Martin">
+            <p class="err" id="err-nom"></p>
+          </div>
+        </div>
+        <p class="hint" id="nom-convoc" aria-live="polite"></p>
+        <div class="field">
+          <label for="email_connexion">E-mail</label>
+          <input class="input" id="email_connexion" name="email_connexion" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="julie.martin@exemple.fr">
+          <small>Pour te connecter. Ton code de première connexion y arrive.</small>
+          <p class="err" id="err-email_connexion"></p>
+        </div>
+        <div class="grid2">
           <div class="field">
             <label for="telephone">Téléphone</label>
             <input class="input" id="telephone" name="telephone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78">
             <p class="err" id="err-telephone"></p>
           </div>
+          <div class="field">
+            <label for="numero_licence">N° de licence</label>
+            <input class="input" id="numero_licence" name="numero_licence" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="ex. VT123456" required>
+            <small>Un seul essai gratuit par licence.</small>
+            <p class="err" id="err-numero_licence"></p>
+          </div>
         </div>
-
-        <div class="field">
-          <label for="nom_ffbb">NOM et prénom, comme sur tes convocations</label>
-          <input class="input" id="nom_ffbb" name="nom_ffbb" type="text" autocomplete="off" required maxlength="80" placeholder="MARTIN JULIE" style="text-transform:uppercase">
-          <small>Exactement comme sur tes convocations, en majuscules. Ex. : <strong>MARTIN JULIE</strong>. C'est ce qui permet à l'app de te reconnaître.</small>
-          <p class="err" id="err-nom_ffbb"></p>
-        </div>
-
-        <div class="field">
-          <label for="email_connexion">E-mail de connexion</label>
-          <input class="input" id="email_connexion" name="email_connexion" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="julie.martin@exemple.fr">
-          <small>Pour te connecter à l'app et recevoir ton code de première connexion.</small>
-          <p class="err" id="err-email_connexion"></p>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn-gold" data-next>Continuer</button>
-        </div>
+        <div class="actions"><button type="button" class="btn btn-gold" data-next>Continuer</button></div>
       </section>
 
-      <!-- ÉTAPE 2 -->
       <section class="step-panel" data-panel="2" hidden aria-labelledby="h-2">
-        <h2 id="h-2">Tes convocations</h2>
-        <p class="help">Pour configurer la lecture des convocations, les barèmes et les échéances de paiement de ta zone.</p>
-
-        <fieldset>
-          <legend>Réception</legend>
-          <div class="field">
-            <label for="email_ffbb">E-mail qui reçoit tes convocations</label>
-            <input class="input" id="email_ffbb" name="email_ffbb" type="email" inputmode="email" required maxlength="120" placeholder="Souvent le même que l'e-mail de connexion">
-            <small>L'adresse enregistrée auprès de ta fédération, sur laquelle arrivent tes désignations.</small>
-            <p class="err" id="err-email_ffbb"></p>
-          </div>
-          <div class="field">
-            <label for="fournisseur_mail">Fournisseur de cette messagerie</label>
-            <select class="input" id="fournisseur_mail" name="fournisseur_mail" required>
-              <option value="">Choisir…</option>
-              <option value="gmail">Gmail</option>
-              <option value="orange">Orange</option>
-              <option value="outlook">Outlook / Hotmail</option>
-              <option value="icloud">iCloud</option>
-              <option value="autre">Autre</option>
-            </select>
-            <small>Trouvé avec ton adresse e-mail quand c'est possible. Il sert à te montrer le bon mode d'emploi du transfert.</small>
-            <p class="err" id="err-fournisseur_mail"></p>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Zones de paiement</legend>
-          <div class="grid2">
-            <div class="field">
-              <label for="cd">Comité départemental</label>
-              <select class="input" id="cd" name="cd" required>
-                <option value="">Choisir…</option>
-                <option value="CD67">CD67 — Bas-Rhin</option>
-                <option value="CD68">CD68 — Haut-Rhin</option>
-                <option value="CD54">CD54 — Meurthe-et-Moselle</option>
-                <option value="CD55">CD55 — Meuse</option>
-                <option value="CD57">CD57 — Moselle</option>
-                <option value="CD88">CD88 — Vosges</option>
-                <option value="CD08">CD08 — Ardennes</option>
-                <option value="CD10">CD10 — Aube</option>
-                <option value="CD51">CD51 — Marne</option>
-                <option value="CD52">CD52 — Haute-Marne</option>
-                <option value="AUTRE">Autre</option>
-              </select>
-              <p class="err" id="err-cd"></p>
-            </div>
-            <div class="field">
-              <label for="ligue">Ligue régionale</label>
-              <select class="input" id="ligue" name="ligue" required>
-                <option value="">Choisir…</option>
-                <option value="LRGEB">Grand Est (LRGEB)</option>
-                <option value="ARA">Auvergne-Rhône-Alpes</option>
-                <option value="BFC">Bourgogne-Franche-Comté</option>
-                <option value="BRE">Bretagne</option>
-                <option value="CVL">Centre-Val de Loire</option>
-                <option value="COR">Corse</option>
-                <option value="HDF">Hauts-de-France</option>
-                <option value="IDF">Île-de-France</option>
-                <option value="NOR">Normandie</option>
-                <option value="NAQ">Nouvelle-Aquitaine</option>
-                <option value="OCC">Occitanie</option>
-                <option value="PDL">Pays de la Loire</option>
-                <option value="PACA">Provence-Alpes-Côte d'Azur</option>
-                <option value="AUTRE">Autre</option>
-              </select>
-              <p class="err" id="err-ligue"></p>
-            </div>
-          </div>
-          <div class="field" id="f-cd-autre" hidden>
-            <label for="cd_autre">Précise ton comité</label>
-            <input class="input" id="cd_autre" name="cd_autre" type="text" maxlength="60" placeholder="ex. CD25 Doubs">
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Niveau</legend>
-          <div class="field">
-            <label for="officiel">Tu es</label>
-            <select class="input" id="officiel" name="officiel">
+        <h2 id="h-2">Ton arbitrage</h2>
+        <p class="help">Pour régler tes barèmes, tes dates de paiement et la lecture de tes convocations.</p>
+        <div class="field">
+          <label for="officiel">Tu es</label>
+          <select class="input" id="officiel" name="officiel">
               <option value="arbitre">Arbitre</option>
               <option value="otm">Officiel de table de marque (OTM)</option>
               <option value="les-deux">Les deux : arbitre et OTM</option>
             </select>
-          </div>
-          <div class="field" id="f-niveau-otm" hidden>
-            <label for="niveau_otm">Niveau d'officiel de table</label>
-            <select class="input" id="niveau_otm" name="niveau_otm">
+        </div>
+        <div class="field" id="f-niveau-otm" hidden>
+          <label for="niveau_otm">Niveau d'officiel de table</label>
+          <select class="input" id="niveau_otm" name="niveau_otm">
               <option value="">Choisir…</option>
               <option value="Club">Club</option>
               <option value="Départemental">Départemental</option>
@@ -199,11 +126,11 @@ legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold
               <option value="Fédéral (championnat de France)">Fédéral (championnat de France)</option>
               <option value="Haut niveau">Haut niveau</option>
             </select>
-            <p class="err" id="err-niveau_otm"></p>
-          </div>
-          <div class="field" id="f-niveau">
-            <label for="niveau">Niveau d'arbitrage principal</label>
-            <select class="input" id="niveau" name="niveau" required>
+          <p class="err" id="err-niveau_otm"></p>
+        </div>
+        <div class="field" id="f-niveau">
+          <label for="niveau">Niveau d'arbitrage principal</label>
+          <select class="input" id="niveau" name="niveau" required>
               <option value="">Choisir…</option>
               <optgroup label="Club">
                 <option value="club">Arbitre club</option>
@@ -236,116 +163,236 @@ legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold
               </optgroup>
               <option value="autre">Autre</option>
             </select>
-            <p class="hint" id="niveau-plafond" aria-live="polite"></p>
-            <p class="err" id="err-niveau"></p>
-          </div>
-          <div class="field" id="f-parcours" hidden>
-            <label for="parcours" id="parcours-label">Parcours jeunes potentiels</label>
-            <select class="input" id="parcours" name="parcours"></select>
-            <p class="hint" id="parcours-plafond" aria-live="polite"></p>
-            <p class="err" id="err-parcours"></p>
-          </div>
-        </fieldset>
-
-
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" data-prev>Retour</button>
-          <button type="button" class="btn btn-gold" data-next>Continuer</button>
+          <p class="hint" id="niveau-plafond" aria-live="polite"></p>
+          <p class="err" id="err-niveau"></p>
         </div>
-      </section>
-
-      <!-- ÉTAPE 3 -->
-      <section class="step-panel" data-panel="3" hidden aria-labelledby="h-3">
-        <h2 id="h-3">Ton historique et tes trajets</h2>
-        <p class="help">Pour démarrer avec ta saison déjà remplie et des kilomètres justes.</p>
-
-        <fieldset>
-          <legend>Convocations passées <span class="opt" style="font-weight:500;color:var(--muted)">(facultatif mais recommandé)</span></legend>
-          <div class="info">Dépose ici les PDF de tes convocations de la saison (ou des saisons précédentes). Sans eux, l'app ne verra que les convocations à venir.</div>
-          <div class="drop" id="drop">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-            <p>Glisse tes PDF ici</p>
-            <label class="btn btn-navy btn-sm" for="fichiers">Choisir des fichiers<input type="file" id="fichiers" accept="application/pdf,.pdf" multiple></label>
-            <small style="display:block;margin-top:10px;color:var(--muted)">PDF uniquement · 20 Mo max par fichier · jusqu'à 300 fichiers</small>
-          </div>
-          <p class="files-count" id="files-count" aria-live="polite"></p>
-          <ul class="files" id="files" aria-label="Fichiers sélectionnés"></ul>
-          <p class="err" id="err-fichiers"></p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Adresse de départ</legend>
+        <div class="field" id="f-parcours" hidden>
+          <label for="parcours" id="parcours-label">Parcours jeunes potentiels</label>
+          <select class="input" id="parcours" name="parcours"></select>
+          <p class="hint" id="parcours-plafond" aria-live="polite"></p>
+          <p class="err" id="err-parcours"></p>
+        </div>
+        <div class="field">
+          <label for="cd">Comité départemental</label>
+          <select class="input" id="cd" name="cd" required>
+              <option value="">Choisir…</option>
+              <optgroup label="Grand Est">
+                <option value="CD08" data-ligue="LRGEB">08 · Ardennes</option>
+                <option value="CD10" data-ligue="LRGEB">10 · Aube</option>
+                <option value="CD51" data-ligue="LRGEB">51 · Marne</option>
+                <option value="CD52" data-ligue="LRGEB">52 · Haute-Marne</option>
+                <option value="CD54" data-ligue="LRGEB">54 · Meurthe-et-Moselle</option>
+                <option value="CD55" data-ligue="LRGEB">55 · Meuse</option>
+                <option value="CD57" data-ligue="LRGEB">57 · Moselle</option>
+                <option value="CD67" data-ligue="LRGEB">67 · Bas-Rhin</option>
+                <option value="CD68" data-ligue="LRGEB">68 · Haut-Rhin</option>
+                <option value="CD88" data-ligue="LRGEB">88 · Vosges</option>
+              </optgroup>
+              <optgroup label="Auvergne-Rhône-Alpes">
+                <option value="CD01" data-ligue="ARA">01 · Ain</option>
+                <option value="CD03" data-ligue="ARA">03 · Allier</option>
+                <option value="CD07" data-ligue="ARA">07 · Ardèche</option>
+                <option value="CD15" data-ligue="ARA">15 · Cantal</option>
+                <option value="CD26" data-ligue="ARA">26 · Drôme</option>
+                <option value="CD38" data-ligue="ARA">38 · Isère</option>
+                <option value="CD42" data-ligue="ARA">42 · Loire</option>
+                <option value="CD43" data-ligue="ARA">43 · Haute-Loire</option>
+                <option value="CD63" data-ligue="ARA">63 · Puy-de-Dôme</option>
+                <option value="CD69" data-ligue="ARA">69 · Rhône</option>
+                <option value="CD73" data-ligue="ARA">73 · Savoie</option>
+                <option value="CD74" data-ligue="ARA">74 · Haute-Savoie</option>
+              </optgroup>
+              <optgroup label="Bourgogne-Franche-Comté">
+                <option value="CD21" data-ligue="BFC">21 · Côte-d'Or</option>
+                <option value="CD25" data-ligue="BFC">25 · Doubs</option>
+                <option value="CD39" data-ligue="BFC">39 · Jura</option>
+                <option value="CD58" data-ligue="BFC">58 · Nièvre</option>
+                <option value="CD70" data-ligue="BFC">70 · Haute-Saône</option>
+                <option value="CD71" data-ligue="BFC">71 · Saône-et-Loire</option>
+                <option value="CD89" data-ligue="BFC">89 · Yonne</option>
+                <option value="CD90" data-ligue="BFC">90 · Territoire de Belfort</option>
+              </optgroup>
+              <optgroup label="Bretagne">
+                <option value="CD22" data-ligue="BRE">22 · Côtes-d'Armor</option>
+                <option value="CD29" data-ligue="BRE">29 · Finistère</option>
+                <option value="CD35" data-ligue="BRE">35 · Ille-et-Vilaine</option>
+                <option value="CD56" data-ligue="BRE">56 · Morbihan</option>
+              </optgroup>
+              <optgroup label="Centre-Val de Loire">
+                <option value="CD18" data-ligue="CVL">18 · Cher</option>
+                <option value="CD28" data-ligue="CVL">28 · Eure-et-Loir</option>
+                <option value="CD36" data-ligue="CVL">36 · Indre</option>
+                <option value="CD37" data-ligue="CVL">37 · Indre-et-Loire</option>
+                <option value="CD41" data-ligue="CVL">41 · Loir-et-Cher</option>
+                <option value="CD45" data-ligue="CVL">45 · Loiret</option>
+              </optgroup>
+              <optgroup label="Corse">
+                <option value="CD2A" data-ligue="COR">2A · Corse-du-Sud</option>
+                <option value="CD2B" data-ligue="COR">2B · Haute-Corse</option>
+              </optgroup>
+              <optgroup label="Hauts-de-France">
+                <option value="CD02" data-ligue="HDF">02 · Aisne</option>
+                <option value="CD59" data-ligue="HDF">59 · Nord</option>
+                <option value="CD60" data-ligue="HDF">60 · Oise</option>
+                <option value="CD62" data-ligue="HDF">62 · Pas-de-Calais</option>
+                <option value="CD80" data-ligue="HDF">80 · Somme</option>
+              </optgroup>
+              <optgroup label="Île-de-France">
+                <option value="CD75" data-ligue="IDF">75 · Paris</option>
+                <option value="CD77" data-ligue="IDF">77 · Seine-et-Marne</option>
+                <option value="CD78" data-ligue="IDF">78 · Yvelines</option>
+                <option value="CD91" data-ligue="IDF">91 · Essonne</option>
+                <option value="CD92" data-ligue="IDF">92 · Hauts-de-Seine</option>
+                <option value="CD93" data-ligue="IDF">93 · Seine-Saint-Denis</option>
+                <option value="CD94" data-ligue="IDF">94 · Val-de-Marne</option>
+                <option value="CD95" data-ligue="IDF">95 · Val-d'Oise</option>
+              </optgroup>
+              <optgroup label="Normandie">
+                <option value="CD14" data-ligue="NOR">14 · Calvados</option>
+                <option value="CD27" data-ligue="NOR">27 · Eure</option>
+                <option value="CD50" data-ligue="NOR">50 · Manche</option>
+                <option value="CD61" data-ligue="NOR">61 · Orne</option>
+                <option value="CD76" data-ligue="NOR">76 · Seine-Maritime</option>
+              </optgroup>
+              <optgroup label="Nouvelle-Aquitaine">
+                <option value="CD16" data-ligue="NAQ">16 · Charente</option>
+                <option value="CD17" data-ligue="NAQ">17 · Charente-Maritime</option>
+                <option value="CD19" data-ligue="NAQ">19 · Corrèze</option>
+                <option value="CD23" data-ligue="NAQ">23 · Creuse</option>
+                <option value="CD24" data-ligue="NAQ">24 · Dordogne</option>
+                <option value="CD33" data-ligue="NAQ">33 · Gironde</option>
+                <option value="CD40" data-ligue="NAQ">40 · Landes</option>
+                <option value="CD47" data-ligue="NAQ">47 · Lot-et-Garonne</option>
+                <option value="CD64" data-ligue="NAQ">64 · Pyrénées-Atlantiques</option>
+                <option value="CD79" data-ligue="NAQ">79 · Deux-Sèvres</option>
+                <option value="CD86" data-ligue="NAQ">86 · Vienne</option>
+                <option value="CD87" data-ligue="NAQ">87 · Haute-Vienne</option>
+              </optgroup>
+              <optgroup label="Occitanie">
+                <option value="CD09" data-ligue="OCC">09 · Ariège</option>
+                <option value="CD11" data-ligue="OCC">11 · Aude</option>
+                <option value="CD12" data-ligue="OCC">12 · Aveyron</option>
+                <option value="CD30" data-ligue="OCC">30 · Gard</option>
+                <option value="CD31" data-ligue="OCC">31 · Haute-Garonne</option>
+                <option value="CD32" data-ligue="OCC">32 · Gers</option>
+                <option value="CD34" data-ligue="OCC">34 · Hérault</option>
+                <option value="CD46" data-ligue="OCC">46 · Lot</option>
+                <option value="CD48" data-ligue="OCC">48 · Lozère</option>
+                <option value="CD65" data-ligue="OCC">65 · Hautes-Pyrénées</option>
+                <option value="CD66" data-ligue="OCC">66 · Pyrénées-Orientales</option>
+                <option value="CD81" data-ligue="OCC">81 · Tarn</option>
+                <option value="CD82" data-ligue="OCC">82 · Tarn-et-Garonne</option>
+              </optgroup>
+              <optgroup label="Pays de la Loire">
+                <option value="CD44" data-ligue="PDL">44 · Loire-Atlantique</option>
+                <option value="CD49" data-ligue="PDL">49 · Maine-et-Loire</option>
+                <option value="CD53" data-ligue="PDL">53 · Mayenne</option>
+                <option value="CD72" data-ligue="PDL">72 · Sarthe</option>
+                <option value="CD85" data-ligue="PDL">85 · Vendée</option>
+              </optgroup>
+              <optgroup label="Provence-Alpes-Côte d'Azur">
+                <option value="CD04" data-ligue="PACA">04 · Alpes-de-Haute-Provence</option>
+                <option value="CD05" data-ligue="PACA">05 · Hautes-Alpes</option>
+                <option value="CD06" data-ligue="PACA">06 · Alpes-Maritimes</option>
+                <option value="CD13" data-ligue="PACA">13 · Bouches-du-Rhône</option>
+                <option value="CD83" data-ligue="PACA">83 · Var</option>
+                <option value="CD84" data-ligue="PACA">84 · Vaucluse</option>
+              </optgroup>
+              <optgroup label="Outre-mer">
+                <option value="CD971" data-ligue="GUA">971 · Guadeloupe</option>
+                <option value="CD972" data-ligue="MAR">972 · Martinique</option>
+                <option value="CD973" data-ligue="GUY">973 · Guyane</option>
+                <option value="CD974" data-ligue="REU">974 · La Réunion</option>
+                <option value="CD976" data-ligue="MAY">976 · Mayotte</option>
+                <option value="CD987" data-ligue="POLY">987 · Polynésie française</option>
+                <option value="CD988" data-ligue="NCAL">988 · Nouvelle-Calédonie</option>
+              </optgroup>
+              <option value="AUTRE">Autre</option>
+          </select>
+          <p class="hint" id="ligue-auto" aria-live="polite"></p>
+          <p class="err" id="err-cd"></p>
+        </div>
+        <div class="grid2" id="f-cd-autre" hidden>
           <div class="field">
-            <label for="adresse">Adresse</label>
-            <div class="adr-wrap">
-              <input class="input" id="adresse" name="adresse" type="text" autocomplete="off" required maxlength="120" placeholder="12 rue des Sports, Haguenau" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adr-liste">
-              <ul class="adr-liste" id="adr-liste" role="listbox" hidden></ul>
-            </div>
-            <p class="hint" id="adr-etat" aria-live="polite"></p>
-            <p class="err" id="err-adresse"></p>
+            <label for="cd_autre">Précise ton comité</label>
+            <input class="input" id="cd_autre" name="cd_autre" type="text" maxlength="60">
+            <p class="err" id="err-cd_autre"></p>
           </div>
-          <div class="grid2">
-            <div class="field">
-              <label for="code_postal">Code postal</label>
-              <input class="input" id="code_postal" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="5" pattern="[0-9]{5}" placeholder="67500">
-              <p class="err" id="err-code_postal"></p>
-            </div>
-            <div class="field">
-              <label for="ville">Ville</label>
-              <input class="input" id="ville" name="ville" type="text" autocomplete="address-level2" required maxlength="80" placeholder="Haguenau">
-              <p class="err" id="err-ville"></p>
-            </div>
+          <div class="field">
+            <label for="ligue">Ligue régionale</label>
+            <select class="input" id="ligue" name="ligue">
+                <option value="">Choisir…</option>
+                <option value="LRGEB">Grand Est (LRGEB)</option>
+                <option value="ARA">Auvergne-Rhône-Alpes</option>
+                <option value="BFC">Bourgogne-Franche-Comté</option>
+                <option value="BRE">Bretagne</option>
+                <option value="CVL">Centre-Val de Loire</option>
+                <option value="COR">Corse</option>
+                <option value="HDF">Hauts-de-France</option>
+                <option value="IDF">Île-de-France</option>
+                <option value="NOR">Normandie</option>
+                <option value="NAQ">Nouvelle-Aquitaine</option>
+                <option value="OCC">Occitanie</option>
+                <option value="PDL">Pays de la Loire</option>
+                <option value="PACA">Provence-Alpes-Côte d'Azur</option>
+                <option value="AUTRE">Autre</option>
+              </select>
+            <p class="err" id="err-ligue"></p>
           </div>
-          <small class="muted">Point de départ de tes trajets vers les salles. Choisis ton adresse dans la liste : elle est vérifiée par la Base Adresse Nationale, et tes kilomètres seront justes. Tu pourras la modifier dans l'app.</small>
-        </fieldset>
-
-        <fieldset>
-          <legend>Véhicule</legend>
-          <div class="grid3">
-            <div class="field">
-              <label for="vehicule_modele">Modèle</label>
-              <input class="input" id="vehicule_modele" name="vehicule_modele" type="text" required maxlength="60" placeholder="Peugeot 208">
-              <p class="err" id="err-vehicule_modele"></p>
-            </div>
-            <div class="field">
-              <label for="vehicule_conso">Conso L/100</label>
-              <input class="input" id="vehicule_conso" name="vehicule_conso" type="number" required inputmode="decimal" min="1" max="30" step="0.1" placeholder="5.6">
-              <p class="err" id="err-vehicule_conso"></p>
-            </div>
-            <div class="field">
-              <label for="vehicule_cv">CV fiscaux</label>
-              <input class="input" id="vehicule_cv" name="vehicule_cv" type="number" required inputmode="numeric" min="1" max="30" step="1" placeholder="5">
-              <p class="err" id="err-vehicule_cv"></p>
-            </div>
-          </div>
-          <small class="muted">Sert au calcul du coût réel de tes déplacements (barème kilométrique).</small>
-        </fieldset>
-
-        <fieldset>
-          <legend>Ta licence</legend>
-          <div class="grid2">
-            <div class="field">
-              <label for="numero_licence">N° de licence</label>
-              <input class="input" id="numero_licence" name="numero_licence" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="ex. VT123456" required aria-required="true">
-              <p class="err" id="err-numero_licence"></p>
-            </div>
-          </div>
-          <small class="muted">Ta clé e-Marque ? Tu la saisiras directement dans l'app : elle reste sur ton appareil.</small>
-        </fieldset>
-
+        </div>
+        <label class="check">
+          <input type="checkbox" id="meme_mail" checked>
+          <span>Mes convocations arrivent sur <b id="mail-rappel"></b></span>
+        </label>
+        <div class="field" id="f-email-ffbb" hidden>
+          <label for="email_ffbb">E-mail qui reçoit tes convocations</label>
+          <input class="input" id="email_ffbb" name="email_ffbb" type="email" inputmode="email" maxlength="120">
+          <p class="err" id="err-email_ffbb"></p>
+        </div>
+        <div class="field" id="f-messagerie" hidden>
+          <label for="fournisseur_mail">Cette messagerie est chez</label>
+          <select class="input" id="fournisseur_mail" name="fournisseur_mail">
+              <option value="">Choisir…</option>
+              <option value="gmail">Gmail</option>
+              <option value="orange">Orange</option>
+              <option value="outlook">Outlook / Hotmail</option>
+              <option value="icloud">iCloud</option>
+              <option value="autre">Autre</option>
+            </select>
+          <small>Pour te montrer le bon mode d'emploi du transfert.</small>
+          <p class="err" id="err-fournisseur_mail"></p>
+        </div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-prev>Retour</button>
           <button type="button" class="btn btn-gold" data-next>Continuer</button>
         </div>
       </section>
 
-      <!-- ÉTAPE 4 -->
-      <section class="step-panel" data-panel="4" hidden aria-labelledby="h-4">
-        <h2 id="h-4">Dernière étape</h2>
-        <p class="help">Vérifie et valide : on s'occupe du reste.</p>
-
-        <dl class="recap" id="recap" aria-label="Récapitulatif"></dl>
-
+      <section class="step-panel" data-panel="3" hidden aria-labelledby="h-3">
+        <h2 id="h-3">Ton départ et tes accords</h2>
+        <div class="field">
+          <label for="adresse">Adresse de départ de tes trajets</label>
+          <div class="adr-wrap">
+            <input class="input" id="adresse" name="adresse" type="text" autocomplete="off" required maxlength="120" placeholder="12 rue des Sports, Haguenau" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adr-liste">
+            <ul class="adr-liste" id="adr-liste" role="listbox" hidden></ul>
+          </div>
+          <small>Sert à calculer tes kilomètres. Aucun autre arbitre ne la voit.</small>
+          <p class="hint" id="adr-etat" aria-live="polite"></p>
+          <p class="err" id="err-adresse"></p>
+          <button type="button" class="lien-form" id="adr-main" hidden>Mon adresse n'est pas dans la liste</button>
+        </div>
+        <div class="grid2" id="f-cp-ville" hidden>
+          <div class="field">
+            <label for="code_postal">Code postal</label>
+            <input class="input" id="code_postal" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="67500">
+            <p class="err" id="err-code_postal"></p>
+          </div>
+          <div class="field">
+            <label for="ville">Ville</label>
+            <input class="input" id="ville" name="ville" type="text" autocomplete="address-level2" maxlength="80" placeholder="Haguenau">
+            <p class="err" id="err-ville"></p>
+          </div>
+        </div>
         <label class="check">
           <input type="checkbox" id="consent_age" name="consent_age" required>
           <span>J'ai 15 ans ou plus.</span>
@@ -375,29 +422,18 @@ legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold
         </fieldset>
 
         <div class="alert" id="alert-global" hidden role="alert"></div>
-
-        <div class="upload-progress" id="upload-progress" hidden>
-          <div class="bar"><span id="upload-bar"></span></div>
-          <p id="upload-text" aria-live="polite">Envoi en cours…</p>
-        </div>
-
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-prev>Retour</button>
           <button type="submit" class="btn btn-gold" id="btn-envoyer">Valider mon inscription</button>
         </div>
       </section>
 
-      <!-- CONFIRMATION -->
-      <section class="step-panel done" data-panel="5" hidden aria-labelledby="h-5">
+      <section class="step-panel done" data-panel="4" hidden aria-labelledby="h-4">
         <div class="big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h2 id="h-5">Inscription envoyée !</h2>
-        <p>Nous configurons ton compte : tu recevras un e-mail avec <strong>ton code de première connexion</strong> dès qu'il sera prêt.</p>
+        <h2 id="h-4">Inscription envoyée</h2>
+        <p id="done-texte">On prépare ton compte. Tu recevras par e-mail <strong>ton code de première connexion</strong> dès qu'il sera prêt.</p>
         <p class="muted" id="done-mail"></p>
-        <div class="fail" id="done-fail" hidden>
-          <div class="alert">Certains fichiers n'ont pas pu être envoyés :</div>
-          <ul id="done-fail-list"></ul>
-          <button type="button" class="btn btn-navy btn-sm" id="btn-retry">Réessayer l'envoi des fichiers</button>
-        </div>
+        <p class="muted">Ta saison est déjà commencée ? Une fois connecté, dépose tes anciennes convocations depuis un ordinateur : <b>Mon espace › Convocations PDF</b>.</p>
         <p data-hors-app style="margin-top:24px"><a class="btn btn-ghost" href="./">Retour à l'accueil</a></p>
       </section>
     </form>
@@ -421,7 +457,7 @@ legend,.check a,.drop svg{color:var(--gold)}.check input{accent-color:var(--gold
   </div>
 </footer>
 
-<script src="script.js?v=b167"></script>
+<script src="script.js?v=b168"></script>
 <script src="/essai.js?v=b1" defer></script>
 </body>
 </html>
