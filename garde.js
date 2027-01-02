@@ -2,3 +2,5 @@
 (function () { "use strict"; if (window.top === window.self) return; document.documentElement.style.display = "none"; try { window.top.location = window.self.location.href; } catch (e) {} })();
 // Accueil devenue un carrefour le 09/12/2026 : les anciennes ancres de la page de l'app (/#visite, /#calculateur…) mènent à /application/ (EN /en/app/).
 (function () { "use strict"; var p = location.pathname, h = location.hash; if ((p === "/" || p === "/en/") && /^#(comment|visite|atouts|refclips|calculateur|calcul|fonctions|avant-apres|niveaux|securite)$/.test(h)) location.replace((p === "/" ? "/application/" : "/en/app/") + h); })();
+// Provenance (?src=affiche-club) : reportée sur les liens d'inscription de la page, sans rien enregistrer sur l'appareil.
+(function () { "use strict"; var m = location.search.match(/[?&]src=([a-z0-9_-]{1,30})(&|$)/i); if (!m) return; document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href*="inscription.html"], a[href*="signup.html"]'); if (a && !/[?&]src=/.test(a.search)) a.search += (a.search ? "&" : "?") + "src=" + m[1]; }, true); })();

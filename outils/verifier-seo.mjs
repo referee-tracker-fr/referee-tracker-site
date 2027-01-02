@@ -16,12 +16,12 @@ export const SITE = "https://www.referee-tracker.fr";
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
 // Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker : page /otm/ ouverte (branche otm-page, à publier quand l'app gère les officiels de table).
 const TEXTES = {
-  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", compte: ["/mon-compte.html", "Mon compte"],
+  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", inscrire: ["/inscription.html", "M'inscrire"], connexion: "Me connecter", appSous: "Tes matchs et tes paiements", compteSous: "Abonnement, factures, commandes", compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "Matchs, kilomètres et indemnités des arbitres", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, sur Mac et Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
       { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Pour les officiels de table de marque", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35 }] },
-  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", compte: ["/en/my-account.html", "My account"],
+  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", inscrire: ["/signup.html", "Sign up"], connexion: "Log in", appSous: "Your games and payments", compteSous: "Plan, invoices, orders", compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "Games, mileage and fees for referees", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, on Mac and Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
@@ -49,16 +49,16 @@ export function menu(chemin, lienLangue = "") {
   const produits = T.produits.map(produit).join("");
   // Téléphone : d'abord les outils (avec leur logo), puis les pages, puis « Mon compte » en bouton, puis la langue.
   const mob = T.produits.map(produit).join("") + `<span class="menu-sep" aria-hidden="true"></span>`
-    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>${lienLangue}`;
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a><a class="menu-cx" href="https://app.referee-tracker.fr">${T.app}</a>${lienLangue}`;
   return [
     `<nav class="nav" aria-label="${T.aria}">`,
     `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
     `      <a${on("guides", "l")} href="${T.guides[0]}"${cur(T.guides[0])}>${T.guides[1]}</a>`,
     `      <a${on("tarifs", "l")} href="${T.tarifs[0]}"${cur(T.tarifs[0])}>${T.tarifs[1]}</a>`,
     `      <a${on("boutique", "l")} href="${T.boutique[0]}"${cur(T.boutique[0])}>${T.boutique[1]}</a>`,
-    `      <a class="btn btn-ghost btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
     `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.nosOutils}</span>${mob}</div></details>`,
-    `      <a class="btn btn-gold btn-sm" href="https://app.referee-tracker.fr">${T.app}</a>`,
+    `      <details class="nav-outils nav-cx"><summary class="btn btn-ghost btn-sm${r === "compte" ? " on" : ""}">${T.connexion}</summary><div class="nav-outils-p"><a href="https://app.referee-tracker.fr"><span><b>${T.app}</b><small>${T.appSous}</small></span></a><a href="${T.compte[0]}"${cur(T.compte[0])}><span><b>${T.compte[1]}</b><small>${T.compteSous}</small></span></a></div></details>`,
+    `      <a class="btn btn-gold btn-sm" href="${T.inscrire[0]}"${cur(T.inscrire[0])}>${T.inscrire[1]}</a>`,
     `    </nav>`].join("\n");
 }
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------
@@ -78,7 +78,7 @@ const PIED = {
       ["Third Team", [["/boutique/#collection", "La collection"], ["/boutique/#equipement", "Sifflets"], ["/boutique/?service-client&motif=groupe", "Commande de groupe"], ["/mon-compte.html", "Mon compte"]]],
       ["Aide", [["/cgv.html#boutique", "Livraison et retours"], ["/boutique/?retractation", "Me rétracter"], ["/boutique/?service-client", "Service client"]]],
       ["Outils", [["/application/", "Referee Tracker"], ["/clips/", "REF CLIPS"]]]],
-    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["/supprimer-mon-compte.html", "Supprimer mon compte"], ["https://app.referee-tracker.fr/cgu.html", "CGU"], ["/cgv.html", "CGV"], ["/mon-compte.html#resilier", "Résilier votre contrat"], ["/aide.html", "Aide et contact"], ["/etat.html", "État du service"]],
+    legaux: [["/mentions-legales.html", "Mentions légales"], ["https://app.referee-tracker.fr/confidentialite.html", "Confidentialité"], ["/supprimer-mon-compte.html", "Supprimer mon compte"], ["/cgu.html", "CGU"], ["/cgv.html", "CGV"], ["/mon-compte.html#resilier", "Résilier votre contrat"], ["/aide.html", "Aide et contact"], ["/etat.html", "État du service"]],
     legal: "Projet indépendant, sans lien avec les instances du basket. Noms cités : propriété de leurs titulaires. Captures : données fictives." },
   en: { aria: "Site links", accueil: ["/en/", "Referee Tracker, home"],
     cta: [["/signup.html", "Sign up"], ["https://app.referee-tracker.fr", "Open the app"]],
@@ -90,23 +90,27 @@ const PIED = {
       ["Third Team", [["/en/shop/#collection", "The collection"], ["/en/shop/#equipement", "Whistles"], ["/en/shop/?support&motif=groupe", "Group order"], ["/en/my-account.html", "My account"]]],
       ["Help", [["/en/terms-of-sale.html#shop", "Delivery and returns"], ["/en/shop/?retractation", "Withdraw from a purchase"], ["/en/shop/?support", "Customer service"]]],
       ["Tools", [["/en/app/", "Referee Tracker"], ["/en/clips/", "REF CLIPS"]]]],
-    legaux: [["https://app.referee-tracker.fr/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["/en/delete-account.html", "Delete my account"], ["https://app.referee-tracker.fr/cgu.html", "Terms (FR)"], ["/en/terms-of-sale.html", "Terms of sale"], ["/en/my-account.html#resilier", "Cancel your contract"], ["/en/help.html", "Help and contact"], ["/en/status.html", "Service status"]],
+    legaux: [["/mentions-legales.html", "Legal notice (FR)"], ["https://app.referee-tracker.fr/confidentialite.html", "Privacy (FR)"], ["/en/delete-account.html", "Delete my account"], ["/cgu.html", "Terms (FR)"], ["/en/terms-of-sale.html", "Terms of sale"], ["/en/my-account.html#resilier", "Cancel your contract"], ["/en/help.html", "Help and contact"], ["/en/status.html", "Service status"]],
     legal: "Independent project, not affiliated with any basketball body. Names cited belong to their owners. Screenshots: made-up data." },
 };
 // Pied de page d'une page. lienLangue = le lien <a class="pied-lang" …>…</a> propre à la page.
 // Colonnes en <details open> : tout est dans la page (Google lit et suit tous les liens) ; sur téléphone, site.js les replie.
 export function pied(chemin, lienLangue = "") {
   const P = /^\/*en\//.test(chemin) ? PIED.en : PIED.fr;
-  const colonnes = BOUTIQUE_OUVERTE && rubrique(chemin) === "boutique" ? P.boutique : P.colonnes;
+  // 02/01/2027 : les liens d'aide et les liens légaux sont deux colonnes de plus, au lieu d'une rangée de pastilles sous le pied de page.
+  const AIDE = /aide|help|etat|status|supprimer|delete|resilier/, EN_PIED = P === PIED.en;
+  const ORDRE_AIDE = (h) => [/aide|help/, /etat|status/, /resilier/, /supprimer|delete/].findIndex((r) => r.test(h));
+  const colonnes = [...(BOUTIQUE_OUVERTE && rubrique(chemin) === "boutique" ? P.boutique : P.colonnes),
+    [EN_PIED ? "Help and account" : "Aide et compte", P.legaux.filter(([h]) => AIDE.test(h)).sort((x, y) => ORDRE_AIDE(x[0]) - ORDRE_AIDE(y[0]))], [EN_PIED ? "Legal" : "Légal", P.legaux.filter(([h]) => !AIDE.test(h))]];
   const cols = colonnes.map(([titre, liens]) => `    <details class="pied-col" open><summary><h3>${titre}</h3></summary><ul>${liens.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></details>`).join("\n");
   return [
     `<footer>`,
     `  <div class="wrap">`,
     `   <nav class="pied" aria-label="${P.aria}">`,
-    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${P.cta[0][0]}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div></div>`,
+    `    <div class="pied-marque"><a class="brand" href="${P.accueil[0]}" aria-label="${P.accueil[1]}"><img src="/img/logo-icon-sm.webp" alt="" width="38" height="35" loading="lazy"><img class="wm" src="/img/logo-wordmark-sm.webp" alt="Referee Tracker" width="90" height="34" loading="lazy"></a><div class="pied-cta"><a class="btn btn-gold btn-sm" href="${P.cta[0][0]}">${P.cta[0][1]}</a><a class="btn btn-ghost btn-sm" href="${P.cta[1][0]}">${P.cta[1][1]}</a></div><ul class="pied-reseaux"><li><a href="https://www.instagram.com/referee.tracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.tiktok.com/@referee.tracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.300 2.500c.4 2.300 1.800 3.900 4.200 4.200v3.200c-1.500 0-2.900-.4-4.100-1.200v6.500a6.200 6.200 0 1 1-6.200-6.200c.3 0 .7 0 1 .1v3.300a3 3 0 1 0 2 2.800V2.500z"/></svg></a></li><li><a href="https://www.linkedin.com/company/refereetracker" rel="me noopener" target="_blank" aria-label="Referee Tracker sur LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.300 8.800h3.300V20H4.300zM6 3.500a1.900 1.900 0 1 1 0 3.800 1.900 1.900 0 0 1 0-3.800zM9.800 8.800H13v1.500c.5-.9 1.700-1.800 3.400-1.800 3.200 0 3.800 2.100 3.800 4.900V20h-3.300v-5.900c0-1.400 0-2.800-1.600-2.800s-2.100 1.200-2.100 2.700v6H9.800z"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61598020797943" rel="me noopener" target="_blank" aria-label="Referee Tracker sur Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.600 21v-7.700h2.600l.4-3.200h-3V8.200c0-.9.3-1.500 1.600-1.500h1.500V3.800c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.300H7.700v3.200h2.600V21z"/></svg></a></li></ul></div>`,
     cols,
     `   </nav>`,
-    `   <div class="pied-bas"><ul class="pied-legaux">${P.legaux.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>${lienLangue}<span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span></div>`,
+    `   <div class="pied-bas"><span>© <span id="annee">2026</span> Referee Tracker</span><span class="legal">${P.legal}</span>${lienLangue}</div>`,
     `  </div>`,
     `</footer>`].join("\n");
 }
@@ -148,6 +152,7 @@ export function regles(fichiers, existants) {
   const erreurs = [], err = (page, message) => erreurs.push({ page, message });
   const pages = new Map();   // adresse -> { chemin, html, publique, hreflang }
   for (const [chemin, contenu] of fichiers) {
+    if (/^(<{7}|>{7}) /m.test(contenu)) err(chemin, "marque de conflit de fusion oubliée");
     if (!chemin.endsWith(".html")) continue;
     const html = sansCommentaires(contenu);
     const robots = balises(html, "meta").find((b) => (attr(b, "name") || "").toLowerCase() === "robots");

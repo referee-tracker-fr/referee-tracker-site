@@ -24,8 +24,8 @@
     oSec: "Account security", s2faOk: "Two-factor authentication is on", s2faNon: "Two-factor authentication is off", s2faAide: "Turn it on in the app, under My profile.",
     sMail: "Email confirmed", sDerniere: "Last login {d}", oSecGerer: "Manage security",
     accesT: "Your access", accesIntro: "One account for every tool. Your plan opens these rights each time you log in.",
-    rArbitre: "Referee", rArbitreA: "The Referee Tracker app: appointments, fees, payments.", rOtm: "Table official (OTM)", rOtmA: "Same plan, no extra charge. OTM Tracker opens soon.",
-    rClips: "REF CLIPS", rClipsA: "Video analysis. Mac (macOS 13 or later) or Linux.", inclus: "Included", nonInclus: "Not included", lectureSeule: "Read-only",
+    rArbitre: "Referee", rArbitreA: "The Referee Tracker app: appointments, fees, payments.", rOtm: "Table official (OTM)", rOtmA: "Same plan, no extra charge.",
+    rClips: "REF CLIPS", rClipsA: "Video analysis. Mac (macOS 13 or later) or Linux.", inclus: "Included", nonInclus: "Not included", lectureSeule: "Read-only", decouverte: "Découverte",
     rClipsPlus: "Included in Élite, or as an add-on with Essentiel and Pro.", ouvrirApp: "Open the app", telecharger: "Download REF CLIPS",
     cmdIntro: "Your Third Team orders and their tracking.", cmdVide: "No order yet. Your orders and their tracking will show here.",
     cmdAttente: "The shop opens soon. Your orders and parcel tracking will show here.",
@@ -62,8 +62,8 @@
     oSec: "Sécurité du compte", s2faOk: "Double authentification activée", s2faNon: "Double authentification désactivée", s2faAide: "Active-la dans l'app, rubrique Mon profil.",
     sMail: "E-mail confirmé", sDerniere: "Dernière connexion le {d}", oSecGerer: "Gérer la sécurité",
     accesT: "Tes accès", accesIntro: "Un seul compte pour tous les outils. Ta formule ouvre ces droits à chaque connexion.",
-    rArbitre: "Arbitre", rArbitreA: "L'app Referee Tracker : convocations, indemnités, paiements.", rOtm: "Officiel de table de marque (OTM)", rOtmA: "Même formule, sans supplément. OTM Tracker ouvre bientôt.",
-    rClips: "REF CLIPS", rClipsA: "L'analyse vidéo. Mac (macOS 13 ou plus récent) ou Linux.", inclus: "Inclus", nonInclus: "Non inclus", lectureSeule: "Lecture seule",
+    rArbitre: "Arbitre", rArbitreA: "L'app Referee Tracker : convocations, indemnités, paiements.", rOtm: "Officiel de table de marque (OTM)", rOtmA: "Même formule, sans supplément.",
+    rClips: "REF CLIPS", rClipsA: "L'analyse vidéo. Mac (macOS 13 ou plus récent) ou Linux.", inclus: "Inclus", nonInclus: "Non inclus", lectureSeule: "Lecture seule", decouverte: "Découverte",
     rClipsPlus: "Inclus dans Élite, ou en option avec Essentiel et Pro.", ouvrirApp: "Ouvrir l'app", telecharger: "Télécharger REF CLIPS",
     cmdIntro: "Tes commandes Third Team et leur suivi.", cmdVide: "Aucune commande pour l'instant. Tes commandes et leur suivi s'afficheront ici.",
     cmdAttente: "La boutique ouvre bientôt. Tes commandes et le suivi de tes colis s'afficheront ici.",
@@ -224,7 +224,7 @@
   function apercu() {
     var z = racine.querySelector('[data-z="apercu"]'); if (!z) return;
     var e = R().etat(), cmd = D.cmd, u = D.user;
-    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || (A.pack === "lecture_seule" && !A.clips)));   // D26 : pendant l'essai, mène à la page de choix
+    var A = R().acces(), choisir = !!(A && A.paiement_actif && (A.essai || ((A.pack === "lecture_seule" || A.pack === "decouverte") && !A.clips)));   // D26 : pendant l'essai, mène à la page de choix
     var abo = '<section class="cx-bloc cx-b-abo"><h3>' + esc(T.oAbo) + '</h3><div class="cx-b-l1"><p class="cx-plan">' + esc(e.nom) + (e.mode ? " <span>" + esc(e.mode) + "</span>" : "") + "</p>" + pill(e.etat, e.ton) + "</div>" +
       (e.prix ? '<p class="cx-prix">' + esc(e.prix) + "</p>" : "") + '<p class="cx-txt">' + esc(e.ligne) + '</p>' + (choisir ? '<a class="btn btn-gold" href="#choisir">' + esc(T.oChoisir) + "</a>" : '<a class="btn btn-ghost" href="#abonnement">' + esc(T.oGerer) + "</a>") + "</section>";
     var c = cmd && cmd[0], blocCmd;
@@ -256,12 +256,12 @@
   // Ne rien recalculer ici (audit du compte unique, trou 4 : « REF CLIPS seul » payé s'affichait « non inclus »).
   function droitsDe(A) {
     if (!A) return { arbitre: 1, otm: 1, clips: 1 };   // vente fermée (pas d'état d'abonnement) : tout est ouvert
-    var app = A.pack === "lecture_seule" ? 2 : 1;
+    var app = A.pack === "lecture_seule" ? 2 : A.pack === "decouverte" ? 3 : 1;
     return { arbitre: app, otm: app, clips: A.clips === true ? 1 : 0 };
   }
   function droits() {
     var z = racine.querySelector('[data-z="droits"]'); if (!z) return;
-    var d = droitsDe(R().acces()), etat = function (n) { return n === 1 ? pill(T.inclus, "ok") : n === 2 ? pill(T.lectureSeule, "off") : pill(T.nonInclus, "off"); };
+    var d = droitsDe(R().acces()), etat = function (n) { return n === 1 ? pill(T.inclus, "ok") : n === 2 ? pill(T.lectureSeule, "off") : n === 3 ? pill(T.decouverte, "ok") : pill(T.nonInclus, "off"); };
     var l = [[T.rArbitre, T.rArbitreA, d.arbitre, '<a class="cp-lien" href="' + APP + '">' + esc(T.ouvrirApp) + "</a>"],
       [T.rOtm, T.rOtmA, d.otm, ""],
       [T.rClips, T.rClipsA + (d.clips ? "" : " " + T.rClipsPlus), d.clips, d.clips ? '<a class="cp-lien" href="' + (EN ? "/en/clips/download.html" : "/clips/telecharger.html") + '">' + esc(T.telecharger) + "</a>" : ""]];

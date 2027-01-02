@@ -42,27 +42,60 @@ Le contrôle automatique (`outils/verifier-seo.mjs`, lancé à chaque PR) refuse
 - **Page produit** (/application/ pour l'app Referee Tracker, /clips/, /otm/, /boutique/) : `<div class="wrap hero-g">`, texte à gauche (pill, h1, lead, deux boutons, preuves), visuel à droite (téléphone, logiciel, photos).
 - **Page de lecture** (guides, tarifs, aide, pages légales, 404) : étiquette + titre centré + chapeau, puis une colonne de texte centrée.
 
-### Accueil carrefour (/, /en/)
+### Accueil (/, /en/)
 
-Décision de Clément du 09/12/2026 : l'accueil présente tous les outils, la page de l'app est à `/application/` (EN `/en/app/`).
+La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décision du 01/01/2027, revue le 02/01).
 
-- Clément, 09/12 : « on a 3 outils », « ça doit donner envie », « il doit nous permettre de vendre ». Les trois outils ont le même poids ; rien de propre à l'arbitrage seul en haut de page (les 3 étapes et l'avant/après restent sur /application/).
-- Principe des experts suivi (Nielsen Norman Group) : en un coup d'œil, qui on est, ce qu'on fait, et un point d'entrée pour chaque besoin principal ; entrée par le rôle du visiteur, comme les sites à plusieurs produits (Hudl).
-- Clément, 09/12 : « encore trop faible et trop IA ». À éviter sur l'accueil : slogans creux, pastilles, listes à coches, mots en dégradé dans le grand titre, grilles de 4 promesses génériques. À préférer : du concret tiré d'un vrai match (heures, montants, rôles), des phrases simples qui disent ce que fait l'outil.
-- Haut de page : petite ligne « Pour les arbitres et les officiels de table de basket », grand titre « Ton match, de la convocation au virement. », une phrase par outil, bouton « Je m'inscris gratuitement », une ligne d'infos (gratuit, sans carte bancaire, partout en France). Le visuel est une **feuille de match** (`.ac-feuille`) : un vrai match heure par heure (convocation reçue → table de marque → débrief vidéo → virement reçu), horaires en chiffres de tableau d'affichage, chaque ligne dans la couleur de l'outil qui sert à ce moment-là et menant à sa page. Un seul mouvement : les lignes arrivent l'une après l'autre au chargement (coupé en mode léger et si le visiteur réduit les animations).
-- Clément, 09/12 : « l'objectif est de vendre, pas de noyer l'utilisateur ». Cours, diapo 112 : l'accueil aiguille, ce sont les pages produit qui font s'inscrire. Donc une accueil courte, quatre blocs seulement :
-  1. la feuille de match ;
-  2. « Quel outil pour toi ? » : trois fiches séparées (`.ac-comp`, une par outil : deux phrases (`.t`, pour qui et ce que ça fait), une ligne discrète (`.m`, sur quoi et disponibilité), puis l'action ; plus de lignes à étiquettes depuis le 13/12). OTM Tracker y a une vraie action, « Être prévenu de l'ouverture » (e-mail prérempli vers contact@), comme sur /otm/ ;
-  3. FAQ de 6 questions : les hésitations avant de s'inscrire. Ce qui rassure est rangé là (boîte mail, données dans l'Union européenne, projet indépendant, « Ref Tracker ») plutôt que dans un bloc de texte. Clément, 10/12, à propos du bloc « Qui fait Referee Tracker ? » : « nul et moche », retiré ;
-  4. inscription.
+- Ordre, chaque bloc finit sur un bouton : promesse et vrais écrans, **Nos avis** (bande jaune, tout de suite sous la promesse), le problème réglé (un virement de 291,60 €, six matchs derrière), l'app écran par écran, OTM Tracker et REF CLIPS à égalité, les offres, la boutique, les questions, l'inscription, nos réseaux.
+- Peu de texte : une phrase par bloc, deux au plus. Ce qui se montre (un écran de l'app, un produit) ne s'écrit pas.
+- On dit « Nos avis », jamais « retours de la bêta ». Notes : toutes les réponses, leur nombre et la date. Chiffres d'usage : table des matchs, nombre de comptes et date écrits dessous. Le commentaire dans la page dit comment les refaire.
+- Les offres ont les mêmes couleurs que sur la page Tarifs : vert Découverte, gris-bleu Essentiel, bleu Pro, jaune Élite.
+- Arbitre ou OTM, les prix sont les mêmes : à dire sur l'accueil, les Tarifs et la page OTM.
+- Ref Analytics : toujours « en préparation », dans REF CLIPS, comme assistant de clip. Aucun chiffre de précision, aucune date.
+- Pas d'animation en boucle, pas d'apparition au défilement. Titre pour Google inchangé.
+- Espace entre deux blocs : 76 px sur ordinateur (96 auparavant), 52 px sur téléphone.
 
-  Les guides ne sont plus sur l'accueil (menu, pied de page, bouton « Voir les guides »). Les visuels détaillés (téléphone, REF CLIPS) sont sur les pages produit.
-- Avis : la place prévue est juste sous la fiche comparative (cours, diapo 92 : les avis rassurent au moment de choisir). Seulement de vrais avis, avec accord écrit (§ 10).
-- Titre pour Google : « Referee Tracker : outils pour arbitres et OTM de basket » (les deux publics dès le résultat de recherche).
-- Menu « Outils › Referee Tracker » et pied de page mènent à `/application/` ; le logo mène à l'accueil.
-- Les anciens liens vers une partie de l'ancienne accueil (`/#calculateur`, `/#visite`…) sont renvoyés vers `/application/` par `garde.js`.
-- Avis d'arbitres : un bloc s'ajoutera seulement avec de vrais avis et l'accord écrit de chaque personne (§ 10), en disant qu'elle a eu l'accès gratuit.
-- Le jour où OTM Tracker ouvre : dans le bandeau OTM, retirer « Arrive bientôt », mettre « Je m'inscris » (bouton jaune) avant « Découvrir OTM Tracker », passer les verbes au présent (« lit ta convocation ») ; étiquette du terrain « La table de marque » ; l'annonce du haut devient « Nouveau : OTM Tracker ». La branche `otm-ouverture` date d'avant ce bandeau : refaire ces changements sur l'accueil actuelle au moment de l'ouverture.
+### Typographie et boutons (02/01/2027)
+
+- Montserrat partout. Titres en graisse 800 (plus de 900), serrés (-0,03 em), interligne 1,03 à 1,08. Pas de nom en capitales espacées : les noms de formules s'écrivent normalement.
+- Une action est toujours un bouton, jamais un texte souligné. Sur fond bleu nuit : `.btn-gold` (principal), `.btn-ghost`. Sur fond de couleur ou fond clair : `.btn-nuit`, `.btn-blanc`, `.btn-trait`.
+- Le logo en haut à gauche a la même taille sur toutes les pages, inscription comprise (38 px, 30 px sur téléphone).
+- Nos réseaux sont dans le pied de page de toutes les pages (`pied()` dans outils/verifier-seo.mjs) et en bas de l'accueil.
+
+### Boutiques (/boutique/, /boutique/table-crew/)
+
+- Fond bleu nuit du site, comme partout. Seul le haut de page est un panneau clair : les photos de produits sont sur fond blanc, elles s'y fondent. Une page entièrement blanche a été essayée et refusée le 02/01/2027.
+- Les deux collections ont exactement la même page : bandeau des avantages (jaune ou turquoise), choix de la collection, titre et trois pièces posées à plat, deux mises en avant de hauteur fixe, rayons, aide. Ce qu'on ajoute à l'une, on l'ajoute à l'autre.
+- Pas de personnage généré en vitrine : les pièces à plat d'abord, leur dos au survol. Les photos portées restent dans la fiche.
+- Une mise en avant `data-bq-si="id"` ne s'affiche que si l'article est en vente ; son prix vient de la base.
+- Réductions (Black Friday, soldes) : la fiche d'un article porte `barre = { ref, nom, fin }` et son prix est déjà le prix réduit. La boutique montre alors le bandeau rouge, la pastille « −20 % », l'ancien prix barré et, dans la fiche, la date de fin. `ref` est le plus bas prix des 30 jours précédents (art. L112-1-1 du code de la consommation) : sans historique, pas de prix barré. Un code de réduction reste possible à tout moment.
+- En avant sur chaque page : le don (1 € reversé par sifflet rose ou bleu, bande rose et bleue, Third Team) et la gourde gravée (bande bleue, les deux collections).
+- Pas de sous-titre sous les noms de rayons. La note sur les marques des sifflets reste, en petit sous les articles.
+
+### Page des guides (/guides/, /en/guides/)
+
+- Chaque guide est montré par sa couverture (`img/og/<adresse>.jpg`), trois par ligne, rangées par thème, avec trois guides « Par où commencer » en tête. Sur téléphone : deux par ligne, le titre écrit dessous.
+- Un nouveau guide a donc besoin de sa couverture avant d'entrer dans la page (`gi.py` refuse sinon).
+
+### Guide ouvert (/guides/<adresse>.html)
+
+- En-tête en affiche bleue, comme les couvertures : « Guide · thème », le titre, l'accroche et un écran de l'app à droite. Dessous, le texte à gauche et, à droite sur ordinateur, le sommaire qui reste à l'écran avec un rappel de l'app. En bas, « À lire ensuite » en couvertures. Réglé par `guide.py`, rejouable sur les 44 guides.
+
+### Téléphone : peu de défilement
+
+- Objectif : dix écrans au plus pour une page (mesure : `haut.mjs`). Sur téléphone, les cartes des Tarifs n'ont pas d'écran de l'app, le comparatif est replié, les avantages répétés sont cachés ; l'accueil montre des blocs plus bas.
+- Photos : les cartes et les vignettes utilisent les copies réduites (`img/boutique/m/`, `img/og/m/`, faites par `mini.sh`). Une nouvelle photo a besoin de sa copie réduite ; sans elle, la grande s'affiche en secours.
+
+### Tarifs : l'économie de la saison
+
+- La pastille de la saison montre l'économie réelle du moment par rapport aux mois restants (« près de −20 % » en septembre, « près de −11 % » en octobre). S'il n'y a pas d'économie, rien ne s'affiche et la carte dit que le mois revient moins cher.
+
+### Menu du haut : inscription (02/01/2027)
+
+- Le bouton jaune du menu est « M'inscrire » (vers la page d'inscription). « Ouvrir l'app » passe en bouton secondaire à côté, et dans le menu du téléphone. « Mon compte » ne change pas.
+- Parcours : Tarifs, « Choisir une formule », panier en trois étapes, puis « Commencer mes 15 jours gratuits » (inscription, la formule choisie suit) ou « J'ai déjà un compte » (Mon compte).
+- Dernier bloc d'une page (`.final`) : une affiche bleue, comme l'en-tête des guides. Liens du bas du pied de page en pastilles.
+- Pastille de la saison : l'économie du moment si elle existe, sinon « −20 % sur 10 mois » ; la ligne « en ce moment, le mois revient moins cher » reste affichée dessous, on ne la retire pas.
 
 ## 5. Feuilles de style
 
@@ -128,12 +161,13 @@ Relecture du 09/12 avant mise en ligne. Ces règles évitent d'écrire sur le si
 
 - Pages fermées (Tarifs, Panier, Boutique) : aucun prix, aucune offre, aucune FAQ de vente dans la page, même cachés. Elles sont en `noindex` et hors du plan du site tant qu'elles sont fermées. Le vrai contenu de Tarifs et du Panier est dans l'historique (commit 8d6f221) et dans les branches `boutique` et `ouverture-publique`.
 - Ouverture de la vente : la branche `lancement-v2` (12/12) contient Tarifs et Panier ouverts, les CGV (`cgv.html`, `en/terms-of-sale.html`), la page « Résilier mon abonnement » et le lien « Résilier votre contrat » du pied de page. Grille (liste officielle du 12/12, ETUDES-2026-12-12/liste-officielle-packs.json) : Essentiel, Pro, Élite (REF CLIPS inclus), option REF CLIPS (+2,49 € / +19,99 €) avec Essentiel ou Pro, REF CLIPS seul, rôle OTM inclus ; « près de -20 % » à la saison. On ne la fusionne que le jour de l'ouverture, une fois les trous des CGV remplis ([NOM ET PRÉNOM], [SIRET], [ADRESSE], [MÉDIATEUR]). Les boutons de paiement restent éteints tant que la base ne répond pas « vente ouverte » (`rt_paiement_public`).
-- Tant que les CGU disent « service gratuit, en accès anticipé » : écrire « Inscris-toi gratuitement, sans carte bancaire », jamais « 15 jours d'essai ».
+- Depuis l'ouverture de la vente (branche `ouverture`, D35) : on écrit « 15 jours offerts, sans carte bancaire » (accueil, fiche outil, FAQ et données structurées, bloc d'inscription, llms.txt). Plus aucun « gratuit pendant l'accès anticipé », OTM Tracker compris. Les CGU doivent dire la même chose le même jour (JURIDIQUE).
+- Essai et Découverte (Clément, 26/12) : deux choses différentes, ne jamais les mélanger. L'essai : 15 jours à partir de l'inscription, toutes les fonctions. Découverte : gratuit, sans limite de durée, une partie des fonctions. Phrase à garder : « Pendant 15 jours, tu as tout. Ensuite, tu choisis une formule ou tu restes en gratuit, avec moins de fonctions. » Ne jamais écrire que nous sommes les seuls à ajouter les matchs automatiquement. La liste de ce qui est inclus est dans `tarifs.html#decouverte`.
 - Données : écrire « base de données hébergée dans l'Union européenne » (vérifié : région eu-central-1), jamais « tes données restent en Europe » (certains prestataires sont aux États-Unis, la politique de confidentialité le dit). Jamais « visibles uniquement par toi » : l'éditeur y accède pour le support.
 - Nouveautés et offres : accord explicite, cases décochées, une par canal (e-mail, WhatsApp).
 - Le site vitrine ne garde rien sur l'appareil du visiteur, en dehors de la session de la page Mon compte. Avant d'ajouter un stockage ou un outil de mesure : mettre à jour la politique de confidentialité d'abord.
 - Une FAQ en données structurées dit mot pour mot ce que dit la FAQ visible.
-- Aucun avis ni témoignage sans accord écrit de la personne.
+- Aucun avis ni témoignage sans accord écrit de la personne. Les notes peuvent être publiées en moyenne, sans nom, avec le nombre de réponses, la période, et toutes les réponses comptées (Clément, 01/01/2027).
 
 ## 11. Moteurs de recherche
 

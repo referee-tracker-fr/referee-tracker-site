@@ -13,6 +13,8 @@
     const label = $('[data-os-label]');
     if (label) label.textContent = (EN ? 'Download for ' : 'Télécharger pour ') + nom;
     $$('[data-dl="auto"]').forEach(a => { a.href = 'https://clips.referee-tracker.fr/telecharger/' + nom.toLowerCase(); });
+    // Haut de page : un bouton par système ; celui de l'ordinateur du visiteur est le bouton jaune
+    ['mac', 'linux'].forEach(os => $$('[data-dl="' + os + '"]').forEach(a => { a.href = 'https://clips.referee-tracker.fr/telecharger/' + os; const ici = os === nom.toLowerCase(); a.classList.toggle('btn-gold', ici); a.classList.toggle('btn-ghost', !ici); }));
   }
 
   /* Démo : on tape le début d'un code, le clip se crée comme dans l'app */

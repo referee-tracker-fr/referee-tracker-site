@@ -1,6 +1,6 @@
 {
  "format": 1,
- "controle": "2026-12-27T23:34:27Z",
+ "controle": "2027-01-02T10:06:50Z",
  "site": "https://www.referee-tracker.fr",
  "resume": {
   "pages": 80,
@@ -11,7 +11,7 @@
    "url": "/",
    "langue": "fr",
    "titre": "Referee Tracker : outils pour arbitres et OTM de basket",
-   "description": "Trois outils pour les officiels de basket, un seul compte : suivi des matchs et des indemnités, analyse vidéo REF CLIPS, et OTM Tracker.",
+   "description": "Convocations, kilomètres, indemnités et paiements des arbitres et OTM de basket, dans une seule app. Gratuit, puis dès 2,49 € avec 15 jours d'essai.",
    "canonique": "https://www.referee-tracker.fr/",
    "dans_plan": true,
    "indexable": true,
@@ -65,6 +65,16 @@
    "canonique": "https://www.referee-tracker.fr/boutique/table-crew/",
    "dans_plan": true,
    "indexable": true,
+   "problemes": []
+  },
+  {
+   "url": "/cgu.html",
+   "langue": "fr",
+   "titre": "Conditions générales d'utilisation",
+   "description": "Conditions générales d'utilisation de Referee Tracker : accès, engagements, IA, responsabilité, fin d'utilisation.",
+   "canonique": "https://www.referee-tracker.fr/cgu.html",
+   "dans_plan": false,
+   "indexable": false,
    "problemes": []
   },
   {
@@ -151,7 +161,7 @@
    "url": "/en/",
    "langue": "en",
    "titre": "Referee Tracker: app and guides for basketball officials",
-   "description": "Three tools for basketball officials, one account: game and fee tracking, REF CLIPS video analysis, and OTM Tracker. Built for France.",
+   "description": "Appointments, mileage, match fees and payments for basketball referees and table officials in France. Free to start, then from €2.49 with a 15-day trial.",
    "canonique": "https://www.referee-tracker.fr/en/",
    "dans_plan": true,
    "indexable": true,
@@ -541,7 +551,7 @@
    "url": "/en/pricing.html",
    "langue": "en",
    "titre": "Referee Tracker pricing: monthly or per season",
-   "description": "Referee Tracker: from €2.49 a month, September to June, nothing in summer. 15-day free trial with no card, almost -20% per season, no commitment.",
+   "description": "Referee Tracker: from €2.49 a month, September to June, nothing in summer. 15-day trial on paid plans, a cheaper season in September, no commitment.",
    "canonique": "https://www.referee-tracker.fr/en/pricing.html",
    "dans_plan": true,
    "indexable": true,
@@ -848,6 +858,16 @@
    "problemes": []
   },
   {
+   "url": "/mentions-legales.html",
+   "langue": "fr",
+   "titre": "Mentions légales",
+   "description": "Mentions légales de Referee Tracker : éditeur, hébergeurs, contacts et médiation de la consommation.",
+   "canonique": "https://www.referee-tracker.fr/mentions-legales.html",
+   "dans_plan": false,
+   "indexable": false,
+   "problemes": []
+  },
+  {
    "url": "/mon-compte.html",
    "langue": "fr",
    "titre": "Mon compte | Referee Tracker",
@@ -911,7 +931,7 @@
    "url": "/tarifs.html",
    "langue": "fr",
    "titre": "Tarifs de Referee Tracker : au mois ou à la saison",
-   "description": "Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 15 jours d'essai sans carte bancaire, près de -20 % à la saison, sans engagement.",
+   "description": "Referee Tracker : de 2,49 € par mois, septembre à juin, rien l'été. 15 jours d'essai, saison moins chère à la rentrée, sans engagement.",
    "canonique": "https://www.referee-tracker.fr/tarifs.html",
    "dans_plan": true,
    "indexable": true,
