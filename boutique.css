@@ -598,3 +598,87 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
   .bq-vedette{grid-template-columns:1fr;padding:16px 16px 24px}.bq-vedette-i img{width:calc(50% - 6px);height:auto;aspect-ratio:1}.bq-vedette-i img:only-child{width:60%;margin:0 auto}
   .bq-clair .bq-grille,.bq-clair .bq-drop{gap:24px 14px}.bq-clair .bq-sec{margin-top:40px}.bq-clair .bq-fin{margin-top:44px;padding-bottom:36px}.bq-clair .bq-fin-routes{gap:10px}.bq-clair .bq-fin-routes a span span{display:none}.bq-clair .bq-fin-routes a{padding:14px 16px}.bq-clair .bq-fin-faq{margin-top:24px;padding:18px 18px 6px}.bq-clair .bq-fin-routes li+li{border-top:1px solid var(--line)}.bq-vedette,.bq-don-b{margin-top:40px}.bq-clair .bq-hero-p{max-width:300px}.bq-clair .bq-fin-liens{flex-direction:row}.bq-clair .bq-fin-liens .btn{padding:10px 14px}}
 /* fin vitrine */
+
+/* 02/01/2027 : passe finale (fiche en grand, vue 3D, confirmation d'ajout, panier plein écran) */
+/* Fiche : presque tout l'écran, la pièce en grand à gauche, l'essentiel à droite dans une colonne qui ne s'étire pas. */
+@media (min-width:901px){
+  #bq-fiche{width:min(1520px,calc(100% - 40px));height:min(940px,calc(100% - 40px))}
+  #bq-fiche .bq-fiche{grid-template-columns:minmax(0,1fr) minmax(430px,540px)}
+  #bq-fiche .bq-fiche-c{padding:46px 46px 34px 44px}
+  #bq-fiche .bq-achat{margin:26px -46px 0 -44px;padding:16px 46px 16px 44px}
+  #bq-fiche .bq-vues{padding:22px 0 22px 22px;gap:10px}
+  #bq-fiche .bq-vue{width:76px;height:76px;border-radius:14px}
+  #bq-fiche .bq-fiche-img{width:82%;height:82%}
+}
+.bq-accroche{padding-bottom:0;border-bottom:0;font-size:.98rem;line-height:1.55}
+.bq-compo{margin:8px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.bq-opt{margin-top:24px}
+/* L'essentiel sous le bouton : trois lignes, une par question (quand, combien pour la livraison, et si ça ne va pas). */
+.bq-promesse{display:grid;gap:10px;margin:18px 0 0;font-size:.9rem;line-height:1.4}
+.bq-promesse li{align-items:flex-start;gap:11px}
+.bq-promesse li::before{width:20px;height:20px;margin:0;border:0;transform:none;background:var(--gold2);-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat}
+.bq-promesse .p0{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.bq-promesse .p1{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E")}
+.bq-promesse .p2{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 3-6.2'/%3E%3Cpath d='M4 4v5h5'/%3E%3C/svg%3E")}
+.bq-promesse+.bq-pli{margin-top:26px}
+.bq-lr{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.bq-lr li{margin:0}.bq-lr b{color:#fff;font-weight:700}
+/* Vue 3D : la pièce se tourne à la souris dans tous les sens (au doigt : de gauche à droite, la page défile toujours). */
+.bq-3d{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y;outline-offset:-6px}
+.bq-3d.prise{cursor:grabbing}
+.bq-scene.d3.pret{cursor:default}
+.bq-scene.d3.pret .bq-3d{display:block}
+.bq-scene.d3.pret .bq-plateau{visibility:hidden}
+.bq-scene.d3 .bq-fl{display:none}
+.bq-3d-aide{display:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);align-items:center;gap:9px;margin:0;padding:9px 16px 9px 13px;border-radius:999px;background:var(--encre);color:#fff;font-size:.84rem;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none}
+.bq-3d-aide::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-4-2L4 15.5a1.5 1.5 0 0 1 2.4-1.8L8 15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V16a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-4-2L4 15.5a1.5 1.5 0 0 1 2.4-1.8L8 15'/%3E%3C/svg%3E") center/contain no-repeat}
+.bq-scene.d3.pret:not(.tourne) .bq-3d-aide{display:inline-flex}
+.bq-vue-3d{position:relative;background:var(--encre)}
+.bq-vue-3d img{opacity:.28}
+.bq-vue-3d span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 1.05rem var(--font);letter-spacing:.02em}
+/* Après l'ajout : une fenêtre qui reste, avec les deux suites possibles. */
+.bq-ajoute{width:min(520px,calc(100% - 24px));padding:30px 30px 26px;overflow:visible}
+.bq-ajoute h2{display:flex;align-items:center;gap:12px;margin:0 46px 20px 0;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;color:#fff}
+.bq-ajoute h2::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#4ADE80 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062b14' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/62% no-repeat}
+.bq-ajoute-l{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.bq-ajoute-l img{width:96px;height:96px;border-radius:12px;background:var(--vitrine);object-fit:contain}
+.bq-ajoute-l div{display:grid;gap:4px;min-width:0}
+.bq-ajoute-l b{font-size:1.05rem;color:#fff}.bq-ajoute-l span{font-size:.9rem;color:var(--muted)}.bq-ajoute-l strong{font-size:1.05rem;color:#fff;font-variant-numeric:tabular-nums}
+.bq-ajoute-e{margin:18px 0 0;font-weight:700;color:#fff}
+.bq-ajoute-s{margin:4px 0 0;font-size:.92rem;color:var(--muted)}.bq-ajoute-s.ok{color:#4ADE80}.bq-ajoute-s:empty{display:none}
+.bq-ajoute-c{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(245,180,0,.1);border:1px solid rgba(245,180,0,.35);font-size:.9rem;color:#FFE08A}
+.bq-ajoute-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.bq-ajoute-b .btn{justify-content:center;min-height:52px;text-align:center}
+@media (max-width:520px){.bq-ajoute{padding:24px 18px 20px}.bq-ajoute-b{grid-template-columns:1fr}.bq-ajoute-b .btn-gold{order:-1}}
+/* Panier : plein écran (02/01/2027, Clément). À gauche les articles puis la livraison, à droite le total qui reste en vue. */
+#bq-panier{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){#bq-panier[open]{animation:bqPlein .22s ease-out}}
+@keyframes bqPlein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#bq-panier .bq-t-tete,#bq-panier .bq-pas-etapes,#bq-panier .bq-t-corps,#bq-panier .bq-t-pied{padding-left:max(20px,calc((100% - 1160px)/2));padding-right:max(20px,calc((100% - 1160px)/2))}
+#bq-panier .bq-t-tete h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+@media (min-width:901px){
+  #bq-panier[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);grid-template-rows:auto auto minmax(0,1fr);column-gap:44px;padding:0 max(32px,calc((100% - 1160px)/2)) 0}
+  #bq-panier .bq-t-tete,#bq-panier .bq-pas-etapes,#bq-panier .bq-t-corps,#bq-panier .bq-t-pied{padding-left:0;padding-right:0}
+  #bq-panier .bq-t-tete{grid-column:1/-1;padding-top:30px;padding-bottom:16px}
+  #bq-panier .bq-pas-etapes{grid-column:1/-1;max-width:520px}
+  #bq-panier .bq-t-corps{grid-column:1;grid-row:3;overflow-y:auto;padding-top:22px;padding-bottom:40px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+  #bq-panier .bq-t-pied{grid-column:2;grid-row:3;align-self:start;margin-top:22px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+  #bq-panier .bq-ligne{grid-template-columns:112px 1fr auto;gap:18px;padding:20px 0}
+  #bq-panier .bq-ligne img{width:112px;height:112px}
+  #bq-panier .bq-vide{padding:80px 0}
+}
+.bq-cont{display:flex;justify-content:center;width:100%;margin-top:10px}
+.bq-cont[hidden]{display:none}
+#bq-panier .renonce+.renonce{margin-top:10px}
+/* Retours : qui paie quoi — trois cas côte à côte, celui où tout est pour nous en vert. */
+.bq-retours{margin:34px 0 0}
+.bq-retours h3{margin:0 0 16px;font-size:1.25rem;font-weight:800;color:#fff}
+.bq-retours ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.bq-retours li{padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.bq-retours li:last-child{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.bq-retours b{display:block;font-size:1.05rem;color:#fff}
+.bq-retours span{display:block;margin-top:3px;font-size:.84rem;font-weight:600;color:var(--gold2)}
+.bq-retours li:last-child span{color:#4ADE80}
+.bq-retours p{margin:10px 0 0;font-size:.92rem;line-height:1.55;color:#D5DDEC}
+@media (max-width:860px){.bq-retours ul{grid-template-columns:1fr}}
+/* fin passe finale */

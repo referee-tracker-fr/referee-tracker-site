@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/site.css?v=b316">
-  <link rel="stylesheet" href="/boutique.css?v=b315">
+  <link rel="stylesheet" href="/boutique.css?v=b317">
   <title>Table Crew : vêtements pour officiels de table (OTM)</title>
   <meta name="description" content="Table Crew, la collection OTM Tracker pour les officiels de table de marque de basket : hoodies, tees, polos, polaire et gourdes. Fabriquée à la commande.">
   <link rel="canonical" href="https://www.referee-tracker.fr/boutique/table-crew/">
@@ -72,13 +72,14 @@
 <li><a href="?service-client&amp;motif=suivi" data-bq-sav="suivi"><span><b>Ma commande</b><span>Suivi, échange de taille, colis ou défaut.</span></span><svg class="bq-fin-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
 <li><a href="?service-client&amp;motif=groupe" data-bq-sav="groupe"><span><b>Club, comité ou ligue</b><span>Une commande pour tout le groupe.</span></span><svg class="bq-fin-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
 </ul>
+<div class="bq-retours"><h3>Retours : qui paie quoi</h3><ul><li><b>Tu changes d'avis</b><span>14 jours après réception</span><p>Le retour est à ta charge. On te rembourse l'article et la livraison de départ sous 14 jours.</p></li><li><b>La taille ne va pas</b><span>30 jours, un échange par commande</span><p>Tu renvoies l'article, non porté et non lavé, à tes frais. On t'expédie la bonne taille sans frais.</p></li><li><b>Défaut ou erreur de notre part</b><span>Garantie légale de 2 ans</span><p>Tout est à notre charge : étiquette de retour, pièce neuve ou remboursement.</p></li></ul></div>
 <div class="bq-fin-faq"><h3>Questions fréquentes</h3><div class="bq-fin-faq-l">
 <div>
 <details><summary>Quand vais-je recevoir ma commande ?</summary><p>Chaque pièce est fabriquée après ta commande : expédition sous 3 semaines au plus tard (date exacte dans ton e-mail de confirmation), puis 3 à 5 jours de transport. Tu suis chaque étape avec le lien de ton e-mail, ou dans ton compte si tu en as un.</p></details>
 <details><summary>Comment choisir ma taille ?</summary><p>Chaque fiche a son guide des tailles, avec les mesures du vêtement à plat. Compare avec un vêtement qui te va bien ; entre deux tailles, prends la plus grande.</p></details>
 <details><summary>Et si la taille ne va pas ?</summary><p>Un échange de taille par commande, sous 30 jours, pour un article non porté et non lavé : tu le renvoies (envoi suivi à ta charge), on t'expédie la nouvelle taille sans frais.</p></details>
 </div><div>
-<details><summary>Comment me rétracter ?</summary><p>14 jours après la réception, sans motif : bouton « Me rétracter » sur ta commande ou lien en bas de page. Retour à ta charge ; remboursement du prix et de la livraison de départ sous 14 jours.</p></details>
+<details><summary>Comment me rétracter ?</summary><p>14 jours après la réception, sans motif : bouton « Renoncer au contrat ici » sur ta commande ou lien en bas de page. Retour à ta charge ; remboursement du prix et de la livraison de départ sous 14 jours.</p></details>
 <details><summary>Un article a un défaut ou mon colis n'arrive pas</summary><p>Écris au service client (une photo pour un défaut) : pièce neuve ou remboursement, étiquette de retour offerte si besoin. Colis bloqué depuis 3 jours : enquête chez le transporteur, et sous 10 jours renvoi ou remboursement. Garantie légale de 2 ans.</p></details>
 <details><summary>Les photos sont-elles réelles ?</summary><p>Les vêtements sont les vrais modèles de nos fournisseurs, mais les images sont générées par IA (personnes comprises) et le marquage est simulé : elles montrent la pièce, l'emplacement et la couleur du marquage, sans être contractuelles. Les photos des vraies pièces arriveront avec les échantillons.</p></details>
 </div></div></div>
@@ -103,6 +104,7 @@
 <fieldset class="bq-liv"><legend>Livraison</legend><div id="bq-liv-opts"></div></fieldset>
 <p class="bq-aide" id="bq-legal"></p>
 <label class="renonce"><input type="checkbox" id="bq-cgv"><span>J'accepte les <a href="/cgv.html#boutique" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
+<label class="renonce"><input type="checkbox" id="bq-offres"><span>Je veux recevoir les nouveautés et les offres de la boutique par e-mail (facultatif, désinscription en un clic).</span></label>
 <p class="bq-aide bq-rgpd">Tes données servent à traiter ta commande : paiement par Stripe, envoi par le transporteur, suivi par le lien de ton e-mail (et dans ton compte si tu en as un). <a href="https://app.referee-tracker.fr/confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>
 </div>
 </div>
@@ -110,6 +112,7 @@
 <dl class="bq-totaux"><div><dt>Sous-total</dt><dd id="bq-st"></dd></div><div id="bq-rm-l" hidden><dt>Code promo <span id="bq-rm-c"></span></dt><dd id="bq-rm"></dd></div><div><dt>Livraison</dt><dd id="bq-lv"></dd></div><div class="bq-tt"><dt>Total</dt><dd id="bq-tt"></dd></div></dl>
 <button type="button" class="btn btn-gold bq-plein" id="bq-suite">Commander</button>
 <button type="button" class="btn btn-gold bq-plein" id="bq-payer" hidden disabled></button>
+<button type="button" class="btn btn-ghost bq-cont" data-bq-fermer>Continuer mes achats</button>
 <p class="bq-msg" id="bq-msg" role="status" aria-live="polite"></p>
 <p class="bq-secu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par carte bancaire, avec Stripe.</p>
 </div>
@@ -128,6 +131,6 @@
   </div>
 </footer>
 <script src="/site.js?v=b159" defer></script>
-<script src="/boutique.js?v=b315" defer></script>
+<script src="/boutique.js?v=b317" defer></script>
 </body>
 </html>

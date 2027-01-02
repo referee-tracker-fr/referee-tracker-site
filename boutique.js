@@ -485,7 +485,12 @@
     guideAide: "Garment measurements laid flat, from the maker, in cm. Lay a garment that fits you well on a table and compare. Between two sizes, take the larger one.",
     guideAbsent: "The maker does not publish a size chart for this model: take your usual size.", photoHomme: "Photos show the men's model; the women's model has a more fitted cut.",
     matiere: "Material and fit", entretien: "Care", livraisonRetours: "Delivery and returns", carac: "Specifications",
-    livTxt: function (st) { return "Made to order, shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ", delivered within 7 days of shipping at the latest. Pickup point " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " or home delivery " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ", free pickup point from " + eur(GRILLE.seuil) + ". 14 days to withdraw after delivery; return postage paid by you. 2-year legal guarantee of conformity."; },
+    livListe: function (st) { return [
+      ["Lead time.", "Made to order: shipped within 3 weeks" + (st ? " (by " + st + " at the latest)" : "") + ", then 3 to 5 days in transit."],
+      ["Delivery.", "Pickup point " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " or home " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ". Pickup point free from " + eur(GRILLE.seuil) + "."],
+      ["You change your mind.", "14 days after delivery to withdraw. You pay the return postage; we refund the item and the original delivery."],
+      ["Wrong size.", "Exchange within 30 days. You send the item back; we ship the right size at no cost."],
+      ["Defect or our mistake.", "Everything is on us. 2-year legal guarantee of conformity."]]; },
     panier: "Cart", vide: "Your cart is empty.", retirer: "Remove", moins: "One less", plus: "One more", sousTotal: "Subtotal", livraison: "Delivery", total: "Total", remise: "Promo code",
     L: { relais: ["Pickup point", "Mondial Relay, 3 to 5 days after shipping."], domicile: ["Home delivery", "Mondial Relay or Colissimo, 3 to 5 days after shipping."] },
     offert: "free", seuilReste: "{p} more for free pickup-point delivery.", seuilOk: "Pickup-point delivery is free.",
@@ -546,7 +551,12 @@
     guideAide: "Mesures du vêtement posé à plat, données par le fabricant, en cm. Pose sur une table un vêtement qui te va bien et compare. Entre deux tailles, prends la plus grande.",
     guideAbsent: "Le fabricant ne publie pas de tableau pour ce modèle : prends ta taille habituelle.", photoHomme: "Photos du modèle homme ; le modèle femme a une coupe plus ajustée.",
     matiere: "Matière et coupe", entretien: "Entretien", livraisonRetours: "Livraison et retours", carac: "Caractéristiques",
-    livTxt: function (st) { return "Fabriqué à la commande, expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ", livré au plus tard 7 jours après l'expédition. Point relais " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " ou domicile " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ", point relais offert dès " + eur(GRILLE.seuil) + ". 14 jours pour te rétracter après réception, frais de retour à ta charge. Garantie légale de conformité de 2 ans."; },
+    livListe: function (st) { return [
+      ["Délai.", "Fabriqué à la commande : expédié sous 3 semaines" + (st ? " (au plus tard le " + st + ")" : "") + ", puis 3 à 5 jours de transport."],
+      ["Livraison.", "Point relais " + eur(GRILLE.relais ? GRILLE.relais[0] : 449) + " ou domicile " + eur(GRILLE.domicile ? GRILLE.domicile[0] : 799) + ". Point relais offert dès " + eur(GRILLE.seuil) + "."],
+      ["Tu changes d'avis.", "14 jours après réception pour te rétracter. Le retour est à ta charge ; on te rembourse l'article et la livraison de départ."],
+      ["Mauvaise taille.", "Échange sous 30 jours. Tu renvoies l'article ; on t'expédie la bonne taille sans frais."],
+      ["Défaut ou erreur de notre part.", "Tout est à notre charge. Garantie légale de conformité de 2 ans."]]; },
     panier: "Panier", vide: "Ton panier est vide.", retirer: "Retirer", moins: "Un de moins", plus: "Un de plus", sousTotal: "Sous-total", livraison: "Livraison", total: "Total", remise: "Code promo",
     L: { relais: ["Point relais", "Mondial Relay, 3 à 5 jours après l'expédition."], domicile: ["À domicile", "Mondial Relay ou Colissimo, 3 à 5 jours après l'expédition."] },
     offert: "offerte", seuilReste: "Plus que {p} pour la livraison en point relais offerte.", seuilOk: "Livraison en point relais offerte.",
@@ -624,15 +634,8 @@
   function poserPrix(n, a, c) { var ref = refDe(a, c); n.textContent = ""; n.classList.toggle("promo", !!ref); if (ref) n.append(el("s", "", eur(ref))); n.append(eur(prixDe(a, c))); }
   function jourLong(j) { return new Date(j + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long" }); }
   function texteOp(a) { var b = a.barre; return (b.nom || (EN ? "Offer" : "Offre")) + (b.fin ? (EN ? " until " : " jusqu'au ") + jourLong(b.fin) : "") + (EN ? ". Crossed-out price: the lowest in the last 30 days." : ". Prix barré : le plus bas des 30 derniers jours."); }
-  // Réduction (Black Friday, soldes) : barre.ref = le plus bas prix des 30 jours d'avant (art. L112-1-1 du code de la consommation), calculé par le
-  // serveur ; le prix de la fiche est déjà le prix réduit. Sans barre, ou après barre.fin, rien ne s'affiche.
   function ligneRgpd() { var p = el("p", "bq-aide"), l = el("a", null, T.cpRgpdLien); l.href = "https://app.referee-tracker.fr/confidentialite.html"; l.target = "_blank"; l.rel = "noopener"; p.append((EN ? "Your details are only used to handle this request. " : "Tes informations servent seulement à traiter cette demande. "), l, "."); return p; }
   function mini(u) { return u.indexOf("/img/boutique/") === 0 && u.indexOf("/img/boutique/m/") < 0 ? u.replace("/img/boutique/", "/img/boutique/m/") : u; }
-  function refDe(a, c) { var b = a && a.barre, p = prixDe(a, c); return b && b.ref > p && (!b.fin || new Date().toISOString().slice(0, 10) <= b.fin) ? b.ref : 0; }
-  function pctDe(a, c) { return Math.round((1 - prixDe(a, c) / refDe(a, c)) * 100); }
-  function poserPrix(n, a, c) { var ref = refDe(a, c); n.textContent = ""; n.classList.toggle("promo", !!ref); if (ref) n.append(el("s", "", eur(ref))); n.append(eur(prixDe(a, c))); }
-  function jourLong(j) { return new Date(j + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long" }); }
-  function texteOp(a) { var b = a.barre; return (b.nom || (EN ? "Offer" : "Offre")) + (b.fin ? (EN ? " until " : " jusqu'au ") + jourLong(b.fin) : "") + (EN ? ". Crossed-out price: the lowest in the last 30 days." : ". Prix barré : le plus bas des 30 derniers jours."); }
   function eur(c) { if (c == null) return EN ? "Price coming soon" : "Prix à venir"; var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   function nom(a) { return (EN ? a.en : a.fr)[0]; }
   function date(s) { return new Date(s).toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
@@ -734,7 +737,14 @@
   var P = [];
   try { P = JSON.parse(localStorage.getItem(STOCK) || "[]").filter(ligneValide); } catch (e) { P = []; }
   var PROMO = null, promoMinuterie = null;
-  function garder() { try { localStorage.setItem(STOCK, JSON.stringify(P)); } catch (e) {} majPanier(); if (PROMO) { clearTimeout(promoMinuterie); promoMinuterie = setTimeout(function () { verifierPromo(PROMO.code, true); }, 400); } }
+  function garder() { try { localStorage.setItem(STOCK, JSON.stringify(P)); } catch (e) {} majPanier(); if (PROMO) { clearTimeout(promoMinuterie); promoMinuterie = setTimeout(function () { verifierPromo(PROMO.code, true); }, 400); } garderServeur(); }
+  // Panier gardé aussi côté serveur, pour un client connecté seulement : il sert à la relance de panier, envoyée uniquement avec son accord
+  // ou s'il a déjà commandé. Jamais pour un visiteur sans compte.
+  var gsMin = null;
+  function garderServeur() {
+    if (!V.actif || !sessionLue()) return; clearTimeout(gsMin);
+    gsMin = setTimeout(function () { jeton().then(function (jt) { if (jt) appel({ action: "panier.garder", lignes: lignesServeur() }, jt).catch(function () {}); }).catch(function () {}); }, 1500);
+  }
   // Disponible connu d'un article tenu en stock, sinon null (vêtements à la commande, ancienne base) : le serveur tranche de toute façon.
   function dispo(id, couleur) { var k = id + "|" + couleur; return V.stock && Object.prototype.hasOwnProperty.call(V.stock, k) ? Math.max(0, Number(V.stock[k]) || 0) : null; }
   function ajouter(id, taille, couleur, qte, design, coupe) {
@@ -827,6 +837,18 @@
 
   /* ---------- Fiche article ---------- */
   var fiche = $("bq-fiche");
+  // Vue 3D (02/01/2027, Clément : « bouger l'article dans tous les sens à la souris ») : fabriquée par boutique-3d.js à partir des
+  // photos face, dos et profil de l'article. Le script n'est chargé qu'à l'ouverture d'une fiche qui a ces photos.
+  var P3D = null, FERMER3D = null;
+  function script3d() {
+    return P3D || (P3D = new Promise(function (ok, ko) { if (window.RT3D) { ok(); return; } var s = document.createElement("script"); s.src = "/boutique-3d.js?v=1"; s.onload = function () { ok(); }; s.onerror = ko; document.head.append(s); }));
+  }
+  // Pièce claire sur fond blanc : le contour est lu sur le même article dans un coloris foncé.
+  function gabarit(a, c, d) {
+    var k = ["noir", "navy", "marine", "anthracite", "bleu-nuit"].filter(function (x) { return x !== c && a.couleurs.indexOf(x) >= 0 && (IMAGES[a.id] || {})[x]; })[0]; if (!k) return null;
+    var par = {}; vues(a, k, d).forEach(function (v) { if (!par[v.a]) par[v.a] = v.src; });
+    return par.Face && par.Dos ? { face: par.Face, dos: par.Dos, profil: par.Profil } : null;
+  }
   function champ(cls, libelle) {   // groupe d'options : légende « Libellé : valeur choisie »
     var fs = el("fieldset", "bq-opt " + cls), lg = el("legend"), v = el("b");
     lg.append(libelle + (EN ? ": " : " : "), v); fs.append(lg); return { fs: fs, v: v, lg: lg };
@@ -835,8 +857,30 @@
     var d = el("details", "bq-pli"); d.open = !!ouvert; d.append(el("summary", null, titre));
     var b = el("div", "bq-pli-c"); contenu.forEach(function (x) { b.append(typeof x === "string" ? el("p", null, x) : x); }); d.append(b); return d;
   }
+  // Après « Ajouter au panier » (02/01/2027, Clément : « continuer mes achats ou acheter direct ») : une fenêtre qui reste
+  // affichée, avec l'article ajouté, où en est la livraison offerte, et les deux suites possibles.
+  var dAjout = el("dialog", "bq-dlg bq-ajoute"); dAjout.setAttribute("aria-labelledby", "bq-ajoute-h"); page.append(dAjout);
+  function confirmerAjout(a, E) {
+    dAjout.textContent = "";
+    var x = el("button", "bq-fermer", "×"); x.type = "button"; x.setAttribute("aria-label", EN ? "Close" : "Fermer"); x.addEventListener("click", function () { dAjout.close(); });
+    var h = el("h2", null, EN ? "Added to your cart" : "Ajouté à ton panier"); h.id = "bq-ajoute-h";
+    var l = el("div", "bq-ajoute-l"), im = el("img"); im.src = mini(image(a, E.c, E.d)); im.alt = ""; im.width = 96; im.height = 96;
+    var tx = el("div"); tx.append(el("b", null, nom(a)), el("span", null, [coul(E.c), E.t, E.q > 1 ? "× " + E.q : ""].filter(Boolean).join(" · ")), el("strong", null, eur(prixDe(a, E.c) * E.q)));
+    l.append(im, tx);
+    var n = P.reduce(function (s, y) { return s + y.qte; }, 0), st = totalArticles();
+    var etat = el("p", "bq-ajoute-e", (EN ? "Cart: " + n + (n > 1 ? " items" : " item") : "Panier : " + n + (n > 1 ? " articles" : " article")) + " · " + eur(st));
+    var seuil = el("p", "bq-ajoute-s" + (st >= GRILLE.seuil ? " ok" : ""), !GRILLE.relais ? "" : st >= GRILLE.seuil ? T.seuilOk : T.seuilReste.replace("{p}", eur(GRILLE.seuil - st)));
+    var bs = el("div", "bq-ajoute-b"), cont = el("button", "btn btn-ghost", EN ? "Continue shopping" : "Continuer mes achats"), pay = el("button", "btn btn-gold", EN ? "Checkout" : "Passer commande");
+    cont.type = pay.type = "button";
+    cont.addEventListener("click", function () { dAjout.close(); fiche.close(); });
+    pay.addEventListener("click", function () { dAjout.close(); fiche.close(); ouvrirPanier(); });
+    bs.append(cont, pay); dAjout.append(x, h, l, etat, seuil, bs);
+    if (enComplement(a) && P.every(function (y) { return enComplement(PAR_ID[y.id]); })) dAjout.insertBefore(el("p", "bq-ajoute-c", T.complement), bs);
+    dAjout.showModal(); pay.focus();
+  }
   function ouvrirFiche(id, couleur, taille) {
     mesurer("vue", id);
+    if (FERMER3D) FERMER3D();
     var a = PAR_ID[id], z = $("bq-fiche-z"); z.textContent = "";
     var E = { c: a.couleurs.indexOf(couleur) >= 0 ? couleur : a.couleurs[0], d: premierDesign(a), k: aCoupes(a) ? "H" : "", t: "", q: 1 };
     // Taille présélectionnée par l'adresse (?size=M, liens Google Shopping) ; une taille du seul modèle femme bascule sur la coupe femme.
@@ -848,12 +892,12 @@
     // (le profil est repris en miroir pour le 4e quart de tour, sauf sur les pièces marquées sur le côté).
     var gal = el("div", "bq-galerie"), scene = el("div", "bq-scene"), plateau = el("div", "bq-plateau"), im = el("img", "bq-fiche-img"), mini = el("div", "bq-vues"), note = el("p", "bq-note-c");
     im.width = 600; im.height = 600; im.draggable = false; plateau.append(im);
-    var legende = el("p", "bq-legende"), prec = el("button", "bq-fl bq-fl-p"), suiv = el("button", "bq-fl bq-fl-s"), btnTour = el("button", "bq-tour");
-    prec.type = suiv.type = btnTour.type = "button"; legende.setAttribute("aria-live", "polite");
+    var legende = el("p", "bq-legende"), prec = el("button", "bq-fl bq-fl-p"), suiv = el("button", "bq-fl bq-fl-s"), aide3 = el("p", "bq-3d-aide", EN ? "Drag to turn" : "Glisse pour tourner");
+    prec.type = suiv.type = "button"; legende.setAttribute("aria-live", "polite");
     prec.setAttribute("aria-label", EN ? "Previous view" : "Vue précédente"); suiv.setAttribute("aria-label", EN ? "Next view" : "Vue suivante");
-    scene.append(plateau, prec, suiv, legende, btnTour); gal.append(scene, mini, note);
+    scene.append(plateau, prec, suiv, legende, aide3); gal.append(scene, mini, note);
     gal.classList.toggle("equip", a.cat === "equip");
-    var G = { v: [], seq: [], pos: 0, tour: 0, occupe: false, zoom: false, file: null };
+    var G = { v: [], seq: [], pos: 0, tour: 0, occupe: false, zoom: false, file: null, d3: null, d3cle: "", sans3d: !window.WebGLRenderingContext };
     var REDUIT = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
     // La suite des vues : d'abord le tour de la pièce (face, trois-quarts, profil, dos, profil en miroir), puis les autres vues (détail, porté).
     function sequence(V4) {
@@ -866,13 +910,15 @@
         if (par.Profil != null && MIROIR.test(a.id)) t.push({ i: par.Profil, t: 1, m: 1 });
       }
       var pris = {}; t.forEach(function (c) { pris[c.i] = 1; }); G.tour = t.length;
+      if (G.tour >= 2 && !G.sans3d) t.unshift({ d3: 1, i: par.Face });   // la vue 3D d'abord ; tant qu'elle se prépare, on voit la photo de face
       return t.concat(V4.map(function (v, i) { return { i: i }; }).filter(function (c) { return !pris[c.i]; }));
     }
     function poser(k) {   // affiche la vue k de la suite, sans animation
       var c = G.seq[k]; G.pos = k; if (!c) { im.src = SANS_PHOTO; im.alt = nom(a); legende.hidden = true; return; }
       var v = G.v[c.i]; im.src = v.src; im.alt = nom(a) + ", " + coul(E.c) + " : " + v.t; im.classList.toggle("miroir", !!c.m);
       // « Monté sur un sifflet (sifflet non fourni) » : la précision entre parenthèses ressort dans sa propre pastille
-      var pr = /^(.*?)\s*\((.+)\)$/.exec(v.t); legende.textContent = pr ? pr[1] : v.t; legende.hidden = false;
+      var pr = /^(.*?)\s*\((.+)\)$/.exec(v.t); legende.textContent = pr ? pr[1] : v.t; legende.hidden = !!c.d3;
+      scene.classList.toggle("d3", !!c.d3);
       if (pr) legende.append(el("b", null, pr[2].charAt(0).toUpperCase() + pr[2].slice(1)));
       mini.querySelectorAll("button").forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === c.r)); });
     }
@@ -900,15 +946,25 @@
     }
     prec.addEventListener("click", function () { aller(G.pos - 1, -1); });
     suiv.addEventListener("click", function () { aller(G.pos + 1, 1); });
-    function pasTour() { aller(G.seq[G.pos] && G.seq[G.pos].t ? (G.pos + 1) % G.tour : 0, 1); }
-    btnTour.addEventListener("click", function () {   // un tour complet, quart de tour par quart de tour
-      if (G.occupe || G.tour < 2) return;
-      var reste = REDUIT || G.tour === 2 ? 1 : G.tour;
-      G.file = function suite() { if (--reste > 0) { G.file = suite; pasTour(); } }; pasTour();
-    });
+    function arreter3d() { if (G.d3) G.d3.detruire(); G.d3 = null; G.d3cle = ""; scene.classList.remove("pret"); var c0 = scene.querySelector("canvas"); if (c0) c0.remove(); }
+    FERMER3D = arreter3d;
+    function lancer3d(V4) {
+      var par = {}; V4.forEach(function (v) { if (!par[v.a]) par[v.a] = v.src; });
+      if (G.sans3d || G.tour < 2 || !par.Face || !par.Dos) { arreter3d(); return; }
+      var cle = par.Face + "|" + par.Dos; if (cle === G.d3cle) return;
+      arreter3d(); G.d3cle = cle;
+      var toile = el("canvas", "bq-3d"); toile.tabIndex = 0; toile.setAttribute("role", "img");
+      toile.setAttribute("aria-label", EN ? "3D view of the item: drag it or use the arrow keys to turn it" : "Vue 3D de l'article : glisse-la ou utilise les flèches pour la tourner");
+      toile.addEventListener("rt3d-tourne", function () { scene.classList.add("tourne"); }, { once: true });
+      scene.insertBefore(toile, prec);
+      script3d().then(function () { return window.RT3D.creer(toile, { face: par.Face, dos: par.Dos, profil: par.Profil, gabarit: gabarit(a, E.c, E.d) }); }).then(function (v) {
+        if (G.d3cle !== cle || !toile.isConnected) { v.detruire(); return; }
+        G.d3 = v; scene.classList.add("pret");
+      }).catch(function () { if (G.d3cle !== cle) return; G.sans3d = true; arreter3d(); rendre(); });   // pas de 3D possible : les photos, comme avant
+    }
     // glisser sur la photo (souris ou doigt) : on passe d'une vue à l'autre tous les 56 px ; un clic sans bouger zoome (souris)
     var D = null;
-    scene.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; D = { x: e.clientX, x0: e.clientX, bouge: false, souris: e.pointerType === "mouse" }; });
+    scene.addEventListener("pointerdown", function (e) { if (e.target.closest("button,canvas")) return; D = { x: e.clientX, x0: e.clientX, bouge: false, souris: e.pointerType === "mouse" }; });
     scene.addEventListener("pointermove", function (e) {
       if (G.zoom) { origineZoom(e); return; }
       if (!D) return; var dx = e.clientX - D.x;
@@ -926,6 +982,7 @@
     c.append(etq, el("h2", "bq-fiche-nom", nom(a)));
     var px = el("p", "bq-fiche-prix", ""); poserPrix(px, a, E.c); c.append(px); if (refDe(a, E.c)) c.append(el("p", "bq-fiche-op", texteOp(a)));
     c.append(el("p", "bq-accroche", (EN ? a.en : a.fr)[1]));
+    var compoV = el("p", "bq-compo"); if (a.cat !== "equip") c.append(compoV);   // composition lisible sans ouvrir un pli (règlement UE 1007/2011)
     var ligneDon = el("p", "bq-don"); ligneDon.hidden = true; c.append(ligneDon);
     // coloris
     var fC = champ("bq-couleurs", T.coloris);
@@ -1010,10 +1067,14 @@
     ligneAchat.append(pas, b); c.append(ligneAchat);
     var noteSD = el("p", "bq-aide"); noteSD.hidden = true; c.append(noteSD);
     // L'essentiel juste sous le bouton (05/12, « trop de texte ») : la date d'expédition et l'avantage qui rassure ; le détail est dans les plis.
-    var st = V.expedition && enVente(a) ? date(V.expedition) : "", promesse = el("ul", "bq-promesse");
-    [st ? (EN ? "Ships by " + st + " at the latest" : "Expédié au plus tard le " + st) : (EN ? "Made to order, ships within 3 weeks" : "Fabriqué à la commande, expédié sous 3 semaines"),
-      a.cat === "equip" ? (EN ? "New, sealed packaging" : "Neuf, emballage scellé") : a.tailles ? (EN ? "Free size exchange" : "Échange de taille offert") : (EN ? "Free pickup point from €59" : "Point relais offert dès 59 €")]
-      .forEach(function (t) { promesse.append(el("li", null, t)); });
+    // 02/01/2027 : ce qu'un acheteur cherche avant de cliquer (quand, combien pour la livraison, et si ça ne va pas), en trois lignes.
+    var promesse = el("ul", "bq-promesse"), relP = GRILLE.relais ? GRILLE.relais[0] : 449;
+    [a.cat === "equip" ? a.delai[EN ? 1 : 0].replace(/\.$/, "")
+        : V.expedition && enVente(a) ? (EN ? "Made for you to order: delivered by " + date(plus7(V.expedition)) + " at the latest" : "Fabriqué pour toi à la commande : chez toi au plus tard le " + date(plus7(V.expedition)))
+        : (EN ? "Made for you to order: delivered within 4 weeks" : "Fabriqué pour toi à la commande : chez toi sous 4 semaines"),
+      (EN ? "Pickup point " + eur(relP) + ", free from " + eur(GRILLE.seuil) : "Point relais " + eur(relP) + ", offert dès " + eur(GRILLE.seuil)),
+      a.cat === "equip" ? (EN ? "New, sealed packaging" : "Neuf, emballage scellé") : a.tailles ? (EN ? "14 days to change your mind, free reshipping on a size exchange" : "14 jours pour changer d'avis, échange de taille réexpédié sans frais") : (EN ? "14 days to change your mind" : "14 jours pour changer d'avis")]
+      .forEach(function (t, i) { promesse.append(el("li", "p" + i, t)); });
     c.append(promesse);
     function majBouton() {
       var sd = !!a.surDemande && a.surDemande.indexOf(E.c) >= 0;
@@ -1028,7 +1089,7 @@
     b.addEventListener("click", function () {
       if (b.disabled) return;
       ajouter(a.id, E.t || "", E.c, E.q, E.d, E.k);
-      b.textContent = T.ajoute; setTimeout(function () { fiche.close(); ouvrirPanier(); }, 350);
+      confirmerAjout(a, E);
     });
     // informations : matière et coupe, entretien, livraison et retours (obligatoires avant l'achat), caractéristiques des sifflets
     var compo = el("p"), listePts = el("ul");
@@ -1043,7 +1104,7 @@
         : (plusM ? "Produits " : "Produit ") + mq + (plusM ? " d'origine, revendus neufs" : " d'origine, revendu neuf") + " par Referee Tracker. Referee Tracker n'a pas de partenariat avec " + mq + "."], true));
       var cordon = /cordon/.test(a.id);   // un cordon seul n'est pas concerné par l'exception d'hygiène des sifflets
       c.append(pli(T.livraisonRetours, [a.delai[EN ? 1 : 0], cordon ? (EN ? "14 days to withdraw after delivery. 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception. Garantie légale de conformité de 2 ans.") : EN ? "14 days to withdraw after delivery, if the whistle's sealed bag has not been opened (hygiene). 2-year legal guarantee of conformity." : "14 jours pour te rétracter après réception, si le sachet scellé du sifflet n'a pas été ouvert (hygiène). Garantie légale de conformité de 2 ans."]));
-    } else c.append(pli(T.livraisonRetours, [T.livTxt(V.expedition && enVente(a) ? date(V.expedition) : "")]));
+    } else { var lr = el("ul", "bq-lr"); T.livListe(V.expedition && enVente(a) ? date(V.expedition) : "").forEach(function (x) { var li = el("li"); li.append(el("b", null, x[0]), " " + x[1]); lr.append(li); }); c.append(pli(T.livraisonRetours, [lr])); }
     // « Va bien avec » : 3 pièces en vente de la même page (même rayon d'abord, autre désignation), en images, un clic ouvre leur fiche.
     var memePage = function (x) { return x !== a && x.drop > 0 && (x.cat === "equip" ? COLL_PAGE === "tt" && a.cat === "equip" : a.cat !== "equip" && collDe(x) === collDe(a)); };
     var autres = A.filter(memePage).sort(function (x, y) {
@@ -1062,10 +1123,12 @@
     // Une seule ligne de mentions en bas : origine des images (IA signalée), puis sécurité des produits (UE 2023/988, art. 19) :
     // qui répond du produit, avec adresses postale et électronique, et sa référence. Vêtements : personnalisés et vendus par
     // Referee Tracker (le vendeur, EI) ; sifflets : marque du fabricant, revendus par Referee Tracker.
-    var vd = "Referee Tracker" + (typeof V.vendeur === "string" && V.vendeur ? " (" + V.vendeur + ")" : "") + ", boutique@referee-tracker.fr";
+    var LG = V.legal || {}, vd = (LG.fabricant || "Referee Tracker" + (typeof V.vendeur === "string" && V.vendeur ? " (" + V.vendeur + ")" : "")) + (LG.adresse ? ", " + LG.adresse : "") + ", " + (LG.mail || "boutique@referee-tracker.fr");
+    // Tri (REP textiles) : affiché dès que l'identifiant de la filière est saisi dans l'admin.
+    var tri = LG.refashion && a.cat !== "equip" && a.tailles ? (EN ? " Sorting: take this garment to a textile collection point. Unique identifier: " : " Tri : ce vêtement se dépose dans un point de collecte textile. Identifiant unique : ") + LG.refashion + "." : "";
     c.append(el("p", "bq-mention", a.cat === "equip"
       ? (a.note ? a.note[EN ? 1 : 0] + " " : "") + (EN ? "Manufacturer or retailer photos. Manufacturer: " + a.marques.join(", ") + " (details on the packaging). Sold by " : "Photos du fabricant ou du distributeur. Fabricant : " + a.marques.join(", ") + " (coordonnées sur l'emballage). Vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."
-      : (EN ? "AI-generated images (people included), print simulated: not contractual. Customised and sold by " : "Visuels générés par IA (personnes comprises), marquage simulé : non contractuels. Personnalisé et vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "."));
+      : (EN ? "AI-generated images (people included), print simulated: not contractual. 3D view built from these images. Customised and sold by " : "Visuels générés par IA (personnes comprises), marquage simulé : non contractuels. Vue 3D fabriquée à partir de ces visuels. Personnalisé et vendu par ") + vd + (EN ? ". Ref. " : ". Réf. ") + a.id + "." + tri));
     // rendu : tout ce qui dépend du coloris, du design et de la coupe
     function rendre() {
       var V4 = vues(a, E.c, E.d), m = montre(a, E.c), avant = G.seq[G.pos];
@@ -1075,6 +1138,7 @@
         if (c.m) { c.r = parVue[c.i]; return; }
         c.r = parVue[c.i] = rang++; var v = V4[c.i];
         var bb = el("button", "bq-vue"); bb.type = "button"; bb.setAttribute("aria-label", v.t); bb.title = v.t;
+        if (c.d3) { bb.classList.add("bq-vue-3d"); bb.title = EN ? "3D view" : "Vue 3D"; bb.setAttribute("aria-label", bb.title); bb.append(el("span", null, "3D")); }
         var t = el("img"); t.src = v.src; t.alt = ""; t.width = 72; t.height = 72; bb.append(t);   // pas de « lazy » : dans la fenêtre, les vignettes restaient blanches un moment
         bb.addEventListener("click", function () { aller(G.seq.indexOf(c), 1); });
         mini.append(bb);
@@ -1083,8 +1147,7 @@
       var garde = avant ? G.seq.map(function (c) { return c.i + "|" + (c.m || 0); }).indexOf(avant.i + "|" + (avant.m || 0)) : 0;
       poser(garde > 0 ? garde : 0);
       mini.hidden = rang < 2; prec.hidden = suiv.hidden = rang < 2;
-      btnTour.hidden = G.tour < 2; btnTour.textContent = G.tour > 2 ? (EN ? "Spin" : "Faire tourner") : (EN ? "Turn over" : "Retourner");
-      scene.classList.toggle("tour", G.tour >= 2);
+      lancer3d(V4);
       var msgs = [];
       if (m !== E.c) msgs.push(EN ? "Image shown in " + coul(m) + ": the " + coul(E.c) + " image is coming soon." : "Visuel montré en " + coul(m).toLowerCase() + " : celui en " + coul(E.c).toLowerCase() + " arrive bientôt.");
       if (E.k === "F") msgs.push(T.photoHomme);
@@ -1097,7 +1160,7 @@
         descD.textContent = VDESC[a.id] && VDESC[a.id][E.d] ? VDESC[a.id][E.d][EN ? 1 : 0] : "";
       }
       if (fK) { fK.v.textContent = coupeTxt(E.k); aideK.textContent = E.k === "F" ? AIDE_COUPE.F[EN ? 1 : 0] : ""; aideK.hidden = E.k !== "F"; }   // « coupe homme, droite » n'apprenait rien
-      compo.textContent = (EN ? "Composition: " : "Composition : ") + compoDe(a, E.k);
+      compo.textContent = (EN ? "Composition: " : "Composition : ") + compoDe(a, E.k); compoV.textContent = compoDe(a, E.k);
       listePts.textContent = ""; (a.pts ? a.pts[EN ? 1 : 0] : []).forEach(function (p) { listePts.append(el("li", null, p)); });
       lienPartage(a.id, E.c);
       poserPrix(px, a, E.c);
@@ -1118,6 +1181,7 @@
     } catch (e) {}
   }
   fiche.addEventListener("close", function () {
+    if (FERMER3D) { FERMER3D(); FERMER3D = null; }
     lienPartage(null);
     var ssr = document.querySelector(".bq-ssr"); if (ssr) ssr.remove();   // résumé du produit écrit par le worker pour Google : plus utile une fois la fiche fermée
   });
@@ -1475,7 +1539,7 @@
     var livC = dlg.querySelector('input[name="bq-liv"]:checked').value, pr = livC === "relais" && RELAIS ? { relais_id: RELAIS.code, relais_nom: RELAIS.nom + ", " + RELAIS.adresse + ", " + RELAIS.cp + " " + RELAIS.ville }
       : livC === "relais" ? { relais_cp: RLIB.cp.trim(), relais_libre: RLIB.nom.trim() } : { adresse: { nom: ADR.nom.trim(), rue: ADR.rue.trim(), complement: ADR.complement.trim(), cp: ADR.cp.trim(), ville: ADR.ville.trim() } };
     jeton().then(function (jt) {   // pas de jeton = commande sans compte
-      return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked,
+      return appel(Object.assign({ action: "commander", lignes: lignesServeur(), livraison: livC, accepte_cgv: $("bq-cgv").checked, offres_mail: !!($("bq-offres") || {}).checked,
         retour: EN ? "boutique_en" : "boutique", code_promo: PROMO ? PROMO.code : "" }, pr), jt);
     }).then(function (j) {
       if (!j) return;
