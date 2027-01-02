@@ -1,7 +1,7 @@
 // Vérifie les règles des pages en préparation floutées (worker.js, pub.site.preparation) et le bloc boutique. Lancé par le contrôle : node outils/test-flou.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { bandeauHtml, flou, estFloue, equivalents, planFiltre, reglages, carteFlou, JAMAIS_FLOU } from "../worker.js";
+import { bandeauHtml, flou, estFloue, equivalents, planFiltre, reglages, carteFlou, JAMAIS_FLOU, rubriqueDe, vue } from "../worker.js";
 import { blocEquipe, EQUIPE } from "../equipe.js";
 
 // Clé « preparation » absente (base jamais jointe ou pas encore à jour) : Tarifs et Boutique, FR et EN.
@@ -105,3 +105,18 @@ for (const i of [0, 1]) {
   assert.equal(bilan({ effet: "hausse_annulee", formule: null, rembourse: 0 }), [T.retrHausse, T.retrMain, T.retrZero].join(" "));
 }
 console.log("Bandeau du site, pages en préparation, bloc boutique et droits de Mon compte : OK");
+
+// 02/01/2027 — bandeau par rubrique et fréquentation.
+assert.equal(rubriqueDe("/"), "accueil"); assert.equal(rubriqueDe("/en/"), "accueil"); assert.equal(rubriqueDe("/en/shop/hoodie-arch/"), "boutique");
+assert.equal(rubriqueDe("/tarifs.html"), "tarifs"); assert.equal(rubriqueDe("/en/cart.html"), "tarifs"); assert.equal(rubriqueDe("/guides/x.html"), "guides"); assert.equal(rubriqueDe("/cgv.html"), "autres");
+const bP = { actif: true, texte: "Black Friday", ton: "promo", pages: ["boutique", "tarifs"] };
+assert.ok(bandeauHtml(bP, false, new Date(), "/boutique/").includes("Black Friday"));
+assert.equal(bandeauHtml(bP, false, new Date(), "/guides/"), "");
+assert.ok(bandeauHtml({ ...bP, pages: [] }, false, new Date(), "/guides/").includes("Black Friday"));   // aucune rubrique cochée : tout le site
+const rq = (url, h, m = "GET") => ({ method: m, headers: new Headers(h) });
+const uV = new URL("https://www.referee-tracker.fr/en/shop/?code=SECRET");
+assert.deepEqual(vue(rq(uV, { "User-Agent": "Mozilla/5.0 (iPhone) Mobile", Referer: "https://www.google.com/search?q=x" }), uV), { p_chemin: "/en/shop/", p_source: "google.com", p_appareil: "telephone", p_langue: "en" });
+assert.equal(vue(rq(uV, { "User-Agent": "Mozilla/5.0 (Macintosh)", Referer: "https://www.referee-tracker.fr/" }), uV).p_source, "interne");
+assert.equal(vue(rq(uV, { "User-Agent": "Mozilla/5.0 (Macintosh)" }), uV).p_source, "direct");
+assert.equal(vue(rq(uV, { "User-Agent": "Googlebot/2.1" }), uV), null);   // robots non comptés
+assert.equal(vue(rq(uV, { "User-Agent": "Mozilla/5.0" }, "POST"), uV), null);

@@ -46,11 +46,41 @@ export async function reglages() {
   memo = { t: Date.now(), v };
   return v;
 }
-// Réglage : { actif, texte, texte_en?, lien?, ton (info | alerte | promo), debut?, fin? }. debut et fin : jours « AAAA-MM-JJ », heure de Paris, compris.
+// Rubrique d'une page (FR ou EN) : sert au choix des pages du bandeau, réglé dans l'admin.
+export function rubriqueDe(c) {
+  c = String(c || "/").replace(/^\/en(?=\/)/, "");
+  if (c === "/" || c === "/index.html") return "accueil";
+  if (/^\/(application|app)\//.test(c)) return "application";
+  if (c.startsWith("/otm/")) return "otm";
+  if (c.startsWith("/clips/")) return "clips";
+  if (/^\/(tarifs|pricing|panier|cart)\.html$/.test(c)) return "tarifs";
+  if (/^\/(boutique|shop)\//.test(c)) return "boutique";
+  if (c.startsWith("/guides/")) return "guides";
+  return "autres";
+}
+// Fréquentation (02/01/2027) : « +1 » par page vue, compté ici, côté serveur. Rien n'est lu ni écrit dans le navigateur ; ni adresse IP
+// ni identifiant ne partent vers la base : seulement la page (sans ses paramètres), le site d'où vient la visite, le type d'appareil et
+// la langue. Les robots qui se déclarent et les préchargements ne sont pas comptés.
+const ROBOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python|http-client|facebookexternalhit|whatsapp|telegram|discord/i;
+export function vue(req, u) {
+  const ua = req.headers.get("User-Agent") || "";
+  if (req.method !== "GET" || !ua || ROBOT.test(ua) || req.headers.get("Sec-Purpose") || req.headers.get("Purpose") === "prefetch") return null;
+  let source = "direct";
+  try { const r = new URL(req.headers.get("Referer") || ""); source = r.hostname === u.hostname ? "interne" : r.hostname.replace(/^www\./, "").slice(0, 60) || "direct"; } catch (e) { /* pas de provenance */ }
+  const appareil = /iPad|Tablet/i.test(ua) ? "tablette" : /Mobi|Android|iPhone/i.test(ua) ? "telephone" : "ordinateur";
+  return { p_chemin: u.pathname.slice(0, 120), p_source: source, p_appareil: appareil, p_langue: u.pathname.startsWith("/en/") ? "en" : "fr" };
+}
+function compter(req, u) {
+  const v = vue(req, u); if (!v) return null;
+  return fetch(SB + "/rest/v1/rpc/rt_site_vue", { method: "POST", headers: { apikey: CLE_PUB, "Content-Type": "application/json" }, body: JSON.stringify(v), signal: AbortSignal.timeout(2000) }).catch(() => {});
+}
+// Réglage : { actif, texte, texte_en?, lien?, ton (info | alerte | promo), debut?, fin?, pages? }. debut et fin : jours « AAAA-MM-JJ », heure de Paris, compris.
+// pages : rubriques où le bandeau s'affiche (accueil, application, otm, clips, tarifs, boutique, guides, autres) ; vide ou absent = tout le site.
 // Passé le dernier jour, le bandeau disparaît seul. Date illisible : rien n'est affiché (une promotion finie ne doit jamais rester).
 const JOUR = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
-export function bandeauHtml(v, en, maintenant = new Date()) {
+export function bandeauHtml(v, en, maintenant = new Date(), chemin = "") {
   const texte = v && v.actif === true ? (en && court(v.texte_en, 160)) || court(v.texte, 160) : "";
+  if (texte && chemin && Array.isArray(v.pages) && v.pages.length && !v.pages.includes(rubriqueDe(chemin))) return "";
   if (!texte || [v.debut, v.fin].some((d) => d && !JOUR.test(d))) return "";
   const jour = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(maintenant);
   if ((v.debut && jour < v.debut) || (v.fin && jour > v.fin)) return "";
@@ -127,7 +157,7 @@ async function apercuOk(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.hostname === "referee-tracker.fr") {
       u.protocol = "https:";
@@ -188,7 +218,8 @@ export default {
     if (F.pages.length) { html = await r.text(); floue = estFloue(F, [u.pathname].concat(equivalents(html))) && !(await apercuOk(req, env)); }
     if (floue) { h.set("Cache-Control", "no-store"); h.set("X-Robots-Tag", "noindex"); h.delete("ETag"); h.delete("Last-Modified"); }
     h.delete("Content-Length");
-    const en = u.pathname.startsWith("/en/"), b = bandeauHtml(v, en);
+    const en = u.pathname.startsWith("/en/"), b = bandeauHtml(v, en, undefined, u.pathname);
+    const c = compter(req, u); if (c && ctx && ctx.waitUntil) ctx.waitUntil(c);
     let w = new HTMLRewriter(), equipe = null;
     if (floue) w = w.on('meta[name="robots"]', { element: (e) => e.remove() })
       .on("head", { element: (e) => e.append('<meta name="robots" content="noindex">', { html: true }) })

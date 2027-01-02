@@ -21,7 +21,7 @@
   // Option REF CLIPS : seulement avec Essentiel ou Pro (liste officielle du 12/12) ; Élite l'inclut (code « elite » côté serveur).
   const FORMULE = (() => {
     const q = new URLSearchParams(location.search);
-    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
+    const NOMS = { ess: "Essentiel", pro: "Pro", elite: "Élite", otm_table: "Table (OTM Tracker)", otm_table_pro: "Table Pro (OTM Tracker)", clips: EN ? "REF CLIPS only" : "REF CLIPS seul", fondateur: EN ? "Founder offer" : "Offre Fondateur" };
     if (APP || !NOMS[q.get("formule")]) return null;
     const fondateur = q.get("formule") === "fondateur";
     const periode = q.get("periode") === "saison" ? "saison" : "mois";
@@ -37,10 +37,10 @@
   // Retour de Stripe après un paiement réussi (nouvel inscrit) : on remplace le formulaire par un message.
   if (new URLSearchParams(location.search).get("paiement") === "merci") {
     const box = document.createElement("div"); box.className = "panel paiement-merci"; box.setAttribute("role", "status");
-    const h = document.createElement("h2"); h.textContent = t("Paiement reçu", "Payment received");
+    const h = document.createElement("h2"); h.textContent = t("C'est enregistré", "All set");
     const p = document.createElement("p");
-    p.textContent = t("Tu vas recevoir par mail ton code de première connexion ; ta formule est active dès ta première connexion.",
-                      "You will receive your first sign-in code by email; your plan is active from your first sign-in.");
+    p.textContent = t("Tu vas recevoir par mail ton code de première connexion. Ton essai de 15 jours a démarré : rien n'est prélevé avant le 16e jour. Si tu avais déjà eu ton essai, ta formule est active dès ta première connexion.",
+                      "You will receive your first sign-in code by email. Your 15-day trial has started: nothing is charged before day 16. If you had already had your trial, your plan is active from your first sign-in.");
     box.append(h, p);
     form.replaceWith(box);
     const prog = $("#progress"); if (prog) prog.hidden = true;

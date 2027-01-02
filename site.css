@@ -425,7 +425,7 @@ footer a:hover{color:#fff}
 .guide .tarifs .pc-sous .m,.guide .tarifs .pc-sous .s{max-width:100%;overflow-wrap:anywhere}
 .guide .tarifs .pc-essai{text-wrap:balance}
 .guide .tarifs .tar-otm{display:flex;align-items:center;justify-content:center;gap:14px;max-width:none;margin:22px 0 0;padding:16px 22px;border-radius:18px;background:linear-gradient(120deg,#67E8F9,#22D3EE 55%,#12B5D2);color:#04202A;font-size:1.05rem;line-height:1.4}
-.guide .tarifs .tar-otm img{flex:none;width:34px;height:auto;margin:0}.tar-otm b{color:#04202A}
+.guide .tarifs .tar-otm img{flex:none;width:34px;height:auto;margin:0}.tar-otm b{color:#04202A}.guide .tarifs .tar-otm .btn{flex:none;margin-left:6px}.guide .tarifs .tar-otm .btn{flex:none;margin-left:6px}
 .guide .tarifs .tar-vaut{max-width:820px;margin:30px auto 10px;text-align:center;font-size:1.1rem;line-height:1.5}.tar-vaut b{color:var(--gold2)}
 .guide .tarifs .rc-bientot{font-size:.95rem;border-left:3px solid #FF3355;padding-left:12px;margin:0 0 16px}
 /* Offre Fondateur : la seule bande jaune de la page */
@@ -1351,3 +1351,31 @@ section:has(>.wrap>.final){padding-top:24px}
 .pied-bas>span{font-size:12.5px}.pied-bas .legal{margin-top:0}
 #niveaux .niveaux>div:first-child{text-align:center}
 /* base-fin */
+
+/* fin-debut */
+/* Tarifs : hauts de cartes. Les pastilles ont leur texte au milieu (l'espacement des lettres le décalait à gauche), la rangée a la même
+   hauteur sur les quatre cartes, et « Le plus complet » devient un ruban en haut de la carte Élite au lieu d'une deuxième pastille. */
+.pc-badge,.tg-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 12px 0 calc(12px + .12em);line-height:1;white-space:nowrap}
+.guide .tarifs .pc-4 .pc-tags,.pc-tags{height:28px;min-height:28px;flex-wrap:nowrap;align-items:center}
+.pc-ruban{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:center;height:30px;padding-left:.14em;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font:800 11.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
+.pc-elite .pc-haut{padding-top:44px}
+.pc-4 .pc:not(.pc-elite) .pc-haut{padding-top:44px}
+@media (max-width:640px){.pc-elite .pc-haut,.pc-4 .pc:not(.pc-elite) .pc-haut{padding-top:40px}.pc-4 .pc:not(.pc-elite) .pc-haut{padding-top:26px}}
+.guide .tarifs .tar-otm .btn{flex:none;margin-left:8px;white-space:nowrap}
+@media (max-width:760px){.guide .tarifs .tar-otm{flex-wrap:wrap}.guide .tarifs .tar-otm span{flex:1 1 200px}.guide .tarifs .tar-otm .btn{margin:4px 0 0 48px}}
+/* Panier des abonnements : une seule gamme à la fois (Referee Tracker ou OTM Tracker). */
+.panier[data-gamme="otm"] .pn-f:not(.pc-otm),.panier:not([data-gamme="otm"]) .pn-f.pc-otm,.panier[data-gamme="otm"] [data-vers="otm"],.panier:not([data-gamme="otm"]) [data-vers="arbitre"]{display:none}
+.panier[data-gamme="otm"] .pn-formules{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}
+.pn-f.pc-otm .pn-f-haut{background:radial-gradient(420px circle at 50% 0%,rgba(34,211,238,.34),transparent 65%),linear-gradient(180deg,#0E3A4A,#0F1E3F)}
+.pn-f.pc-otm:has(input:checked){border-color:#22D3EE;box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.pn-art.pc-otm .pn-tuile{background:linear-gradient(160deg,#0E3A4A,#0F1E3F)}
+.pn-gamme{display:flex;justify-content:center;margin:18px 0 0}
+@media (max-width:640px){.panier[data-gamme="otm"] .pn-formules{grid-template-columns:1fr 1fr}}
+/* Pied de page : cinq colonnes de liens à côté de la marque, puis une ligne fine (année, mention, langue). */
+@media (min-width:1081px){.pied{grid-template-columns:1.2fr repeat(5,minmax(0,1fr));gap:26px}}
+@media (min-width:761px) and (max-width:1080px){.pied{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}.pied-marque{grid-column:1/-1}}
+.pied-bas{justify-content:flex-start;align-items:center;gap:8px 22px}
+.pied-bas .legal{flex:1 1 300px;max-width:none;margin:0}
+.pied-bas .pied-lang{margin-left:auto;padding:7px 14px;border:1px solid rgba(245,180,0,.55);border-radius:999px;color:var(--gold2)}
+body:has(.bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier ne recouvre plus la dernière ligne */
+/* fin-fin */
