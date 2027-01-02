@@ -53,12 +53,15 @@
   }
   // « près de -20 % » n'est vrai que pour une saison de dix mois : caché ensuite.
   // Économie de la saison par rapport aux mois restants, en % : affichée telle quelle (« près de » si on arrondit vers le haut), cachée s'il n'y en a pas.
-  function ecoSaison(k) { var e = (1 - PRIX[k][1] / (PRIX[k][0] * SAISON.n)) * 100, r = Math.round(e); return r >= 1 ? (r > e ? (EN ? "nearly " : "près de ") : "") + "−" + r + (EN ? "%" : " %") : ""; }
+  function ecoSaison(k, court) {
+    var pc = function (n) { var e = (1 - PRIX[k][1] / (PRIX[k][0] * n)) * 100, r = Math.round(e); return r >= 1 ? (r > e && !court ? (EN ? "nearly " : "près de ") : "") + "−" + r + (EN ? "%" : " %") : ""; };
+    return pc(SAISON.n) || pc(10) + (EN ? " over 10 months" : " sur 10 mois");
+  }
   document.querySelectorAll(".pc-badge.s").forEach(function (b) {
     var c = b.closest(".pc"), k = c && (c.classList.contains("pc-ess") ? "ess" : c.classList.contains("pc-pro") ? "pro" : c.classList.contains("pc-elite") ? "elite" : ""), t = k ? ecoSaison(k) : "";
     b.hidden = !t; if (t) b.textContent = t;
   });
-  document.querySelectorAll(".tg-badge").forEach(function (b) { var t = ecoSaison("elite"); b.hidden = !t; if (t) b.textContent = t; });
+  document.querySelectorAll(".tg-badge").forEach(function (b) { var t = ecoSaison("elite", true); b.hidden = !t; if (t) b.textContent = t; });
   // Page tarifs : sous les prix des cartes, le compte des mois restants.
   var cmpD = document.querySelector(".cmp-d"); if (cmpD && window.matchMedia("(max-width:760px)").matches) cmpD.open = false;   // comparatif replié sur téléphone
   var tg = document.querySelector(".tg");   // un clic sur le libellé donnait aussi le contour du clavier

@@ -16,12 +16,12 @@ export const SITE = "https://www.referee-tracker.fr";
 // ---------- Menu commun (charte) : seule source du menu du haut de toutes les pages ----------
 // Pour changer le menu : modifier ici, puis réécrire les pages (voir CHARTE.md). OTM Tracker : page /otm/ ouverte (branche otm-page, à publier quand l'app gère les officiels de table).
 const TEXTES = {
-  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", compte: ["/mon-compte.html", "Mon compte"],
+  fr: { aria: "Navigation principale", outils: "Outils", nosOutils: "Nos outils", bientot: "Bientôt", guides: ["/guides/", "Guides"], tarifs: ["/tarifs.html", "Tarifs"], boutique: ["/boutique/", "Boutique"], app: "Ouvrir l'app", inscrire: ["/inscription.html", "M'inscrire"], compte: ["/mon-compte.html", "Mon compte"],
     produits: [
       { cle: "rt", href: "/application/", nom: "Referee Tracker", sous: "Matchs, kilomètres et indemnités des arbitres", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/clips/", nom: "REF CLIPS", sous: "L'analyse vidéo de tes matchs, sur Mac et Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
       { cle: "otm", href: "/otm/", nom: "OTM Tracker", sous: "Pour les officiels de table de marque", ico: "/img/otm/logo-icon-sm.webp", l: 38, h: 35 }] },
-  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", compte: ["/en/my-account.html", "My account"],
+  en: { aria: "Main navigation", outils: "Tools", nosOutils: "Our tools", bientot: "Soon", guides: ["/en/guides/", "Guides"], tarifs: ["/en/pricing.html", "Pricing"], boutique: ["/en/shop/", "Shop"], app: "Open the app", inscrire: ["/signup.html", "Sign up"], compte: ["/en/my-account.html", "My account"],
     produits: [
       { cle: "rt", href: "/en/app/", nom: "Referee Tracker", sous: "Games, mileage and fees for referees", ico: "/img/logo-icon-sm.webp", l: 38, h: 35 },
       { cle: "clips", href: "/en/clips/", nom: "REF CLIPS", sous: "Video analysis of your games, on Mac and Linux", ico: "/img/refclips/logo.svg", l: 34, h: 34 },
@@ -49,7 +49,7 @@ export function menu(chemin, lienLangue = "") {
   const produits = T.produits.map(produit).join("");
   // Téléphone : d'abord les outils (avec leur logo), puis les pages, puis « Mon compte » en bouton, puis la langue.
   const mob = T.produits.map(produit).join("") + `<span class="menu-sep" aria-hidden="true"></span>`
-    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>${lienLangue}`;
+    + `<a${on("guides")} href="${T.guides[0]}">${T.guides[1]}</a><a${on("tarifs")} href="${T.tarifs[0]}">${T.tarifs[1]}</a><a${on("boutique")} href="${T.boutique[0]}">${T.boutique[1]}</a><a class="menu-cx" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a><a class="menu-cx" href="https://app.referee-tracker.fr">${T.app}</a>${lienLangue}`;
   return [
     `<nav class="nav" aria-label="${T.aria}">`,
     `      <details class="nav-outils"><summary class="l${outilsOn ? " on" : ""}">${T.outils}</summary><div class="nav-outils-p">${produits}</div></details>`,
@@ -58,7 +58,8 @@ export function menu(chemin, lienLangue = "") {
     `      <a${on("boutique", "l")} href="${T.boutique[0]}"${cur(T.boutique[0])}>${T.boutique[1]}</a>`,
     `      <a class="btn btn-ghost btn-sm" href="${T.compte[0]}"${cur(T.compte[0])}>${T.compte[1]}</a>`,
     `      <details class="menu-mob"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="menu-mob-p"><span class="menu-titre">${T.nosOutils}</span>${mob}</div></details>`,
-    `      <a class="btn btn-gold btn-sm" href="https://app.referee-tracker.fr">${T.app}</a>`,
+    `      <a class="btn btn-ghost btn-sm nav-app" href="https://app.referee-tracker.fr">${T.app}</a>`,
+    `      <a class="btn btn-gold btn-sm" href="${T.inscrire[0]}"${cur(T.inscrire[0])}>${T.inscrire[1]}</a>`,
     `    </nav>`].join("\n");
 }
 // ---------- Pied de page commun (charte) : seule source du pied de page de toutes les pages ----------

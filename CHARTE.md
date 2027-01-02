@@ -90,6 +90,13 @@ La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décisi
 
 - La pastille de la saison montre l'économie réelle du moment par rapport aux mois restants (« près de −20 % » en septembre, « près de −11 % » en octobre). S'il n'y a pas d'économie, rien ne s'affiche et la carte dit que le mois revient moins cher.
 
+### Menu du haut : inscription (02/01/2027)
+
+- Le bouton jaune du menu est « M'inscrire » (vers la page d'inscription). « Ouvrir l'app » passe en bouton secondaire à côté, et dans le menu du téléphone. « Mon compte » ne change pas.
+- Parcours : Tarifs, « Choisir une formule », panier en trois étapes, puis « Commencer mes 15 jours gratuits » (inscription, la formule choisie suit) ou « J'ai déjà un compte » (Mon compte).
+- Dernier bloc d'une page (`.final`) : une affiche bleue, comme l'en-tête des guides. Liens du bas du pied de page en pastilles.
+- Pastille de la saison : l'économie du moment si elle existe, sinon « −20 % sur 10 mois » ; la ligne « en ce moment, le mois revient moins cher » reste affichée dessous, on ne la retire pas.
+
 ## 5. Feuilles de style
 
 - `site.css` : tout ce qui est commun (barre du haut, menu, pied de page, titres, boutons, cartes). Monter sa version (`site.css?v=bNNN`) sur toutes les pages à chaque changement.

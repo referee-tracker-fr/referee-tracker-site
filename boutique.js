@@ -619,6 +619,13 @@
   function prixDe(a, c) { return a.prixC && a.prixC[c] != null ? a.prixC[c] : a.prix; }
   // Réduction (Black Friday, soldes) : barre.ref = le plus bas prix des 30 jours d'avant (art. L112-1-1 du code de la consommation), calculé par le
   // serveur ; le prix de la fiche est déjà le prix réduit. Sans barre, ou après barre.fin, rien ne s'affiche.
+  function refDe(a, c) { var b = a && a.barre, p = prixDe(a, c); return b && b.ref > p && (!b.fin || new Date().toISOString().slice(0, 10) <= b.fin) ? b.ref : 0; }
+  function pctDe(a, c) { return Math.round((1 - prixDe(a, c) / refDe(a, c)) * 100); }
+  function poserPrix(n, a, c) { var ref = refDe(a, c); n.textContent = ""; n.classList.toggle("promo", !!ref); if (ref) n.append(el("s", "", eur(ref))); n.append(eur(prixDe(a, c))); }
+  function jourLong(j) { return new Date(j + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long" }); }
+  function texteOp(a) { var b = a.barre; return (b.nom || (EN ? "Offer" : "Offre")) + (b.fin ? (EN ? " until " : " jusqu'au ") + jourLong(b.fin) : "") + (EN ? ". Crossed-out price: the lowest in the last 30 days." : ". Prix barré : le plus bas des 30 derniers jours."); }
+  // Réduction (Black Friday, soldes) : barre.ref = le plus bas prix des 30 jours d'avant (art. L112-1-1 du code de la consommation), calculé par le
+  // serveur ; le prix de la fiche est déjà le prix réduit. Sans barre, ou après barre.fin, rien ne s'affiche.
   function ligneRgpd() { var p = el("p", "bq-aide"), l = el("a", null, T.cpRgpdLien); l.href = "https://app.referee-tracker.fr/confidentialite.html"; l.target = "_blank"; l.rel = "noopener"; p.append((EN ? "Your details are only used to handle this request. " : "Tes informations servent seulement à traiter cette demande. "), l, "."); return p; }
   function mini(u) { return u.indexOf("/img/boutique/") === 0 && u.indexOf("/img/boutique/m/") < 0 ? u.replace("/img/boutique/", "/img/boutique/m/") : u; }
   function refDe(a, c) { var b = a && a.barre, p = prixDe(a, c); return b && b.ref > p && (!b.fin || new Date().toISOString().slice(0, 10) <= b.fin) ? b.ref : 0; }
