@@ -59,8 +59,9 @@
     var pc = function (n) { var e = (1 - PRIX[k][1] / (PRIX[k][0] * n)) * 100, r = Math.round(e); return r >= 1 ? (r > e && !court ? (EN ? "nearly " : "près de ") : "") + "−" + r + (EN ? "%" : " %") : ""; };
     return pc(SAISON.n) || pc(10) + (EN ? " over 10 months" : " sur 10 mois");
   }
+  function cleCarte(c) { var l = c ? c.classList : null; return !l ? "" : l.contains("pc-ess") ? "ess" : l.contains("pc-pro") ? "pro" : l.contains("pc-elite") ? "elite" : l.contains("pc-otm1") ? "otm_table" : l.contains("pc-otm2") ? "otm_table_pro" : ""; }
   document.querySelectorAll(".pc-badge.s").forEach(function (b) {
-    var c = b.closest(".pc"), k = c && (c.classList.contains("pc-ess") ? "ess" : c.classList.contains("pc-pro") ? "pro" : c.classList.contains("pc-elite") ? "elite" : ""), t = k ? ecoSaison(k, true) : "";
+    var c = b.closest(".pc"), k = cleCarte(c), t = k ? ecoSaison(k, true) : "";
     b.hidden = !t; if (t) b.textContent = t;
   });
   document.querySelectorAll(".tg-badge").forEach(function (b) { var t = ecoSaison("elite", true); b.hidden = !t; if (t) b.textContent = t; });
@@ -69,7 +70,7 @@
   var tg = document.querySelector(".tg");   // un clic sur le libellé donnait aussi le contour du clavier
   if (tg) { tg.addEventListener("pointerdown", function () { tg.dataset.souris = "1"; }); document.addEventListener("keydown", function () { delete tg.dataset.souris; }); }
   document.querySelectorAll(".pc-sous").forEach(function (p) {
-    var carte = p.closest(".pc"), k = carte && (carte.classList.contains("pc-ess") ? "ess" : carte.classList.contains("pc-pro") ? "pro" : carte.classList.contains("pc-elite") ? "elite" : "");
+    var carte = p.closest(".pc"), k = cleCarte(carte);
     if (!k) return;
     var m = p.querySelector(".m"), s = p.querySelector(".s");
     if (m) m.textContent = texteMois(SAISON.n);
@@ -78,6 +79,17 @@
     if (s) s.textContent = gain > 0 ? (EN ? "Until 31 August. Right now, monthly is cheaper: " : "Jusqu'au 31 août. En ce moment, le mois revient moins cher : ") + eurosTarifs(mois)
       : (EN ? "Monthly would be " : "Au mois, ça ferait ") + eurosTarifs(mois) + (EN ? ": you save " : " : tu gardes ") + eurosTarifs(-gain);
   });
+  // Page tarifs : choix de la gamme en haut (Referee Tracker ou OTM Tracker). « ?gamme=otm » ouvre directement les formules OTM.
+  var pageT = document.querySelector("article.tarifs"), choixG = document.querySelectorAll("[data-gm]");
+  if (pageT && choixG.length) {
+    var poserG = function (g, adresse) {
+      pageT.dataset.gamme = g;
+      choixG.forEach(function (b) { if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(b.dataset.gm === g)); });
+      if (adresse) { try { var u = new URL(location.href); if (g === "otm") u.searchParams.set("gamme", "otm"); else u.searchParams.delete("gamme"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} }
+    };
+    choixG.forEach(function (b) { b.addEventListener("click", function () { poserG(b.dataset.gm, true); if (!b.hasAttribute("aria-pressed")) window.scrollTo({ top: 0, behavior: "smooth" }); }); });
+    poserG(new URLSearchParams(location.search).get("gamme") === "otm" ? "otm" : "arbitre", false);
+  }
   function eurosTarifs(c) { var n = (c / 100).toFixed(2); return EN ? "€" + n : n.replace(".", ",") + " €"; }
   // Page tarifs : bouton de l'offre Fondateur (seulement si la vente est ouverte).
   var fondateur = document.querySelector(".fondateur");

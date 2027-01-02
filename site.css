@@ -1351,12 +1351,20 @@ section:has(>.wrap>.final){padding-top:24px}
 .pied-bas>span{font-size:12.5px}.pied-bas .legal{margin-top:0}
 #niveaux .niveaux>div:first-child{text-align:center}
 /* base-fin */
+/* compte-fin-debut : Mon compte, gamme OTM, essai avec carte, résiliation (02/01/2027) */
+.ch-otm .ch-cartes{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}
+.cp .ch-gamme{margin:18px 0 0;text-align:center}
+.ch-recap .ch-apercu{margin-top:6px;font-size:13px;color:var(--text);line-height:1.45}.ch-recap .ch-apercu:empty{display:none}
+.ab-bas .btn{color:var(--muted)}
+.cp-conf .rs-suite{margin:0 0 12px;max-width:640px}.cp-conf .cp-actions:last-child{margin-bottom:0}
+/* compte-fin-fin */
 
 /* fin-debut */
 /* Tarifs : hauts de cartes. Les pastilles ont leur texte au milieu (l'espacement des lettres le décalait à gauche), la rangée a la même
    hauteur sur les quatre cartes, et « Le plus complet » devient un ruban en haut de la carte Élite au lieu d'une deuxième pastille. */
 .pc-badge,.tg-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 12px 0 calc(12px + .12em);line-height:1;white-space:nowrap}
 .guide .tarifs .pc-4 .pc-tags,.pc-tags{height:28px;min-height:28px;flex-wrap:nowrap;align-items:center}
+#p-saison:checked~* .pc-badge.s{display:inline-flex;animation:none}
 .pc-ruban{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:center;height:30px;padding-left:.14em;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font:800 11.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
 .pc-elite .pc-haut{padding-top:44px}
 .pc-4 .pc:not(.pc-elite) .pc-haut{padding-top:44px}
@@ -1378,11 +1386,49 @@ section:has(>.wrap>.final){padding-top:24px}
 .pied-bas .legal{flex:1 1 300px;max-width:none;margin:0}
 .pied-bas .pied-lang{margin-left:auto;padding:7px 14px;border:1px solid rgba(245,180,0,.55);border-radius:999px;color:var(--gold2)}
 body:has(.bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier ne recouvre plus la dernière ligne */
+/* iPhone (Safari) : la barre du navigateur flotte sur la page et prend la couleur de ce qui est fixé en bas ; l'en-tête
+   transparent laissait voir le texte derrière l'heure. Plus de bouton jaune fixé en bas, en-tête plein sur téléphone. */
+html{background:#060D1F}
+.cta-fixe{display:none!important}
+@media (max-width:900px){body{padding-bottom:0!important}.top,.top.solid{background:#060D1F;border-color:var(--line)}}
+/* Tarifs : choix de la gamme (comme les collections de la boutique), cartes et tableau des formules OTM. */
+.gm{display:flex;justify-content:center;gap:10px;margin:0 auto 26px;max-width:560px}
+.gm button{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.gm button img{flex:none;width:34px;height:auto}
+.gm button b{display:block;font:italic 900 15.5px/1.1 var(--font);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.gm button small{display:block;margin-top:3px;font:600 12.5px/1 var(--font)}
+.gm button:hover{border-color:rgba(255,255,255,.35)}
+.gm button[aria-pressed="true"]{border-color:var(--gold2);background:rgba(245,180,0,.1);color:var(--gold2)}
+.gm button[data-gm="otm"][aria-pressed="true"]{border-color:#22D3EE;background:rgba(34,211,238,.1);color:#67E8F9}
+.tarifs:not([data-gamme="otm"]) .g-otm,.tarifs[data-gamme="otm"] .g-arb{display:none!important}
+.pc-grille.pc-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1020px;margin-inline:auto}
+.pc-3 .pc-haut,.pc-4 .pc-3 .pc-haut{height:auto;padding:26px 22px 26px!important}
+.pc-otm1 .pc-haut{background:radial-gradient(500px circle at 50% 0%,rgba(34,211,238,.34),transparent 65%),linear-gradient(180deg,#0E3A4A,#0F1E3F)}
+.pc-otm2 .pc-haut{background:radial-gradient(500px circle at 50% 0%,rgba(59,130,246,.38),transparent 65%),linear-gradient(180deg,#14306A,#0F1E3F)}
+.pc-otm1{border-color:rgba(34,211,238,.45)}
+.guide .tarifs .tar-arb{background:linear-gradient(120deg,#FFEDB5,#FADB7F 55%,#F4C957);color:#0A1220}.guide .tarifs .tar-arb b{color:#0A1220}
+.cmp-tab.cmp-3{max-width:820px;margin-inline:auto}
+@media (max-width:860px){.pc-grille.pc-3{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:480px){.gm button{padding:10px 10px;gap:8px}.gm button img{width:28px}.gm button b{font-size:13px}.gm button small{font-size:11.5px}}
+/* Le menu du téléphone : un écran entier sous l'en-tête, les trois outils en cartes, les rubriques en grandes lignes, le compte en bas. */
+@media (max-width:900px){
+  body:has(.menu-mob[open]){overflow:hidden}
+  .nav .menu-mob .menu-mob-p{position:fixed;inset:var(--haut-menu,72px) 0 0 0;min-width:0;display:flex;flex-direction:column;gap:0;padding:18px 20px calc(26px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);border-radius:0;background:#060D1F;box-shadow:none;overflow-y:auto;overscroll-behavior:contain}
+  .menu-mob-p .menu-titre{padding:0 2px 10px;font:800 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .menu-mob-p a.p{margin:0 0 10px;padding:14px 16px;gap:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
+  .menu-mob-p a.p img{width:42px;border-radius:10px}
+  .menu-mob-p a.p b{font-size:17px}
+  .menu-mob-p a.p small{font-size:13.5px}
+  .menu-mob-p a.p::before{left:0;top:14px;bottom:14px;width:4px}
+  .menu-mob-p a.p.on{border-color:var(--c)}
+  .menu-mob-p>a:not(.p):not(.menu-cx):not(.menu-lang){display:flex;align-items:center;justify-content:space-between;padding:17px 4px;border-radius:0;border-bottom:1px solid var(--line);font:800 19px/1.2 var(--font)}
+  .menu-mob-p>a:not(.p):not(.menu-cx):not(.menu-lang)::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:4px}
+  .menu-mob-p>a:not(.p):not(.menu-cx):not(.menu-lang):first-of-type{margin-top:6px}
+  .menu-mob-p a.menu-cx{margin-top:12px;padding:15px;border-radius:999px;font-size:16px;font-weight:800}
+  .menu-mob-p a.menu-cx:first-of-type{margin-top:auto}
+  .menu-mob-p a.menu-cx+a.menu-cx{background:#fff;color:#0A1220;border-color:#fff}
+  .menu-mob-p a.p.on b{color:var(--c)}
+  .menu-mob-p .menu-lang{margin-top:14px;padding:10px;border:0;text-align:center;font-size:14px}
+  .ac-suis{display:none}
+}
 /* fin-fin */
-/* compte-fin-debut : Mon compte, gamme OTM, essai avec carte, résiliation (02/01/2027) */
-.ch-otm .ch-cartes{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}
-.cp .ch-gamme{margin:18px 0 0;text-align:center}
-.ch-recap .ch-apercu{margin-top:6px;font-size:13px;color:var(--text);line-height:1.45}.ch-recap .ch-apercu:empty{display:none}
-.ab-bas .btn{color:var(--muted)}
-.cp-conf .rs-suite{margin:0 0 12px;max-width:640px}.cp-conf .cp-actions:last-child{margin-bottom:0}
-/* compte-fin-fin */

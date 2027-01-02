@@ -598,6 +598,12 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
   .bq-vedette{grid-template-columns:1fr;padding:16px 16px 24px}.bq-vedette-i img{width:calc(50% - 6px);height:auto;aspect-ratio:1}.bq-vedette-i img:only-child{width:60%;margin:0 auto}
   .bq-clair .bq-grille,.bq-clair .bq-drop{gap:24px 14px}.bq-clair .bq-sec{margin-top:40px}.bq-clair .bq-fin{margin-top:44px;padding-bottom:36px}.bq-clair .bq-fin-routes{gap:10px}.bq-clair .bq-fin-routes a span span{display:none}.bq-clair .bq-fin-routes a{padding:14px 16px}.bq-clair .bq-fin-faq{margin-top:24px;padding:18px 18px 6px}.bq-clair .bq-fin-routes li+li{border-top:1px solid var(--line)}.bq-vedette,.bq-don-b{margin-top:40px}.bq-clair .bq-hero-p{max-width:300px}.bq-clair .bq-fin-liens{flex-direction:row}.bq-clair .bq-fin-liens .btn{padding:10px 14px}}
 /* fin vitrine */
+/* bq-compte-debut : « Offres et anniversaire » du compte connecté, dans le panier (02/01/2027) */
+.bq-offres-c{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.bq-offres-c[hidden]{display:none}
+.bq-offres-c label{display:grid;gap:6px;font-size:.9rem;color:#fff}.bq-offres-c label.bq-retract-c{display:flex;align-items:center;gap:10px;font-weight:500}
+.bq-offres-c input[type=date]{max-width:220px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px;color-scheme:dark}
+.bq-offres-c p{margin:0}.bq-retract-tout{justify-self:start;margin:4px 0 0}
+/* bq-compte-fin */
 
 /* 02/01/2027 : passe finale (fiche en grand, vue 3D, confirmation d'ajout, panier plein écran) */
 /* Fiche : presque tout l'écran, la pièce en grand à gauche, l'essentiel à droite dans une colonne qui ne s'étire pas. */
@@ -681,10 +687,5 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
 .bq-retours li:last-child span{color:#4ADE80}
 .bq-retours p{margin:10px 0 0;font-size:.92rem;line-height:1.55;color:#D5DDEC}
 @media (max-width:860px){.bq-retours ul{grid-template-columns:1fr}}
+@media (max-width:700px){.bq-ouvrir{top:78px;bottom:auto;right:12px;padding:10px 16px}}   /* iPhone : pas de bouton jaune sous la barre de Safari */
 /* fin passe finale */
-/* bq-compte-debut : « Offres et anniversaire » du compte connecté, dans le panier (02/01/2027) */
-.bq-offres-c{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.bq-offres-c[hidden]{display:none}
-.bq-offres-c label{display:grid;gap:6px;font-size:.9rem;color:#fff}.bq-offres-c label.bq-retract-c{display:flex;align-items:center;gap:10px;font-weight:500}
-.bq-offres-c input[type=date]{max-width:220px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px;color-scheme:dark}
-.bq-offres-c p{margin:0}.bq-retract-tout{justify-self:start;margin:4px 0 0}
-/* bq-compte-fin */
