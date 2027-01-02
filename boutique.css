@@ -682,3 +682,9 @@ body:not(:has(.cta-fixe)){padding-bottom:0}   /* la marge du bas du site sert au
 .bq-retours p{margin:10px 0 0;font-size:.92rem;line-height:1.55;color:#D5DDEC}
 @media (max-width:860px){.bq-retours ul{grid-template-columns:1fr}}
 /* fin passe finale */
+/* bq-compte-debut : « Offres et anniversaire » du compte connecté, dans le panier (02/01/2027) */
+.bq-offres-c{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.bq-offres-c[hidden]{display:none}
+.bq-offres-c label{display:grid;gap:6px;font-size:.9rem;color:#fff}.bq-offres-c label.bq-retract-c{display:flex;align-items:center;gap:10px;font-weight:500}
+.bq-offres-c input[type=date]{max-width:220px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:16px;color-scheme:dark}
+.bq-offres-c p{margin:0}.bq-retract-tout{justify-self:start;margin:4px 0 0}
+/* bq-compte-fin */

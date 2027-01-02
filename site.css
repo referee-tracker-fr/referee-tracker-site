@@ -1379,3 +1379,10 @@ section:has(>.wrap>.final){padding-top:24px}
 .pied-bas .pied-lang{margin-left:auto;padding:7px 14px;border:1px solid rgba(245,180,0,.55);border-radius:999px;color:var(--gold2)}
 body:has(.bq-ouvrir:not([hidden])) footer{padding-bottom:96px}   /* le bouton Panier ne recouvre plus la dernière ligne */
 /* fin-fin */
+/* compte-fin-debut : Mon compte, gamme OTM, essai avec carte, résiliation (02/01/2027) */
+.ch-otm .ch-cartes{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}
+.cp .ch-gamme{margin:18px 0 0;text-align:center}
+.ch-recap .ch-apercu{margin-top:6px;font-size:13px;color:var(--text);line-height:1.45}.ch-recap .ch-apercu:empty{display:none}
+.ab-bas .btn{color:var(--muted)}
+.cp-conf .rs-suite{margin:0 0 12px;max-width:640px}.cp-conf .cp-actions:last-child{margin-bottom:0}
+/* compte-fin-fin */
