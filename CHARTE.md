@@ -77,6 +77,19 @@ La page d'accueil est la vitrine : elle doit donner envie de s'inscrire (décisi
 - Chaque guide est montré par sa couverture (`img/og/<adresse>.jpg`), trois par ligne, rangées par thème, avec trois guides « Par où commencer » en tête. Sur téléphone : deux par ligne, le titre écrit dessous.
 - Un nouveau guide a donc besoin de sa couverture avant d'entrer dans la page (`gi.py` refuse sinon).
 
+### Guide ouvert (/guides/<adresse>.html)
+
+- En-tête en affiche bleue, comme les couvertures : « Guide · thème », le titre, l'accroche et un écran de l'app à droite. Dessous, le texte à gauche et, à droite sur ordinateur, le sommaire qui reste à l'écran avec un rappel de l'app. En bas, « À lire ensuite » en couvertures. Réglé par `guide.py`, rejouable sur les 44 guides.
+
+### Téléphone : peu de défilement
+
+- Objectif : dix écrans au plus pour une page (mesure : `haut.mjs`). Sur téléphone, les cartes des Tarifs n'ont pas d'écran de l'app, le comparatif est replié, les avantages répétés sont cachés ; l'accueil montre des blocs plus bas.
+- Photos : les cartes et les vignettes utilisent les copies réduites (`img/boutique/m/`, `img/og/m/`, faites par `mini.sh`). Une nouvelle photo a besoin de sa copie réduite ; sans elle, la grande s'affiche en secours.
+
+### Tarifs : l'économie de la saison
+
+- La pastille de la saison montre l'économie réelle du moment par rapport aux mois restants (« près de −20 % » en septembre, « près de −11 % » en octobre). S'il n'y a pas d'économie, rien ne s'affiche et la carte dit que le mois revient moins cher.
+
 ## 5. Feuilles de style
 
 - `site.css` : tout ce qui est commun (barre du haut, menu, pied de page, titres, boutons, cartes). Monter sa version (`site.css?v=bNNN`) sur toutes les pages à chaque changement.

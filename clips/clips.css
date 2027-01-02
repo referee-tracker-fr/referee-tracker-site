@@ -172,5 +172,5 @@ a.pill:hover{border-color:rgba(255,51,85,.6)}
 .assist-v small{display:block;margin-top:12px;text-align:center;color:#9AA7C2;font-size:.8rem}
 .assist-p{grid-column:1/-1;list-style:none;margin:0;padding:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid rgba(255,255,255,.3)}
 .assist-p li{line-height:1.5}.assist-p b{display:block;font-size:1.12rem;margin-bottom:4px}
-@media (max-width:860px){.assist{grid-template-columns:1fr;padding:30px 22px;border-radius:24px}.assist-p{grid-template-columns:1fr;gap:16px}.assist-v li{grid-template-columns:1fr auto auto;padding:10px 12px}.assist-v time{grid-column:1/-1}.assist .btn{width:100%}}
+@media (max-width:860px){.assist-v li:nth-child(n+3){display:none}.assist h2{font-size:2rem}.assist-t p{font-size:1.05rem;margin-bottom:18px}.assist-p li b{font-size:1rem}.assist-p{padding-top:18px}.assist{grid-template-columns:1fr;padding:30px 22px;border-radius:24px}.assist-p{grid-template-columns:1fr;gap:16px}.assist-v li{grid-template-columns:1fr auto auto;padding:10px 12px}.assist-v time{grid-column:1/-1}.assist .btn{width:100%}}
 /* fin assistant */
