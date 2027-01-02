@@ -128,12 +128,12 @@
   }
   // Contenu de chaque formule (mêmes listes que la page tarifs)
   var INC = fr ? {
-    ess: ["Arbitre et officiel de table (OTM) : les deux rôles, sans supplément", "Convocations 5x5 et 3x3 lues automatiquement", "Indemnités au centime, kilomètres compris", "Qui te doit quoi : paiements et retards", "Agenda synchronisé", "Notifications : nouveau match, annulation, retard", "Mon espace : licence, contacts, procédures"],
+    ess: ["Arbitre et officiel de table (OTM) : les deux rôles, sans supplément", "Convocations 5x5 et 3x3 lues automatiquement", "Indemnités calculées, kilomètres compris", "Qui te doit quoi : paiements et retards", "Agenda synchronisé", "Notifications : nouveau match, annulation, retard", "Mon espace : licence, contacts, procédures"],
     pro: ["Tout Essentiel", "Export PDF de l'année pour ta déclaration de revenus", "Statistiques de ta saison", "Carte des salles où tu as arbitré", "Hôtel et télépéage", "QCM d'entraînement", "Règlement : 30 questions par mois à l'IA", "Rapports de match pré-remplis"],
     elite: ["Toute l'app", "Règlement : 300 questions par mois à l'IA", "QCM adaptés à tes erreurs", "Progression : observations et axes de travail", "REF CLIPS (Mac, macOS 13 ou plus récent, ou Linux) : clips, dessin, codage, rapport vidéo"],
     clips: ["REF CLIPS : Mac (macOS 13 ou plus récent) ou Linux", "Découpe tes matchs en clips", "Dessine sur l'image et code tes actions", "Rapport vidéo prêt à partager"],
     opt: "REF CLIPS (Mac, macOS 13 ou plus récent, ou Linux) : clips, dessin, codage, rapport vidéo" } : {
-    ess: ["Referee and table official (OTM): both roles, at no extra cost", "5x5 and 3x3 appointments read automatically", "Fees to the cent, mileage included", "Who owes you what: payments and delays", "Synced calendar", "Alerts: new game, cancellation, late payment", "My space: licence, contacts, procedures"],
+    ess: ["Referee and table official (OTM): both roles, at no extra cost", "5x5 and 3x3 appointments read automatically", "Fees worked out, mileage included", "Who owes you what: payments and delays", "Synced calendar", "Alerts: new game, cancellation, late payment", "My space: licence, contacts, procedures"],
     pro: ["Everything in Essentiel", "Yearly PDF export for your tax return", "Season statistics", "Map of the venues you've refereed", "Hotel and toll tags", "Practice quizzes", "Rules: 30 AI questions a month", "Pre-filled game reports"],
     elite: ["The whole app", "Rules: 300 AI questions a month", "Quizzes based on your mistakes", "Progress: feedback and focus areas", "REF CLIPS (Mac, macOS 13 or later, or Linux): clips, drawing, tagging, video report"],
     clips: ["REF CLIPS: Mac (macOS 13 or later) or Linux", "Cut your games into clips", "Draw on the image and tag your calls", "Video report ready to share"],

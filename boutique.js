@@ -501,7 +501,7 @@
     enRelais: "Your parcel is waiting for you at your pickup point: bring an ID.", livreLe: "Delivered on {d}.",
     annTitre: "Cancel my order", annIntro: "Nothing has been made yet: you can cancel and get a full refund to your card.", annBouton: "Cancel my order",
     annEmail: "Email address used for the order", annConfirmer: "Confirm cancellation", annOk: "Your order is cancelled. You are refunded {m} to your card, within 5 to 10 business days depending on your bank.",
-    annTard: "Production has started: cancellation is no longer possible, but you can still withdraw after delivery.", annInconnue: "This email address does not match the order.",
+    annTard: "Production has started: cancellation is no longer possible, but you can withdraw, from now and until 14 days after delivery.", annInconnue: "This email address does not match the order.",
     rembourse: "This order has been refunded.", rembPartiel: "Partial refund: {m} returned to your card.", conteste: "A payment dispute is open on this order.", garderLien: "You also find it in My account. Direct link (sign-in required):", garderLienSans: "Keep this link: it lets you follow your order without an account.",
     livAuPlusTard: "Delivered by {d} at the latest.", reference: "Order reference:",
     adrTitre: "Delivery address", adrNom: "First and last name", adrRue: "Street address", adrCplt: "Building, floor… (optional)", adrCp: "Postcode", adrVille: "Town", adrManque: "Fill in your delivery address to pay.", relLibre: "Give the postcode where you want to collect your parcel and, if you know it, the pickup point. We confirm the point by email before shipping.", relLibreNom: "Preferred pickup point (optional)", relManque: "Give the postcode of your pickup point to pay.", relaisTitre: "Your pickup point", relaisCp: "Postcode", relaisVoir: "Show pickup points", relaisChoisis: "Choose your pickup point to be able to pay.",
@@ -562,7 +562,7 @@
     enRelais: "Ton colis t'attend en point relais : prends une pièce d'identité.", livreLe: "Livrée le {d}.",
     annTitre: "Annuler ma commande", annIntro: "Rien n'est encore fabriqué : tu peux annuler et être remboursé intégralement sur ta carte.", annBouton: "Annuler ma commande",
     annEmail: "Adresse e-mail de la commande", annConfirmer: "Confirmer l'annulation", annOk: "Ta commande est annulée. Tu es remboursé de {m} sur ta carte, sous 5 à 10 jours ouvrés selon ta banque.",
-    annTard: "La fabrication a commencé : l'annulation n'est plus possible, mais tu pourras te rétracter après la réception.", annInconnue: "Cette adresse e-mail ne correspond pas à la commande.",
+    annTard: "La fabrication a commencé : l'annulation n'est plus possible, mais tu peux te rétracter, dès maintenant et jusqu'à 14 jours après la réception.", annInconnue: "Cette adresse e-mail ne correspond pas à la commande.",
     rembourse: "Cette commande a été remboursée.", rembPartiel: "Remboursement partiel : {m} rendus sur ta carte.", conteste: "Une contestation de paiement est en cours sur cette commande.", garderLien: "Tu la retrouves aussi dans Mon compte. Lien direct (connexion demandée) :", garderLienSans: "Garde ce lien : il te permet de suivre ta commande sans compte.",
     livAuPlusTard: "Livraison au plus tard le {d}.", reference: "Référence de commande :",
     adrTitre: "Adresse de livraison", adrNom: "Prénom et nom", adrRue: "Adresse", adrCplt: "Bâtiment, étage… (facultatif)", adrCp: "Code postal", adrVille: "Ville", adrManque: "Remplis ton adresse de livraison pour pouvoir payer.", relLibre: "Indique le code postal où tu veux retirer ton colis et, si tu le connais, le point relais. On te confirme le point par e-mail avant l'envoi.", relLibreNom: "Point relais souhaité (facultatif)", relManque: "Indique le code postal de ton point relais pour pouvoir payer.", relaisTitre: "Ton point relais", relaisCp: "Code postal", relaisVoir: "Voir les points relais", relaisChoisis: "Choisis ton point relais pour pouvoir payer.",
@@ -619,6 +619,7 @@
   function prixDe(a, c) { return a.prixC && a.prixC[c] != null ? a.prixC[c] : a.prix; }
   // Réduction (Black Friday, soldes) : barre.ref = le plus bas prix des 30 jours d'avant (art. L112-1-1 du code de la consommation), calculé par le
   // serveur ; le prix de la fiche est déjà le prix réduit. Sans barre, ou après barre.fin, rien ne s'affiche.
+  function ligneRgpd() { var p = el("p", "bq-aide"), l = el("a", null, T.cpRgpdLien); l.href = "https://app.referee-tracker.fr/confidentialite.html"; l.target = "_blank"; l.rel = "noopener"; p.append((EN ? "Your details are only used to handle this request. " : "Tes informations servent seulement à traiter cette demande. "), l, "."); return p; }
   function mini(u) { return u.indexOf("/img/boutique/") === 0 && u.indexOf("/img/boutique/m/") < 0 ? u.replace("/img/boutique/", "/img/boutique/m/") : u; }
   function refDe(a, c) { var b = a && a.barre, p = prixDe(a, c); return b && b.ref > p && (!b.fin || new Date().toISOString().slice(0, 10) <= b.fin) ? b.ref : 0; }
   function pctDe(a, c) { return Math.round((1 - prixDe(a, c) / refDe(a, c)) * 100); }
@@ -1574,7 +1575,7 @@
       var lm = el("label", null, T.retMessage); msg.rows = 2; msg.maxLength = 500; lm.append(msg); f.append(lm);
       var ok = el("button", "btn btn-gold", T.retConfirmer); ok.type = "submit";
       var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
-      f.append(ok, info); box.append(f); (refIn || mail).focus();
+      f.append(ligneRgpd(), ok, info); box.append(f); (refIn || mail).focus();
       f.addEventListener("submit", function (e) {
         e.preventDefault(); info.textContent = "";
         if (refIn && !/^\s*(TT[-\s]?)?[A-Za-z0-9_]{6}\s*$/i.test(refIn.value)) { info.textContent = T.retErrRef; refIn.focus(); return; }
@@ -1652,7 +1653,7 @@
     var ok = el("button", "btn btn-gold", T.savEnvoyer); ok.type = "submit";
     var info = el("p", "bq-msg"); info.setAttribute("role", "status"); info.setAttribute("aria-live", "polite");
     f.append(lmo, aide); if (!session) f.append(lr);
-    f.append(le, ln, lm, piege, ok, info, el("p", "bq-aide", T.savMail)); box.append(f);
+    f.append(le, ln, lm, piege, ligneRgpd(), ok, info, el("p", "bq-aide", T.savMail)); box.append(f);
     function maj() {
       var k = mo.value; lr.style.display = MOTIFS_CMD.indexOf(k) < 0 ? "none" : ""; aide.textContent = "";   // (display:grid des labels l'emporterait sur hidden)
       le.firstChild.textContent = MOTIFS_CMD.indexOf(k) < 0 ? T.savEmailSimple : T.savEmail;
