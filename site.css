@@ -420,6 +420,7 @@ footer a:hover{color:#fff}
 .guide .tarifs .pc .pc-prix{font-size:1.75rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.guide .tarifs .pc .pc-prix small{font-size:.9rem;letter-spacing:0}
 .pc-badge.s[hidden],.tg-badge[hidden]{display:none!important}
 .tg[data-souris] label{outline:0!important}
+.guide .tarifs .pc-4 .pc-tags{height:auto;min-height:30px;flex-wrap:wrap;row-gap:6px}
 .guide .tarifs .tarifs-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:none;margin:16px 0 0}.guide .tarifs .tarifs-liens .btn{color:#fff}
 .guide .tarifs .pc-sous .m,.guide .tarifs .pc-sous .s{max-width:100%;overflow-wrap:anywhere}
 .guide .tarifs .pc-essai{text-wrap:balance}
@@ -1241,39 +1242,6 @@ mark.ph{background:rgba(245,180,0,.22);color:var(--gold2);padding:1px 6px;border
 /* Accueil (14/12) : captures des outils et guides les plus lus */
 .pc-badge[hidden],.tg-badge[hidden]{display:none}
 
-/* base-debut : typographie, boutons et réseaux (voir CHARTE.md § 3) */
-:root{--muted:#B3BFD6}
-body{font-size:16.5px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-h1,h2,h3{font-weight:800;text-wrap:balance}
-h1{letter-spacing:-.035em;line-height:1.03}
-h2{letter-spacing:-.03em;line-height:1.08}
-h3{letter-spacing:-.015em;line-height:1.2}
-.head{margin-bottom:34px}.head p,.lead{color:#C9D2E5;line-height:1.55}
-p{text-wrap:pretty}
-.btn{letter-spacing:-.005em;justify-content:center;text-align:center}
-.btn-nuit{background:#0A1220;color:#fff}.btn-nuit:hover{background:#16233F}
-.btn-trait{border:2px solid currentColor;background:transparent;color:inherit;padding-block:15px}.btn-trait:hover{background:rgba(127,127,127,.16)}
-.btn-blanc{background:#fff;color:#0A1220}.btn-blanc:hover{background:#E9EEF8}
-.pied-reseaux{display:flex!important;gap:10px!important;margin:22px 0 0!important}
-.pied-reseaux a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff}
-.pied-reseaux a:hover{background:var(--gold);border-color:var(--gold);color:#111}
-.pied-reseaux svg{width:20px;height:20px}
-/* menu : « Ouvrir l'app » laisse la place à « M'inscrire » quand l'écran est étroit (il reste dans le menu du téléphone) */
-@media (max-width:1040px){.nav .nav-app{display:none}}
-/* dernier bloc d'une page : une affiche bleue, comme l'en-tête des guides */
-.final{padding:60px 28px;border:0;border-radius:32px;background:radial-gradient(520px circle at 100% 100%,rgba(245,180,0,.42),transparent 60%),linear-gradient(135deg,#1D4ED8,#123A9C 55%,#0B2158)}
-.final h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:0 0 12px}
-.final p{color:#DCE5F7}
-.final .btn-ghost{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
-section:has(>.wrap>.final){padding-top:24px}
-/* pied de page : les liens du bas en pastilles */
-.pied-bas{margin-top:32px;padding-top:20px;gap:14px 20px}
-.pied-legaux{gap:8px}
-.pied-legaux a,.pied-lang{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:#C9D2E5;font-size:13px;font-weight:600;text-decoration:none}
-.pied-legaux a:hover,.pied-lang:hover{border-color:var(--gold);color:#fff}
-.pied-bas>span{font-size:12.5px}.pied-bas .legal{margin-top:0}
-/* base-fin */
-
 /* guides-index : les couvertures des guides, rangées par thème */
 .gi-tete{margin-bottom:44px}
 .gi-filtres{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 60px}
@@ -1345,3 +1313,41 @@ section:has(>.wrap>.final){padding-top:24px}
   .guide article .lire-couv ul{grid-template-columns:1fr 1fr;gap:18px 12px}.guide article .lire-couv a{font-size:.9rem}
 }
 /* fin guide-ouvert */
+
+/* base-debut : typographie, boutons et réseaux (voir CHARTE.md § 3) */
+:root{--muted:#B3BFD6}
+body{font-size:16.5px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{letter-spacing:-.035em;line-height:1.03}
+h2{letter-spacing:-.03em;line-height:1.08}
+h3{letter-spacing:-.015em;line-height:1.2}
+.head{margin-bottom:34px}.head p,.lead{color:#C9D2E5;line-height:1.55}
+p{text-wrap:pretty}
+.btn{letter-spacing:-.005em;justify-content:center;text-align:center}
+.btn-nuit{background:#0A1220;color:#fff}.btn-nuit:hover{background:#16233F}
+.btn-trait{border:2px solid currentColor;background:transparent;color:inherit;padding-block:15px}.btn-trait:hover{background:rgba(127,127,127,.16)}
+.btn-blanc{background:#fff;color:#0A1220}.btn-blanc:hover{background:#E9EEF8}
+.pied-reseaux{display:flex!important;gap:10px!important;margin:22px 0 0!important}
+.pied-reseaux a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff}
+.pied-reseaux a:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.pied-reseaux svg{width:20px;height:20px}
+/* menu : « Ouvrir l'app » laisse la place à « M'inscrire » quand l'écran est étroit (il reste dans le menu du téléphone) */
+.nav-cx summary.btn{color:#fff;font:700 14px/1 var(--font);gap:8px}
+.nav-cx .nav-outils-p{left:auto;right:0;width:280px}
+@media (max-width:900px){.nav-cx{display:none}}
+/* dernier bloc d'une page : une affiche bleue, comme l'en-tête des guides */
+.final{padding:60px 28px;border:0;border-radius:32px;background:radial-gradient(520px circle at 100% 100%,rgba(245,180,0,.42),transparent 60%),linear-gradient(135deg,#1D4ED8,#123A9C 55%,#0B2158)}
+.final h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:0 0 12px}
+.final p{color:#DCE5F7}
+.final .btn-ghost{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+section:has(>.wrap>.final){padding-top:24px}
+/* pied de page : les liens du bas en pastilles */
+.pied-bas{margin-top:32px;padding-top:20px;gap:8px;justify-content:flex-start}
+.pied-legaux{display:contents}
+.pied-legaux a,.pied-lang{display:inline-block;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:#C9D2E5;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pied-lang{border-color:rgba(245,180,0,.5);color:var(--gold2)}
+.pied-bas>span:not(.legal){margin-left:auto}
+.pied-legaux a:hover,.pied-lang:hover{border-color:var(--gold);color:#fff}
+.pied-bas>span{font-size:12.5px}.pied-bas .legal{margin-top:0}
+#niveaux .niveaux>div:first-child{text-align:center}
+/* base-fin */

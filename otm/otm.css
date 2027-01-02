@@ -42,6 +42,9 @@ a.pill:hover{border-color:rgba(34,211,238,.6)}
 @media (max-width:760px){.otm-ecran{zoom:.6}}
 
 /* otm-plus */
+.ac-off.otm3{grid-template-columns:repeat(3,1fr);max-width:940px;margin-inline:auto}.ac-off.otm3 .ess{border-color:rgba(34,211,238,.6)}
+.otm-elite{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;margin:22px auto 0;color:#C9D2E5;text-align:center}.otm-elite b{color:#fff}
+@media (max-width:960px){.ac-off.otm3{grid-template-columns:1fr}}
 #tarifs-otm .head{max-width:720px;margin-bottom:40px;padding:0;border:0;border-radius:0;background:none}
 .otm-postes{padding:0 0 40px}
 .otm-bande{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px 50px;align-items:center;padding:48px;border-radius:32px;background:linear-gradient(140deg,#7FF0FF,#22D3EE 50%,#0FA9C6);color:#04202A}

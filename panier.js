@@ -58,7 +58,7 @@
     return pc(SAISON.n) || pc(10) + (EN ? " over 10 months" : " sur 10 mois");
   }
   document.querySelectorAll(".pc-badge.s").forEach(function (b) {
-    var c = b.closest(".pc"), k = c && (c.classList.contains("pc-ess") ? "ess" : c.classList.contains("pc-pro") ? "pro" : c.classList.contains("pc-elite") ? "elite" : ""), t = k ? ecoSaison(k) : "";
+    var c = b.closest(".pc"), k = c && (c.classList.contains("pc-ess") ? "ess" : c.classList.contains("pc-pro") ? "pro" : c.classList.contains("pc-elite") ? "elite" : ""), t = k ? ecoSaison(k, true) : "";
     b.hidden = !t; if (t) b.textContent = t;
   });
   document.querySelectorAll(".tg-badge").forEach(function (b) { var t = ecoSaison("elite", true); b.hidden = !t; if (t) b.textContent = t; });
